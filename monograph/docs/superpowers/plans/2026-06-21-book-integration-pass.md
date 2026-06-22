@@ -18,7 +18,7 @@ inventory, and a soul-voice / macro-leak audit, recorded here.
 | Build (`make`) | **PASS** (exit 0, 76pp) |
 | Undefined references / citations | **PASS** (0) |
 | Undefined control sequences (macro leak) | **PASS** (0) |
-| Label collisions (any label defined twice) | **PASS** (0; 150 labels) |
+| Label collisions (any label defined twice) | **PASS** (0; 156 labels) |
 | Cross-references resolve | **PASS** (241 `\Cref`, all targets exist) |
 | Soul-voice: em-dash U+2014 | **PASS** (0 files) |
 | Soul-voice: the banned "lev..." buzzword | **PASS** (0 files) |
