@@ -73,26 +73,36 @@ def analyze_channel(joint_law: Mapping[tuple[Hashable, Hashable], Fraction]) -> 
     return ChannelAnalysis(MappingProxyType(joint), max(secrets.values()), sum(best.values(), Fraction()), information)
 
 
-def analyze_program(
+@dataclass(frozen=True, slots=True)
+class _PreparedAnalysis:
+    program: Program
+    plan: ExecutionPlan
+    inputs: tuple[Codebook, ...]
+    outputs: tuple[Codebook, ...]
+    law: Mapping[LatentInput, Fraction]
+    cases: int
+
+
+def _require_hashable(value: Hashable, label: str) -> None:
+    try:
+        hash(value)
+    except TypeError as exc:
+        raise TypeError(f'{label} must be hashable') from exc
+
+
+def _prepare_analysis(
     program: Program, plan: ExecutionPlan, input_codebooks: tuple[Codebook, ...],
     output_codebooks: tuple[Codebook, ...], input_law: Mapping[LatentInput, Fraction],
-    *, observer: Observer | None = None, secret: Secret | None = None,
-    max_cases: int = 100_000,
-) -> ExactAnalysis:
-    """Enumerate a joint root law and uniform representations of each root value.
-
-    Every root input is sampled once per case and reused at all its graph edges.
-    Different root ports' representation choices are conditionally independent
-    given the full latent tuple. Output codebooks follow selected output order.
-    The default observer sees the public-event tuple; the default secret is the
-    full latent input. No private output or recovery is added to that trace.
-    """
-    _integer(max_cases, minimum=1)
+    *, max_cases: int | None = None,
+) -> _PreparedAnalysis:
+    """Validate every row and count products without Cartesian expansion."""
     if not isinstance(program, Program) or not isinstance(plan, ExecutionPlan):
         raise TypeError('analysis requires Program and ExecutionPlan')
     inputs, outputs = tuple(input_codebooks), tuple(output_codebooks)
     if len(inputs) != len(program.inputs) or len(outputs) != len(program.outputs):
         raise ValueError('analysis codebook counts do not match the program')
+    if any(not isinstance(book, Codebook) for book in inputs + outputs):
+        raise TypeError('analysis requires Codebook objects')
     for book, domain in zip(inputs, program.inputs, strict=True):
         if book.space.type != domain:
             raise ValueError('input codebook has the wrong nominal type')
@@ -111,8 +121,18 @@ def analyze_program(
             domain.validate(value)
         if mass:
             cases += prod(len(book.representations(value)) for book, value in zip(inputs, values, strict=True))
-            if cases > max_cases:
+            if max_cases is not None and cases > max_cases:
                 raise ValueError('exact representation enumeration exceeds max_cases')
+    return _PreparedAnalysis(program, plan, inputs, outputs, MappingProxyType(law), cases)
+
+
+def _execute_analysis(
+    prepared: _PreparedAnalysis, *, observer: Observer | None = None,
+    secret: Secret | None = None,
+) -> ExactAnalysis:
+    """Enumerate a prepared law once, decoding outputs and accumulating channels."""
+    program, plan = prepared.program, prepared.plan
+    inputs, outputs, law = prepared.inputs, prepared.outputs, prepared.law
     joint_outputs: dict[tuple[LatentInput, DecodedOutput], Fraction] = defaultdict(Fraction)
     joint_observations: dict[tuple[Hashable, Hashable], Fraction] = defaultdict(Fraction)
     errors: dict[LatentInput, Fraction] = {}
@@ -126,6 +146,7 @@ def analyze_program(
         expected = program.evaluate(values)
         error = Fraction()
         designated = values if secret is None else secret(values)
+        _require_hashable(designated, 'secret result')
         for words in product(*representations):
             result = plan.run(words)
             decoded = tuple(book.decode(word) for book, word in zip(outputs, result.outputs, strict=True))
@@ -133,8 +154,29 @@ def analyze_program(
             if decoded != expected:
                 error += Fraction(1, count)
             observation = result.trace if observer is None else observer(result.trace)
+            _require_hashable(observation, 'observer result')
             joint_observations[(designated, observation)] += case_mass
         errors[values] = error
         aggregate += mass * error
-    return ExactAnalysis(cases, MappingProxyType(dict(joint_outputs)), aggregate,
+    return ExactAnalysis(prepared.cases, MappingProxyType(dict(joint_outputs)), aggregate,
                          MappingProxyType(errors), analyze_channel(joint_observations))
+
+
+def analyze_program(
+    program: Program, plan: ExecutionPlan, input_codebooks: tuple[Codebook, ...],
+    output_codebooks: tuple[Codebook, ...], input_law: Mapping[LatentInput, Fraction],
+    *, observer: Observer | None = None, secret: Secret | None = None,
+    max_cases: int = 100_000,
+) -> ExactAnalysis:
+    """Enumerate a joint root law and uniform representations of each root value.
+
+    Every root input is sampled once per case and reused at all its graph edges.
+    Different root ports' representation choices are conditionally independent
+    given the full latent tuple. Output codebooks follow selected output order.
+    The default observer sees the public-event tuple; the default secret is the
+    full latent input. No private output or recovery is added to that trace.
+    """
+    _integer(max_cases, minimum=1)
+    prepared = _prepare_analysis(program, plan, input_codebooks, output_codebooks,
+                                 input_law, max_cases=max_cases)
+    return _execute_analysis(prepared, observer=observer, secret=secret)

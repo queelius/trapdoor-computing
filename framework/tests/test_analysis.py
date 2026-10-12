@@ -190,3 +190,17 @@ def test_channel_accepts_zero_mass_rows_without_log_zero():
     result = analysis().analyze_channel({('known', 'seen'): F(1), ('other', 'unused'): F(0)})
     assert result.prior_guessing == result.posterior_guessing == 1
     assert result.mutual_information_bits == 0
+
+
+def test_equivalent_execution_graph_can_differ_from_reference_graph():
+    """Nominal contracts permit alternate implementations of the same function."""
+    bit = tf.FiniteType('bit', 2)
+    identity = tf.FiniteFunction('identity', (bit,), bit, (0, 1))
+    reference = tf.Program((bit,), (), (tf.InputRef(0),))
+    implementation = tf.Program((bit,), (tf.Node(identity, (tf.InputRef(0),)),), (tf.NodeRef(0),))
+    book = tf.Codebook(tf.Space(bit, 1), ((b'0',), (b'1',)))
+    plan = compile_reference(implementation, (book,), (book,))
+    result = analysis().analyze_program(reference, plan, (book,), (book,), {(0,): F(1, 2), (1,): F(1, 2)})
+    assert result.cases == 2
+    assert result.error_probability == 0
+    assert dict(result.joint_outputs) == {((0,), (0,)): F(1, 2), ((1,), (1,)): F(1, 2)}

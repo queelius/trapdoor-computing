@@ -25,3 +25,7 @@ __all__ += [
     "ExecutionMode", "PublicEvent", "ExecutionResult", "ExecutionStep", "ExecutionPlan",
     "compile_program", "ChannelAnalysis", "ExactAnalysis", "analyze_channel", "analyze_program",
 ]
+
+from .ensembles import AnalysisWorld, PublicView, EnsembleAnalysis, analyze_ensemble
+
+__all__ += ["AnalysisWorld", "PublicView", "EnsembleAnalysis", "analyze_ensemble"]
