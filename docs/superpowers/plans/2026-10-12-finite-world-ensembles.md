@@ -80,6 +80,8 @@ enumeration loop. `per_world` is an ordered tuple with `None` for zero mass.
   private outputs or recovery. Existing masked recovery is exercised with real
   PHF when installed. Default view includes nominal metadata; an explicit byte
   projection can coarsen it. Every positive world uses the same semantic graph.
+  This is a common reference, not an internal-plan graph equality constraint;
+  pin compatibility with an equivalent plan using a different internal graph.
 - [ ] Run focused tests RED, implement shared machinery/ensemble logic, and run
   the full suite GREEN with `TRAPDOOR_RIBBON_BRIDGE=build/native/ribbon_bridge`.
   Self-review, record concrete signatures and exact commands/results, commit

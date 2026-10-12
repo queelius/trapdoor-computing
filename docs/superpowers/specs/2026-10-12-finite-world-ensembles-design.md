@@ -91,6 +91,9 @@ uses the aggregate erroneous mass for that input divided by its aggregate
 input mass. Include only positive-marginal inputs in that mapping. Aggregate
 correctness is measured against the same semantic `Program` for all worlds;
 output codebooks may differ between worlds but output types must match it.
+The reference program does not require each execution plan to use identical
+internal nodes or output references. Preserve existing analysis of alternative
+or faulty implementations with compatible input/output representation contracts.
 
 Extract private preparation and execution helpers from `analysis.py` so the
 single-world and ensemble entry points share validation, enumeration, decoding,
