@@ -2,7 +2,7 @@ PYTHON ?= .venv/bin/python
 NATIVE_BUILD ?= build/native
 RIBBON_HELPER = $(abspath $(NATIVE_BUILD)/ribbon_bridge)
 
-.PHONY: test native coverage demo
+.PHONY: test native coverage demo ensemble-demo
 
 native:
 	cmake -S native -B $(NATIVE_BUILD)
@@ -16,3 +16,6 @@ coverage: native
 
 demo: native
 	TRAPDOOR_RIBBON_BRIDGE="$(RIBBON_HELPER)" $(PYTHON) -m trapdoor_framework.demo
+
+ensemble-demo:
+	$(PYTHON) -m trapdoor_framework.ensemble_demo

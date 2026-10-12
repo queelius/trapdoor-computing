@@ -13,6 +13,7 @@ make native
 make test
 make coverage
 make demo
+make ensemble-demo
 ```
 
 If Python 3.11 is unavailable locally, `uv venv --python 3.11 .venv` is an
@@ -70,7 +71,10 @@ validates tagged references, nominal types and earlier-node ordering. Constants,
 shared inputs, fan-out, repeated nodes, empty graphs and multiple outputs work.
 
 `Space(type, width_bytes, identity=fresh_uuid)` identifies a representation
-contract including its key/epoch. `Codebook(space, words)` holds a nonempty tuple
+contract, normally including its key/epoch. Alternative ensemble hypotheses may
+share nominal spaces when their public representation contracts agree; this
+does not permit mixing their key-dependent codebooks within one execution.
+`Codebook(space, words)` holds a nonempty tuple
 of distinct byte representations for each latent value. `encode(value,
 representation=0)` and `decode(word)` are trusted operations; decode returns
 `None` for an unknown well-formed word. Widths and indices are validated.
@@ -147,16 +151,99 @@ default observer is the full public-event tuple. Observer and secret projections
 must produce hashable values. Logs use exact-rational ratios before floating
 point evaluation; extremely small information contributions may round away.
 
-These observations condition on the **supplied finite ensemble, codebooks,
-fixed built artifacts, secret projection, and observer**. Explicit codebooks
+Single-world observations condition on the **supplied codebooks, fixed built
+artifacts, input law, secret projection, and observer**. The ensemble API below
+adds finite uncertainty over explicitly supplied alternatives. Explicit codebooks
 make this an enumerable research model. Results do not establish hidden-key
-cryptographic security, active-query security, or any guarantee over unknown
+cryptographic security, active-query security, or any guarantee over unspecified
 keys/codecs. Uniform output marginals can coexist with full disclosure: the
 uniform eight-symbol identity channel has guessing probabilities `1/8` and `1`
 and mutual information `3` bits. A constant observation changes neither guessing
 probability nor information. Likewise a downstream error of `1/100` under a
 uniform domain can become composite error `1` when its predecessor always sends
 the single failing value.
+
+## Finite worlds and key reuse
+
+`AnalysisWorld(probability, plan, input_codebooks, output_codebooks, input_law,
+public_context=())` supplies one key/codebook/artifact hypothesis. Probabilities
+and local input laws use exact `Fraction` masses and each law normalizes to one.
+The world probabilities also sum exactly to one. Input laws may depend on the
+world, so input and key need not be independent. Collection inputs are copied;
+hashable context objects and trusted backend objects must remain stable.
+
+```python
+from fractions import Fraction
+from trapdoor_framework import analyze_ensemble
+from trapdoor_framework.ensemble_demo import (
+    build_identity_ensemble, ciphertext_inputs,
+)
+
+# One uniform key shared by two independent uniform input bits.
+program, worlds = build_identity_ensemble((0, 0))
+result = analyze_ensemble(program, worlds, observer=ciphertext_inputs)
+assert result.cases == 8 and result.error_probability == Fraction(0)
+assert result.observation.prior_guessing == Fraction(1, 4)
+assert result.observation.posterior_guessing == Fraction(1, 2)
+assert result.observation.mutual_information_bits == 1.0
+# Input equality is observable in every positive row of the executed channel.
+for (latent, (context, ciphertext)), mass in result.observation.joint.items():
+    assert (latent[0] == latent[1]) == (ciphertext[0] == ciphertext[1])
+```
+
+Call `analyze_ensemble(program, worlds, *, observer=None, secret=None,
+max_cases=100_000)`. All plans are judged against the same semantic program;
+compatible alternative implementations and world-dependent output codebooks
+are permitted. For world `w`, input `x`, and one root-representation tuple, the
+mass is `P(w) * P(x | w) / N(w, x)`. As in single-world analysis, distinct root
+ports sample independently and shared references reuse the same sampled bytes.
+The analyzer mixes the joint laws **before** computing guessing probabilities
+and mutual information. Averaging world-conditional metrics would be wrong:
+each fixed-key bit channel discloses the bit, while the uniform hidden-key
+mixture has zero information under the declared ciphertext projection.
+
+`EnsembleAnalysis` provides `cases`, `joint_outputs`, `error_probability`,
+`per_input_error`, `observation`, and `per_world`. Per-input error conditions on
+the mixed input marginal and includes only positive-mass inputs. `per_world`
+preserves supplied order and contains trusted conditional diagnostics, with
+`None` for zero-probability worlds. Zero worlds and zero input rows still undergo
+validation; zero worlds never execute or call observer/secret callbacks. Every
+world and the total positive-world representation count are checked before any
+execution or callback. The global case cap counts even very unlikely positive
+worlds; invalid later worlds or a cap breach cannot partially run earlier ones.
+
+The default observer receives `PublicView(public_context, trace)`, whose trace
+contains existing public responses and nominal output-port metadata. It never
+automatically receives a world index, trusted codebook, recovery secret, latent
+input, or the `per_world` diagnostics. The default secret is the full latent
+input tuple. A custom observer or secret must return a hashable value.
+Public metadata can distinguish worlds: callers must declare visible keys,
+artifact fingerprints, and other side information in `public_context` or their
+observer model. The framework cannot infer all adversary-visible information.
+
+`python -m trapdoor_framework.ensemble_demo` and `make ensemble-demo` need only
+the standard library. They execute reference-backed identity graphs with byte
+encoding `x XOR k`. Key groups derive the Cartesian key worlds: `(0, 0)` shares
+one key, `(0, 1)` uses independent keys, and `reveal_keys=True` places the key
+tuple in public context. JSON includes exact rational strings, executed joint
+laws, and these results:
+
+| Experiment | Worlds | Cases | Prior guessing | Posterior guessing | MI (bits) |
+| --- | --- | --- | --- | --- | --- |
+| One uniform bit, hidden independent uniform key | 2 | 4 | 1/2 | 1/2 | 0 |
+| Same bit/key, key revealed in context | 2 | 4 | 1/2 | 1 | 1 |
+| Two independent uniform bits, one reused key | 2 | 8 | 1/4 | 1/2 | 1 |
+| Two independent uniform bits, independent keys | 4 | 16 | 1/4 | 1/4 | 0 |
+
+Every experiment has zero error. The demo deliberately projects observations
+to ciphertext **input bytes plus declared public context**, omitting other
+default-view fields. Its shared nominal spaces describe alternative hypotheses,
+and its exact joint law verifies that reused-key ciphertext equality reveals
+input equality. These results do not assert secrecy of artifact contents or
+establish a cryptographic security theorem. The model supplies finite worlds,
+priors, and observations explicitly; arbitrary key sampling, inferred priors,
+correlated root-representation draws, and adaptive adversaries remain outside
+its scope.
 
 ## Backends and provenance
 
