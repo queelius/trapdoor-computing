@@ -1,4 +1,3 @@
-import os
 from fractions import Fraction
 from pathlib import Path
 import struct
@@ -14,16 +13,6 @@ def u64(value):
 
 def blob(value):
     return u64(len(value)) + value
-
-
-@pytest.fixture
-def executable():
-    configured = os.environ.get('TRAPDOOR_RIBBON_BRIDGE')
-    path = Path(configured or 'build/native/ribbon_bridge').resolve()
-    if configured is None and not path.exists():
-        pytest.skip('native helper unavailable; build framework/native to enable')
-    assert path.is_file(), 'configured native helper must exist'
-    return path
 
 
 def request(executable, mode, data):

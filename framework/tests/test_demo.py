@@ -1,7 +1,6 @@
 """Run the documented demo and consume its structured results."""
 import importlib
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -15,13 +14,9 @@ def demo():
         pytest.fail('demo API is not implemented')
 
 
-def helper():
-    return Path(os.environ.get('TRAPDOOR_RIBBON_BRIDGE', 'build/native/ribbon_bridge')).resolve()
-
-
-def test_demo_exercises_actual_backends_and_reports_exact_results():
+def test_demo_exercises_actual_backends_and_reports_exact_results(executable):
     pytest.importorskip('phobic', reason='optional PHF integration unavailable')
-    result = demo().run_demo(helper())
+    result = demo().run_demo(executable)
     assert result['public_only_masking_rejected'] is True
     assert len(result['backends']) == 4
     assert {row['name'] for row in result['backends']} == {'reference', 'phf_token', 'phf_masked', 'ribbon'}
@@ -54,10 +49,10 @@ def test_demo_explicitly_reports_missing_optional_backends(monkeypatch):
     assert result['public_only_masking_rejected'] is None
 
 
-def test_module_cli_json_and_configured_native_path():
+def test_module_cli_json_and_configured_native_path(executable):
     pytest.importorskip('phobic', reason='optional PHF integration unavailable')
     demo()
-    process = subprocess.run([sys.executable, '-m', 'trapdoor_framework.demo', '--ribbon-helper', str(helper())], capture_output=True, text=True, check=True)
+    process = subprocess.run([sys.executable, '-m', 'trapdoor_framework.demo', '--ribbon-helper', str(executable)], capture_output=True, text=True, check=True)
     result = json.loads(process.stdout)
     assert all(row['available'] for row in result['backends'])
     assert process.stderr == ''

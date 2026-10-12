@@ -1,7 +1,5 @@
 """Public/trusted execution boundaries and real backend composition."""
 import importlib
-import os
-from pathlib import Path
 from dataclasses import dataclass
 import pytest
 import trapdoor_framework as tf
@@ -26,10 +24,11 @@ def two_stage():
     return program, (inputs,), (first, last)
 
 
-@pytest.mark.parametrize('backend', [ReferenceBackend(), PhfBackend(), RibbonBackend(Path(os.environ.get('TRAPDOOR_RIBBON_BRIDGE', 'build/native/ribbon_bridge')))])
-def test_actual_public_composition_all_representations(backend):
-    if isinstance(backend, PhfBackend):
+@pytest.mark.parametrize('backend_type', [ReferenceBackend, PhfBackend, RibbonBackend], ids=lambda backend: backend.__name__)
+def test_actual_public_composition_all_representations(backend_type, request):
+    if backend_type is PhfBackend:
         pytest.importorskip('phobic', reason='optional PHF integration unavailable')
+    backend = backend_type(request.getfixturevalue('executable')) if backend_type is RibbonBackend else backend_type()
     api = execution()
     program, inputs, nodes = two_stage()
     plan = api.compile_program(program, inputs, nodes, (backend, backend), api.ExecutionMode.PUBLIC_ONLY)
