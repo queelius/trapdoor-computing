@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(trapdoor_ribbon_bridge LANGUAGES CXX)
+add_executable(ribbon_bridge ribbon_bridge.cpp)
+target_compile_features(ribbon_bridge PRIVATE cxx_std_23)
+target_include_directories(ribbon_bridge PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../../papers/codec-controlled-retrieval/artifact/include")
+target_compile_options(ribbon_bridge PRIVATE -Wall -Wextra -Wpedantic)
