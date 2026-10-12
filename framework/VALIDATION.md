@@ -15,6 +15,7 @@ Implementation commits:
 - `1b6b7fe`: finite semantics, representations, contracts, and training.
 - `459277b`: reference, PHF, native ribbon, and GF(2) analysis.
 - `1d59b72`: graph execution, exact observations, demo, and documentation.
+- `39d97ed`: shared optional-native test availability handling.
 
 The managed worktree is
 `/home/spinoza/.codex/worktrees/9c46/trapdoor-computing-oai`. The original working
@@ -38,6 +39,7 @@ not used for this package.
 | Package build | Source distribution and `trapdoor_framework-0.1.0-py3-none-any.whl` built |
 | Installed-wheel smoke | External venv/cwd; standard-library import, module demo, and console CLI passed; all four backends exercised after installing phobic |
 | Optional imports | Core, backend namespace, and demo import without loading phobic or site packages |
+| Native dependency absent | **166 passed, 22 intentional skips**; an explicitly configured missing helper fails clearly |
 
 The controller independently reran the three test suites, source demo, and
 installed-wheel CLI after the implementation reports. The installed wheel was
@@ -45,7 +47,10 @@ tested under `/tmp/trapdoor-framework-wheel-task3-a4avqsj1`, with `PYTHONPATH`
 removed and an absolute native-helper path. Native compilation emitted no
 warnings. Independent task reviews approved both specification compliance and
 quality for each of the three stages, with no deferred findings. Whole-branch
-review follows this record's initial commit.
+review of `8845791..8daac58` found no blocking issue and one minor test-harness
+portability issue. Commit `39d97ed` fixed that issue; independent scoped review
+confirmed it addressed with no new findings. The controller then reran the full
+188-test suite with both integrations and refreshed coverage. No findings remain.
 
 Run from `framework/`:
 
@@ -110,7 +115,9 @@ value, with independent representation draws across distinct root ports.
 Latent input laws may be correlated. Correlated representation choices, random
 key/codec ensembles, adaptive observers, loops, higher-order closures, and an
 optimizer remain extensions. Mutual information uses floating point; extremely
-small contributions can round away.
+small contributions can round away. `compile_program` is the supported plan
+construction path; manually forged execution records and mutation of trusted
+third-party backend contracts are outside the validation model.
 
 Ribbon outputs are four bytes. Its subprocess adapter favors small experiments,
 depends on the pinned local serialization, and is not an advertised untrusted
@@ -130,3 +137,11 @@ codebooks and recovery secrets; a plan containing recovery is trusted state.
 3. Build a separate package using actual phobic/lapidary backends while
    preserving the legacy sources and pins. This makes the trusted-unmask
    boundary explicit; the cost is maintaining adapters alongside those sources.
+4. Keep final code review scoped to the delivered finite tool. Accept its five
+   explicit exclusions: hidden-key/adaptive/non-member guarantees; correlated
+   representations and general compiler extensions; native throughput, hostile
+   remote artifacts, and binary wheels; forged execution records or mutated
+   trusted extensions; and repeating the prior manuscript/archive audit. These
+   are documented limits or earlier assessment work. Expanding them costs
+   further research, API hardening, packaging/performance work, or a new
+   historical evidence audit.

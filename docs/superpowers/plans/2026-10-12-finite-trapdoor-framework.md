@@ -169,9 +169,9 @@ privacy claims beyond the specified finite observation model.
 
 ## Final review and delivery
 
-- [ ] Independently review the whole branch against this spec and review focus.
-- [ ] Fix confirmed important findings with regression tests and rerun affected
+- [x] Independently review the whole branch against this spec and review focus.
+- [x] Fix confirmed important findings with regression tests and rerun affected
   checks plus the full new suite. Verify existing baseline suites remain green.
-- [ ] Write `framework/VALIDATION.md` with exact commands, counts, coverage gaps,
+- [x] Write `framework/VALIDATION.md` with exact commands, counts, coverage gaps,
   limitations and substantive autonomous decisions. Record commit IDs in the
   final handoff. Keep the branch/worktree for the user's later review.
