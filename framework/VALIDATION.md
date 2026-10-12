@@ -29,7 +29,11 @@ Implementation commits: `4edf005` (shared analyzer and weighted worlds),
 
 These checks were rerun by the controller after implementation and independent
 task reviews. Both task reviews approved specification compliance and quality
-with no findings. Whole-change review is pending. The implementer also verified
+with no findings. Final whole-change review of `198bb83..d799c22` found no
+actionable defects. Its independent focused probe matched hand-derived results
+combining unequal representation counts, dependent input laws, faulty execution,
+and overlapping observations. No implementation fixes were needed or findings
+deferred. The implementer also verified
 both demos, `make ensemble-demo`, the README example, and fresh source/wheel
 builds. Its external wheel environment is
 `/tmp/trapdoor-ensemble-wheel-nhx1enqt/venv`; the controller confirmed imports came
@@ -98,6 +102,15 @@ security require further work. Mutual information remains floating point.
    or faulty internal plans with compatible nominal inputs/outputs. This
    preserves the existing analyzer contract; internal structural safety still
    relies on honest plan construction.
+5. Accept the final review's six scope exclusions, with these costs if expanded:
+   general cryptographic/artifact/adaptive guarantees need additional models and
+   proofs; correlated root draws need a joint representation sampler; forged
+   plans or mutated backend contracts need API hardening; mutable custom
+   hashable context needs a stronger ownership protocol; arbitrarily large demo
+   key groups need construction-time resource controls (worlds grow exponentially
+   before the analyzer's execution cap applies); and manuscript correctness or
+   native coverage needs a separate evidence audit. Stable caller-owned context
+   and supported plan construction remain the intended usage.
 
 ## Original framework milestone (historical)
 

@@ -127,9 +127,9 @@ Verification: full pytest/coverage, both module demos, `make ensemble-demo`,
 
 ## Final acceptance
 
-- [ ] Review the complete change since `198bb83`, including mathematics and
+- [x] Review the complete change since `198bb83`, including mathematics and
   interactions with the existing analyzer; resolve confirmed findings.
 - [x] Verify the complete configured-native suite, optional-native absence,
   installed-wheel demonstration, and code scope/provenance.
-- [ ] Extend VALIDATION with results, limits, reviews, autonomous decisions;
+- [x] Extend VALIDATION with results, limits, reviews, autonomous decisions;
   preserve the clean local branch/worktree for user review.
