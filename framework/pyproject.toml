@@ -6,9 +6,13 @@ build-backend = "setuptools.build_meta"
 name = "trapdoor-framework"
 version = "0.1.0"
 description = "Finite typed computations and explicit trapdoor representation contracts"
+readme = "README.md"
 requires-python = ">=3.11"
 authors = [{name = "Alexander Richard Towell", email = "lex@metafunctor.com"}]
 dependencies = []
+
+[project.scripts]
+trapdoor-demo = "trapdoor_framework.demo:main"
 
 [project.optional-dependencies]
 phf = ["phobic>=0.4,<0.5"]

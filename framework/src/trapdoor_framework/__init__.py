@@ -14,3 +14,14 @@ __all__ = [
     "Artifact", "TrustedRecovery", "BuiltMap", "Backend", "training_rows",
     "frame_inputs", "validate_word", "validate_inputs",
 ]
+
+from .execution import (
+    ExecutionMode, PublicEvent, ExecutionResult, ExecutionStep, ExecutionPlan,
+    compile_program,
+)
+from .analysis import ChannelAnalysis, ExactAnalysis, analyze_channel, analyze_program
+
+__all__ += [
+    "ExecutionMode", "PublicEvent", "ExecutionResult", "ExecutionStep", "ExecutionPlan",
+    "compile_program", "ChannelAnalysis", "ExactAnalysis", "analyze_channel", "analyze_program",
+]
