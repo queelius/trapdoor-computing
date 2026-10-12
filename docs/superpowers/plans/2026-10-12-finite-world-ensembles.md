@@ -52,37 +52,37 @@ root. Reuse `Program`, `ExecutionPlan`, `Codebook`, `ExactAnalysis`, and
 Choose private names and report their responsibilities; do not create a second
 enumeration loop. `per_world` is an ordered tuple with `None` for zero mass.
 
-- [ ] Write tests before implementation. `test_hidden_bit_mixture_is_not_average_conditional_leakage`
+- [x] Write tests before implementation. `test_hidden_bit_mixture_is_not_average_conditional_leakage`
   builds two reference identity worlds of probability `Fraction(1,2)`, with
   `x XOR k` input/output codebooks, uniform bit inputs, and ciphertext-only
   projection: assert 4 cases, error 0, prior=posterior=`1/2`, MI approximately 0,
   while both conditional channels have posterior 1 and MI approximately 1.
-- [ ] `test_revealed_key_context_restores_information` uses the same worlds
+- [x] `test_revealed_key_context_restores_information` uses the same worlds
   with key context included by the observer: posterior 1 and MI approximately 1.
   `test_single_world_matches_existing_analysis` compares joint outputs,
   per-input/aggregate errors, and channel laws under equivalent projections.
-- [ ] Test unequal world weights `3/4,1/4`: hidden-bit posterior `3/4` and
+- [x] Test unequal world weights `3/4,1/4`: hidden-bit posterior `3/4` and
   MI `1 - h2(1/4)`. Test dependent input/world laws whose constant observation
   leaves guessing unchanged. Test one incorrect world: probabilities `1/4,3/4`,
   conditional errors 1 and 0, aggregate error `1/4`, and hand-derived
   conditional errors `1/2` for input zero and `0` for input one: the incorrect
   world always receives zero, and the correct world receives zero/one with
   probabilities `1/3,2/3`.
-- [ ] Test all malformed masses (non-Fraction, negative, totals !=1), wrong
+- [x] Test all malformed masses (non-Fraction, negative, totals !=1), wrong
   nominal books/spaces, wrong latent tuples (including invalid zero-mass rows),
   unhashable public context/projections, and world collection/law mutation.
-- [ ] Prove preflight with counted real artifact calls and observer/secret
+- [x] Prove preflight with counted real artifact calls and observer/secret
   callbacks: two valid 2-case worlds exceed `max_cases=3` before any execution;
   an invalid later world also executes none. A zero-probability world validates
   but never runs, never invokes callbacks, and yields `per_world[index] is None`.
   Test a large representation product rejected before expansion.
-- [ ] Test public views contain no implicit world index, books, latent input,
+- [x] Test public views contain no implicit world index, books, latent input,
   private outputs or recovery. Existing masked recovery is exercised with real
   PHF when installed. Default view includes nominal metadata; an explicit byte
   projection can coarsen it. Every positive world uses the same semantic graph.
   This is a common reference, not an internal-plan graph equality constraint;
   pin compatibility with an equivalent plan using a different internal graph.
-- [ ] Run focused tests RED, implement shared machinery/ensemble logic, and run
+- [x] Run focused tests RED, implement shared machinery/ensemble logic, and run
   the full suite GREEN with `TRAPDOOR_RIBBON_BRIDGE=build/native/ribbon_bridge`.
   Self-review, record concrete signatures and exact commands/results, commit
   only owned files. Reports remain ignored workflow scratch.
@@ -100,24 +100,24 @@ then the full configured-native suite. Existing 188 cases remain green.
 `main()` for `python -m trapdoor_framework.ensemble_demo`, plus `make ensemble-demo`.
 No optional dependency is required by this new demo. Existing demo remains valid.
 
-- [ ] Write failing tests for the four spec experiments with reference-backed
+- [x] Write failing tests for the four spec experiments with reference-backed
   graphs: `(worlds,cases,prior,posterior,MI)` exactly `(2,4,1/2,1/2,0)`,
   `(2,4,1/2,1,1)`, `(2,8,1/4,1/2,1)`, and `(4,16,1/4,1/4,0)`.
   Every error is zero. Verify the reused-key observed equality equals input
   equality from the exact channel, rather than merely emitting a prose claim.
-- [ ] Check JSON includes all assumptions and observer scope: ciphertext input
+- [x] Check JSON includes all assumptions and observer scope: ciphertext input
   bytes plus explicit public context; no assertion of hidden artifact state or
   general cryptographic security. Assert exact rational values serialize
   without decimal loss. Use the real reference backend, no synthetic channel
   table presented as program execution. CLI stdout is valid JSON; stderr empty.
-- [ ] Implement reusable structured example-building functions deriving key
+- [x] Implement reusable structured example-building functions deriving key
   combinations with Cartesian products, not manually maintained lookup tables.
   Run RED/GREEN, preserve lazy imports and standard-library-only operation.
-- [ ] Add README API example and explain mixture-before-metrics, world-dependent
+- [x] Add README API example and explain mixture-before-metrics, world-dependent
   input laws, zero-world/cap behavior, metadata and observer responsibility,
   shared nominal spaces across alternatives, and remaining finite-model limits.
   Update existing README statements about fixed-only ensembles to remain accurate.
-- [ ] Run full configured-native tests with split statement/branch coverage,
+- [x] Run full configured-native tests with split statement/branch coverage,
   both demos and make target. Build a fresh wheel; install outside source and
   smoke the new module demo without optional dependencies. Record final outputs
   and known gaps in the report. Self-review and commit only owned files.
@@ -129,7 +129,7 @@ Verification: full pytest/coverage, both module demos, `make ensemble-demo`,
 
 - [ ] Review the complete change since `198bb83`, including mathematics and
   interactions with the existing analyzer; resolve confirmed findings.
-- [ ] Verify the complete configured-native suite, optional-native absence,
+- [x] Verify the complete configured-native suite, optional-native absence,
   installed-wheel demonstration, and code scope/provenance.
 - [ ] Extend VALIDATION with results, limits, reviews, autonomous decisions;
   preserve the clean local branch/worktree for user review.

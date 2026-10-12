@@ -1,6 +1,111 @@
 # Validation and review record
 
-## Delivered scope
+## Finite-world ensemble milestone
+
+Validated October 12, 2026, extending `198bb83` on the same local branch and
+managed worktree described below. `AnalysisWorld` specifies a weighted plan,
+codebooks, conditional input law, and declared public context. `analyze_ensemble`
+mixes exact joint laws before calculating guessing probabilities and mutual
+information. It shares enumeration with `analyze_program`, preserving that API.
+See the [design](../docs/superpowers/specs/2026-10-12-finite-world-ensembles-design.md)
+and [implementation plan](../docs/superpowers/plans/2026-10-12-finite-world-ensembles.md).
+
+Implementation commits: `4edf005` (shared analyzer and weighted worlds),
+`2915265` (reference-program compatibility clarification), and `5d265fb`
+(executed key-reuse experiments, documentation, and packaging checks).
+
+### Current acceptance evidence
+
+| Check | Result |
+| --- | --- |
+| Complete framework suite, real PHF and native ribbon | **245 passed; zero failures or skips** |
+| Native helper unavailable, external working directory | **223 passed; 22 intentional skips** |
+| Independent installed-wheel check, without optional dependencies | JSON matches the source demo exactly; empty stderr |
+| Statement coverage | **877/904 (97.01%)** |
+| Branch coverage | **259/280 (92.50%)** |
+| Combined coverage opportunities | **1136/1184 (95.95%)** |
+| Shared analyzer and ensemble module | **100% statement and branch coverage** |
+| Scope and provenance | Only framework and design/plan documentation changed; canonical author metadata; no whitespace errors |
+
+These checks were rerun by the controller after implementation and independent
+task reviews. Both task reviews approved specification compliance and quality
+with no findings. Whole-change review is pending. The implementer also verified
+both demos, `make ensemble-demo`, the README example, and fresh source/wheel
+builds. Its external wheel environment is
+`/tmp/trapdoor-ensemble-wheel-nhx1enqt/venv`; the controller confirmed imports came
+from that installation and phobic was absent. The unchanged legacy Python and
+C++ suites retain the earlier milestone results below; they were not rerun for
+this extension.
+
+Run from `framework/`:
+
+```bash
+TRAPDOOR_RIBBON_BRIDGE=build/native/ribbon_bridge .venv/bin/python -m pytest tests -q --cov=trapdoor_framework --cov-report=term-missing --cov-report=json:build/ensemble-final-coverage.json
+.venv/bin/python -m trapdoor_framework.ensemble_demo
+```
+
+Current local evidence: `build/ensemble-final-tests.log`,
+`build/ensemble-final-coverage.json`, `build/ensemble-no-native-tests.log`,
+`build/ensemble-final-wheel-demo.json`, and `build/task-2/` (builds, demo outputs,
+and wheel-install records). Generated evidence remains ignored. The two new
+demo CLI lines missed by coverage run successfully in subprocess checks;
+remaining gaps are mainly the existing defensive/error paths listed below.
+Native branch coverage remains unmeasured.
+
+### Executed experiments and interpretation
+
+All examples compile and execute reference-backed identity graphs with exact
+decoding and zero correctness error. They use independent uniform latent bits,
+uniform key groups, and the one-byte encoding `x XOR k`.
+
+| Declared experiment | Worlds / cases | Prior guessing | Posterior guessing | Mutual information (bits) |
+| --- | --- | --- | --- | --- |
+| One bit, hidden key | 2 / 4 | 1/2 | 1/2 | 0 |
+| One bit, revealed key | 2 / 4 | 1/2 | 1 | 1 |
+| Two bits, reused key | 2 / 8 | 1/4 | 1/2 | 1 |
+| Two bits, independent keys | 4 / 16 | 1/4 | 1/4 | 0 |
+
+For the reused key, ciphertext equality matches latent equality with probability
+**1**; with independent keys that agreement is **1/2**. These are sums of exact
+joint-law masses. Each fixed-key conditional channel fully reveals its input,
+which demonstrates why averaging conditional leakage gives the wrong mixture
+answer when the observer does not know the key.
+
+The examples explicitly project ciphertext input bytes and declared context.
+Artifact contents, fingerprints, and nominal port metadata are outside that
+projection; no artifact secrecy is asserted. The default ensemble view retains
+public events and their nominal metadata. Callers must declare observed side
+information. This is a finite experiment, not a general cryptographic guarantee.
+
+Preflight validates every world, including zero-probability worlds, and checks
+the global positive-world case cap before execution or observer/secret callbacks.
+World-dependent input laws and weighted per-input errors are supported. Uniform
+representation draws remain independent across root ports within each world.
+Correlated representation draws, adaptive interaction, and general key-family
+security require further work. Mutual information remains floating point.
+
+### Decisions for this extension
+
+1. Continue the authorized autonomous work and retain a local reviewed branch.
+   A mistaken direction costs reversible local rework; no merge or publication.
+2. Prioritize weighted key/codebook worlds, addressing the known-codebook
+   limitation. The cost is deferring general compilation and non-member studies.
+3. Require explicit public context and retain the default full public event
+   view. The examples choose a narrower projection; extending their conclusions
+   to artifacts, correlated representations, or adaptive security costs further
+   modeling and research.
+4. Treat the semantic program as a behavioral reference, allowing alternative
+   or faulty internal plans with compatible nominal inputs/outputs. This
+   preserves the existing analyzer contract; internal structural safety still
+   relies on honest plan construction.
+
+## Original framework milestone (historical)
+
+The remaining sections record the preceding milestone through `198bb83`.
+Their test counts and then-open extensions describe that earlier revision;
+finite key/codebook ensembles are now implemented as described above.
+
+### Delivered scope
 
 Validated on October 12, 2026, on branch `codex/finite-trapdoor-framework`,
 starting from `8845791`. This is an executable finite research framework, not a
@@ -22,7 +127,7 @@ The managed worktree is
 checkout, its existing `AGENTS.md`, historical moves, nested Python repository,
 manuscripts, and pinned headers were preserved. The branch is local for review.
 
-## Acceptance evidence
+### Acceptance evidence
 
 Environment: Python **3.11.15**, phobic **0.4.1**, GNU C++ **13.3.0**, CMake
 **4.4.4**. Native code uses lapidary pin
@@ -74,7 +179,7 @@ Local generated evidence is under `framework/build/`: `final-coverage.json`,
 `final-demo.json`, `final-wheel-demo.json`, `task-3-build.log`, and wheel-smoke
 logs. Generated evidence and environments are ignored, not published artifacts.
 
-## Coverage and regression targets
+### Coverage and regression targets
 
 Python coverage: **725/750 statements (96.67%)**, **228/248 branches (91.94%)**,
 or **953/998 combined opportunities (95.49%)**. Execution and analysis each
@@ -107,7 +212,7 @@ The demo's default full-trace observer has posterior guessing probability `1`
 for all four constructions under its fixed, known-codebook ensemble. Correct
 execution and masking do not turn that experiment into a confidentiality proof.
 
-## Limits and next research steps
+### Limits and next research steps
 
 The package uses finite integer-indexed nominal types and acyclic graphs. It
 enumerates all positive-probability inputs and uniform representations per root
@@ -126,7 +231,7 @@ headers. A stored-word span bounds output support; actual non-member uniformity
 and adaptive behavior require separate analysis. Public artifact exports exclude
 codebooks and recovery secrets; a plan containing recovery is trusted state.
 
-## Autonomous decisions
+### Autonomous decisions
 
 1. Proceed through design and implementation while the user is away, and retain
    a local reviewed branch. A mistaken direction costs reversible implementation
