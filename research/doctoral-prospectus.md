@@ -40,19 +40,21 @@ code interfaces and thirteen archive families are represented. Exact-byte
 duplicates are recorded; near-duplicates and PDF/source equivalence remain
 explicit gaps.
 
-The [audited ledger](contribution-ledger.md) tracks 56 claims, separating prior
+The [audited ledger](contribution-ledger.md) tracks 64 claims after the fixed-label
+follow-up, separating prior
 art, local results, invalid/underspecified claims, unresolved novelty candidates
-and proposed extensions. The [source catalog](sources.json) has 62 records with
+and proposed extensions. The [source catalog](sources.json) has 69 records with
 inspection depth, including three author-publication/provenance records. Searches
 include primary work through 2026 but are targeted, not an exhaustive priority
 review. The [validation record](VALIDATION.md) gives exact commands, result hashes,
-test/coverage totals and independent review boundaries.
+test/coverage totals and independent review boundaries. The subsequent
+[fixed-label validation](FIXED-LABEL-VALIDATION.md) records the expanded study.
 
 ## Three selected directions
 
 | Priority | Direction | Current evidence | Contribution gate |
 | --- | --- | --- | --- |
-| 1 | [Construction-constrained decoder laws](dossiers/codec-construction.md) | Constructive canonical-realization proof, sharp generator count, exhaustive finite checks, fixed-label/reject obstructions | New constrained-synthesis or robustness result; then a matched native construction |
+| 1 | [Constrained decoder laws and deletion severity](dossiers/codec-construction.md) | Reviewed canonical and promised-law fixed-label characterizations; exact deletion reductions and representative-policy counterexamples | Unpromised inverse realization or a quantitative severity-design result beyond known coding/matroid reductions; then a matched native construction |
 | 2 | [Observer-aware acceptance allocation](dossiers/observer-design.md) | Corrected Bayes objective, exact finite optimizer/frontiers and private-decoder countermodels | Useful constrained algorithm or measured construction/risk tradeoff beyond standard resource allocation |
 | 3 | [Contract-aware compilation](dossiers/contract-compiler.md) | Exact rewrite, transported-error and inactive-noise counterexamples; close compiler comparisons | Sound checker/planner with a new guarantee or capability; currently a proposal |
 
@@ -82,8 +84,22 @@ the audit, not a theorem silently attributed to the earlier manuscripts.
 Independent mathematical review accepts it with distinct leaf identities and
 the stated freedom to change labels. Priority is unresolved and the proof is
 elementary. The proposed free-label canonical feasibility gap is therefore
-discarded; fixed training labels and forbidden reject rows remain substantive
-constraints.
+discarded. The fixed-label follow-up also characterizes full-tail feasibility
+for a known realizable law using Rado–Perfect selection and one rank inequality
+per stored depth. This conditional decision problem is now solved within the
+model; arbitrary-target inverse realization and restricted representative design
+remain separate questions.
+
+**Preserving a law and controlling its loss are different tasks.** Under row
+deletion, exact prefix-law preservation reduces to the deepest-hit projection,
+so the first law-changing deletion threshold is ordinary code distance/cogirth.
+Positive loss magnitude still depends on which affine leaves disappear. The
+follow-up checked 3,293,320 codec/store pairs and 42,107,579 feasibility cases.
+It found a restricted-policy Pareto tradeoff between one and two deletions, and
+a counterexample where rank-preserving candidate compression worsens optimal
+one-deletion loss from zero to one quarter. These are useful design constraints;
+they do not establish a novel general optimizer. Fixed-subspace and law-only
+optimization have different feasible sets and are reported separately.
 
 **Optimizing a designated attack can optimize the wrong quantity.** A codec can
 make the manuscript's coincidence classifier almost no better than chance while
@@ -127,11 +143,13 @@ they are not external peer review or novelty certification.
 
 ## Prioritized bounded next goals
 
-1. **Resolve one constrained codec family.** Enumerate fixed-label stores with
-   at most four rows on depth-four codecs, classify feasibility and whole-law
-   deletion thresholds, then prove a tractable case or reduction. Finish with a
-   reviewed theorem/counterexample and a closest-result comparison. Stop if the
-   problem is already solved under matched assumptions.
+1. **Resolve one quantitative deletion-design family.** The four-row,
+   depth-four feasibility study is complete. Fix an unequal-depth codec, a
+   required subspace, label counts and affine representative restrictions;
+   compare worst positive-TV loss under specified deletion budgets. Extend row
+   counts only for selected families, compare a surviving-flat formulation and
+   coding baselines, then prove a tractable case or matched reduction. Stop if
+   an existing result already solves that exact problem.
 2. **Connect the allocation pilot to construction.** Implement one finite
    range-codec family, measure build/space costs and Bayes risk against uniform,
    proportional, continuous and standard discrete-optimization baselines.

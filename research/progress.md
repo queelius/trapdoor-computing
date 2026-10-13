@@ -13,7 +13,7 @@ research directions, deeply tested dossiers for the strongest two if two survive
 and a prioritized doctoral prospectus. Failed candidates and unresolved priority
 are valid outcomes. A broader framework is not itself the completion criterion.
 
-## Current state
+## Prospectus checkpoint `198228a`
 
 - Baseline checkpoint: `ee60b6a`, with 265 passing framework/study tests.
 - [Coverage map](coverage.md): 48/48 structural families have representative
@@ -42,9 +42,16 @@ are valid outcomes. A broader framework is not itself the completion criterion.
 
 ## Bounded next goals
 
-1. Resolve one fixed-label codec family with at most four rows and depth four:
-   exact feasibility/deletion oracles, a theorem or obstruction, and a matched
-   closest-result comparison.
+The first follow-up is complete. The [fixed-label record](fixed-label-progress.md)
+adds reviewed feasibility/deletion results, the full depth-four/four-row study,
+and [fresh validation](FIXED-LABEL-VALIDATION.md). The current ledger has 64 claims
+and 69 source records; the integrated suite passes 383 tests with zero skips.
+
+1. Study quantitative deletion-severity design for selected unequal-depth codecs
+   with a **required** supplied subspace and affine representative restrictions.
+   Compare exact row-deletion and surviving-flat oracles, then prove a tractable
+   case or a matched reduction. The earlier full-tail feasibility and exact-
+   preservation threshold questions are now solved within their stated models.
 2. Connect observer-aware allocation to one concrete finite range codec, measuring
    build/space costs and comparing standard optimization baselines on the same
    feasible set. Include dependence and private-decoder controls.

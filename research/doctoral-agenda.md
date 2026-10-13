@@ -2,8 +2,11 @@
 
 > Baseline planning record. The broader October 13 audit is consolidated in the
 > [doctoral prospectus](doctoral-prospectus.md), [coverage map](coverage.md) and
-> [audited ledger](contribution-ledger.md). The new canonical-realization lemma
-> closes the unrestricted free-label gap; fixed-label and native constraints remain.
+> [audited ledger](contribution-ledger.md). The canonical-realization lemma and
+> [fixed-label follow-up](dossiers/codec-construction.md) resolve free-label and
+> promised-realizable full-tail feasibility. Exact law-preservation thresholds
+> reduce to code distance. The narrowed targets concern unpromised inverse laws,
+> positive deletion severity under restrictions, and native construction behavior.
 
 
 This is a plausible doctoral program, conditional on a sharper novelty audit and
@@ -47,9 +50,12 @@ The operational problem must constrain allowable stored representatives and the
 storage budget. With prescribed training labels, a witness among arbitrary representatives need
 not be realizable by canonical rows with those same labels. With freely chosen
 labels and distinct complete prefix leaves, the new canonical-realization theorem
-proves equality of the attainable law sets. For robustness, target changes in the whole decoded law, such
-as the minimum deletion budget crossing a total-variation threshold, rather
-than reintroducing the known single-projection weight hierarchy.
+proves equality of the attainable law sets. The full-tail fixed-label case is
+now also characterized, conditional on a realizable target, by a specialization
+of Rado–Perfect selection. For robustness, target quantitative positive loss or
+constrained representative design: the onset of any loss is already a deepest-hit
+projected code-distance quantity. Distinguish a required supplied span from the
+broader feasible set of all spans realizing the same law.
 
 ### From idealized laws to concrete constructions
 

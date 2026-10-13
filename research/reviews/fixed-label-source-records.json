@@ -1,0 +1,86 @@
+[
+  {
+    "id": "rado-independent-transversals1942",
+    "title": "A Theorem on Independence Relations",
+    "authors": ["Richard Rado"],
+    "year": 1942,
+    "venue": "The Quarterly Journal of Mathematics os-13(1), 83–89",
+    "doi": "10.1093/qmath/os-13.1.83",
+    "url": "https://academic.oup.com/qjmath/article-abstract/os-13/1/83/1520949",
+    "inspected": "Publisher metadata and access notice only; original full text inaccessible. The theorem statement was inspected in Welsh 1969, Section 2, p.1324, which cites this paper.",
+    "overlap": "Classical independent-transversal rank condition underlies prescribed-row representative selection in a linear matroid.",
+    "boundary": "Do not attribute the exact maximum partial-transversal formula to inspected original text: that formula was checked in Welsh's Perfect-attributed extension. Does not itself synthesize a subspace from leaf probabilities or optimize deletion loss."
+  },
+  {
+    "id": "welsh-transversal-matroids1969",
+    "title": "Transversal Theory and Matroids",
+    "authors": ["Dominic J. A. Welsh"],
+    "year": 1969,
+    "venue": "Canadian Journal of Mathematics 21, 1323–1330",
+    "doi": "10.4153/CJM-1969-145-0",
+    "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F01356CBECD75DDB09C199FBCF127380/S0008414X00042735a.pdf/transversal-theory-and-matroids.pdf",
+    "inspected": "Sections 2–4, including Rado's theorem, Perfect-attributed partial-transversal rank corollary p.1324, quota copies Theorems 3–4, repetition Theorem 5 and its proof; Section 5 inspected selectively; references and publisher metadata verified. Original year 1969, not Cambridge's 2018 online upload.",
+    "overlap": "Partial-transversal rank≥t iff each index subset J has union rank≥t+|J|−|I| gives the exact supplied-subspace fixed-label spanning criterion after filling unused row fibers. Repeated set copies handle label quotas.",
+    "boundary": "Requires finite matroid/set system. Polynomial reduction of implicit affine fibers uses elementary linear algebra supplied separately. No robustness or arbitrary target-law inverse synthesis theorem is claimed."
+  },
+  {
+    "id": "edmonds-matroid-intersection1979",
+    "title": "Matroid Intersection",
+    "authors": ["Jack Edmonds"],
+    "year": 1979,
+    "venue": "Annals of Discrete Mathematics 4, 39–49",
+    "doi": "10.1016/S0167-5060(08)70817-3",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0167506008708173",
+    "inspected": "Publisher bibliographic record and summary only; full original text inaccessible. The min–max theorem and algorithmic use were independently inspected in Bérczi et al., arXiv:2209.14516v2, Theorem 2.1 and algorithms.",
+    "overlap": "Linear matroid plus partition matroid handles independent representatives with one per prescribed row or per-label quotas; a rank-d common independent set spans a supplied d-dimensional U after completing rows.",
+    "boundary": "Full m-row tuples may be dependent and cannot be required to be common independent sets. Compressing affine fibers is needed for polynomial size. A weighted affine-region deletion objective is not ordinary additive weighted matroid intersection."
+  },
+  {
+    "id": "restricted-matroid-oracles2023",
+    "title": "Matroid Intersection under Restricted Oracles",
+    "authors": ["Kristóf Bérczi", "Tamás Király", "Yutaro Yamaguchi", "Yu Yokoi"],
+    "year": 2023,
+    "venue": "SIAM Journal on Discrete Mathematics; arXiv:2209.14516v2 dated February 6, 2023 inspected",
+    "doi": "10.1137/22M152579X",
+    "url": "https://arxiv.org/pdf/2209.14516",
+    "inspected": "Introduction, Section 2 Theorem 2.1 and standard augmentation algorithms, Theorems 1.1–1.4, Section 4 proof of Theorem 1.1 selectively, conclusion and references. DOI and authors checked on publisher page.",
+    "overlap": "Explicit statement of Edmonds' common-independent-set min–max theorem; Theorem 1.1 gives strongly polynomial weighted intersection with a rank-sum oracle. Linear and partition ranks provide this oracle for the compressed supplied-U problem.",
+    "boundary": "General oracle framework supplies existing algorithmic machinery; its newer restricted-oracle novelty is not inherited by the codec specialization. Theorem 1.2 alone assumes all-one partition bounds, so quota claims use the available full/rank-sum oracles instead."
+  },
+  {
+    "id": "representative-families2016",
+    "title": "Efficient Computation of Representative Families with Applications in Parameterized and Exact Algorithms",
+    "authors": ["Fedor V. Fomin", "Daniel Lokshtanov", "Fahad Panolan", "Saket Saurabh"],
+    "year": 2016,
+    "venue": "Journal of the ACM 63(4), Article 29, 1–60",
+    "doi": "10.1145/2886094",
+    "url": "https://fedorvf.github.io/articles/2016/2016b.pdf",
+    "inspected": "Published author-hosted PDF: title/publication metadata, Introduction Theorem 1.1, Definition 3.1, Theorem 3.7 and column-basis proof; older Lokshtanov author copy was also inspected but has placeholder journal metadata and is not used as bibliographic authority.",
+    "overlap": "Rank/independent-extension preserving representative families are established. Singleton affine-fiber compression by actual spanning points is an elementary special case; union ranks in Rado's criterion are preserved.",
+    "boundary": "Compression preserves feasibility/extension, not the best adversarial deletion TV of an entire redundant selected tuple. Singleton zero is handled as a nonempty fiber with no rank contribution, outside independent-singleton families."
+  },
+  {
+    "id": "wei-generalized-weights1991",
+    "title": "Generalized Hamming Weights for Linear Codes",
+    "authors": ["Victor K. Wei"],
+    "year": 1991,
+    "venue": "IEEE Transactions on Information Theory 37(5), 1412–1418",
+    "doi": "10.1109/18.133259",
+    "url": "https://ieeexplore.ieee.org/abstract/document/133259/",
+    "inspected": "Publisher abstract and metadata only, original full text not inspected. Rank formula attributed to Wei checked in existing generalized-weights2024 source, Section 2.2 Theorem 2.1 and Remark 2.3.",
+    "overlap": "Generalized support weights correspond to minimum common coordinate deletions producing specified generator-matrix rank losses; for row deletion use the transpose-generated code, equivalently the dual row matroid. First positive decoder-law change specializes to minimum distance/cogirth at the deepest hit projection.",
+    "boundary": "Projected-code weight hierarchy supplies rank thresholds and first positive law-loss threshold. It does not retain severity from which unequal-depth labeled affine regions disappear together; no original theorem number is claimed from inaccessible full text."
+  },
+  {
+    "id": "matroid-rank-reduction2015",
+    "title": "Reducing the Rank of a Matroid",
+    "authors": ["Gwenaël Joret", "Adrian Vetta"],
+    "year": 2015,
+    "venue": "Discrete Mathematics & Theoretical Computer Science 17(2); preprint arXiv:1211.4853v2 inspected",
+    "doi": "10.46298/dmtcs.2135",
+    "url": "https://arxiv.org/pdf/1211.4853",
+    "inspected": "Abstract, Introduction, Section 2 problem/representation definitions, Section 3 Theorem 3.1 and rank-reduction connection; hardness discussion inspected at statement level. Publisher record verifies publication September 15, 2015, distinct from 2012 preprint.",
+    "overlap": "Minimum element deletions causing a prescribed matroid rank deficit is a named established optimization problem, including partition/transversal/graphical cases.",
+    "boundary": "Binary prefix-codec representation restrictions and the weighted simultaneous affine-region miss objective require their own matched reductions. Transversal-matroid or two-partition-intersection hardness cannot be transferred solely by resemblance."
+  }
+]

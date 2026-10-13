@@ -1,83 +1,124 @@
-# Direction 1: construction-constrained decoder laws
+# Direction 1: constrained decoder laws and deletion severity
 
-Status: strongest mathematical direction; conditional theorem and exact pilot.
-Historical priority remains unresolved. The native implementation gap is open.
+Status: reviewed conditional feasibility theorems and exhaustive finite pilots.
+The fixed-label follow-up resolves part of the proposed question using established
+matroid theory. Historical priority for the prefix specializations remains
+unestablished; no foundational novelty or native-construction guarantee is claimed.
 
-## Precise question
+## Precise questions and what is now solved
 
-Fix an explicit binary prefix codec, prescribed training-output labels
-`y_1,...,y_m`, allowed within-class representatives `A_i`, and a target decoded
-law `q`. Can representatives `v_i in A_i` be selected so that
-`decode(Uniform(span(v_1,...,v_m)))` has law q? What is the complexity, minimum
-row budget, and robustness to common row deletions? Start with exact equality;
-approximate targets require a stated TV tolerance.
+A complete binary prefix codec assigns a distinct label to every leaf. Logical
+stored rows must respect prescribed labels and permitted within-class words.
+The decoded law is always conditional on uniform sampling from their span.
 
-The probability law is conditional on the uniform-span model. Fixed native
-Ribbon queries are a separate experiment. Query-row geometry, physical stored
-words and logical programmed values must remain distinguishable.
+Three requests need separate answers:
 
-## Existing material and closest work
+1. **Supplied subspace:** choose one representative per row slot whose span is
+   exactly the required `U`. This is classical Rado–Perfect selection / matroid
+   intersection, provided every obligatory allowed fiber is nonempty.
+2. **Known realizable target law:** permit any span with that law. With full
+   prefix classes, positivity, the sharp minimum row count and one rank test per
+   stored depth decide prescribed-label feasibility.
+3. **Arbitrary proposed law or robust design:** deciding inverse realizability,
+   constructing a witness without one, and optimizing positive deletion severity
+   under representative restrictions remain separate targets.
 
-The local codec paper already supplies projected-subspace mass formulas,
-realizability by arbitrary subspaces, and per-projection deletion invariants.
-These use established linear algebra. Prefix projection profiles have close
-precedents in [ordered codes](https://arxiv.org/pdf/cs/0702033), partition counts
-in [partition enumerators](https://arxiv.org/pdf/1304.1207), and rank-loss budgets
-in [generalized weights](https://arxiv.org/pdf/2406.13658). Relevant source IDs
-and reading limits are in [sources.json](../sources.json).
+The first two are no longer unsolved novelty targets. A native Ribbon build's
+physical words and actual query distribution remain a different experiment.
 
-Those comparisons match the algebraic ingredients. An operational contribution
-would need to handle the prescribed rows, permitted representatives, target law
-and a concrete resource objective. Existing retrieval/OKVS analyses also require
-matching what is randomized and what the observer knows; a random table theorem
-does not establish a fixed-artifact query law.
+## Closest work under matched assumptions
 
-## What this investigation established
+[Welsh (1969), Section 2](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F01356CBECD75DDB09C199FBCF127380/S0008414X00042735a.pdf/transversal-theory-and-matroids.pdf)
+explicitly gives the Perfect-attributed partial-transversal extension of Rado's
+theorem. Linear independence plus per-row selection is established matroid
+intersection. Affine fibers compress to polynomially many actual spanning points;
+this preserves all union ranks needed for feasibility. It does not preserve
+optimal deletion robustness.
 
-The [canonical-realizability derivation](../derivations/canonical-realizability.md)
-resolves one tempting candidate negatively: **when stored labels may be freely
-chosen, canonical leaf words realize every complete-prefix subspace law.** A
-basis adapted to descending decoded-length spans gives a linear map preserving
-every decoded input. Its uniform image therefore preserves the law. The sharp
-minimum canonical generator count is `-log2(min positive q)`.
+[Generalized weights](https://arxiv.org/pdf/2406.13658) and
+[matroid rank reduction](https://arxiv.org/pdf/1211.4853) already describe deletion
+thresholds for rank loss. Prefix projection profiles and partition-intersection
+counts also overlap [ordered codes](https://arxiv.org/pdf/cs/0702033) and
+[partition enumerators](https://arxiv.org/pdf/1304.1207).
+The [focused comparison](../reviews/2026-10-13-fixed-label-prior-art.md) records
+exact theorem matches and limits, including inaccessible original papers.
 
-The construction is polynomial given a witnessing subspace and explicit leaves.
-It does not solve inverse synthesis from q alone. Leaves have distinct identities;
-merging several reject leaves into one label with one representative changes the
-problem. The argument uses elementary tools and carries no priority claim.
+## Reviewed derivations
 
-Fixed labels make a real difference. For leaves `A=00, B=01, C=1`, two C rows
-may use `10,11`, whose span yields `(1/4,1/4,1/2)`. Canonical C rows both equal
-`10` and yield `(1/2,0,1/2)`. The free-label construction introduces B, so it
-does not preserve the trained function. Prohibiting B as a reject row produces
-the same obstruction. A naive longest-leaf inverse greedy rule also fails.
+The earlier [canonical-realization lemma](../derivations/canonical-realizability.md)
+shows that freely selected canonical generators realize every complete-prefix
+subspace law. A witness can be reduced to dimension
+`k=max(-log2(q_y))` over positive masses. This never authorized preserving a
+particular training-label multiset during arbitrary canonicalization.
 
-The [exact study](../experiments/codec-geometry/README.md) preserves these
-counterexamples, tests the constructive theorem, compares canonical/all-subspace
-laws and records minimum-generator witnesses. The independent mathematical review
-is [saved here](../reviews/2026-10-13-canonical-independent.md). Validation totals
-and code review are consolidated in [VALIDATION.md](../VALIDATION.md).
+The new [fixed-label derivation](../derivations/fixed-label-feasibility.md)
+uses nested prefix kernels to specialize Rado–Perfect. For a supplied `U`,
+require all stored leaves to be hit, `m>=dim U`, and at each stored depth `ell`:
 
-## Potential contribution and falsifiers
+`number of shorter rows + rank(longer/equal row prefixes truncated to ell)`
+`>= rank(prefix projection of U at ell)`.
 
-A credible contribution is a tractable constrained-synthesis theorem, a proved
-complexity boundary, or an algorithm with a measured benefit for fixed training
-outputs. Whole-law robustness is another objective: under a complete affine
-partition, deletion TV equals the baseline mass of newly missed classes. That
-identity is elementary; optimizing the coupled loss may be harder.
+For a promised realizable target law, replace the dimension by `k` and the
+right side by `-log2(q_y)` at any stored leaf of that depth. This is independent
+of which minimum-rank witness realizes the law. It does not apply unchanged to
+canonical or restricted-tail representatives, or establish the realizability
+promise. The bounded implementation checks that promise against all subspace laws.
 
-Falsify a proposed method by a finite feasible target it rejects, an emitted store
-with the wrong law, or an alleged advantage that disappears against an equivalent
-code/matroid optimization algorithm. Drop novelty if known results solve the
-matched problem. Do not retain the now-refuted conjecture of a free-label
-canonical-versus-subspace gap.
+For nested spans, total variation is the original mass of newly missed affine
+leaves. **Exact preservation** requires only the projection at the deepest
+originally hit leaf to retain rank. Its first positive-loss deletion threshold
+is therefore ordinary projected code distance/cogirth. This closes another
+potential overstatement of a new whole-law robustness result.
 
-## Next bounded experiment
+Positive loss magnitude retains more information. On leaves `0,10,110,111`, a
+single store can retain words with identical complete prefix-rank profiles yet
+incur TV `1/4` or `3/8`. A four-row, repeated-label example also shows affine
+candidate compression worsening optimal one-deletion loss from `0` to `1/4`,
+while preserving the same span, labels and baseline law. A sharp odd/even
+single-erasure redundancy bound supplies a solved binary-circuit control.
 
-Enumerate prescribed label multisets of at most four rows on complete trees of
-depth at most four, comparing canonical, arbitrary and restricted representative
-sets. Tabulate feasibility and minimum deletion-TV budgets. Select one tractable
-family or obstruction before attempting a general solver. Separately run the
-[native law experiment](../experiments/ribbon-law/README.md), initially comparing
-actual low-rank query laws with the physical uniform-span prediction. Neither
-native scaling nor a general constrained solver is claimed complete.
+These statements have an [independent mathematical review](../reviews/2026-10-13-fixed-label-math-review.md)
+and separately implemented finite checks. They are elementary specializations
+and counterexamples, not certified historical firsts.
+
+## Reproducible finite evidence
+
+The [fixed-label study](../experiments/fixed-label-codecs/README.md) checks all
+complete codecs through ambient width four and all indexed-word multisets with
+at most four rows: **3,293,320 codec/store pairs** across ambient widths and
+**42,107,579** fixed-label/catalog-law feasibility comparisons, with zero
+criterion mismatches. Row order is deduplicated; repeated instances are retained.
+
+At width four, 675,999 feasible label/law groups lack a canonical realization;
+104,208 lack a realization when only the first tail bit may vary. These gaps
+concern those representative restrictions, not unrestricted fixed-label feasibility.
+
+The study computes exact worst-deletion-TV profiles for all budgets. One group
+under the one-free-tail-bit policy has crossing Pareto profiles: better loss at
+one deletion requires worse loss at two. That comparison holds labels and law
+fixed but permits different realizing spans. Other saved witnesses hold the span
+fixed and still show different robustness. These feasible sets must not be pooled.
+No unrestricted-policy crossing occurred within this finite box; that is not a
+general theorem. Validation and limitations are in
+[the follow-up validation record](../FIXED-LABEL-VALIDATION.md).
+
+## Narrowed contribution target and falsifiers
+
+Start with **fixed-subspace severity design**: an explicit `U`, a distinct-leaf
+unequal-depth codec, prescribed labels, affine representative restrictions and a
+deletion budget `t`. Require the chosen rows to span that same `U`, and minimize
+worst-case positive TV. The broader law-only variant may choose another span and
+needs separate reporting.
+
+A credible contribution would be a tractable family, a matched complexity
+reduction, or an algorithm with a demonstrable advantage over coding/flat-based
+baselines. Feasibility alone and the onset of any loss already have the reductions
+above. Falsify a design by an illegal row, a wrong baseline law, an omitted worst
+deletion set, or an advantage that disappears under an equivalent known method.
+
+The next bounded experiment should use selected unequal-depth codecs and fixed
+minimal witnesses, extending row budgets only for those families. Compare direct
+row-deletion enumeration with a surviving-flat formulation and retain leaf-hit
+identities. Prove a useful special case or identify its exact prior-art reduction
+before building a general optimizer. The [native-law experiment](../experiments/ribbon-law/README.md)
+remains a separate prerequisite for backend claims.

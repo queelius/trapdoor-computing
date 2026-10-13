@@ -1,5 +1,10 @@
 # Doctoral prospectus validation
 
+This records the four-study checkpoint committed as `198228a`.
+The later [fixed-label validation](FIXED-LABEL-VALIDATION.md) adds a fifth study,
+new claim/source records and a fresh integrated test run. Counts below are this
+checkpoint's historical measurements.
+
 Validated **October 13, 2026**, in `codex/finite-trapdoor-framework`, extending
 research checkpoint `ee60b6a` and framework base `079a6a5`. The earlier checkpoint
 had 265 passing tests and two studies; the final run below validates the expanded

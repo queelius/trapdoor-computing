@@ -2,8 +2,11 @@
 
 > Baseline planning record. The broader October 13 audit is consolidated in the
 > [doctoral prospectus](doctoral-prospectus.md), [coverage map](coverage.md) and
-> [audited ledger](contribution-ledger.md). The new canonical-realization lemma
-> closes the unrestricted free-label gap; fixed-label and native constraints remain.
+> [audited ledger](contribution-ledger.md). The canonical-realization lemma closes
+> the unrestricted free-label gap. The [fixed-label follow-up](dossiers/codec-construction.md)
+> also resolves full-tail feasibility conditional on target-law realizability and
+> reduces exact law-preservation thresholds to code distance. Restricted positive
+> deletion severity, unpromised inverse realization and native laws remain separate.
 
 
 **Assessment date: October 13, 2026.** There are credible candidates for a
@@ -55,11 +58,12 @@ and representatives, and a storage budget, can a realizing store be constructed?
 Canonical representatives, freely chosen representatives and a fixed native
 builder define different problems.
 
-The present subspace characterization is a starting point. A tractable family,
-complete feasibility criterion, efficient synthesis algorithm, or complexity
-boundary would be a stronger result. The literature check must match this exact
-problem against constrained code enumerators, affine transversals and structured
-matrix completion. **Candidate extension; not an existing proved novelty.**
+The follow-up now gives a complete full-tail fixed-label criterion when the law
+is known realizable. Supplied-subspace selection is established Rado–Perfect
+selection; nested prefix kernels make the promised-law criterion explicit.
+Neither should remain an unsolved novelty target. Arbitrary-target inverse
+realization and genuinely restricted design require their own matched problem
+statements. **Candidate extensions; no established novelty.**
 
 ### 2. Robustness of the entire decoded distribution
 
@@ -72,6 +76,13 @@ partition, the [elementary reduction](theory-notes.md#deletion-distance-equals-l
 is `TV(q_D,q_0) = sum_{lost classes v} q_0(v)`. Thus this is precisely weighted
 loss of class hits. Optimal deletion sets for different thresholds need not
 form one nested sequence.
+
+The first deletion causing any positive loss is now known to be cogirth at the
+deepest hit projection, even for unequal-depth prefix leaves. Research should
+therefore target quantitative severity or representative design beyond that
+onset. The new finite witness has identical full surviving prefix-rank profiles
+but losses `1/4` and `3/8`; feasibility-preserving affine compression can also
+worsen optimal loss. See the [reviewed derivation](derivations/fixed-label-feasibility.md).
 
 A new algorithm, tight bound or obstruction for that coupled objective could
 extend the current per-rung analysis. First compare augmented-column hit tests

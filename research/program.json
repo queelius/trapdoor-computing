@@ -124,7 +124,7 @@
     {
       "id": "representation-design",
       "priority": 1,
-      "status": "designed",
+      "status": "exact_feasibility_and_deletion_pilots_implemented",
       "path": "experiments/representation-design/README.md",
       "question": "Which target laws can constrained codec stores realize and preserve, and how should representations then be allocated for a declared observer?",
       "depends_on": [],
@@ -136,7 +136,10 @@
         "ordered-codes2009",
         "partition-enumerators2015",
         "generalized-weights2024",
-        "relative-weights2017"
+        "relative-weights2017",
+        "welsh-transversal-matroids1969",
+        "representative-families2016",
+        "matroid-rank-reduction2015"
       ],
       "experiments": [
         "Tiny operational-store feasibility versus arbitrary-subspace witnesses",
@@ -144,7 +147,7 @@
         "Minimal support guaranteeing full control under every representative choice",
         "Later: exact tiny Pareto sets for factorized/joint and multiplicity allocations under a validated observer"
       ],
-      "theory_target": "Operational synthesis and whole-law robustness under explicit codec/storage constraints, alongside observation-aware representation allocation.",
+      "theory_target": "Unpromised inverse realizability and quantitative deletion-severity design; promised-law full-tail feasibility and exact-preservation thresholds now have explicit reductions.",
       "framework_gate": "Add optimization only after its objective and construction law are validated.",
       "stop_or_reframe": "Rediscovering proportional homophone allocation alone is a reproduced baseline.",
       "later_allocation_dependencies": [
@@ -673,7 +676,7 @@
         "representation-design",
         "ribbon-law"
       ],
-      "statement": "The existing graded law theorem parametrizes attainable uniform-span laws by projected subspaces; efficient feasibility and construction-constrained synthesis remain open.",
+      "statement": "The graded law theorem parametrizes uniform-span laws; for a promised realizable distinct-prefix law, unrestricted fixed-label feasibility reduces to explicit depth-rank tests. Arbitrary-target inverse realizability remains separate.",
       "status": "existing_theorem_candidate_extension",
       "novelty": "application_priority_unresolved",
       "source_ids": [
@@ -682,13 +685,14 @@
       ],
       "local_evidence": [
         "../papers/codec-controlled-retrieval/paper/codec_retrieval.tex",
-        "novelty-assessment.md"
+        "novelty-assessment.md",
+        "derivations/fixed-label-feasibility.md"
       ],
       "assumptions": [
         "Uniform-span law.",
         "Arbitrary subspaces, canonical representative stores and freely selected representative stores are distinct feasible sets."
       ],
-      "next_check": "Formalize target-law feasibility with a prefix tree, allowed classes/representatives and storage budget; audit reductions before claiming a new synthesis problem.",
+      "next_check": "Address unpromised inverse realizability or genuinely restricted representative design; do not reuse promised-law full-tail feasibility as an unresolved novelty target.",
       "classification": "local_result",
       "origin": "Baseline audit at ee60b6a; see local_evidence for author-source versus investigation provenance.",
       "origin_kind": "existing_local_conditional_result_or_model",
@@ -702,7 +706,7 @@
         "representation-design",
         "ribbon-law"
       ],
-      "statement": "Per-rung cogirth is established; under complete affine partitions whole-law total variation equals baseline mass of lost classes, reducing robustness to weighted class-hit interdiction.",
+      "statement": "For nested spans and distinct affine decoder cells, TV is baseline mass of newly missed classes. For distinct prefix leaves, the first positive-loss deletion threshold is deepest-hit projected cogirth; positive severity retains affine-region information.",
       "status": "existing_corollary_candidate_extension",
       "novelty": "application_priority_unresolved",
       "source_ids": [
@@ -713,7 +717,10 @@
       "local_evidence": [
         "../papers/codec-controlled-retrieval/paper/codec_retrieval.tex",
         "novelty-assessment.md",
-        "theory-notes.md"
+        "theory-notes.md",
+        "derivations/fixed-label-feasibility.md",
+        "experiments/fixed-label-codecs/README.md",
+        "reviews/2026-10-13-fixed-label-prior-art.md"
       ],
       "assumptions": [
         "Common deletion set acts on all projections.",
@@ -721,7 +728,7 @@
         "Deletions remove stored row occurrences and laws are uniform on the resulting spans.",
         "Complete affine decoder partition; a non-affine reject region needs separate treatment."
       ],
-      "next_check": "Compare weighted class-hit interdiction with pointed-matroid and relative-weight optimization before claiming a new whole-law algorithm.",
+      "next_check": "Compare fixed-subspace minimax positive-TV design under affine representative restrictions with generalized-weight, flat-interdiction and coding baselines.",
       "classification": "local_result",
       "origin": "Baseline audit at ee60b6a; see local_evidence for author-source versus investigation provenance.",
       "origin_kind": "existing_local_conditional_result_or_model",
@@ -789,7 +796,7 @@
       "id": "canonical-free-label",
       "classification": "local_result",
       "statement": "Every complete all-valid prefix-decoded uniform-subspace law has a canonical-generator realization; the minimum generator count is minus log2 of its smallest positive mass.",
-      "status": "proof_and_pilot",
+      "status": "independently_reviewed_proof_and_reproducible_pilot",
       "novelty": "new_audit_lemma_priority_unresolved",
       "track_ids": [
         "representation-design",
@@ -797,13 +804,15 @@
       ],
       "source_ids": [],
       "local_evidence": [
-        "derivations/canonical-realizability.md"
+        "derivations/canonical-realizability.md",
+        "experiments/codec-geometry/README.md",
+        "reviews/2026-10-13-canonical-independent.md"
       ],
       "assumptions": [
         "Freely chosen stored labels; uniform subspace input; explicit complete prefix tree.",
         "Polynomial construction takes a witnessing subspace, not only a target law."
       ],
-      "next_check": "Independently review the filtration proof and persistent exhaustive study; compare ordered-code and flag literature.",
+      "next_check": "Historical priority remains unresolved; use the sharp witness-rank bound with the reviewed fixed-label depth criterion, without claiming arbitrary-target inverse synthesis.",
       "origin": "October 13 audit; linked report distinguishes original author passages from new derivations.",
       "origin_kind": "audit_derivation_or_experiment",
       "direction_ids": [
@@ -822,12 +831,14 @@
       ],
       "source_ids": [],
       "local_evidence": [
-        "derivations/canonical-realizability.md"
+        "derivations/canonical-realizability.md",
+        "derivations/fixed-label-feasibility.md",
+        "experiments/fixed-label-codecs/README.md"
       ],
       "assumptions": [
         "Label multiset preserved; reject rows cannot silently be added."
       ],
-      "next_check": "Classify feasible laws for fixed output labels and row budgets.",
+      "next_check": "The full-tail promised-law case is now characterized. Investigate quantitative deletion design or stricter representative policies instead of merely repeating the canonical gap.",
       "origin": "October 13 audit; linked report distinguishes original author passages from new derivations.",
       "origin_kind": "audit_derivation_or_experiment",
       "direction_ids": [
@@ -837,7 +848,7 @@
     {
       "id": "inverse-prefix-synthesis",
       "classification": "proposed_extension",
-      "statement": "Decide and construct a realizing subspace from a proposed prefix-class probability vector under explicit label constraints.",
+      "statement": "For an arbitrary, unpromised probability vector on distinct prefix leaves, decide whether a linear-subspace realization exists and construct one; distinguish this from the solved conditional fixed-label tests.",
       "status": "open",
       "novelty": "open_algorithmic_target",
       "track_ids": [
@@ -849,10 +860,12 @@
         "partition-enumerators2015"
       ],
       "local_evidence": [
-        "derivations/canonical-realizability.md"
+        "derivations/canonical-realizability.md",
+        "derivations/fixed-label-feasibility.md"
       ],
       "assumptions": [
-        "The given-U canonicalization theorem does not solve inverse synthesis."
+        "The given-U canonicalization theorem does not solve inverse synthesis.",
+        "Promised-realizable full-tail fixed-label decision reduces to explicit rank inequalities; it is not the unresolved problem here."
       ],
       "next_check": "Seek a complexity classification or reduction before building a general solver.",
       "origin": "October 13 audit; linked report distinguishes original author passages from new derivations.",
@@ -985,7 +998,7 @@
         "reviews/2026-10-13-distribution.md"
       ],
       "assumptions": [
-        "Original src/cipher-maps/experiments/realized_attack.py:98–126."
+        "Original src/cipher-maps/experiments/realized_attack.py:98\u2013126."
       ],
       "next_check": "Build a public-only inference interface before reusing these results as an attack benchmark.",
       "origin": "October 13 audit; linked report distinguishes original author passages from new derivations.",
@@ -1670,6 +1683,253 @@
       "direction_ids": [
         "observer-design"
       ]
+    },
+    {
+      "id": "fixed-subspace-transversal",
+      "classification": "prior_art",
+      "statement": "With every obligatory row fiber nonempty, selecting representatives spanning a supplied subspace is exactly the Rado\u2013Perfect partial-transversal / linear-partition matroid-intersection problem.",
+      "status": "established_primary_match",
+      "novelty": "established_prior_art",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "source_ids": [
+        "welsh-transversal-matroids1969",
+        "edmonds-matroid-intersection1979",
+        "restricted-matroid-oracles2023"
+      ],
+      "local_evidence": [
+        "derivations/fixed-label-feasibility.md",
+        "experiments/fixed-label-codecs/README.md",
+        "reviews/2026-10-13-fixed-label-prior-art.md",
+        "reviews/2026-10-13-fixed-label-math-review.md"
+      ],
+      "assumptions": [
+        "Finite allowed sets or explicit affine constraints with polynomial-size actual-point compression.",
+        "Repeated representatives and dependent filler rows are permitted."
+      ],
+      "next_check": "Use this established feasibility baseline; do not claim a new generic selection algorithm.",
+      "origin": "October 13 fixed-label follow-up to checkpoint 198228a; derived or tested during this investigation, not silently attributed to earlier author manuscripts.",
+      "origin_kind": "established_theorem_application"
+    },
+    {
+      "id": "fixed-prefix-label-criterion",
+      "classification": "local_result",
+      "statement": "For a known realizable distinct-prefix law, full-tail prescribed-label feasibility is equivalent to positive stored-label masses, enough rows for the minimum rank, and one explicit prefix-rank inequality per stored depth.",
+      "status": "independently_reviewed_proof_and_pilot",
+      "novelty": "elementary_rado_corollary_priority_unresolved",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "source_ids": [
+        "welsh-transversal-matroids1969"
+      ],
+      "local_evidence": [
+        "derivations/fixed-label-feasibility.md",
+        "experiments/fixed-label-codecs/README.md",
+        "reviews/2026-10-13-fixed-label-prior-art.md",
+        "reviews/2026-10-13-fixed-label-math-review.md"
+      ],
+      "assumptions": [
+        "Complete distinct-leaf prefix codec; unrestricted within-class representatives; repeated rows allowed.",
+        "Target law must already be realizable; the finite API verifies that promise by an exhaustive catalog."
+      ],
+      "next_check": "Separate arbitrary-target inverse realization and restricted-tail selection; compare exact specializations before any priority claim.",
+      "origin": "October 13 fixed-label follow-up to checkpoint 198228a; derived or tested during this investigation, not silently attributed to earlier author manuscripts.",
+      "origin_kind": "audit_derivation_or_experiment"
+    },
+    {
+      "id": "deepest-hit-preservation",
+      "classification": "local_result",
+      "statement": "Under nested row spans, a distinct-prefix law is preserved exactly iff projected rank at the deepest originally hit leaf is preserved; first positive-loss deletion count is the corresponding code minimum distance/cogirth.",
+      "status": "independently_reviewed_proof_and_pilot",
+      "novelty": "elementary_coding_specialization",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "source_ids": [
+        "generalized-weights2024",
+        "wei-generalized-weights1991",
+        "cogirth2022"
+      ],
+      "local_evidence": [
+        "derivations/fixed-label-feasibility.md",
+        "experiments/fixed-label-codecs/README.md",
+        "reviews/2026-10-13-fixed-label-prior-art.md",
+        "reviews/2026-10-13-fixed-label-math-review.md"
+      ],
+      "assumptions": [
+        "Uniform logical-row-span laws; complete distinct prefix leaves; common indexed-row deletions.",
+        "Projected rank zero has no law-changing deletion set."
+      ],
+      "next_check": "Treat zero-loss deletion thresholds as known coding quantities and study positive-TV severity separately.",
+      "origin": "October 13 fixed-label follow-up to checkpoint 198228a; derived or tested during this investigation, not silently attributed to earlier author manuscripts.",
+      "origin_kind": "audit_derivation_or_experiment"
+    },
+    {
+      "id": "feasibility-compression-robustness",
+      "classification": "local_result",
+      "statement": "Rank-preserving actual-point compression of an affine fiber can preserve fixed-label feasibility yet worsen optimal one-deletion TV from zero to one quarter.",
+      "status": "independently_reviewed_counterexample",
+      "novelty": "new_audit_counterexample_not_priority_claim",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "source_ids": [
+        "representative-families2016",
+        "welsh-transversal-matroids1969"
+      ],
+      "local_evidence": [
+        "derivations/fixed-label-feasibility.md",
+        "experiments/fixed-label-codecs/README.md",
+        "reviews/2026-10-13-fixed-label-prior-art.md",
+        "reviews/2026-10-13-fixed-label-math-review.md"
+      ],
+      "assumptions": [
+        "Width three; four rows labeled by leaf 1; fixed full-space span and law.",
+        "Full candidates are 100,110,101,111; compressed candidates are 100,110,101 in prefix-first notation."
+      ],
+      "next_check": "Require a separate robustness-preservation proof before reducing candidate families in any design optimizer.",
+      "origin": "October 13 fixed-label follow-up to checkpoint 198228a; derived or tested during this investigation, not silently attributed to earlier author manuscripts.",
+      "origin_kind": "audit_derivation_or_experiment"
+    },
+    {
+      "id": "prefix-rank-loss-severity",
+      "classification": "local_result",
+      "statement": "Even the entire surviving prefix-rank profile and deletion count do not determine nonzero decoded-law TV: a single depth-three store gives losses one quarter and three eighths.",
+      "status": "independently_reviewed_counterexample",
+      "novelty": "new_audit_counterexample_not_priority_claim",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "source_ids": [
+        "generalized-weights2024",
+        "matroid-rank-reduction2015"
+      ],
+      "local_evidence": [
+        "derivations/fixed-label-feasibility.md",
+        "experiments/fixed-label-codecs/README.md",
+        "reviews/2026-10-13-fixed-label-prior-art.md",
+        "reviews/2026-10-13-fixed-label-math-review.md"
+      ],
+      "assumptions": [
+        "Leaves 0,10,110,111; source rows 100,110,001; retain 100 or 110 after two deletions.",
+        "Both surviving rank profiles are (1,1,1); leaf identities remain distinct."
+      ],
+      "next_check": "Retain affine-region hit information in a positive-severity objective; prove a matched reduction rather than infer novelty from rank-only failure.",
+      "origin": "October 13 fixed-label follow-up to checkpoint 198228a; derived or tested during this investigation, not silently attributed to earlier author manuscripts.",
+      "origin_kind": "audit_derivation_or_experiment"
+    },
+    {
+      "id": "repeated-label-single-erasure",
+      "classification": "local_result",
+      "statement": "For all rows in leaf 1 and singleton zero-leading leaves at dimension d, the full-space law survives every single deletion with minimum row count d+1 for odd d and d+2 for even d.",
+      "status": "independently_reviewed_proof_and_pilot",
+      "novelty": "elementary_binary_circuit_application",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "source_ids": [
+        "wei-generalized-weights1991",
+        "generalized-weights2024"
+      ],
+      "local_evidence": [
+        "derivations/fixed-label-feasibility.md",
+        "experiments/fixed-label-codecs/README.md",
+        "reviews/2026-10-13-fixed-label-prior-art.md",
+        "reviews/2026-10-13-fixed-label-math-review.md"
+      ],
+      "assumptions": [
+        "d is at least one; full within-leaf representatives; repeated indexed rows allowed.",
+        "The baseline law forces the full ambient span; the associated code contains the all-ones codeword."
+      ],
+      "next_check": "Credit binary-circuit/code-distance structure; this parity example is a solved control, not a novel robust-code construction.",
+      "origin": "October 13 fixed-label follow-up to checkpoint 198228a; derived or tested during this investigation, not silently attributed to earlier author manuscripts.",
+      "origin_kind": "audit_derivation_or_experiment"
+    },
+    {
+      "id": "restricted-deletion-pareto",
+      "classification": "local_result",
+      "statement": "The one-free-tail-bit policy has a depth-four fixed-label/fixed-law group whose Pareto profiles cross: one-deletion optimum and two-deletion optimum require different stores.",
+      "status": "exact_bounded_experiment",
+      "novelty": "new_finite_witness_priority_unresolved",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "source_ids": [],
+      "local_evidence": [
+        "experiments/fixed-label-codecs/README.md",
+        "experiments/fixed-label-codecs/results.json",
+        "reviews/2026-10-13-fixed-label-code-review.md"
+      ],
+      "assumptions": [
+        "At most four indexed rows; complete prefix leaves 00,010,0110,0111,1.",
+        "This law-only comparison permits different realizing subspaces; it does not establish a fixed-subspace crossing."
+      ],
+      "next_check": "Use full profiles when optimizing several deletion budgets; absence of arbitrary-policy crossings through these bounds is not a theorem.",
+      "origin": "October 13 fixed-label follow-up to checkpoint 198228a; derived or tested during this investigation, not silently attributed to earlier author manuscripts.",
+      "origin_kind": "audit_derivation_or_experiment"
+    },
+    {
+      "id": "quantitative-deletion-design",
+      "classification": "novelty_candidate",
+      "statement": "For a required supplied subspace, prescribed labels and affine representative restrictions, choose spanning representatives minimizing the worst positive decoded-law TV under an indexed-row deletion budget.",
+      "status": "bounded_followup_target",
+      "novelty": "unresolved_requires_matched_reduction",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "source_ids": [
+        "welsh-transversal-matroids1969",
+        "generalized-weights2024",
+        "matroid-rank-reduction2015",
+        "representative-families2016"
+      ],
+      "local_evidence": [
+        "derivations/fixed-label-feasibility.md",
+        "experiments/fixed-label-codecs/README.md",
+        "reviews/2026-10-13-fixed-label-prior-art.md",
+        "reviews/2026-10-13-fixed-label-math-review.md"
+      ],
+      "assumptions": [
+        "Unequal-depth distinct prefix leaves, exact uniform-span law and a specified deletion budget.",
+        "Selected rows must span the supplied U; allowing any span with the same law is a separate broader problem."
+      ],
+      "next_check": "Resolve a tractable restricted family or an exact reduction; compare coding and flat-interdiction baselines before claiming a new algorithm.",
+      "origin": "October 13 fixed-label follow-up to checkpoint 198228a; derived or tested during this investigation, not silently attributed to earlier author manuscripts.",
+      "origin_kind": "proposed_in_followup"
     }
   ],
   "open_literature_gates": [
@@ -1717,9 +1977,9 @@
     {
       "id": "codec-construction",
       "priority": 1,
-      "status": "proof_and_reproducible_pilot",
+      "status": "reviewed_feasibility_characterization_and_exhaustive_deletion_pilot",
       "dossier": "dossiers/codec-construction.md",
-      "question": "Which laws and robustness guarantees can be realized with fixed training labels and construction constraints?",
+      "question": "Which restricted representative designs minimize positive deletion loss, and which arbitrary proposed prefix laws are realizable?",
       "tracks": [
         "representation-design",
         "ribbon-law"
@@ -1745,6 +2005,21 @@
       "tracks": [
         "composition-errors"
       ]
+    }
+  ],
+  "followups": [
+    {
+      "id": "fixed-label-codecs",
+      "base": "198228a",
+      "date": "2026-10-13",
+      "status": "complete_independently_reviewed_and_reproduced",
+      "progress": "fixed-label-progress.md",
+      "derivation": "derivations/fixed-label-feasibility.md",
+      "study": "experiments/fixed-label-codecs/README.md",
+      "prior_art_review": "reviews/2026-10-13-fixed-label-prior-art.md",
+      "next_target": "quantitative-deletion-design",
+      "validation": "FIXED-LABEL-VALIDATION.md",
+      "validation_record": "fixed-label-validation.json"
     }
   ]
 }

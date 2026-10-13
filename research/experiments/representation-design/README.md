@@ -1,10 +1,12 @@
 # Codec synthesis and representation design
 
 Status: umbrella experiment design. The [codec geometry study](../codec-geometry/README.md)
-and [observer allocation study](../observer-design/README.md) now implement bounded
-pilots; the remaining native/robustness/optimization targets are open.
+and [observer allocation study](../observer-design/README.md) implement bounded
+pilots. The [fixed-label study](../fixed-label-codecs/README.md) adds exact
+representative-policy feasibility and deletion profiles through depth four and
+four rows; broader native and quantitative-optimization targets remain open.
 
- The first strand studies attainable decoder laws
+The first strand studies attainable decoder laws
 under explicit storage constraints. A later strand optimizes representations
 for an actual computation and requires a trustworthy observation model and
 construction law. Implementations live in the linked study directories; this document retains the broader targets.
@@ -17,6 +19,12 @@ arbitrary within-class choices and actual native-builder outputs separate.
 Start under the declared uniform-span model. Enumerate small feasible stores
 and compare their laws with the manuscript's arbitrary-subspace parametrization.
 This directly tests which existential witnesses are operationally available.
+
+The completed follow-up shows that supplied-subspace selection is classical
+matroid intersection, and full-tail fixed-label feasibility for a promised
+realizable law reduces to explicit prefix-rank tests. The onset of any decoded-law
+change under deletion is deepest-hit projected cogirth. Those cases are solved
+baselines; positive severity under restrictions needs a separate objective.
 
 For robustness, calculate the smallest common deletion set that changes the
 whole law by at least a specified total-variation distance. Retain both projected

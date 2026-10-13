@@ -6,6 +6,13 @@ The three current candidate dossiers are [codec construction](dossiers/codec-con
 [observer-aware allocation](dossiers/observer-design.md), and
 [contract-aware compilation](dossiers/contract-compiler.md).
 
+The [fixed-label follow-up](fixed-label-progress.md) is complete: full-tail
+feasibility for a known realizable law has an explicit rank criterion, while
+positive deletion severity remains a narrower design target. Its
+[experiment](experiments/fixed-label-codecs/README.md),
+[derivation](derivations/fixed-label-feasibility.md), and
+[validation](FIXED-LABEL-VALIDATION.md) preserve the results and limits.
+
 This program develops testable claims about encoded computation, construction
 behavior, and observations across executions. It connects the papers to the
 [finite framework](../framework/README.md) through separate, reproducible studies.
@@ -31,8 +38,12 @@ resolve against the closest work, not a label inferred from different terminolog
 The artifact and history baselines are implemented. The prospectus phase adds
 [codec geometry](experiments/codec-geometry/README.md) and
 [observer design](experiments/observer-design/README.md) as separate exact studies.
+The subsequent [fixed-label study](experiments/fixed-label-codecs/README.md)
+enumerates representative-policy feasibility and deletion profiles.
 The freely chosen-label canonical-law gap is closed by a constructive lemma;
-prescribed labels and actual native query laws remain distinct research targets.
+prescribed full-tail labels are now characterized conditional on realizability.
+Restricted representative optimization and actual native query laws remain
+distinct research targets.
 The table above retains the underlying work packages; the prospectus groups them
 into three directions. No production framework extension was needed for the new studies.
 
@@ -98,6 +109,7 @@ canonical formalism or manuscripts.
 
 This is a reviewed prospectus checkpoint dated **October 13, 2026**. Existing framework
 acceptance results remain in [framework validation](../framework/VALIDATION.md);
-the integrated tests, four reproducible studies and review dispositions are in
-[research validation](VALIDATION.md). [Progress and next goals](progress.md)
+the original four-study acceptance is in [research validation](VALIDATION.md),
+and the five-study follow-up is in [fixed-label validation](FIXED-LABEL-VALIDATION.md).
+[Progress and next goals](progress.md)
 distinguish this completed evidence bundle from the remaining research program.
