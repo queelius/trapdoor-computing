@@ -67,12 +67,42 @@ The [focused dossier](dossiers/deletion-design.md),
   preprocessing defect; separately reproducible checks and a 400-test integrated
   suite. The ledger now contains 74 claims and 83 source records.
 
+## Native query-law follow-up from `c61df92`
+
+The [native-law dossier](dossiers/native-law-deletion.md),
+[checkpoint record](native-law-deletion-progress.md) and
+[validation](NATIVE-LAW-VALIDATION.md) add:
+
+- A matched primary review of Ribbon, banded retrieval, OKVS and small-bias
+  methods, with explicit inspection limits. The catalog now has 84 sources.
+- Reviewed conditional parity and decoder certificates, sparse exposed-mask
+  bounds and actual one-row pivot laws, attributed to standard tools where
+  appropriate. The ledger now has 81 claims in five evidence categories.
+- Exactly two native construction families, six deterministic fixtures,
+  266 successful artifacts, two unsupported empty rebuilds and 260 successful
+  deletion comparisons over the same 65,536 nonmember keys.
+- Zero ideal span loss throughout, but substantial actual decoded changes in
+  short and concentrated fixtures. Diffuse exact deviations support small
+  finite-family uncertainty; structural certificates narrowly miss the strict
+  1/8 criterion on two deletions per diffuse fixture.
+- Independent mathematical/code review, a separate unchanged-bridge witness,
+  and a 437-test integrated suite. The full covered native reproduction and
+  preservation checks are recorded in the follow-up validation.
+
+This closes the requested bounded native-law investigation without a positive
+novelty claim. It does not establish a predictive native small-bias theorem or
+an algorithmic advantage over enumeration. Certificate slack is distinguished
+from actual threshold violations. No shared framework extension was necessary.
+
 ## Bounded next goals
 
-1. Validate low-rank native query laws under **logical deletion and rebuild**.
-   Declare the finite query law and build/key assumptions, compare local-window
-   and uniform-span controls, and seek a useful deviation bound uniformly over
-   the selected deletions. A bounded mismatch report is a valid outcome.
+1. Test fixed physical geometry and reusable parity certificates on the **same
+   four long fixtures**. Compare default 192-to-189 rebuilds with a documented
+   fixed-192-cell control; check actual returned seeds before mapper reuse.
+   Retain the query law, decoder, representatives, single deletions and 1/8
+   criterion. Compare prospective certification with exact native enumeration.
+   A failed certificate is not proof that every useful guarantee is impossible;
+   bounded inconclusive outcomes remain valid.
 2. Connect observer-aware allocation to one concrete finite range codec, measuring
    build/space costs and comparing standard optimization baselines on the same
    feasible set. Include dependence and private-decoder controls.
@@ -80,8 +110,8 @@ The [focused dossier](dossiers/deletion-design.md),
    the six-node compiler legality oracle. Extend shared framework contracts
    only when needed by two concrete studies; avoid unstructured search expansion.
 
-Historical novelty remains unresolved. Further citation tracing, native-law and
-cost experiments, alternate-version reading and advisor review are explicit gaps;
+Historical novelty remains unresolved. Further citation tracing, predictive
+native-law and cost experiments, alternate-version reading and advisor review are explicit gaps;
 none is silently promoted to completed evidence. See the prospectus for falsifiers
 and stop conditions. No publication, push or spending was performed.
 

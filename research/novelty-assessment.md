@@ -11,6 +11,11 @@
 > subspace cuts and a small-rank exact algorithm, reduces two families to coding
 > theory, and finds a native-law mismatch. Correctness is supported; historical
 > novelty and a practical advantage over matched baselines remain unestablished.
+> The subsequent [native-law dossier](dossiers/native-law-deletion.md) verifies
+> conditional Fourier certificates and genuine logical-rebuild counterexamples.
+> The general tools are prior art; the finite native findings do not establish
+> a new foundational theorem or a predictive algorithm. The next control tests
+> fixed geometry and reusable coefficient-side certificates.
 
 
 **Assessment date: October 13, 2026.** There are credible candidates for a

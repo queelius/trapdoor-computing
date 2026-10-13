@@ -12,7 +12,7 @@
       "year": 2009,
       "venue": "FOSSACS",
       "url": "https://cs.au.dk/~askarov/lbs-course/2017/reading/fossacs09.pdf",
-      "inspected": "Sections 2–5, including vulnerability and deterministic partitions.",
+      "inspected": "Sections 2\u20135, including vulnerability and deterministic partitions.",
       "overlap": "Posterior guessing is the sum over observations of the largest joint mass; partition channels give exact guessing formulas.",
       "boundary": "An information-theoretic observer; computational inference cost is separate."
     },
@@ -20,7 +20,7 @@
       "id": "qif-hiddenchoice2018",
       "title": "A Game-Theoretic Approach to Information-Flow Control via Protocol Composition",
       "authors": [
-        "Mário S. Alvim",
+        "M\u00e1rio S. Alvim",
         "Konstantinos Chatzikokolakis",
         "Yusuke Kawamoto",
         "Catuscia Palamidessi"
@@ -63,7 +63,7 @@
       "related_urls": [
         "https://www.isiweb.ee.ethz.ch/archive/massey_pub/pdf/BI316E.pdf"
       ],
-      "inspected": "Introduction and sections 2–3; 1996 correction also inspected.",
+      "inspected": "Introduction and sections 2\u20133; 1996 correction also inspected.",
       "overlap": "Fixed-length homophone counts proportional to plaintext probabilities flatten symbol frequencies.",
       "boundary": "Coding and frequency flattening do not settle leakage from a public evaluator."
     },
@@ -71,7 +71,7 @@
       "id": "fse2018",
       "title": "Frequency-smoothing encryption: preventing snapshot attacks on deterministically encrypted data",
       "authors": [
-        "Marie-Sarah Lacharité",
+        "Marie-Sarah Lacharit\u00e9",
         "Kenneth G. Paterson"
       ],
       "year": 2018,
@@ -91,7 +91,7 @@
       "year": 2005,
       "venue": "IMA International Conference on Cryptography and Coding",
       "url": "https://crypto.ethz.ch/publications/files/Maurer05.pdf",
-      "inspected": "Sections 1–3, opaque representations and operation/relation interface.",
+      "inspected": "Sections 1\u20133, opaque representations and operation/relation interface.",
       "overlap": "Abstract computation on opaque algebraic values with observable relations such as equality.",
       "boundary": "Restricted interaction and complexity bounds differ from publication of a complete table."
     },
@@ -108,7 +108,7 @@
       "year": 2008,
       "venue": "VLDB",
       "url": "https://people.cs.umass.edu/~miklau/assets/pubs/vldb2008/hay08resisting.pdf",
-      "inspected": "Introduction and sections 2–3, especially section 2.2.",
+      "inspected": "Introduction and sections 2\u20133, especially section 2.2.",
       "overlap": "Secret random relabeling leaves structural identification limited by automorphic equivalence.",
       "boundary": "Graph observations and equal-likelihood candidate assumptions; weighted typed artifacts require an explicit posterior model."
     },
@@ -117,7 +117,7 @@
       "title": "Homomorphic Encryption and Some Black Box Attacks",
       "authors": [
         "Alexandre Borovik",
-        "Şükrü Yalçınkaya"
+        "\u015e\u00fckr\u00fc Yal\u00e7\u0131nkaya"
       ],
       "year": 2020,
       "venue": "ICMS; preprint 2017",
@@ -136,7 +136,7 @@
       "authors": [
         "Martin Dietzfelbinger",
         "Peter C. Dillinger",
-        "Lorenz Hübschle",
+        "Lorenz H\u00fcbschle",
         "Peter Sanders",
         "Stefan Walzer"
       ],
@@ -146,7 +146,24 @@
       "url": "https://publikationen.bibliothek.kit.edu/1000191446/177619178",
       "inspected": "Construction definitions, retrieval contract, section 5.4 and Lemma 5.4 with proof.",
       "overlap": "Banded retrieval; homogeneous-filter false-positive analysis uses query-row span and randomized free variables.",
-      "boundary": "Query-row span and random-solution averaging differ from the physical word span of a fixed native artifact."
+      "boundary": "Query-row span and random-solution averaging differ from the physical word span of a fixed native artifact.",
+      "followup_inspections": [
+        {
+          "review_date": "2026-10-13",
+          "review": "reviews/2026-10-13-native-law-prior-art.md",
+          "record": "reviews/native-law-source-records.json",
+          "version": "JACM 73(1), Article 7, February 2026; publication date 2026-02-13",
+          "inspection_depth": "Targeted full-text inspection: section 2 random hash functions; section 4 Algorithms 2-3; section 5.1 including footnote 19; section 5.4 Lemma 5.4 statement and proof. Web PDF and local pdftotext extraction, not full-paper review.",
+          "claim_overlap": "Random-band solving; random-solution filtering; coefficient-row span criterion.",
+          "no_transfer_boundary": "Standard zero-free-cell retrieval and randomized homogeneous filtering are distinct; neither supplies fixed native word-span uniformity.",
+          "access": {
+            "web_pdf": "success",
+            "direct_download": "success",
+            "local_text_extraction": "success after download completed",
+            "visual_inspection": false
+          }
+        }
+      ]
     },
     {
       "id": "xor2020",
@@ -158,7 +175,7 @@
       "year": 2020,
       "venue": "Journal of Experimental Algorithmics",
       "url": "https://arxiv.org/pdf/1912.08258",
-      "inspected": "Sections 2–3 and fingerprint assumptions.",
+      "inspected": "Sections 2\u20133 and fingerprint assumptions.",
       "overlap": "Programmed fingerprints recovered by XORing a few stored locations.",
       "boundary": "Fingerprint false-positive analysis does not prove fixed-map output uniformity for arbitrary programmed values."
     },
@@ -173,7 +190,7 @@
       "venue": "Journal of Experimental Algorithmics",
       "doi": "10.1145/3510449",
       "url": "https://arxiv.org/pdf/2201.01174",
-      "inspected": "Sections 2–3 and construction algorithm.",
+      "inspected": "Sections 2\u20133 and construction algorithm.",
       "overlap": "Segment-local sparse XOR retrieval and zero-valued unused words.",
       "boundary": "Useful construction control; membership-filter guarantees and raw output laws are distinct."
     },
@@ -189,7 +206,22 @@
       "url": "https://arxiv.org/pdf/0807.0928",
       "inspected": "Section 2, Proposition 1, Theorem 1, query algorithm.",
       "overlap": "An independent query hash makes nonmember raw outputs uniform in the random-hash model; an acceptance region controls rejection.",
-      "boundary": "The independent query mask is absent in native Ribbon; fixed-hash finite-query experiments have a different law."
+      "boundary": "The independent query mask is absent in native Ribbon; fixed-hash finite-query experiments have a different law.",
+      "followup_inspections": [
+        {
+          "review_date": "2026-10-13",
+          "review": "reviews/2026-10-13-native-law-prior-art.md",
+          "record": "reviews/native-law-source-records.json",
+          "version": "arXiv:0807.0928v1, 2008-07-06",
+          "inspection_depth": "Section 2.1 nonmember-output argument, Algorithms 1-2 and Proposition 1. Additional search excerpts not treated as full section inspection.",
+          "claim_overlap": "Independent additive query hash supplies random nonmember masking.",
+          "no_transfer_boundary": "That additive mask is absent from pinned Ribbon; fixed finite-query laws require separate verification.",
+          "access": {
+            "web_pdf_text": "success",
+            "visual_inspection": false
+          }
+        }
+      ]
     },
     {
       "id": "okvs2021",
@@ -206,7 +238,24 @@
       "url": "https://eprint.iacr.org/2021/883",
       "inspected": "Primary abstract and publication metadata; PDF unavailable.",
       "overlap": "Abstracts key-hiding stores under a random programmed-value premise.",
-      "boundary": "Detailed definitions checked in RB-OKVS instead; no inference of obliviousness for skewed repeated codec values."
+      "boundary": "Detailed definitions checked in RB-OKVS instead; no inference of obliviousness for skewed repeated codec values.",
+      "followup_inspections": [
+        {
+          "review_date": "2026-10-13",
+          "review": "reviews/2026-10-13-native-law-prior-art.md",
+          "record": "reviews/native-law-source-records.json",
+          "version": "ePrint 2021/883 metadata revision 2021-11-30; CRYPTO 2021",
+          "inspection_depth": "Primary abstract and metadata only. PDF request failed; detailed definitions are sourced to rb-okvs2023.",
+          "claim_overlap": "Key-oblivious store lineage.",
+          "no_transfer_boundary": "No theorem-level transfer claimed from an inaccessible PDF.",
+          "access": {
+            "abstract_metadata": "success",
+            "pdf_url": "https://eprint.iacr.org/2021/883.pdf",
+            "web_pdf": "Internal Error",
+            "visual_inspection": false
+          }
+        }
+      ]
     },
     {
       "id": "rb-okvs2023",
@@ -222,7 +271,23 @@
       "url": "https://www.usenix.org/system/files/usenixsecurity23-bienstock.pdf",
       "inspected": "Section 2.1, section 3.1/Algorithm 1, Appendix A.2.",
       "overlap": "Random-band OKVS separates key obliviousness, double obliviousness and random decodings; uses random values/free variables and separate hashes.",
-      "boundary": "Native zero free variables, shared hashing and structured values do not meet those premises automatically."
+      "boundary": "Native zero free variables, shared hashing and structured values do not meet those premises automatically.",
+      "followup_inspections": [
+        {
+          "review_date": "2026-10-13",
+          "review": "reviews/2026-10-13-native-law-prior-art.md",
+          "record": "reviews/native-law-source-records.json",
+          "version": "32nd USENIX Security Symposium, 2023, proceedings pages 301-318",
+          "inspection_depth": "Targeted full-text: section 2.1 Definitions 3-4; section 3.1 Algorithm 1, free-variable discussion, Theorem 1; complete Appendix A.2 proof. Other protocol applications not reviewed.",
+          "claim_overlap": "Random decodings and double obliviousness from random values/free variables in a random-oracle model.",
+          "no_transfer_boundary": "Encoding/value averaging is not the finite query law conditional on a fixed artifact with fixed codec words and zero free cells.",
+          "access": {
+            "web_pdf_text": "success including A.2",
+            "direct_download": "HTTP 403 Forbidden",
+            "visual_inspection": false
+          }
+        }
+      ]
     },
     {
       "id": "free-xor2008",
@@ -235,7 +300,7 @@
       "venue": "ICALP",
       "doi": "10.1007/978-3-540-70583-3_40",
       "url": "https://encrypto.de/papers/KS08XOR.pdf",
-      "inspected": "Sections 2–3.2 and label construction.",
+      "inspected": "Sections 2\u20133.2 and label construction.",
       "overlap": "Public computation on hidden wire meanings and exact XOR using related labels are established.",
       "boundary": "Garbled-circuit label exposure and security setting differ from reusable public cipher maps; NOT by relabeling limits universal impossibility claims."
     },
@@ -252,7 +317,24 @@
       "url": "https://www.wisdom.weizmann.ac.il/~naor/PAPERS/bias.pdf",
       "inspected": "Parity-bias/Fourier treatment and linear-code constructions.",
       "overlap": "Standard parity-bias tools for studying deviation from uniformity.",
-      "boundary": "A new application to actual native window distributions needs its own derivation and evidence."
+      "boundary": "A new application to actual native window distributions needs its own derivation and evidence.",
+      "followup_inspections": [
+        {
+          "review_date": "2026-10-13",
+          "review": "reviews/2026-10-13-native-law-prior-art.md",
+          "record": "reviews/native-law-source-records.json",
+          "version": "Author-hosted manuscript associated with SIAM J. Comput. 22(4), 1993; PDF itself gives no revision date",
+          "inspection_depth": "Section 2 Definitions 2.1-2.3, Theorem 2.1/proof; section 4 Lemma 4.1/proof. Web PDF and local extracted text. Construction section 3 not inspected in detail.",
+          "claim_overlap": "Fourier parity biases control L1 distance and pull back through linear tests.",
+          "no_transfer_boundary": "Our TV is half the source's L1 convention; actual native coefficient bias remains an assumption or measured certificate.",
+          "access": {
+            "web_pdf_text": "success",
+            "direct_download": "success",
+            "local_text_extraction": "success",
+            "visual_inspection": false
+          }
+        }
+      ]
     },
     {
       "id": "dual-distance2016",
@@ -260,7 +342,7 @@
       "authors": [
         "Peter J. Cameron",
         "Josephine Kusuma",
-        "Patrick Solé"
+        "Patrick Sol\u00e9"
       ],
       "year": 2016,
       "venue": "Inspected preprint version; initial posting 2015",
@@ -299,7 +381,7 @@
       "venue": "Mathematical Structures in Computer Science; online 2014",
       "doi": "10.1017/S0960129513000625",
       "url": "https://arxiv.org/pdf/1102.0333",
-      "inspected": "Preprint sections 3–4, composition/revelation laws; journal metadata.",
+      "inspected": "Preprint sections 3\u20134, composition/revelation laws; journal metadata.",
       "overlap": "Compositional hidden-state semantics retain prior observations through distributions over posteriors.",
       "boundary": "Cipher-specific transition laws and representation contracts require a correspondence argument."
     },
@@ -345,7 +427,7 @@
       "year": 2016,
       "venue": "USENIX Security",
       "url": "https://www.usenix.org/system/files/conference/usenixsecurity16/sec16_paper_zhang.pdf",
-      "inspected": "Sections 1–4, binary-search attack and assumptions.",
+      "inspected": "Sections 1\u20134, binary-search attack and assumptions.",
       "overlap": "Recognizable injected records plus observed query responses can reveal searched values.",
       "boundary": "Chosen-input/recognizable-response abilities must be granted explicitly; passive observers do not get them for free."
     },
@@ -353,7 +435,7 @@
       "id": "forward-backward2017",
       "title": "Forward and Backward Private Searchable Encryption from Constrained Cryptographic Primitives",
       "authors": [
-        "Raphaël Bost",
+        "Rapha\u00ebl Bost",
         "Brice Minaud",
         "Olga Ohrimenko"
       ],
@@ -361,7 +443,7 @@
       "venue": "ACM CCS",
       "doi": "10.1145/3133956.3133980",
       "url": "https://acmccs.github.io/papers/p1465-bostA.pdf",
-      "inspected": "Sections 3.3–4.2 definitions and selected constructions.",
+      "inspected": "Sections 3.3\u20134.2 definitions and selected constructions.",
       "overlap": "Precisely differentiated update/deletion leakage notions; earlier search disclosures are not retroactively erased.",
       "boundary": "Computational SSE guarantees are comparisons, not guarantees inherited by local rekeying."
     },
@@ -379,7 +461,7 @@
       "venue": "ACM CCS",
       "doi": "10.1145/3576915.3623085",
       "url": "https://arxiv.org/html/2309.04697v2",
-      "inspected": "Sections 4.1–4.4; experiments not reproduced.",
+      "inspected": "Sections 4.1\u20134.4; experiments not reproduced.",
       "overlap": "Construction-specific links among refreshed tokens, response similarity and temporal volumes support inference attacks.",
       "boundary": "Results depend on specified leakage profiles and retrieval behavior; not a universal volume-leakage theorem."
     },
@@ -388,7 +470,7 @@
       "title": "Updatable Encryption with Post-Compromise Security",
       "authors": [
         "Anja Lehmann",
-        "Björn Tackmann"
+        "Bj\u00f6rn Tackmann"
       ],
       "year": 2018,
       "venue": "EUROCRYPT",
@@ -406,7 +488,7 @@
         "Punarbasu Purkayastha"
       ],
       "year": 2009,
-      "venue": "Moscow Mathematical Journal 9(2), 211–243",
+      "venue": "Moscow Mathematical Journal 9(2), 211\u2013243",
       "url": "https://arxiv.org/pdf/cs/0702033",
       "doi": "10.17323/1609-4514-2009-9-2-211-243",
       "inspected": "Section 1 definitions and ordered-array/code duality; preprint and publication metadata.",
@@ -415,12 +497,12 @@
     },
     {
       "id": "generalized-weights2024",
-      "title": "Generalized Hamming Weights and Symbolic Powers of Stanley–Reisner Ideals of Matroids",
+      "title": "Generalized Hamming Weights and Symbolic Powers of Stanley\u2013Reisner Ideals of Matroids",
       "authors": [
         "Michael DiPasquale",
         "Louiza Fouli",
         "Arvind Kumar",
-        "Ştefan O. Tohăneanu"
+        "\u015etefan O. Toh\u0103neanu"
       ],
       "year": 2024,
       "venue": "arXiv:2406.13658; expanded v2 February 2026 inspected",
@@ -464,7 +546,7 @@
         "Heide Gluesing-Luerssen"
       ],
       "year": 2015,
-      "venue": "Designs, Codes and Cryptography 75, 543–563",
+      "venue": "Designs, Codes and Cryptography 75, 543\u2013563",
       "url": "https://arxiv.org/pdf/1304.1207",
       "doi": "10.1007/s10623-014-9940-x",
       "inspected": "Sections 2 and 4, relevant Section 6 discussion; preprint 2013.",
@@ -475,13 +557,13 @@
       "id": "relative-weights2017",
       "title": "Relative Generalized Matrix Weights of Matrix Codes for Universal Security on Wire-Tap Networks",
       "authors": [
-        "Umberto Martínez-Peñas",
+        "Umberto Mart\u00ednez-Pe\u00f1as",
         "Ryutaroh Matsumoto"
       ],
       "year": 2017,
       "venue": "arXiv:1612.01888, inspected 2017 revision",
       "url": "https://arxiv.org/pdf/1612.01888",
-      "inspected": "Introduction, Definitions 55–57 and Theorem 8.",
+      "inspected": "Introduction, Definitions 55\u201357 and Theorem 8.",
       "overlap": "Relative generalized weights and dimension/length profiles describe nested codes under coordinate restrictions and their disclosure relevance.",
       "boundary": "The inspected statements do not settle codec-specific labeled hit/miss optimization."
     },
@@ -496,7 +578,7 @@
         "Larissa Meinicke"
       ],
       "year": 2014,
-      "venue": "POST, LNCS 8414, 83–102",
+      "venue": "POST, LNCS 8414, 83\u2013102",
       "url": "https://trustworthy.systems/publications/nicta_full_text/7522.pdf",
       "inspected": "Reduced matrices, channel equivalence and refinement characterization.",
       "overlap": "Removing zero and proportional columns preserves posterior semantics; robust refinement compares all priors and gain functions.",
@@ -513,7 +595,7 @@
       "year": 2025,
       "venue": "arXiv:2506.08437v1, June 10, 2025",
       "url": "https://arxiv.org/html/2506.08437v1",
-      "inspected": "Datatype definitions, loss-transformer semantics, Theorems 6.1–6.2 and motivating counterexamples.",
+      "inspected": "Datatype definitions, loss-transformer semantics, Theorems 6.1\u20136.2 and motivating counterexamples.",
       "overlap": "Sound typed contextual forward/backward simulations for probabilistic datatypes with hidden state and nondeterminism.",
       "boundary": "A new artifact-specific abstraction needs a demonstrable difference; a subsequent venue version was not verified."
     },
@@ -527,7 +609,7 @@
         "Tom Schrijvers"
       ],
       "year": 2020,
-      "venue": "Foundations of Probabilistic Programming, 391–448",
+      "venue": "Foundations of Probabilistic Programming, 391\u2013448",
       "url": "https://www.cs.ox.ac.uk/people/jeremy.gibbons/publications/kuifje.pdf",
       "doi": "10.1017/9781108770750.013",
       "inspected": "Executable semantics, language constructs, implementation derivation and limitations.",
@@ -545,10 +627,10 @@
         "Matthias Volk"
       ],
       "year": 2022,
-      "venue": "International Journal on Software Tools for Technology Transfer 24, 589–610; online 2021",
+      "venue": "International Journal on Software Tools for Technology Transfer 24, 589\u2013610; online 2021",
       "url": "https://doi.org/10.1007/s10009-021-00633-z",
       "doi": "10.1007/s10009-021-00633-z",
-      "inspected": "Exact arithmetic, symbolic bisimulation, abstraction–refinement, POMDP modeling and engine descriptions.",
+      "inspected": "Exact arithmetic, symbolic bisimulation, abstraction\u2013refinement, POMDP modeling and engine descriptions.",
       "overlap": "Exact and symbolic probabilistic analysis with established state-reduction machinery.",
       "boundary": "Ordinary MDP policies may see hidden state; use fixed or observation-based policies for attackers. Native general Bayes-leakage support was not verified."
     },
@@ -573,7 +655,7 @@
       "id": "gain2012",
       "title": "Measuring Information Leakage Using Generalized Gain Functions",
       "authors": [
-        "Mário S. Alvim",
+        "M\u00e1rio S. Alvim",
         "Konstantinos Chatzikokolakis",
         "Catuscia Palamidessi",
         "Geoffrey Smith"
@@ -595,7 +677,7 @@
         "Bogdan Warinschi"
       ],
       "year": 2024,
-      "venue": "PoPETs 2024(4), 503–524",
+      "venue": "PoPETs 2024(4), 503\u2013524",
       "url": "https://petsymposium.org/popets/2024/popets-2024-0127.pdf",
       "inspected": "Introduction and section 5.1, Definition 5.1, Theorem 5.2.",
       "overlap": "Operational quantitative leakage and conditional real/ideal correspondence.",
@@ -632,7 +714,7 @@
       "year": 2017,
       "venue": "ASIACRYPT; author conference slides inspected",
       "url": "https://yongsoosong.github.io/files/slides/AC17.pdf",
-      "inspected": "Slides 6–10: approximate arithmetic, precision, rescaling; full paper fetch failed.",
+      "inspected": "Slides 6\u201310: approximate arithmetic, precision, rescaling; full paper fetch failed.",
       "overlap": "Approximation is already supported by homomorphic encryption.",
       "boundary": "Positioning correction only; no proof or performance comparison audited.",
       "checked": "2026-10-13"
@@ -648,7 +730,7 @@
       "year": 2009,
       "venue": "ESA",
       "url": "https://sources.debian.org/src/cmph/2.0.2-3.1/papers/esa09.pdf",
-      "inspected": "Pages 1–6, construction and success-probability/storage analysis.",
+      "inspected": "Pages 1\u20136, construction and success-probability/storage analysis.",
       "overlap": "Bucketed perfect hashing and compressed displacements closely overlap local construction.",
       "boundary": "Hash/search implementation and exact finite coding convention must be matched.",
       "checked": "2026-10-13"
@@ -664,7 +746,7 @@
       "year": 2020,
       "venue": "ALENEX",
       "url": "https://arxiv.org/pdf/1910.06416",
-      "inspected": "Sections 4–5 and selected sections 6–7.",
+      "inspected": "Sections 4\u20135 and selected sections 6\u20137.",
       "overlap": "Recursive seed search and information accounting for MPH.",
       "boundary": "Not every local bucket partition has the same expected search work.",
       "checked": "2026-10-13"
@@ -679,7 +761,7 @@
       "year": 2007,
       "venue": "arXiv:0710.3246",
       "url": "https://arxiv.org/pdf/0710.3246",
-      "inspected": "Sections 1–3, Theorems 1–2/proofs and appendix counting.",
+      "inspected": "Sections 1\u20133, Theorems 1\u20132/proofs and appendix counting.",
       "overlap": "Entropy plus membership space and multiple error types already developed.",
       "boundary": "Error allowance changes bounds; stored histogram is not query frequency.",
       "checked": "2026-10-13"
@@ -707,7 +789,7 @@
       "year": 1959,
       "venue": "IRE National Convention Record",
       "url": "https://gwern.net/doc/cs/algorithm/information/1959-shannon.pdf",
-      "inspected": "Reprint pp.325–333, distortion setup and Theorem 1.",
+      "inspected": "Reprint pp.325\u2013333, distortion setup and Theorem 1.",
       "overlap": "Accuracy-dependent coding is a classical rate-distortion problem.",
       "boundary": "A concrete finite retrieval construction needs its own error/cost model.",
       "checked": "2026-10-13"
@@ -720,9 +802,9 @@
         "Gordon D. Plotkin"
       ],
       "year": 1988,
-      "venue": "ACM TOPLAS 10(3), 470–502",
+      "venue": "ACM TOPLAS 10(3), 470\u2013502",
       "url": "https://www.cs.cmu.edu/~crary/819-f09/MitchellPlotkin88.pdf",
-      "inspected": "Printed pp.474–475 and 487–488.",
+      "inspected": "Printed pp.474\u2013475 and 487\u2013488.",
       "overlap": "Typed abstract values and restricted operations separate representation from use.",
       "boundary": "Not a theorem that nominal typing hides arbitrary machine bytes.",
       "checked": "2026-10-13"
@@ -745,16 +827,16 @@
       "id": "constant-time2016",
       "title": "Verifying Constant-Time Implementations",
       "authors": [
-        "José Bacelar Almeida",
+        "Jos\u00e9 Bacelar Almeida",
         "Manuel Barbosa",
         "Gilles Barthe",
-        "François Dupressoir",
+        "Fran\u00e7ois Dupressoir",
         "Michael Emmi"
       ],
       "year": 2016,
-      "venue": "USENIX Security, 53–70",
+      "venue": "USENIX Security, 53\u201370",
       "url": "https://www.usenix.org/system/files/conference/usenixsecurity16/sec16_paper_almeida.pdf",
-      "inspected": "Section 4, pp.58–59, Definition 1 and Theorem 1.",
+      "inspected": "Section 4, pp.58\u201359, Definition 1 and Theorem 1.",
       "overlap": "Declared observable execution and output-sensitive relational checking.",
       "boundary": "Finite encoding/noise/rekeying contracts would specialize this methodology.",
       "checked": "2026-10-13"
@@ -763,16 +845,16 @@
       "id": "hycc2018",
       "title": "HyCC: Compilation of Hybrid Protocols for Practical Secure Computation",
       "authors": [
-        "Niklas Büscher",
+        "Niklas B\u00fcscher",
         "Daniel Demmler",
         "Stefan Katzenbeisser",
         "David Kretzmer",
         "Thomas Schneider"
       ],
       "year": 2018,
-      "venue": "ACM CCS, 847–861",
+      "venue": "ACM CCS, 847\u2013861",
       "url": "https://encrypto.de/papers/BDKKS18.pdf",
-      "inspected": "Sections 3.2.4 and 4.1–4.2.",
+      "inspected": "Sections 3.2.4 and 4.1\u20134.2.",
       "overlap": "Representation conversion costs and DAG-width dynamic programming.",
       "boundary": "A cipher-table compiler needs more than renamed representation assignment.",
       "checked": "2026-10-13"
@@ -808,7 +890,7 @@
       "year": 2005,
       "venue": "NDSS",
       "url": "https://www.ndss-symposium.org/wp-content/uploads/2017/09/Improved-Proxy-Re-Encryption-Schemes-with-Applications-to-Secure-Distributed-Storage-Kevin-Fu.pdf",
-      "inspected": "Definition 2.2 and sections 3–4 key generation/proxy role.",
+      "inspected": "Definition 2.2 and sections 3\u20134 key generation/proxy role.",
       "overlap": "Secret-holder delegation and proxy translation are established.",
       "boundary": "Translation need not reveal keys or named plaintext labels.",
       "checked": "2026-10-13"
@@ -823,7 +905,7 @@
         "Rafail Ostrovsky"
       ],
       "year": 2006,
-      "venue": "ACM CCS, 79–88",
+      "venue": "ACM CCS, 79\u201388",
       "url": "https://web.cs.ucla.edu/~rafail/PUBLIC/74.pdf",
       "inspected": "Section 4.1 and Figure 1.",
       "overlap": "Encrypted linked lists with hidden node addresses and NULL termination.",
@@ -839,9 +921,9 @@
         "Tsachy Weissman"
       ],
       "year": 2015,
-      "venue": "IEEE TIT 61(11), 6343–6354",
+      "venue": "IEEE TIT 61(11), 6343\u20136354",
       "url": "https://arxiv.org/pdf/1411.1467",
-      "inspected": "Section I-A, Theorems 1–2 and minimax corollaries.",
+      "inspected": "Section I-A, Theorems 1\u20132 and minimax corollaries.",
       "overlap": "Classical labeled-alphabet estimation rates.",
       "boundary": "Does not identify unknown private representation partitions.",
       "checked": "2026-10-13"
@@ -853,9 +935,9 @@
         "Liam Paninski"
       ],
       "year": 2008,
-      "venue": "IEEE TIT 54(10), 4750–4755",
+      "venue": "IEEE TIT 54(10), 4750\u20134755",
       "url": "https://sites.stat.columbia.edu/liam/research/pubs/sparse-unif-test.pdf",
-      "inspected": "Introduction, Lemmas 1–2, Theorems 3–4 and selected Theorem 5.",
+      "inspected": "Introduction, Lemmas 1\u20132, Theorems 3\u20134 and selected Theorem 5.",
       "overlap": "Uniformity testing can require fewer samples than full-law estimation.",
       "boundary": "Does not give the same bound for arbitrary tolerant delta estimation.",
       "checked": "2026-10-13"
@@ -868,9 +950,9 @@
         "Eli Upfal"
       ],
       "year": 2023,
-      "venue": "ICML, PMLR 202, 24251–24270",
+      "venue": "ICML, PMLR 202, 24251\u201324270",
       "url": "https://proceedings.mlr.press/v202/mazzetto23a.html",
-      "inspected": "Author preprint sections 1–4.4, Theorems 4.2/4.9 and variance/drift bounds.",
+      "inspected": "Author preprint sections 1\u20134.4, Theorems 4.2/4.9 and variance/drift bounds.",
       "overlap": "Minimax discrete estimation under drift.",
       "boundary": "No legacy-token or update-history secrecy contract.",
       "checked": "2026-10-13"
@@ -882,9 +964,9 @@
         "Alessio Mazzetto"
       ],
       "year": 2024,
-      "venue": "AISTATS, PMLR 238, 4159–4167",
+      "venue": "AISTATS, PMLR 238, 4159\u20134167",
       "url": "https://proceedings.mlr.press/v238/mazzetto24a/mazzetto24a.pdf",
-      "inspected": "Sections 1–3, Theorem 2.1, Algorithm 1 and Propositions 3.1–3.3.",
+      "inspected": "Sections 1\u20133, Theorem 2.1, Algorithm 1 and Propositions 3.1\u20133.3.",
       "overlap": "Adaptive estimation/window choice without known drift or support.",
       "boundary": "Does not settle cipher representation compatibility.",
       "checked": "2026-10-13"
@@ -900,9 +982,9 @@
         "Vitaly Shmatikov"
       ],
       "year": 2018,
-      "venue": "PVLDB 11(11), 1715–1728",
+      "venue": "PVLDB 11(11), 1715\u20131728",
       "url": "https://www.vldb.org/pvldb/vol11/p1715-bindschaedler.pdf",
-      "inspected": "Threat model, sections 4.1–4.2 and 5.1–5.3.",
+      "inspected": "Threat model, sections 4.1\u20134.2 and 5.1\u20135.3.",
       "overlap": "Joint-column inference with auxiliary distributions and alignment.",
       "boundary": "Does not establish recovery of arbitrary unknown private partitions.",
       "checked": "2026-10-13"
@@ -915,7 +997,7 @@
         "Henrik Sandberg"
       ],
       "year": 2019,
-      "venue": "Automatica 99, 275–288",
+      "venue": "Automatica 99, 275\u2013288",
       "url": "https://arxiv.org/pdf/1808.09565",
       "inspected": "Introduction, section 2 assumptions/Proposition 1, biased versus unbiased estimators.",
       "overlap": "Fisher-information privacy and variance-based criteria.",
@@ -934,7 +1016,7 @@
       "year": 2026,
       "venue": "arXiv:2603.04199v1 (preprint)",
       "url": "https://arxiv.org/html/2603.04199v1",
-      "inspected": "Sections 2.1–2.2 and 3.3–3.4, including finite decision-pair LP.",
+      "inspected": "Sections 2.1\u20132.2 and 3.3\u20133.4, including finite decision-pair LP.",
       "overlap": "Prior- and loss-specific mechanism optimization.",
       "boundary": "Unrestricted release design does not enforce finite codec/product or build constraints.",
       "checked": "2026-10-13"
@@ -943,11 +1025,11 @@
       "id": "nonlinear-knapsack2011",
       "title": "Heuristic algorithms for the general nonlinear separable knapsack problem",
       "authors": [
-        "Claudia D’Ambrosio",
+        "Claudia D\u2019Ambrosio",
         "Silvano Martello"
       ],
       "year": 2011,
-      "venue": "Computers & Operations Research 38, 505–513",
+      "venue": "Computers & Operations Research 38, 505\u2013513",
       "url": "https://doi.org/10.1016/j.cor.2010.07.010",
       "inspected": "Publisher-indexed introduction/formulation; full-text fetch blocked; algorithms not audited.",
       "overlap": "Nonconvex separable integer resource allocation is established.",
@@ -982,7 +1064,7 @@
       "related_urls": [
         "https://2016cloudcom.ux.uis.no/program/track-6.html"
       ],
-      "inspected": "Pages 1–5 through section 3 threshold definition, bootstrap and quantiles; conference program.",
+      "inspected": "Pages 1\u20135 through section 3 threshold definition, bootstrap and quantiles; conference program.",
       "overlap": "Published precursor to attack-threshold forecasting.",
       "boundary": "No new unpublished priority for generic forecasting; mean-resampling intervals are not automatically future-trajectory quantiles. Conflicting catalog DOI omitted.",
       "source_role": "author_provenance",
@@ -1009,7 +1091,7 @@
         "Richard Rado"
       ],
       "year": 1942,
-      "venue": "The Quarterly Journal of Mathematics os-13(1), 83–89",
+      "venue": "The Quarterly Journal of Mathematics os-13(1), 83\u201389",
       "doi": "10.1093/qmath/os-13.1.83",
       "url": "https://academic.oup.com/qjmath/article-abstract/os-13/1/83/1520949",
       "inspected": "Publisher metadata and access notice only; original full text inaccessible. The theorem statement was inspected in Welsh 1969, Section 2, p.1324, which cites this paper.",
@@ -1023,11 +1105,11 @@
         "Dominic J. A. Welsh"
       ],
       "year": 1969,
-      "venue": "Canadian Journal of Mathematics 21, 1323–1330",
+      "venue": "Canadian Journal of Mathematics 21, 1323\u20131330",
       "doi": "10.4153/CJM-1969-145-0",
       "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F01356CBECD75DDB09C199FBCF127380/S0008414X00042735a.pdf/transversal-theory-and-matroids.pdf",
-      "inspected": "Sections 2–4, including Rado's theorem, Perfect-attributed partial-transversal rank corollary p.1324, quota copies Theorems 3–4, repetition Theorem 5 and its proof; Section 5 inspected selectively; references and publisher metadata verified. Original year 1969, not Cambridge's 2018 online upload.",
-      "overlap": "Partial-transversal rank≥t iff each index subset J has union rank≥t+|J|−|I| gives the exact supplied-subspace fixed-label spanning criterion after filling unused row fibers. Repeated set copies handle label quotas.",
+      "inspected": "Sections 2\u20134, including Rado's theorem, Perfect-attributed partial-transversal rank corollary p.1324, quota copies Theorems 3\u20134, repetition Theorem 5 and its proof; Section 5 inspected selectively; references and publisher metadata verified. Original year 1969, not Cambridge's 2018 online upload.",
+      "overlap": "Partial-transversal rank\u2265t iff each index subset J has union rank\u2265t+|J|\u2212|I| gives the exact supplied-subspace fixed-label spanning criterion after filling unused row fibers. Repeated set copies handle label quotas.",
       "boundary": "Requires finite matroid/set system. Polynomial reduction of implicit affine fibers uses elementary linear algebra supplied separately. No robustness or arbitrary target-law inverse synthesis theorem is claimed."
     },
     {
@@ -1037,10 +1119,10 @@
         "Jack Edmonds"
       ],
       "year": 1979,
-      "venue": "Annals of Discrete Mathematics 4, 39–49",
+      "venue": "Annals of Discrete Mathematics 4, 39\u201349",
       "doi": "10.1016/S0167-5060(08)70817-3",
       "url": "https://www.sciencedirect.com/science/article/pii/S0167506008708173",
-      "inspected": "Publisher bibliographic record and summary only; full original text inaccessible. The min–max theorem and algorithmic use were independently inspected in Bérczi et al., arXiv:2209.14516v2, Theorem 2.1 and algorithms.",
+      "inspected": "Publisher bibliographic record and summary only; full original text inaccessible. The min\u2013max theorem and algorithmic use were independently inspected in B\u00e9rczi et al., arXiv:2209.14516v2, Theorem 2.1 and algorithms.",
       "overlap": "Linear matroid plus partition matroid handles independent representatives with one per prescribed row or per-label quotas; a rank-d common independent set spans a supplied d-dimensional U after completing rows.",
       "boundary": "Full m-row tuples may be dependent and cannot be required to be common independent sets. Compressing affine fibers is needed for polynomial size. A weighted affine-region deletion objective is not ordinary additive weighted matroid intersection."
     },
@@ -1048,8 +1130,8 @@
       "id": "restricted-matroid-oracles2023",
       "title": "Matroid Intersection under Restricted Oracles",
       "authors": [
-        "Kristóf Bérczi",
-        "Tamás Király",
+        "Krist\u00f3f B\u00e9rczi",
+        "Tam\u00e1s Kir\u00e1ly",
         "Yutaro Yamaguchi",
         "Yu Yokoi"
       ],
@@ -1057,8 +1139,8 @@
       "venue": "SIAM Journal on Discrete Mathematics; arXiv:2209.14516v2 dated February 6, 2023 inspected",
       "doi": "10.1137/22M152579X",
       "url": "https://arxiv.org/pdf/2209.14516",
-      "inspected": "Introduction, Section 2 Theorem 2.1 and standard augmentation algorithms, Theorems 1.1–1.4, Section 4 proof of Theorem 1.1 selectively, conclusion and references. DOI and authors checked on publisher page.",
-      "overlap": "Explicit statement of Edmonds' common-independent-set min–max theorem; Theorem 1.1 gives strongly polynomial weighted intersection with a rank-sum oracle. Linear and partition ranks provide this oracle for the compressed supplied-U problem.",
+      "inspected": "Introduction, Section 2 Theorem 2.1 and standard augmentation algorithms, Theorems 1.1\u20131.4, Section 4 proof of Theorem 1.1 selectively, conclusion and references. DOI and authors checked on publisher page.",
+      "overlap": "Explicit statement of Edmonds' common-independent-set min\u2013max theorem; Theorem 1.1 gives strongly polynomial weighted intersection with a rank-sum oracle. Linear and partition ranks provide this oracle for the compressed supplied-U problem.",
       "boundary": "General oracle framework supplies existing algorithmic machinery; its newer restricted-oracle novelty is not inherited by the codec specialization. Theorem 1.2 alone assumes all-one partition bounds, so quota claims use the available full/rank-sum oracles instead."
     },
     {
@@ -1071,7 +1153,7 @@
         "Saket Saurabh"
       ],
       "year": 2016,
-      "venue": "Journal of the ACM 63(4), Article 29, 1–60",
+      "venue": "Journal of the ACM 63(4), Article 29, 1\u201360",
       "doi": "10.1145/2886094",
       "url": "https://fedorvf.github.io/articles/2016/2016b.pdf",
       "inspected": "Published author-hosted PDF: title/publication metadata, Introduction Theorem 1.1, Definition 3.1, Theorem 3.7 and column-basis proof; older Lokshtanov author copy was also inspected but has placeholder journal metadata and is not used as bibliographic authority.",
@@ -1085,7 +1167,7 @@
         "Victor K. Wei"
       ],
       "year": 1991,
-      "venue": "IEEE Transactions on Information Theory 37(5), 1412–1418",
+      "venue": "IEEE Transactions on Information Theory 37(5), 1412\u20131418",
       "doi": "10.1109/18.133259",
       "url": "https://ieeexplore.ieee.org/abstract/document/133259/",
       "inspected": "Publisher abstract and metadata only, original full text not inspected. Rank formula attributed to Wei checked in existing generalized-weights2024 source, Section 2.2 Theorem 2.1 and Remark 2.3.",
@@ -1096,7 +1178,7 @@
       "id": "matroid-rank-reduction2015",
       "title": "Reducing the Rank of a Matroid",
       "authors": [
-        "Gwenaël Joret",
+        "Gwena\u00ebl Joret",
         "Adrian Vetta"
       ],
       "year": 2015,
@@ -1114,7 +1196,7 @@
           "record_file": "reviews/deletion-design-source-records.json",
           "record_id": "rank-reduction2015",
           "checked_date": "2026-10-13",
-          "inspected": "Sections 1–3 including models, Theorem 3.1 proof and transversal reduction; Section 4 selectively.",
+          "inspected": "Sections 1\u20133 including models, Theorem 3.1 proof and transversal reduction; Section 4 selectively.",
           "reading_depth": "selective_full_text",
           "overlap": "Fixed-object minimum rank reduction.",
           "boundary": "Transversal/intersection hardness is not affine design hardness."
@@ -1131,9 +1213,9 @@
         "Laure Morelle"
       ],
       "year": 2025,
-      "venue": "ESA 2025, LIPIcs 351, 83:1–83:14",
+      "venue": "ESA 2025, LIPIcs 351, 83:1\u201383:14",
       "url": "https://arxiv.org/abs/2506.22010",
-      "inspected": "Full v1, especially Theorems 1–2, Proposition 1 proof, core exchange proofs, Section 7.",
+      "inspected": "Full v1, especially Theorems 1\u20132, Proposition 1 proof, core exchange proofs, Section 7.",
       "overlap": "Full-rank robustness.",
       "boundary": "No prescribed-fiber/TV theorem.",
       "checked_date": "2026-10-13",
@@ -1155,7 +1237,7 @@
         "Rico Zenklusen"
       ],
       "year": 2015,
-      "venue": "Mathematical Programming 149, 361–390",
+      "venue": "Mathematical Programming 149, 361\u2013390",
       "url": "https://doi.org/10.1007/s10107-014-0760-6",
       "inspected": "Original publisher PDF excerpts via indexed ETH repository: abstract, model and complexity overview; Bentert Section 1.2 comparison.",
       "overlap": "Explicit scenario robustness.",
@@ -1178,7 +1260,7 @@
         "Saket Saurabh"
       ],
       "year": 2018,
-      "venue": "SIAM Journal on Discrete Mathematics 32(4), 2512–2565",
+      "venue": "SIAM Journal on Discrete Mathematics 32(4), 2512\u20132565",
       "url": "https://arxiv.org/abs/1710.02300",
       "inspected": "Introduction; binary input definitions; Proposition 3.3; Section 8 Lemma 8.1, Proposition 8.1 and Theorem 5 with proofs.",
       "overlap": "Dual Space Cover/rank-loss thresholds.",
@@ -1200,9 +1282,9 @@
         "Ricardo Fukasawa"
       ],
       "year": 2026,
-      "venue": "Mathematical Programming 219, 623–665; online 2025-08-19",
+      "venue": "Mathematical Programming 219, 623\u2013665; online 2025-08-19",
       "url": "https://arxiv.org/abs/2407.14906",
-      "inspected": "v1 Sections 1–2: oracle model, (A1), value/state bound definitions, Theorems 2.1–2.2, Corollary 2.5, Theorem 2.6; publisher metadata.",
+      "inspected": "v1 Sections 1\u20132: oracle model, (A1), value/state bound definitions, Theorems 2.1\u20132.2, Corollary 2.5, Theorem 2.6; publisher metadata.",
       "overlap": "Exact basis-weight interdiction.",
       "boundary": "Encoded budget and basis weights differ from unit-cost TV.",
       "checked_date": "2026-10-13",
@@ -1217,7 +1299,7 @@
     },
     {
       "id": "parametric-ell-interdiction2026",
-      "title": "The parametric matroid ℓ-interdiction problem",
+      "title": "The parametric matroid \u2113-interdiction problem",
       "authors": [
         "Nils Hausbrandt",
         "Stefan Ruzika"
@@ -1225,7 +1307,7 @@
       "year": 2026,
       "venue": "Discrete Optimization 60, 100937",
       "url": "https://arxiv.org/abs/2408.07546",
-      "inspected": "Definitions 2.2–2.5; Assumption 2.6; Sections 3–4, especially Theorem 4.1 algorithm/proof and running time.",
+      "inspected": "Definitions 2.2\u20132.5; Assumption 2.6; Sections 3\u20134, especially Theorem 4.1 algorithm/proof and running time.",
       "overlap": "Fixed-deletion-count parametric basis weight.",
       "boundary": "Constant ell and surviving-full-rank assumption.",
       "checked_date": "2026-10-13",
@@ -1269,7 +1351,7 @@
         "Oleg A. Prokopyev"
       ],
       "year": 2026,
-      "venue": "INFORMS Journal on Computing 38(3), 998–1015; online 2025-08-22",
+      "venue": "INFORMS Journal on Computing 38(3), 998\u20131015; online 2025-08-22",
       "url": "https://arxiv.org/abs/2401.12010",
       "inspected": "Model; Theorem 1 reduction; Theorem 2 dual formulation; Theorem 3 DP; Theorem 4 restricted greedy result selectively.",
       "overlap": "Two capacity systems in bilevel weighted selection.",
@@ -1313,7 +1395,7 @@
         "Kent Quanrud"
       ],
       "year": 2024,
-      "venue": "SODA 2024, 5209–5248",
+      "venue": "SODA 2024, 5209\u20135248",
       "url": "https://kentq.s3.amazonaws.com/submodular-sparsification.pdf",
       "inspected": "Theorem 1.2, Corollary 1.4, Theorem 1.5; quotient/flat definitions; Section 3 proof selectively.",
       "overlap": "Preserves weighted counts outside every subspace.",
@@ -1335,7 +1417,7 @@
         "Woodrow E. Robbins"
       ],
       "year": 1978,
-      "venue": "Information and Control 37(2), 150–177",
+      "venue": "Information and Control 37(2), 150\u2013177",
       "url": "https://www.sciencedirect.com/science/article/pii/S0019995878904928",
       "inspected": "Publisher indexed abstract and metadata only.",
       "overlap": "Fixed-code message-position protection.",
@@ -1350,11 +1432,11 @@
       "title": "Unequal Error Protection: An Information-Theoretic Perspective",
       "authors": [
         "Shashi Borade",
-        "Barış Nakiboğlu",
+        "Bar\u0131\u015f Nakibo\u011flu",
         "Lizhong Zheng"
       ],
       "year": 2009,
-      "venue": "IEEE Transactions on Information Theory 55(12), 5511–5539",
+      "venue": "IEEE Transactions on Information Theory 55(12), 5511\u20135539",
       "url": "https://arxiv.org/abs/0803.2570",
       "inspected": "Abstract, introduction and formalization of bit-wise/message-wise criteria; proof reading selective.",
       "overlap": "Different importance-sensitive coding criteria.",
@@ -1378,7 +1460,7 @@
       "year": 2014,
       "venue": "arXiv preprint, revised 2018",
       "url": "https://arxiv.org/abs/1411.1139",
-      "inspected": "Sections II–III expected loss, coding/decoding triple and Theorem 1 with proof; Section V Theorem 3 selectively.",
+      "inspected": "Sections II\u2013III expected loss, coding/decoding triple and Theorem 1 with proof; Section V Theorem 3 selectively.",
       "overlap": "Encoder/decoder/value-sensitive loss.",
       "boundary": "Expected joint channel loss differs from marginal-law TV.",
       "checked_date": "2026-10-13",
@@ -1395,9 +1477,9 @@
         "Alexander Vardy"
       ],
       "year": 1997,
-      "venue": "STOC 1997, 92–109",
+      "venue": "STOC 1997, 92\u2013109",
       "url": "https://doi.org/10.1145/258533.258559",
-      "inspected": "Section 2.1 p.93 generator/parity-check conversion; Section 3 p.99 input; Theorem 5 pp.104–105 and binary reduction structure.",
+      "inspected": "Section 2.1 p.93 generator/parity-check conversion; Section 3 p.99 input; Theorem 5 pp.104\u2013105 and binary reduction structure.",
       "overlap": "Binary MINIMUM DISTANCE is NP-complete.",
       "boundary": "Supports fixed-store onset verification reduction, not free-choice positive-loss design.",
       "checked_date": "2026-10-13",
@@ -1415,7 +1497,7 @@
         "Alexander Vardy"
       ],
       "year": 1997,
-      "venue": "IEEE Transactions on Information Theory 43(6), 1757–1766",
+      "venue": "IEEE Transactions on Information Theory 43(6), 1757\u20131766",
       "url": "https://doi.org/10.1109/18.641542",
       "inspected": "Bibliographic identity and abstract discovery; full original inaccessible.",
       "overlap": "Journal counterpart of inspected STOC result.",
@@ -1424,6 +1506,29 @@
       "reading_depth": "metadata_only",
       "doi": "10.1109/18.641542",
       "access_notes": "IEEE fetch blocked; no original journal proof read."
+    },
+    {
+      "id": "random-band2019",
+      "title": "Efficient Gauss Elimination for Near-Quadratic Matrices with One Short Random Block per Row, with Applications",
+      "authors": [
+        "Martin Dietzfelbinger",
+        "Stefan Walzer"
+      ],
+      "version": "ESA 2019, LIPIcs 144, Article 39, pages 39:1-39:18",
+      "doi": "10.4230/LIPIcs.ESA.2019.39",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol144-esa2019/LIPIcs.ESA.2019.39/LIPIcs.ESA.2019.39.pdf",
+      "related_urls": [
+        "https://arxiv.org/abs/1907.04750"
+      ],
+      "inspection_depth": "Primary PDF abstract and sections 1.1-1.2, independent-row model, retrieval contract. No detailed proof inspection of queueing/rank theorem.",
+      "claim_overlap": "Independent random band rows enable full-row-rank solving.",
+      "no_transfer_boundary": "Retrieval contract permits arbitrary nonmember output; successful matrix rank does not determine fixed-artifact query frequencies.",
+      "access": {
+        "web_pdf": "success",
+        "visual_inspection": false
+      },
+      "review_date": "2026-10-13",
+      "review": "reviews/2026-10-13-native-law-prior-art.md"
     }
   ]
 }

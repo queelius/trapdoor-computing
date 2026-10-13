@@ -2,7 +2,9 @@
 
 Status: reviewed conditional feasibility, exact fixed-subspace deletion design
 at bounded rank, coding reductions and finite pilots. The latest focused
-[deletion-design dossier](deletion-design.md) records the new results and limits.
+[native-law dossier](native-law-deletion.md) records actual rebuilds and conditional
+probability certificates; the [deletion-design dossier](deletion-design.md) retains
+the abstract optimizer results and limits.
 The fixed-label follow-up resolves part of the proposed question using established
 matroid theory. Historical priority for the prefix specializations remains
 unestablished; no foundational novelty or native-construction guarantee is claimed.
@@ -133,8 +135,17 @@ stores within its bounds. The [fresh prior-art comparison](../reviews/2026-10-13
 includes Bentert and selectively traced references and subsequent work.
 Historical priority remains unresolved.
 
-The native probe establishes a span mapping for successful logical rebuilds and
-a physical-compaction counterexample to uniform-span law prediction. The next
-bounded experiment therefore measures native query-law deviations after logical
-deletion and rebuild. Require a useful transfer bound or retain its failure;
-neither the abstract optimizer nor support containment supplies that guarantee.
+The native follow-up now measures 266 successful artifacts and 260 deletion
+comparisons on one fixed 65,536-key nonmember universe. Genuine rebuilds can
+change decoded laws by about 0.417 with zero ideal span loss. The two diffuse
+fixtures have exact simultaneous transfer uncertainty below 0.056, while reviewed
+structural certificates narrowly miss 1/8 on two deletions each. The latter is
+bound slack, not actual failure of the finite diffuse laws. Local-window laws
+explain the native observations within 0.009 across the complete study.
+
+The [native-law dossier](native-law-deletion.md) distinguishes established
+Fourier tools, actual measured masks, unsupported empty rebuilds and unresolved
+priority. The next bounded experiment holds physical geometry fixed across the
+same long-fixture deletions and tests mapper-level certificate reuse against
+complete enumeration. No predictive guarantee or algorithmic advantage has yet
+been established; neither the abstract optimizer nor support containment supplies it.

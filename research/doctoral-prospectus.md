@@ -40,23 +40,25 @@ code interfaces and thirteen archive families are represented. Exact-byte
 duplicates are recorded; near-duplicates and PDF/source equivalence remain
 explicit gaps.
 
-The [audited ledger](contribution-ledger.md) tracks 74 claims after the deletion-design
+The [audited ledger](contribution-ledger.md) tracks 81 claims after the native-law
 follow-up, separating prior
 art, local results, invalid/underspecified claims, unresolved novelty candidates
-and proposed extensions. The [source catalog](sources.json) has 83 records with
+and proposed extensions. The [source catalog](sources.json) has 84 records with
 inspection depth, including three author-publication/provenance records. Searches
 include primary work through 2026 but are targeted, not an exhaustive priority
 review. The [validation record](VALIDATION.md) gives exact commands, result hashes,
 test/coverage totals and independent review boundaries. The subsequent
 [fixed-label validation](FIXED-LABEL-VALIDATION.md) records the expanded study;
-[deletion-design validation](DELETION-DESIGN-VALIDATION.md) records the latest
-optimizer, coding reductions, independent reviews and native mapping probe.
+[deletion-design validation](DELETION-DESIGN-VALIDATION.md) records the
+optimizer and coding reductions. The latest
+[native-law validation](NATIVE-LAW-VALIDATION.md) adds actual logical rebuilds,
+conditional certificates, independent reviews and complete finite query laws.
 
 ## Three selected directions
 
 | Priority | Direction | Current evidence | Contribution gate |
 | --- | --- | --- | --- |
-| 1 | [Constrained decoder laws and deletion severity](dossiers/codec-construction.md) | Reviewed feasibility, exact subspace cuts and small-rank DP; two severity families reduce to coding theory; native mismatch found | Validate a native-law contract, then demonstrate useful structure or scaling beyond the exact finite algorithm and known reductions |
+| 1 | [Constrained decoder laws and deletion severity](dossiers/codec-construction.md) | Reviewed feasibility and small-rank design; known coding reductions; native rebuild counterexamples and conditional parity certificates | Make native certificates predictive and reusable under matched construction constraints, then justify further severity optimization |
 | 2 | [Observer-aware acceptance allocation](dossiers/observer-design.md) | Corrected Bayes objective, exact finite optimizer/frontiers and private-decoder countermodels | Useful constrained algorithm or measured construction/risk tradeoff beyond standard resource allocation |
 | 3 | [Contract-aware compilation](dossiers/contract-compiler.md) | Exact rewrite, transported-error and inactive-noise counterexamples; close compiler comparisons | Sound checker/planner with a new guarantee or capability; currently a proposal |
 
@@ -116,13 +118,25 @@ the best distance-optimal store. The [dossier](dossiers/deletion-design.md)
 retains that negative comparison. Correctness is supported; historical novelty
 and a practically superior algorithm remain unestablished.
 
-**Span correspondence does not establish a native probability law.** A successful
-logical deletion/rebuild preserves the relevant span mapping, but physical
-compaction is different. A pinned native example preserves its rank-one span
-yet has post-state law at TV `1/2` from the uniform-span prediction. A useful
-native robustness theorem needs pre/post query-law deviation bounds, uniformly
-over the declared failures. This moves native-law validation ahead of further
-unstructured optimizer searches.
+**Native rebuilding needs a separate probability contract.** The earlier
+physical-compaction counterexample is now supplemented by **266 actual emitted
+artifacts**, with 260 indexed deletion comparisons on a fixed 65,536-key
+nonmember universe. Every ideal span loss is zero, yet decoded native changes
+reach about 0.417 on a short fixture and 0.256 on a concentrated fixture.
+Actual laws remain within 0.009 of the fair-tail local-window reference across
+the study, identifying geometry as a major obstruction to global uniformity.
+No physical erasure interpretation is needed for these rebuild findings.
+
+The [native-law dossier](dossiers/native-law-deletion.md) supplies reviewed raw
+and decoder-specific certificates from actual exposed parity masks. These are
+specializations of standard Fourier and TV tools. In the two diffuse fixtures,
+exhaustive deviations certify every deletion within 0.056 of the ideal decoded
+prediction; the structural certificates give worst uncertainties about 0.129
+and 0.132. Each narrowly misses the predeclared 1/8 target on two of 64 deletions.
+The target failure is certificate slack there, not observed failure of the actual
+1/8 bound. The current analysis measures query parities exhaustively and is not
+yet an efficient predictive construction theorem. Failed empty rebuilds are
+recorded explicitly, and no build-average or all-keys conclusion is claimed.
 
 **Optimizing a designated attack can optimize the wrong quantity.** A codec can
 make the manuscript's coincidence classifier almost no better than chance while
@@ -166,13 +180,16 @@ they are not external peer review or novelty certification.
 
 ## Prioritized bounded next goals
 
-1. **Validate native laws under logical deletion and rebuild.** Fix the pinned
-   backend, a finite nonmember query universe, low output ranks, explicit key/build
-   laws and at most two justified layout families. Compare exact native laws with
-   local-window and uniform-span controls across small deletion budgets. Seek a
-   useful uniform deviation bound for transferring the abstract severity theorem,
-   or preserve a counterexample and explicit applicability limit. Finish with
-   independent review and reproduction before expanding the optimizer.
+1. **Test a predictive native contract under fixed geometry.** Use the same four
+   long fixtures and single deletions. Compare default 192-to-189 rebuilding with
+   a documented fixed-192-cell control, retaining representatives, decoder and
+   query law. Record successful seeds and failures; mapper reuse must be checked.
+   Evaluate whether coefficient-side union-mask certificates can be reused without
+   reconstructing every output law, against exact native enumeration and standard
+   Fourier evaluation. Retain the 1/8 criterion. Seek a useful simultaneous
+   guarantee and measured evaluation advantage, or an actual same-mapper
+   threshold violation. Certificate slack alone only rejects that certificate;
+   a bounded inconclusive outcome is also valid. This control is not yet tested.
 2. **Connect the allocation pilot to construction.** Implement one finite
    range-codec family, measure build/space costs and Bayes risk against uniform,
    proportional, continuous and standard discrete-optimization baselines.
@@ -194,8 +211,9 @@ workload planners remain a backlog, not additional active directions.
 ## Remaining gaps and readiness
 
 Novelty for the constrained targets needs focused backward/forward citation
-review and advisor feedback. Native law predictions, large-scale construction
-costs and competitor implementations have not yet been established. Many
+review and advisor feedback. Predictive native contracts beyond the measured
+finite families, large-scale construction costs and competitor implementations
+have not yet been established. Many
 notebooks, alternate versions and historical empirical tables remain unread or
 unreproduced; the coverage map identifies the boundary. Manuscript corrections
 are documented rather than silently applied to the preserved sources.

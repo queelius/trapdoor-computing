@@ -1,8 +1,15 @@
 # Exact finite nonmember laws for native ribbon
 
-Status: experiment design; no new native measurements in this research pass.
-The question is whether the actual fixed-artifact query law is explained by its
-window geometry and how it differs from the conditional global uniform-span law.
+Status: the initial design below is superseded for the current goal by the
+completed [native deletion study](../native-law-deletion/README.md) and
+[reviewed dossier](../../dossiers/native-law-deletion.md). That study uses all
+65,536 two-byte keys, longer disjoint training keys and two declared families,
+rather than the unrun 65,280-key proposal below. It compares actual native,
+local-window and global uniform-span laws across 266 successful rebuild states.
+The next question is predictive certificate reuse under fixed physical geometry.
+
+The remaining sections preserve the earlier proposal as an unexecuted design;
+its configurations and claims must not be pooled with the completed study.
 
 ## First controlled experiment
 

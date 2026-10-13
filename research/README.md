@@ -6,12 +6,16 @@ The three current candidate dossiers are [codec construction](dossiers/codec-con
 [observer-aware allocation](dossiers/observer-design.md), and
 [contract-aware compilation](dossiers/contract-compiler.md).
 
-The latest [deletion-design dossier](dossiers/deletion-design.md) gives exact
-subspace cuts and a bounded-rank optimizer, reduces two families to coding theory,
-and records a native failure-model mismatch. Novelty remains unresolved; the next
-bounded target is native query-law validity under logical deletion and rebuild.
-See its [validation](DELETION-DESIGN-VALIDATION.md) and
-[progress record](deletion-design-progress.md).
+The latest [native-law dossier](dossiers/native-law-deletion.md) gives conditional
+parity certificates and actual logical-rebuild counterexamples on a fixed finite
+query universe. Diffuse layouts behave well, but structural certificates narrowly
+miss the predeclared strict target; concentrated and short layouts show substantial
+model mismatch. See its [validation](NATIVE-LAW-VALIDATION.md) and
+[progress record](native-law-deletion-progress.md). The next bounded control holds
+physical geometry fixed and tests reusable certificates. Novelty remains unresolved.
+
+The earlier [deletion-design dossier](dossiers/deletion-design.md) gives exact
+subspace cuts and a bounded-rank optimizer and reduces two families to coding theory.
 
 The earlier [fixed-label follow-up](fixed-label-progress.md) is complete: full-tail
 feasibility for a known realizable law has an explicit rank criterion, while
@@ -49,6 +53,8 @@ The subsequent [fixed-label study](experiments/fixed-label-codecs/README.md)
 enumerates representative-policy feasibility and deletion profiles, and the
 [deletion-design study](experiments/deletion-design/README.md) implements exact
 affine-slot optimization with independent indexed-deletion controls.
+The [native-law study](experiments/native-law-deletion/README.md) connects that
+model to 266 actual rebuilt artifacts and exhausts their finite query laws.
 The freely chosen-label canonical-law gap is closed by a constructive lemma;
 prescribed full-tail labels are now characterized conditional on realizability.
 Restricted representative optimization and actual native query laws remain
@@ -120,6 +126,7 @@ This is a reviewed prospectus checkpoint dated **October 13, 2026**. Existing fr
 acceptance results remain in [framework validation](../framework/VALIDATION.md);
 the original four-study acceptance is in [research validation](VALIDATION.md),
 the five-study follow-up is in [fixed-label validation](FIXED-LABEL-VALIDATION.md),
-and the latest six-study record is [deletion-design validation](DELETION-DESIGN-VALIDATION.md).
+the six-study record is [deletion-design validation](DELETION-DESIGN-VALIDATION.md),
+and the latest seven-study record is [native-law validation](NATIVE-LAW-VALIDATION.md).
 [Progress and next goals](progress.md)
 distinguish this completed evidence bundle from the remaining research program.

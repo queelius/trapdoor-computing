@@ -36,9 +36,9 @@
     {
       "id": "ribbon-law",
       "priority": 2,
-      "status": "native_span_mapping_and_failure_mismatch_verified_full_law_study_next",
-      "path": "experiments/ribbon-law/README.md",
-      "question": "Can actual native query-law deviation from Uniform(span) be bounded usefully and uniformly over declared logical deletions and successful rebuilds?",
+      "status": "native_finite_deletion_study_reviewed_and_reproduced",
+      "path": "experiments/native-law-deletion/README.md",
+      "question": "Can fixed geometry and reusable needed-parity bounds predict native decoder laws uniformly over logical deletions without measuring every output law?",
       "depends_on": [],
       "source_ids": [
         "ribbon2026",
@@ -48,16 +48,16 @@
         "okvs2021",
         "rb-okvs2023",
         "small-bias1993",
-        "dual-distance2016"
+        "dual-distance2016",
+        "random-band2019"
       ],
       "experiments": [
-        "Exhaust a two-byte nonmember universe at low output rank",
-        "Balanced versus thin class counts with fixed keys, support and recorded construction choices",
-        "Separate native, affine-window and global uniform-span laws",
-        "Completed: pinned logical-rebuild span check and physical-compaction counterexample; next: exact finite query laws across logical deletions."
+        "Completed: 266 successful native artifacts and two empty failures over two declared construction families and a common 65,536-key universe.",
+        "Completed: actual, local-window and global uniform-span laws; raw and decoder certificates across 260 successful deletion comparisons.",
+        "Next: matched fixed-row-count/query-mapper control on the same four long fixtures; evaluate reusable parity certificates against direct enumeration."
       ],
-      "theory_target": "Useful construction-specific conditions or tight deviation bounds, rather than assuming the global output law.",
-      "framework_gate": "Expose successful seed/window diagnostics with pinned provenance when needed for the first comparison.",
+      "theory_target": "A prospective, useful deletion-uniform contract beyond post hoc exact Fourier reconstruction; known tools and actual mapper assumptions remain explicit.",
+      "framework_gate": "Keep current diagnostic helper research-only; promote reusable coefficient-side contracts only after a second justified study needs them.",
       "stop_or_reframe": "Do not treat finite-support TV floors, divisibility effects or a rediscovered M1 caveat as a new construction result."
     },
     {
@@ -514,22 +514,25 @@
         "representation-design",
         "ribbon-law"
       ],
-      "statement": "A useful bound on native-law deviation in terms of actual local geometry and class redundancy may extend current evidence.",
-      "status": "candidate",
-      "novelty": "construction_specific_unverified",
+      "statement": "A prospective construction-specific deletion-uniform certificate may be possible using stable query geometry and reusable bounds on exposed parity masks; the current exhaustive certificate does not establish this.",
+      "status": "narrowed_after_native_finite_law_study",
+      "novelty": "prospective_certificate_or_algorithm_unresolved",
       "source_ids": [
         "ribbon2026",
         "rb-okvs2023",
         "small-bias1993"
       ],
       "local_evidence": [
-        "../papers/codec-controlled-retrieval/FINDINGS.md",
-        "experiments/ribbon-law/README.md"
+        "dossiers/native-law-deletion.md",
+        "derivations/native-law-deletion.md",
+        "experiments/native-law-deletion/README.md"
       ],
       "assumptions": [
-        "Fixed keys, explicit assignments, successful seed, and declared finite query law."
+        "Same fixed decoder, representatives and query law; all allowed successful rebuilds covered simultaneously.",
+        "Actual returned seeds and physical sizes govern mapper reuse; unsuccessful builds remain failures.",
+        "Current parity counts are measured exhaustively; no native small-bias or predictive speedup has been proved."
       ],
-      "next_check": "Compare controlled profiles and identify a quantified statement not already covered by closest results.",
+      "next_check": "Compare native 192-to-189 rebuilds with a matched fixed 192-cell control on the same four long fixtures; keep exact query enumeration as oracle and test certificate usefulness/cost under matched assumptions.",
       "classification": "novelty_candidate",
       "origin": "Baseline audit at ee60b6a; see local_evidence for author-source versus investigation provenance.",
       "origin_kind": "proposed_in_audit",
@@ -1006,7 +1009,7 @@
         "reviews/2026-10-13-distribution.md"
       ],
       "assumptions": [
-        "Original src/cipher-maps/experiments/realized_attack.py:98\u2013126."
+        "Original src/cipher-maps/experiments/realized_attack.py:98–126."
       ],
       "next_check": "Build a public-only inference interface before reusing these results as an attack benchmark.",
       "origin": "October 13 audit; linked report distinguishes original author passages from new derivations.",
@@ -1695,7 +1698,7 @@
     {
       "id": "fixed-subspace-transversal",
       "classification": "prior_art",
-      "statement": "With every obligatory row fiber nonempty, selecting representatives spanning a supplied subspace is exactly the Rado\u2013Perfect partial-transversal / linear-partition matroid-intersection problem.",
+      "statement": "With every obligatory row fiber nonempty, selecting representatives spanning a supplied subspace is exactly the Rado–Perfect partial-transversal / linear-partition matroid-intersection problem.",
       "status": "established_primary_match",
       "novelty": "established_prior_art",
       "track_ids": [
@@ -2255,6 +2258,214 @@
         "The bounded study found zero strict conflicts with the best TV among all distance-optimal stores; a poor tie-break is not a matched algorithmic advantage."
       ],
       "next_check": "Seek a specific structural theorem or justified larger counterexample only if its outcome changes the research decision; prioritize native-law validity first."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "ribbon-law",
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13 native-query-law deletion goal from c61df92; derived or tested in this investigation, not attributed to the preserved author manuscripts.",
+      "origin_kind": "native_law_audit_derivation_or_experiment",
+      "id": "small-bias-fourier-tv",
+      "classification": "prior_art",
+      "statement": "Nontrivial output parity biases bound TV from a uniform binary span by one half their Euclidean norm; affine indicator Fourier expansions give decoder-specific refinements.",
+      "novelty": "standard_fourier_small_bias_tools",
+      "source_ids": [
+        "small-bias1993"
+      ],
+      "local_evidence": [
+        "reviews/2026-10-13-native-law-prior-art.md",
+        "derivations/native-law-deletion.md"
+      ],
+      "assumptions": [
+        "TV is half L1; use distinct restricted functionals of the actual span.",
+        "Actual query-law biases must be supplied; rank and a hash name do not imply them."
+      ],
+      "next_check": "Attribute the general inequalities to established Fourier theory; isolate any construction-specific contribution."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "ribbon-law",
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13 native-query-law deletion goal from c61df92; derived or tested in this investigation, not attributed to the preserved author manuscripts.",
+      "origin_kind": "native_law_audit_derivation_or_experiment",
+      "id": "native-realized-parity-certificate",
+      "classification": "local_result",
+      "statement": "For each successful rebuild, forced-window geometry g and needed conditional parity residual R bound each output bias by min(1,|g|+R); raw, mixed and decoder bounds transfer simultaneously over a declared finite deletion family.",
+      "novelty": "reviewed_specialization_of_standard_tools_no_priority_claim",
+      "source_ids": [
+        "small-bias1993",
+        "ribbon2026"
+      ],
+      "local_evidence": [
+        "derivations/native-law-deletion.md",
+        "reviews/2026-10-13-native-law-math-review.md",
+        "experiments/native-law-deletion/README.md"
+      ],
+      "assumptions": [
+        "Fixed common finite query law, decoder and original indexed representatives.",
+        "Failed builds are outside the successful-artifact family; actual returned seed and row count define mapper groups.",
+        "Exhaustively measured parities certify realized artifacts; they do not establish a prospective hash-quality theorem."
+      ],
+      "next_check": "Test whether mapper-level parity certificates can be computed and reused more cheaply than complete output-law enumeration."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "ribbon-law",
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13 native-query-law deletion goal from c61df92; derived or tested in this investigation, not attributed to the preserved author manuscripts.",
+      "origin_kind": "native_law_audit_derivation_or_experiment",
+      "id": "native-sparse-exposed-masks",
+      "classification": "local_result",
+      "statement": "The pinned zero-free-cell builder emits at most n nonzero physical words for n logical rows, so every exposed 63-bit tail parity mask has weight at most min(n,63).",
+      "novelty": "literal_builder_invariant_specialization",
+      "source_ids": [
+        "ribbon2026"
+      ],
+      "local_evidence": [
+        "derivations/native-law-deletion.md",
+        "reviews/2026-10-13-native-law-math-review.md"
+      ],
+      "assumptions": [
+        "One pivot installed per accepted independent row at most; back-substitution writes pivot cells only.",
+        "This support bound does not establish small bias or survive an arbitrary randomized-free-cell construction."
+      ],
+      "next_check": "Use only as a sufficient mask-family restriction, not as an output-uniformity claim."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "ribbon-law",
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13 native-query-law deletion goal from c61df92; derived or tested in this investigation, not attributed to the preserved author manuscripts.",
+      "origin_kind": "native_law_audit_derivation_or_experiment",
+      "id": "native-shared-hash-coefficient-obstruction",
+      "classification": "local_result",
+      "statement": "Even under an ideal uniform 64-bit fingerprint, the pinned shared start/tail mapper cannot supply independent uniform 63-bit tails for start laws of entropy greater than one; conditional support gives an explicit coefficient-TV obstruction.",
+      "novelty": "elementary_information_and_support_bound_applied_to_literal_mapper",
+      "source_ids": [
+        "ribbon2026",
+        "rb-okvs2023"
+      ],
+      "local_evidence": [
+        "reviews/2026-10-13-native-law-prior-art.md",
+        "reviews/2026-10-13-native-law-math-review.md",
+        "reviews/native-law-review-checks.json"
+      ],
+      "assumptions": [
+        "The uniform fingerprint is an added idealization, not a property established for finite query keys.",
+        "Coefficient nonuniformity can vanish after projection and is not an output-TV lower bound."
+      ],
+      "next_check": "Bound only the parities actually exposed by output words; do not demand unnecessary full coefficient independence."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "ribbon-law",
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13 native-query-law deletion goal from c61df92; derived or tested in this investigation, not attributed to the preserved author manuscripts.",
+      "origin_kind": "native_law_audit_derivation_or_experiment",
+      "id": "native-one-row-pivot-law",
+      "classification": "local_result",
+      "statement": "In a 65-cell one-row native build, a nonzero pivot at 0 gives Pr(Y=v)=p0, whereas a pivot at 1 gives p1+p0(1-beta0(bit1))/2; the same logical span can therefore support different actual query laws.",
+      "novelty": "construction_specific_formula_priority_unresolved",
+      "source_ids": [
+        "ribbon2026"
+      ],
+      "local_evidence": [
+        "derivations/native-law-deletion.md",
+        "reviews/native-law-boundary-probe.py",
+        "reviews/native-law-boundary-probe.json"
+      ],
+      "assumptions": [
+        "Native forced leading coefficient and zero free cells; same nonmember query law.",
+        "The balanced fair-tail reference gives 1/2 versus 3/4, but native probabilities are measured separately."
+      ],
+      "next_check": "Retain the exact emitted-artifact witness; do not confuse logical rebuilds with physical compaction."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "ribbon-law",
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13 native-query-law deletion goal from c61df92; derived or tested in this investigation, not attributed to the preserved author manuscripts.",
+      "origin_kind": "native_law_audit_derivation_or_experiment",
+      "id": "native-logical-deletion-mismatch",
+      "classification": "local_result",
+      "statement": "The complete 266-state native study has 260 successful deletion comparisons with zero ideal span loss, yet actual decoded loss reaches 27307/65536 on a short fixture and 8373/32768 on a concentrated fixture.",
+      "novelty": "finite_construction_specific_counterexamples_no_historical_first",
+      "source_ids": [
+        "ribbon2026",
+        "random-band2019"
+      ],
+      "local_evidence": [
+        "experiments/native-law-deletion/README.md",
+        "experiments/native-law-deletion/results.json",
+        "reviews/native-law-boundary-probe.json",
+        "dossiers/native-law-deletion.md"
+      ],
+      "assumptions": [
+        "Two declared families, requested seeds 42/43, fixed comb decoder and all 65,536 two-byte nonmember queries.",
+        "Repeated representatives retain independent deletion indices; rebuilding changes physical geometry.",
+        "Two all-deleted inputs are explicit unsupported failures; no build-average or all-keys claim."
+      ],
+      "next_check": "Require a native-law deviation contract before applying abstract deletion design to this backend."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "ribbon-law",
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13 native-query-law deletion goal from c61df92; derived or tested in this investigation, not attributed to the preserved author manuscripts.",
+      "origin_kind": "native_law_audit_derivation_or_experiment",
+      "id": "native-diffuse-deletion-certificate",
+      "classification": "local_result",
+      "statement": "For the two diffuse 64-row fixtures, exact delta0+deltaE is at most 1371/32768 and 453/8192 over every single deletion; structural raw/decoder certificates have maxima about 0.129 and 0.132 and miss the predeclared 1/8 target on two deletions each.",
+      "novelty": "bounded_conditional_guarantee_and_certificate_slack_not_new_algorithm",
+      "source_ids": [
+        "small-bias1993"
+      ],
+      "local_evidence": [
+        "experiments/native-law-deletion/results.json",
+        "dossiers/native-law-deletion.md",
+        "reviews/2026-10-13-native-law-code-review.md"
+      ],
+      "assumptions": [
+        "Successful emitted artifacts and one common fixed finite law only; no construction-average guarantee.",
+        "All 266 raw and 260 transfer certificates improve their support-only ceilings.",
+        "The strict structural target fails although the exact finite diffuse deviations meet it; certificates were not tuned by expanding searches."
+      ],
+      "next_check": "Compare fixed-geometry rebuilding and reusable coefficient-side certificates; retain the same usefulness threshold and exact enumeration baseline."
     }
   ],
   "open_literature_gates": [
@@ -2303,9 +2514,9 @@
     {
       "id": "codec-construction",
       "priority": 1,
-      "status": "reviewed_exact_small_rank_design_known_coding_reductions_native_gap",
+      "status": "reviewed_native_conditional_certificate_and_bounded_model_mismatch",
       "dossier": "dossiers/codec-construction.md",
-      "question": "When can native query-law deviation be bounded across logical deletion and rebuild, and which positive-severity design families justify further structure or scaling beyond the exact finite DP?",
+      "question": "Can stable native geometry and reusable parity certificates support useful predictive deletion guarantees; which abstract severity optimizations remain justified after that contract?",
       "tracks": [
         "representation-design",
         "ribbon-law"
@@ -2366,6 +2577,21 @@
       "validation": "DELETION-DESIGN-VALIDATION.md",
       "validation_record": "deletion-design-validation.json",
       "next_target": "native-frequency-law"
+    },
+    {
+      "id": "native-law-deletion",
+      "base": "c61df92",
+      "date": "2026-10-13",
+      "status": "complete_independently_reviewed_and_reproduced",
+      "progress": "native-law-deletion-progress.md",
+      "plan": "native-law-deletion-plan.md",
+      "derivation": "derivations/native-law-deletion.md",
+      "study": "experiments/native-law-deletion/README.md",
+      "prior_art_review": "reviews/2026-10-13-native-law-prior-art.md",
+      "dossier": "dossiers/native-law-deletion.md",
+      "validation": "NATIVE-LAW-VALIDATION.md",
+      "validation_record": "native-law-validation.json",
+      "next_target": "fixed-geometry-predictive-native-certificate"
     }
   ]
 }
