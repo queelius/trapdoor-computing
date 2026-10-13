@@ -1,5 +1,12 @@
 # Finite observation theory notes
 
+The later [canonical-realizability derivation](derivations/canonical-realizability.md)
+adds a free-label construction theorem and fixed-label obstructions. The
+[distribution audit](reviews/2026-10-13-distribution.md) derives the Bayes
+allocation correction. Current contribution status is in the
+[audited ledger](contribution-ledger.md).
+
+
 These derivations support narrowly specified experiments. They use ordinary
 conditional probability, symmetry, and linear algebra. Their role is to make
 assumptions executable; no priority or general cryptographic-security claim is

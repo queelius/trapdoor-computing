@@ -1,5 +1,11 @@
 # Doctoral research agenda for encoded computation
 
+> Baseline planning record. The broader October 13 audit is consolidated in the
+> [doctoral prospectus](doctoral-prospectus.md), [coverage map](coverage.md) and
+> [audited ledger](contribution-ledger.md). The new canonical-realization lemma
+> closes the unrestricted free-label gap; fixed-label and native constraints remain.
+
+
 This is a plausible doctoral program, conditional on a sharper novelty audit and
 substantive results. The papers, prototypes and working backends provide a useful
 starting point. Demos, a new name for opaque computation, or a generic finite
@@ -38,8 +44,10 @@ robustness law. Compare with projection profiles, ordered codes, generalized
 weights and matroid deletion before claiming originality.
 
 The operational problem must constrain allowable stored representatives and the
-storage budget. A witness among arbitrary subspaces need not be realizable by a
-canonical store. For robustness, target changes in the whole decoded law, such
+storage budget. With prescribed training labels, a witness among arbitrary representatives need
+not be realizable by canonical rows with those same labels. With freely chosen
+labels and distinct complete prefix leaves, the new canonical-realization theorem
+proves equality of the attainable law sets. For robustness, target changes in the whole decoded law, such
 as the minimum deletion budget crossing a total-variation threshold, rather
 than reintroducing the known single-projection weight hierarchy.
 

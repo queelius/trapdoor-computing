@@ -1,0 +1,794 @@
+{
+  "assumptions": [
+    "Each complete binary prefix leaf has its own distinct decoded label; reject metadata does not merge labels.",
+    "The first prefix coordinate is the least significant integer bit and the first printed bit.",
+    "The query word is exactly uniform on the explicitly supplied GF(2) subspace.",
+    "Unrestricted realization may replace the entire stored label multiset and uses enough distinct keys for its rows.",
+    "Polynomial construction takes a basis of a witnessing subspace and an explicit leaf list; it does not solve inverse realizability.",
+    "Forbidden stored labels are a separate constraint; a mathematical canonical witness can violate it.",
+    "Enumeration counts repeat shallower trees across ambient widths; the width-four row alone has 45359 pairs.",
+    "No native Ribbon distribution, privacy guarantee, general proof, or novelty follows from this finite enumeration."
+  ],
+  "enumeration": [
+    {
+      "adapted_dimension_reduced_pairs": 0,
+      "all_hit_closure_failing_laws": 0,
+      "ambient_subspaces": 1,
+      "ambient_width": 0,
+      "complete_trees": 1,
+      "distinct_canonical_laws": 1,
+      "distinct_subspace_laws": 1,
+      "fiber_dimension_reduced_pairs": 0,
+      "longest_hit_greedy_failing_laws": 0,
+      "minimal_dimension_reduced_pairs": 0,
+      "minimum_generator_laws_verified": 1,
+      "pairs_verified": 1
+    },
+    {
+      "adapted_dimension_reduced_pairs": 1,
+      "all_hit_closure_failing_laws": 0,
+      "ambient_subspaces": 2,
+      "ambient_width": 1,
+      "complete_trees": 2,
+      "distinct_canonical_laws": 3,
+      "distinct_subspace_laws": 3,
+      "fiber_dimension_reduced_pairs": 1,
+      "longest_hit_greedy_failing_laws": 0,
+      "minimal_dimension_reduced_pairs": 1,
+      "minimum_generator_laws_verified": 3,
+      "pairs_verified": 4
+    },
+    {
+      "adapted_dimension_reduced_pairs": 7,
+      "all_hit_closure_failing_laws": 0,
+      "ambient_subspaces": 5,
+      "ambient_width": 2,
+      "complete_trees": 5,
+      "distinct_canonical_laws": 16,
+      "distinct_subspace_laws": 16,
+      "fiber_dimension_reduced_pairs": 7,
+      "longest_hit_greedy_failing_laws": 0,
+      "minimal_dimension_reduced_pairs": 7,
+      "minimum_generator_laws_verified": 16,
+      "pairs_verified": 25
+    },
+    {
+      "adapted_dimension_reduced_pairs": 76,
+      "all_hit_closure_failing_laws": 18,
+      "ambient_subspaces": 16,
+      "ambient_width": 3,
+      "complete_trees": 26,
+      "distinct_canonical_laws": 258,
+      "distinct_subspace_laws": 258,
+      "fiber_dimension_reduced_pairs": 76,
+      "longest_hit_greedy_failing_laws": 0,
+      "minimal_dimension_reduced_pairs": 76,
+      "minimum_generator_laws_verified": 258,
+      "pairs_verified": 416
+    },
+    {
+      "adapted_dimension_reduced_pairs": 4069,
+      "all_hit_closure_failing_laws": 7636,
+      "ambient_subspaces": 67,
+      "ambient_width": 4,
+      "complete_trees": 677,
+      "distinct_canonical_laws": 28699,
+      "distinct_subspace_laws": 28699,
+      "fiber_dimension_reduced_pairs": 4069,
+      "longest_hit_greedy_failing_laws": 121,
+      "minimal_dimension_reduced_pairs": 4069,
+      "minimum_generator_laws_verified": 28699,
+      "pairs_verified": 45359
+    }
+  ],
+  "fixed_label_search": {
+    "ambient_width": 2,
+    "complete_trees": 5,
+    "distinct_label_law_changing_row_tuples": 4,
+    "failures_by_row_count": [
+      0,
+      0,
+      6
+    ],
+    "law_changing_row_tuples": 6,
+    "least_failure_leaf_count": 3,
+    "least_failure_row_count": 2,
+    "maximum_rows": 2,
+    "ordered_row_tuples_checked": 105
+  },
+  "maximum_ambient_width": 4,
+  "pair_checks_total": 45805,
+  "schema_version": 1,
+  "witnesses": [
+    {
+      "alternative_law": [
+        {
+          "denominator": 2,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 0
+        },
+        {
+          "denominator": 2,
+          "numerator": 1
+        }
+      ],
+      "alternative_preserves_law": false,
+      "alternative_rank": 1,
+      "alternative_rows": [
+        "10",
+        "10"
+      ],
+      "ambient_width": 2,
+      "interpretation": "Two rows with label 1: canonicalization changes the fixed training-label multiset law.",
+      "leaves": [
+        {
+          "kind": "value",
+          "length": 2,
+          "may_store": true,
+          "prefix": "00"
+        },
+        {
+          "kind": "value",
+          "length": 2,
+          "may_store": true,
+          "prefix": "01"
+        },
+        {
+          "kind": "value",
+          "length": 1,
+          "may_store": true,
+          "prefix": "1"
+        }
+      ],
+      "minimum_canonical_law": [
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 2,
+          "numerator": 1
+        }
+      ],
+      "minimum_canonical_rows": [
+        "01",
+        "10"
+      ],
+      "minimum_rows_use_forbidden_leaves": false,
+      "name": "fixed_repeated_label",
+      "original_law": [
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 2,
+          "numerator": 1
+        }
+      ],
+      "original_rank": 2,
+      "original_rows": [
+        "10",
+        "11"
+      ]
+    },
+    {
+      "alternative_law": [
+        {
+          "denominator": 2,
+          "numerator": 1
+        },
+        {
+          "denominator": 2,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 0
+        }
+      ],
+      "alternative_preserves_law": false,
+      "alternative_rank": 1,
+      "alternative_rows": [
+        "00",
+        "10"
+      ],
+      "ambient_width": 2,
+      "interpretation": "Distinct original row labels do not remove the fixed-label obstruction.",
+      "leaves": [
+        {
+          "kind": "value",
+          "length": 1,
+          "may_store": true,
+          "prefix": "0"
+        },
+        {
+          "kind": "value",
+          "length": 2,
+          "may_store": true,
+          "prefix": "10"
+        },
+        {
+          "kind": "value",
+          "length": 2,
+          "may_store": true,
+          "prefix": "11"
+        }
+      ],
+      "minimum_canonical_law": [
+        {
+          "denominator": 2,
+          "numerator": 1
+        },
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 4,
+          "numerator": 1
+        }
+      ],
+      "minimum_canonical_rows": [
+        "10",
+        "11"
+      ],
+      "minimum_rows_use_forbidden_leaves": false,
+      "name": "fixed_distinct_labels",
+      "original_law": [
+        {
+          "denominator": 2,
+          "numerator": 1
+        },
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 4,
+          "numerator": 1
+        }
+      ],
+      "original_rank": 2,
+      "original_rows": [
+        "01",
+        "10"
+      ]
+    },
+    {
+      "alternative_law": [
+        {
+          "denominator": 2,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 0
+        },
+        {
+          "denominator": 2,
+          "numerator": 1
+        }
+      ],
+      "alternative_preserves_law": false,
+      "alternative_rank": 1,
+      "alternative_rows": [
+        "00",
+        "10"
+      ],
+      "ambient_width": 2,
+      "interpretation": "All permitted canonical labels fail; the mathematical witness uses a prohibited reject leaf.",
+      "leaves": [
+        {
+          "kind": "value",
+          "length": 2,
+          "may_store": true,
+          "prefix": "00"
+        },
+        {
+          "kind": "reject",
+          "length": 2,
+          "may_store": false,
+          "prefix": "01"
+        },
+        {
+          "kind": "value",
+          "length": 1,
+          "may_store": true,
+          "prefix": "1"
+        }
+      ],
+      "minimum_canonical_law": [
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 2,
+          "numerator": 1
+        }
+      ],
+      "minimum_canonical_rows": [
+        "01",
+        "10"
+      ],
+      "minimum_rows_use_forbidden_leaves": true,
+      "name": "forbidden_reject",
+      "original_law": [
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 2,
+          "numerator": 1
+        }
+      ],
+      "original_rank": 2,
+      "original_rows": [
+        "10",
+        "11"
+      ]
+    },
+    {
+      "alternative_law": [
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 0
+        },
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 0
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 0
+        }
+      ],
+      "alternative_preserves_law": false,
+      "alternative_rank": 3,
+      "alternative_rows": [
+        "1101",
+        "1000",
+        "0100"
+      ],
+      "ambient_width": 4,
+      "interpretation": "Longest-hit-first independence on canonical words fails despite knowing the minimum rank.",
+      "leaves": [
+        {
+          "kind": "value",
+          "length": 2,
+          "may_store": true,
+          "prefix": "00"
+        },
+        {
+          "kind": "value",
+          "length": 3,
+          "may_store": true,
+          "prefix": "010"
+        },
+        {
+          "kind": "value",
+          "length": 3,
+          "may_store": true,
+          "prefix": "011"
+        },
+        {
+          "kind": "value",
+          "length": 3,
+          "may_store": true,
+          "prefix": "100"
+        },
+        {
+          "kind": "value",
+          "length": 3,
+          "may_store": true,
+          "prefix": "101"
+        },
+        {
+          "kind": "value",
+          "length": 4,
+          "may_store": true,
+          "prefix": "1100"
+        },
+        {
+          "kind": "value",
+          "length": 4,
+          "may_store": true,
+          "prefix": "1101"
+        },
+        {
+          "kind": "value",
+          "length": 3,
+          "may_store": true,
+          "prefix": "111"
+        }
+      ],
+      "minimum_canonical_law": [
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 0
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        }
+      ],
+      "minimum_canonical_rows": [
+        "1101",
+        "1000",
+        "1010"
+      ],
+      "minimum_rows_use_forbidden_leaves": false,
+      "name": "longest_hit_greedy",
+      "original_law": [
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 0
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        }
+      ],
+      "original_rank": 3,
+      "original_rows": [
+        "1000",
+        "0110",
+        "0101"
+      ]
+    },
+    {
+      "alternative_law": [
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 16,
+          "numerator": 1
+        },
+        {
+          "denominator": 16,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        }
+      ],
+      "alternative_preserves_law": false,
+      "alternative_rank": 4,
+      "alternative_rows": [
+        "0000",
+        "0100",
+        "0110",
+        "1000",
+        "1010",
+        "1101",
+        "1110"
+      ],
+      "ambient_width": 4,
+      "interpretation": "Spanning all canonical hit leaves adds mass to previously unhit leaves.",
+      "leaves": [
+        {
+          "kind": "value",
+          "length": 2,
+          "may_store": true,
+          "prefix": "00"
+        },
+        {
+          "kind": "value",
+          "length": 3,
+          "may_store": true,
+          "prefix": "010"
+        },
+        {
+          "kind": "value",
+          "length": 3,
+          "may_store": true,
+          "prefix": "011"
+        },
+        {
+          "kind": "value",
+          "length": 3,
+          "may_store": true,
+          "prefix": "100"
+        },
+        {
+          "kind": "value",
+          "length": 3,
+          "may_store": true,
+          "prefix": "101"
+        },
+        {
+          "kind": "value",
+          "length": 4,
+          "may_store": true,
+          "prefix": "1100"
+        },
+        {
+          "kind": "value",
+          "length": 4,
+          "may_store": true,
+          "prefix": "1101"
+        },
+        {
+          "kind": "value",
+          "length": 3,
+          "may_store": true,
+          "prefix": "111"
+        }
+      ],
+      "minimum_canonical_law": [
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 0
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        }
+      ],
+      "minimum_canonical_rows": [
+        "1101",
+        "1000",
+        "1010"
+      ],
+      "minimum_rows_use_forbidden_leaves": false,
+      "name": "all_hit_closure",
+      "original_law": [
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 0
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        },
+        {
+          "denominator": 8,
+          "numerator": 1
+        }
+      ],
+      "original_rank": 3,
+      "original_rows": [
+        "1000",
+        "0110",
+        "0101"
+      ]
+    },
+    {
+      "alternative_law": [
+        {
+          "denominator": 2,
+          "numerator": 1
+        },
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 4,
+          "numerator": 1
+        }
+      ],
+      "alternative_preserves_law": true,
+      "alternative_rank": 2,
+      "alternative_rows": [
+        "1000",
+        "1100"
+      ],
+      "ambient_width": 4,
+      "interpretation": "A four-dimensional input can have a two-generator canonical realization of the same law.",
+      "leaves": [
+        {
+          "kind": "value",
+          "length": 1,
+          "may_store": true,
+          "prefix": "0"
+        },
+        {
+          "kind": "value",
+          "length": 2,
+          "may_store": true,
+          "prefix": "10"
+        },
+        {
+          "kind": "value",
+          "length": 2,
+          "may_store": true,
+          "prefix": "11"
+        }
+      ],
+      "minimum_canonical_law": [
+        {
+          "denominator": 2,
+          "numerator": 1
+        },
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 4,
+          "numerator": 1
+        }
+      ],
+      "minimum_canonical_rows": [
+        "1000",
+        "1100"
+      ],
+      "minimum_rows_use_forbidden_leaves": false,
+      "name": "dimension_reduction",
+      "original_law": [
+        {
+          "denominator": 2,
+          "numerator": 1
+        },
+        {
+          "denominator": 4,
+          "numerator": 1
+        },
+        {
+          "denominator": 4,
+          "numerator": 1
+        }
+      ],
+      "original_rank": 4,
+      "original_rows": [
+        "1000",
+        "0100",
+        "0010",
+        "0001"
+      ]
+    }
+  ]
+}

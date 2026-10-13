@@ -1,9 +1,13 @@
 # Codec synthesis and representation design
 
-Status: experiment design. The first strand studies attainable decoder laws
+Status: umbrella experiment design. The [codec geometry study](../codec-geometry/README.md)
+and [observer allocation study](../observer-design/README.md) now implement bounded
+pilots; the remaining native/robustness/optimization targets are open.
+
+ The first strand studies attainable decoder laws
 under explicit storage constraints. A later strand optimizes representations
 for an actual computation and requires a trustworthy observation model and
-construction law. Neither strand has been implemented in this directory.
+construction law. Implementations live in the linked study directories; this document retains the broader targets.
 
 ## Operational codec synthesis
 

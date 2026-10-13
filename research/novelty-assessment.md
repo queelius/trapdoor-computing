@@ -1,5 +1,11 @@
 # Unpublished work: novelty assessment
 
+> Baseline planning record. The broader October 13 audit is consolidated in the
+> [doctoral prospectus](doctoral-prospectus.md), [coverage map](coverage.md) and
+> [audited ledger](contribution-ledger.md). The new canonical-realization lemma
+> closes the unrestricted free-label gap; fixed-label and native constraints remain.
+
+
 **Assessment date: October 13, 2026.** There are credible candidates for a
 research contribution, especially in codec-controlled retrieval. This review
 has not established a new foundational theorem or priority over the literature.

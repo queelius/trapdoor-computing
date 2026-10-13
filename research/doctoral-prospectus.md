@@ -1,0 +1,164 @@
+# Doctoral research prospectus: constrained representations for encoded computation
+
+Alexander Richard Towell — working prospectus, October 13, 2026.
+
+## Assessment
+
+This corpus supports a plausible doctoral research program, with a narrower
+claim than a new foundation for confidential computation. The strongest thread
+connects decoder geometry, finite construction constraints and what a specified
+observer can infer. The present audit has found useful conditional results and
+concrete errors, but has **not established historical novelty for a foundational
+theorem**. Committee discussion should start from that distinction.
+
+The most promising existing work is the codec-controlled retrieval analysis.
+The historical sources also contain substantive precursors: representation-aware
+computation, workload-dependent query materialization, task-specific ranking
+loss, and explicit awareness of stream correlation. Some of this material was
+already public in the 2015 thesis, 2016 paper and later blog posts. It must not
+all be presented as newly discovered unpublished work.
+
+## Central research question
+
+**Which representation and construction constraints permit useful, verifiable
+tradeoffs between computation cost, correctness and observer-specific inference?**
+
+The candidate thesis is that explicit contracts for decoder regions, permitted
+representatives, input laws and observations enable sharper design decisions
+than marginal entropy, average error or unqualified composition summaries.
+Established probability, coding theory and quantitative information flow supply
+the foundations. The research contribution must lie in a proved constrained
+result, a useful construction or a demonstrably better analysis method.
+
+## Evidence base and coverage
+
+The [coverage map](coverage.md) inventories 1,344 selected files, 1,186 distinct
+byte contents and 48 structural families. Every family has representative source
+reading; this does not mean every file or alternate version was read. All major
+paper families, four foundation essays, fourteen monograph chapters, current
+code interfaces and thirteen archive families are represented. Exact-byte
+duplicates are recorded; near-duplicates and PDF/source equivalence remain
+explicit gaps.
+
+The [audited ledger](contribution-ledger.md) tracks 56 claims, separating prior
+art, local results, invalid/underspecified claims, unresolved novelty candidates
+and proposed extensions. The [source catalog](sources.json) has 62 records with
+inspection depth, including three author-publication/provenance records. Searches
+include primary work through 2026 but are targeted, not an exhaustive priority
+review. The [validation record](VALIDATION.md) gives exact commands, result hashes,
+test/coverage totals and independent review boundaries.
+
+## Three selected directions
+
+| Priority | Direction | Current evidence | Contribution gate |
+| --- | --- | --- | --- |
+| 1 | [Construction-constrained decoder laws](dossiers/codec-construction.md) | Constructive canonical-realization proof, sharp generator count, exhaustive finite checks, fixed-label/reject obstructions | New constrained-synthesis or robustness result; then a matched native construction |
+| 2 | [Observer-aware acceptance allocation](dossiers/observer-design.md) | Corrected Bayes objective, exact finite optimizer/frontiers and private-decoder countermodels | Useful constrained algorithm or measured construction/risk tradeoff beyond standard resource allocation |
+| 3 | [Contract-aware compilation](dossiers/contract-compiler.md) | Exact rewrite, transported-error and inactive-noise counterexamples; close compiler comparisons | Sound checker/planner with a new guarantee or capability; currently a proposal |
+
+The first two have been investigated with derivations, counterexample search and
+reproducible code. The third is deliberately bounded by the contracts those
+studies expose. These are connected directions, not a commitment to three
+independent dissertations or publication counts.
+
+Their construction families still need a concrete bridge. The geometry study
+uses distinct prefix leaves; the allocation study permits arbitrary finite
+regions. A bounded common model can retain a prefix leaf identity and then map
+leaves to semantic labels, allowing unions of leaves per label. Fine-leaf law
+preservation implies preservation after that deterministic grouping, but a
+single canonical representative per grouped label need not suffice. Select and
+benchmark one such shared family before treating the two pilots as a unified
+construction result. Generic arbitrary-region capability does not transfer to
+the current single-prefix codec.
+
+## Results that change the research plan
+
+**A constructive lemma closes an easier codec question.** Every law produced by
+a uniform subspace and a complete binary prefix decoder can be realized by
+canonical leaf generators when stored labels are freely selectable. A
+decoded-length filtration supplies the proof; the minimum generator count is
+determined by the smallest positive class mass. This is newly derived during
+the audit, not a theorem silently attributed to the earlier manuscripts.
+Independent mathematical review accepts it with distinct leaf identities and
+the stated freedom to change labels. Priority is unresolved and the proof is
+elementary. The proposed free-label canonical feasibility gap is therefore
+discarded; fixed training labels and forbidden reject rows remain substantive
+constraints.
+
+**Optimizing a designated attack can optimize the wrong quantity.** A codec can
+make the manuscript's coincidence classifier almost no better than chance while
+a Bayes observer remains about 99.5% accurate under the same declared tuple
+observations. The unconstrained correction reduces to standard majorization.
+Finite positive regions and a build-success constraint produce a different
+frontier, demonstrated by exact enumeration. The next research step needs
+construction costs and a competitive algorithm, not another entropy proxy.
+
+**Observed ciphertext distributions need not identify latent distributions.**
+The same public maps and token histories can correspond to different private
+decoder partitions, with latent mutual information zero or one. Moreover, the
+existing realized-recovery benchmark uses trusted seeds and decoding. It
+supports decoded sampling behavior, not its advertised untrusted attack. Future
+inference experiments must state their target modulo symmetries and expose only
+the declared adversary inputs.
+
+**Broad framework guarantees need revision.** Totality alone does not hide
+membership or make invalid inactive branches safe. Average correctness need not
+survive a changed representation law. Orbit cardinality is not a general entropy
+bound, and the current security-tuple composition claim is unsupported. These
+negative results motivate explicit contracts; they rule out using the current
+rhetoric as a proved security foundation.
+
+## Method and framework boundary
+
+For each claim, fix the probability space, secret, observer, construction choices,
+decoder, correctness target and resource budget. Distinguish fixed artifacts
+from averages over builds, and ideal uniform-span laws from native query laws.
+Use exact finite oracles to falsify proposed general statements, then prove the
+surviving hypotheses and test scaling with matched controls. Compare the closest
+primary results under the same assumptions. A failed conjecture is retained with
+its witness; an elementary specialization is credited as such.
+
+Keep the existing finite framework as shared infrastructure. The new studies
+remain standalone because no new production abstraction was necessary. Extract
+reusable representation/observation contracts only after two studies need the
+same structure. Framework growth, demonstrations and code coverage are not
+substitutes for scientific contribution. Internal independent reviews are saved;
+they are not external peer review or novelty certification.
+
+## Prioritized bounded next goals
+
+1. **Resolve one constrained codec family.** Enumerate fixed-label stores with
+   at most four rows on depth-four codecs, classify feasibility and whole-law
+   deletion thresholds, then prove a tractable case or reduction. Finish with a
+   reviewed theorem/counterexample and a closest-result comparison. Stop if the
+   problem is already solved under matched assumptions.
+2. **Connect the allocation pilot to construction.** Implement one finite
+   range-codec family, measure build/space costs and Bayes risk against uniform,
+   proportional, continuous and standard discrete-optimization baselines.
+   Include dependence and private-decoder controls. Finish with an exact small
+   oracle and reproducible measured tradeoff; drop the novelty claim if the
+   advantage vanishes after matching constraints.
+3. **Validate the native-law contract before a general compiler.** Run low-rank
+   exhaustive Ribbon query experiments with physical-word provenance, separating
+   support/divisibility effects from window/hash behavior. Then build only the
+   six-node compiler legality oracle needed for the identified representation
+   and noise contracts. A broad optimizer waits for this evidence.
+
+Each goal is reviewable independently. A later application study can recover the
+historical phrase semantic-error floor or rank-loss objective without diverting
+the core program. Adaptive retuning, forecasting, general closures and large
+workload planners remain a backlog, not additional active directions.
+
+## Remaining gaps and readiness
+
+Novelty for the constrained targets needs focused backward/forward citation
+review and advisor feedback. Native law predictions, large-scale construction
+costs and competitor implementations have not yet been established. Many
+notebooks, alternate versions and historical empirical tables remain unread or
+unreproduced; the coverage map identifies the boundary. Manuscript corrections
+are documented rather than silently applied to the preserved sources.
+
+This prospectus is ready for technical review as an evidence-backed research
+plan. It is not yet a claim of a completed dissertation contribution. The useful
+next commitment is one narrow result with a matched baseline, an independent
+proof/code review and an explicit stop condition.

@@ -1,5 +1,11 @@
 # Trapdoor computing research program
 
+Start with the [doctoral prospectus](doctoral-prospectus.md), then the
+[corpus coverage map](coverage.md) and [audited contribution ledger](contribution-ledger.md).
+The three current candidate dossiers are [codec construction](dossiers/codec-construction.md),
+[observer-aware allocation](dossiers/observer-design.md), and
+[contract-aware compilation](dossiers/contract-compiler.md).
+
 This program develops testable claims about encoded computation, construction
 behavior, and observations across executions. It connects the papers to the
 [finite framework](../framework/README.md) through separate, reproducible studies.
@@ -22,11 +28,13 @@ resolve against the closest work, not a label inferred from different terminolog
 | [Composition errors](experiments/composition-errors/README.md) | How do errors propagate through shared data and reused maps? | Compare exact joint kernels with marginal approximations | Sufficient reusable correctness contracts |
 | [Codec and representation design](experiments/representation-design/README.md) | Which laws can a constrained store realize and preserve? | Enumerate tiny feasible stores and deletion sets | Operational synthesis and coupled robustness; later, observation-aware allocation |
 
-The artifact and history baselines are now implemented. Next, pursue operational
-codec synthesis and native ribbon-law experiments independently. Use the history
-counterexample before adding stateful execution. Develop kernel contracts when
-at least two experiments need them. Observation-aware representation optimization
-comes after its objective and construction law are trustworthy.
+The artifact and history baselines are implemented. The prospectus phase adds
+[codec geometry](experiments/codec-geometry/README.md) and
+[observer design](experiments/observer-design/README.md) as separate exact studies.
+The freely chosen-label canonical-law gap is closed by a constructive lemma;
+prescribed labels and actual native query laws remain distinct research targets.
+The table above retains the underlying work packages; the prospectus groups them
+into three directions. No production framework extension was needed for the new studies.
 
 ## Evidence and related work
 
@@ -88,6 +96,8 @@ member witnesses does not show that non-member outputs alone span the same space
 The new ledger records these issues; this research setup does not rewrite the
 canonical formalism or manuscripts.
 
-This is a research baseline dated **October 13, 2026**. Existing framework
+This is a reviewed prospectus checkpoint dated **October 13, 2026**. Existing framework
 acceptance results remain in [framework validation](../framework/VALIDATION.md);
-new experiment evidence is summarized in [research validation](VALIDATION.md).
+the integrated tests, four reproducible studies and review dispositions are in
+[research validation](VALIDATION.md). [Progress and next goals](progress.md)
+distinguish this completed evidence bundle from the remaining research program.
