@@ -1,0 +1,127 @@
+# Unpublished work: novelty assessment
+
+**Assessment date: October 13, 2026.** There are credible candidates for a
+research contribution, especially in codec-controlled retrieval. This review
+has not established a new foundational theorem or priority over the literature.
+The strongest existing material is an application-specific theory connecting
+decoder geometry, linear retrieval, attainable distributions and robustness.
+Its elementary ingredients should be credited as such; a useful application or
+unifying framework can still be a contribution without new underlying algebra.
+
+This assessment distinguishes results already in the manuscripts from proposed
+extensions. It is a focused comparison of the strongest candidates, not a
+certificate that every unpublished result has been exhaustively searched.
+
+## What is already present
+
+The [codec manuscript](../papers/codec-controlled-retrieval/paper/codec_retrieval.tex)
+contains a coherent sequence: span containment, decoder-class masses under a
+uniform-span model, balanced and graded cases, realizability, deletion robustness,
+and boundaries of representative randomization. That connection is the most
+concrete candidate contribution found in the existing work.
+
+| Existing result | Closest established ingredient | Current judgment |
+| --- | --- | --- |
+| Balanced rank threshold (`thm:threshold`) | Uniform linear images and quotient surjectivity | Useful retrieval specialization; not a new rank principle or probabilistic phase transition |
+| Unequal-prefix mass formula (`thm:graded`) | Coset counting and nested projection ranks | Valid application of standard algebra; the labeled decoder interpretation may be useful |
+| Realizable laws (`thm:realizable`) | Parametrization by projected subspaces | An existence characterization, not yet an efficient target-law decision or synthesis method |
+| Per-rung deletion budgets (`thm:cogirth-graded`) | Cogirth and generalized Hamming weights | Transports known rank-loss invariants through the decoder; coupled whole-law optimization remains open |
+| Full-support representative invariance (`thm:randenc`) | Intersection dimension inequality plus a complete affine partition | A clean corollary with a shorter, more general proof; not strong evidence of foundational novelty |
+| Saturation counterexample (correction 8) | Dependence of projected span on representative choices | A useful boundary finding correcting a substantive local claim; external priority unresolved |
+
+Ordered codes and orthogonal arrays already study prefix projection uniformity;
+generalized weights already characterize multi-dimensional rank-loss costs.
+These are close precedents, although the inspected statements do not themselves
+solve the particular codec design problem. [Barg and Purkayastha](https://arxiv.org/pdf/cs/0702033),
+[DiPasquale et al.](https://arxiv.org/pdf/2406.13658)
+
+Partition enumerators also provide an established language for counting a code's
+intersection with decoder regions. A new name for that count would add little;
+an operational result exploiting the particular partition could add substantially
+more. [Gluesing-Luerssen](https://arxiv.org/pdf/1304.1207)
+
+## Strongest directions to pursue
+
+### 1. Operational distribution synthesis
+
+Ask: given a prefix codec, target dyadic probabilities, permitted stored classes
+and representatives, and a storage budget, can a realizing store be constructed?
+Canonical representatives, freely chosen representatives and a fixed native
+builder define different problems.
+
+The present subspace characterization is a starting point. A tractable family,
+complete feasibility criterion, efficient synthesis algorithm, or complexity
+boundary would be a stronger result. The literature check must match this exact
+problem against constrained code enumerators, affine transversals and structured
+matrix completion. **Candidate extension; not an existing proved novelty.**
+
+### 2. Robustness of the entire decoded distribution
+
+Individual projected ranks do not fully describe how a common deletion changes
+all labeled class masses. A precise target is
+`B(tau) = min{|D| : TV(q_D, q_0) >= tau}`, with an explicit convention for an
+unattainable threshold. Here `D` deletes stored row occurrences, and `q_D` is the
+reduced-span model law, not a native query law. For a complete affine decoder
+partition, the [elementary reduction](theory-notes.md#deletion-distance-equals-lost-baseline-class-mass)
+is `TV(q_D,q_0) = sum_{lost classes v} q_0(v)`. Thus this is precisely weighted
+loss of class hits. Optimal deletion sets for different thresholds need not
+form one nested sequence.
+
+A new algorithm, tight bound or obstruction for that coupled objective could
+extend the current per-rung analysis. First compare augmented-column hit tests
+with weighted pointed-matroid interdiction and relative-weight optimization. Nested-code
+profiles are already used to study information disclosure.
+[Martínez-Peñas and Matsumoto](https://arxiv.org/pdf/1612.01888)
+
+### 3. Predictive contracts for actual encoded computation
+
+The potentially foundational question is whether decoder geometry and concrete
+construction behavior support compact contracts that predict joint correctness
+and observable information under specified compositions and key reuse.
+
+The existing framework makes these distinctions executable. Generic finite
+channels, hidden-state composition, leakage-preserving channel reduction and
+typed probabilistic refinement already have substantial theory and software.
+Kuifje translates probabilistic programs into hyperdistributions; recent work
+gives sound simulations for partially observable probabilistic datatypes.
+[Kuifje](https://www.cs.ox.ac.uk/people/jeremy.gibbons/publications/kuifje.pdf),
+[Chen, McIver and Morgan](https://arxiv.org/html/2506.08437v1)
+
+A defensible foundational contribution would therefore need a specific new
+correspondence, useful structure-derived abstraction, or limitation theorem.
+For example, derive a compact analysis directly from affine codec artifacts,
+certify its error across admitted public-history policies, and show that it
+avoids exhaustive key/history enumeration. The abstraction and its tractable
+conditions would carry the contribution; standard channel metrics would not.
+
+This requires closing the gap between the ideal uniform-span law and the actual
+retrieval law. Existing Ribbon and random-band OKVS analyses use carefully
+specified randomness and spaces; matching terminology does not match their
+assumptions. [Ribbon](https://publikationen.bibliothek.kit.edu/1000191446/177619178),
+[RB-OKVS](https://www.usenix.org/system/files/usenixsecurity23-bienstock.pdf)
+
+## What the new experiments establish
+
+The AND study shows that artifact construction order and representation
+granularity materially change the declared finite leakage. The GF(4) study
+shows how correlated epochs can disclose a secret even when each epoch is
+individually private. These are validated controls and concrete diagnostic
+findings, not priority claims about the general phenomena.
+
+The present framework is best described as research infrastructure and a
+candidate integration contribution. Its scientific value is that it can expose
+assumption failures and connect papers to concrete executions. Calling it a
+new foundational theory would currently outrun the evidence.
+
+## Recommendation
+
+Anchor the [doctoral agenda](doctoral-agenda.md) in operational codec synthesis
+and distribution robustness, with actual retrieval laws as the implementation
+test. Treat the broader framework as the means of connecting and evaluating
+those results. The next deliverable should be a sharply stated problem and
+its closest-result comparison, followed by a theorem or falsifying experiment.
+Do not substitute a larger framework for that result.
+
+The [source catalog](sources.json) records what was actually inspected; the
+[claim ledger](program.json) separates established foundations, local findings,
+corrections and unresolved contribution candidates.

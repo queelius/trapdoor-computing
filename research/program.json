@@ -1,0 +1,662 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-13",
+  "author": {
+    "name": "Alexander Richard Towell",
+    "email": "lex@metafunctor.com"
+  },
+  "implementation_base": "079a6a5",
+  "objective": "Develop an evidence-backed trapdoor-computing research program with separate reproducible experiments, explicit theory assumptions and primary-source novelty comparisons.",
+  "novelty_policy": "No first/novel claim based on absence of search hits; require a closest-result comparison under matched assumptions.",
+  "tracks": [
+    {
+      "id": "artifact-observation",
+      "priority": 3,
+      "status": "initial_study_verified",
+      "path": "experiments/artifact-observation/README.md",
+      "question": "Which semantic distinctions remain after observing actual public artifacts and queries?",
+      "depends_on": [],
+      "source_ids": [
+        "qif-smith2009",
+        "qif-hiddenchoice2018",
+        "structural-reidentification2008",
+        "blackbox-algebra2020",
+        "abstract-models2005",
+        "free-xor2008"
+      ],
+      "experiments": [
+        "AND with shared, independent and joint codecs; original versus physically canonical row order",
+        "Exhaustive single-table fiber-size posterior checks",
+        "Later: multiple tables, constants and repeated queries"
+      ],
+      "theory_target": "Posterior equivalence classes for typed public artifact families, with an explicit codec/key law.",
+      "framework_gate": "Promote a public-artifact descriptor only when multiple backends require the same contract.",
+      "stop_or_reframe": "If the result follows immediately from existing graph/algebra reconstruction under identical assumptions, retain it as a baseline and seek a construction-specific extension."
+    },
+    {
+      "id": "ribbon-law",
+      "priority": 2,
+      "status": "designed",
+      "path": "experiments/ribbon-law/README.md",
+      "question": "Which fixed-artifact native nonmember laws follow from physical window geometry and actual hashing?",
+      "depends_on": [],
+      "source_ids": [
+        "ribbon2026",
+        "xor2020",
+        "fuse2022",
+        "bloomier2008",
+        "okvs2021",
+        "rb-okvs2023",
+        "small-bias1993",
+        "dual-distance2016"
+      ],
+      "experiments": [
+        "Exhaust a two-byte nonmember universe at low output rank",
+        "Balanced versus thin class counts with fixed keys, support and recorded construction choices",
+        "Separate native, affine-window and global uniform-span laws"
+      ],
+      "theory_target": "Useful construction-specific conditions or tight deviation bounds, rather than assuming the global output law.",
+      "framework_gate": "Expose successful seed/window diagnostics with pinned provenance when needed for the first comparison.",
+      "stop_or_reframe": "Do not treat finite-support TV floors, divisibility effects or a rediscovered M1 caveat as a new construction result."
+    },
+    {
+      "id": "history-refresh",
+      "priority": 4,
+      "status": "initial_study_verified",
+      "path": "experiments/history-refresh/README.md",
+      "question": "What does retained history disclose that each epoch hides, and what can refresh limit?",
+      "depends_on": [
+        "artifact-observation"
+      ],
+      "source_ids": [
+        "qif-composition2017",
+        "adaptive-qif2015",
+        "hidden-markov2015",
+        "leakage-abuse2015",
+        "file-injection2016",
+        "forward-backward2017",
+        "refresh-attacks2023",
+        "updatable2018",
+        "abstract-channels2014",
+        "partial-simulations2025",
+        "kuifje2020",
+        "storm2022",
+        "libqif"
+      ],
+      "experiments": [
+        "GF(4) related-key versus independent-key two-epoch baseline",
+        "Later: latest-token versus full-history observers with public update metadata",
+        "Later: adaptive policies checked against exhaustive finite policies"
+      ],
+      "theory_target": "A concrete-to-state-kernel correspondence and correctly scoped incremental disclosure or linkage claims.",
+      "framework_gate": "Represent persistent key, codec, construction randomness and state before adding adaptive policies.",
+      "stop_or_reframe": "A generic claim that fresh tokens erase previously learned information must be replaced by an explicit future-disclosure or linkage task."
+    },
+    {
+      "id": "composition-errors",
+      "priority": 5,
+      "status": "designed",
+      "path": "experiments/composition-errors/README.md",
+      "question": "Which reusable summaries preserve correctness and observation laws through shared-input compositions?",
+      "depends_on": [
+        "artifact-observation",
+        "ribbon-law"
+      ],
+      "source_ids": [
+        "probabilistic-semantics1981",
+        "hidden-markov2015",
+        "qif-composition2017",
+        "abstract-channels2014",
+        "partial-simulations2025",
+        "kuifje2020",
+        "storm2022",
+        "libqif"
+      ],
+      "experiments": [
+        "Shared-seed and independent-seed gates",
+        "Concentrated pushforwards and error cancellation",
+        "Concrete enumeration versus compressed-state kernels"
+      ],
+      "theory_target": "Sound sufficient statistics or abstraction bounds with a demonstrated reduction in state space.",
+      "framework_gate": "Extract typed kernel/state contracts from at least two actual studies.",
+      "stop_or_reframe": "Ordinary transition-matrix composition is prior art; novelty requires a stronger useful abstraction or construction-specific result."
+    },
+    {
+      "id": "representation-design",
+      "priority": 1,
+      "status": "designed",
+      "path": "experiments/representation-design/README.md",
+      "question": "Which target laws can constrained codec stores realize and preserve, and how should representations then be allocated for a declared observer?",
+      "depends_on": [],
+      "source_ids": [
+        "homophonic1990",
+        "fse2018",
+        "qif-smith2009",
+        "leakage-abuse2015",
+        "ordered-codes2009",
+        "partition-enumerators2015",
+        "generalized-weights2024",
+        "relative-weights2017"
+      ],
+      "experiments": [
+        "Tiny operational-store feasibility versus arbitrary-subspace witnesses",
+        "Common deletion sets and whole-law total-variation budgets",
+        "Minimal support guaranteeing full control under every representative choice",
+        "Later: exact tiny Pareto sets for factorized/joint and multiplicity allocations under a validated observer"
+      ],
+      "theory_target": "Operational synthesis and whole-law robustness under explicit codec/storage constraints, alongside observation-aware representation allocation.",
+      "framework_gate": "Add optimization only after its objective and construction law are validated.",
+      "stop_or_reframe": "Rediscovering proportional homophone allocation alone is a reproduced baseline.",
+      "later_allocation_dependencies": [
+        "artifact-observation",
+        "ribbon-law",
+        "composition-errors"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "hidden-mixtures",
+      "track_ids": [
+        "artifact-observation"
+      ],
+      "statement": "Hidden-world joint laws must be mixed before computing inference metrics.",
+      "status": "established",
+      "novelty": "known_foundation",
+      "source_ids": [
+        "qif-hiddenchoice2018",
+        "qif-smith2009"
+      ],
+      "local_evidence": [
+        "../framework/src/trapdoor_framework/ensembles.py",
+        "../framework/tests/test_ensembles.py"
+      ],
+      "assumptions": [
+        "The observation does not implicitly reveal the world.",
+        "Use the actual joint law when input priors depend on worlds."
+      ],
+      "next_check": "Preserve hidden/visible-world regression controls for every new observer."
+    },
+    {
+      "id": "homophonic-allocation",
+      "track_ids": [
+        "representation-design"
+      ],
+      "statement": "Probability-proportional homophone multiplicities flatten symbol marginals under uniform within-class sampling.",
+      "status": "established",
+      "novelty": "known_foundation",
+      "source_ids": [
+        "homophonic1990",
+        "fse2018"
+      ],
+      "local_evidence": [
+        "../formalism/cipher-map-formalism.md"
+      ],
+      "assumptions": [
+        "A marginal encoding distribution, not a full artifact/history view."
+      ],
+      "next_check": "Compare a construction-aware objective with this baseline; do not claim the allocation principle is new."
+    },
+    {
+      "id": "marginal-entropy-secrecy",
+      "track_ids": [
+        "artifact-observation",
+        "representation-design"
+      ],
+      "statement": "A high output entropy or uniform token marginal alone does not imply low information about the latent secret.",
+      "status": "established",
+      "novelty": "known_foundation",
+      "source_ids": [
+        "qif-smith2009"
+      ],
+      "local_evidence": [
+        "../framework/tests/test_analysis.py"
+      ],
+      "assumptions": [
+        "The secret and public view require a specified joint experiment."
+      ],
+      "next_check": "Retain the uniform public-identity counterexample; distinguish H(Q) from I(X;view)."
+    },
+    {
+      "id": "artifact-order",
+      "track_ids": [
+        "artifact-observation"
+      ],
+      "statement": "Lexicographic latent training-row order can disclose the full input codebook through the public ordered reference mapping.",
+      "status": "verified_finite_baseline",
+      "novelty": "implementation_finding",
+      "source_ids": [
+        "structural-reidentification2008"
+      ],
+      "local_evidence": [
+        "../framework/src/trapdoor_framework/training.py",
+        "../framework/src/trapdoor_framework/backends/reference.py",
+        "experiments/artifact-observation/README.md",
+        "experiments/artifact-observation/results.json"
+      ],
+      "assumptions": [
+        "The observer sees actual mapping order and knows the construction algorithm.",
+        "Finite representation supports are declared."
+      ],
+      "next_check": "Extend beyond the six verified AND configurations to actual public metadata of a second backend."
+    },
+    {
+      "id": "fiber-size-posterior",
+      "track_ids": [
+        "artifact-observation"
+      ],
+      "statement": "For one fully published order-free function table under independent uniform input/output permutations, the posterior is the prior restricted to the observed fiber-size class.",
+      "status": "verified_finite_baseline",
+      "novelty": "elementary_specialization",
+      "source_ids": [
+        "qif-smith2009",
+        "structural-reidentification2008",
+        "blackbox-algebra2020"
+      ],
+      "local_evidence": [
+        "theory-notes.md",
+        "experiments/artifact-observation/README.md",
+        "experiments/artifact-observation/results.json"
+      ],
+      "assumptions": [
+        "Known surjection, independent input prior and full uniform relabeling families.",
+        "No semantic label/order side information; one query."
+      ],
+      "next_check": "Check repeated equal-size fibers, nonuniform priors and departures from the codec family before generalizing."
+    },
+    {
+      "id": "typed-structure-symmetry",
+      "track_ids": [
+        "artifact-observation"
+      ],
+      "statement": "The appropriate automorphism action may characterize posterior candidates for several typed public operations and query tuples.",
+      "status": "candidate",
+      "novelty": "unresolved_against_close_prior_art",
+      "source_ids": [
+        "abstract-models2005",
+        "structural-reidentification2008",
+        "blackbox-algebra2020"
+      ],
+      "local_evidence": [
+        "theory-notes.md"
+      ],
+      "assumptions": [
+        "Codec sharing, constants, metadata and query history are explicit."
+      ],
+      "next_check": "Define the typed structure and action, prove likelihood equivalence, then compare the closest algebra/graph results."
+    },
+    {
+      "id": "orbit-cardinality-bound",
+      "track_ids": [
+        "artifact-observation",
+        "history-refresh"
+      ],
+      "statement": "The number of words in one orbit/history cannot generically replace the number of possible views in an entropy bound.",
+      "status": "counterexample",
+      "novelty": "claim_audit",
+      "source_ids": [
+        "qif-smith2009",
+        "qif-composition2017"
+      ],
+      "local_evidence": [
+        "theory-notes.md",
+        "../formalism/cipher-map-formalism.md"
+      ],
+      "assumptions": [
+        "Specific cryptographic theorems may have additional hypotheses; the generic counting inference is invalid."
+      ],
+      "next_check": "Audit spine section4A.2, rekeying PDF section6 and dependent closure/rotation claims; reconcile manuscript hypotheses without silently rewriting them."
+    },
+    {
+      "id": "history-correlation",
+      "track_ids": [
+        "history-refresh"
+      ],
+      "statement": "Individually private epoch ciphertexts with fresh representation indices can jointly reveal a secret under correlated codecs.",
+      "status": "verified_finite_baseline",
+      "novelty": "known_principle_new_regression_instance",
+      "source_ids": [
+        "qif-composition2017",
+        "hidden-markov2015"
+      ],
+      "local_evidence": [
+        "theory-notes.md",
+        "experiments/history-refresh/README.md",
+        "experiments/history-refresh/results.json"
+      ],
+      "assumptions": [
+        "The finite GF(4) ciphertext-projection law in the experiment."
+      ],
+      "next_check": "Retain verified channels as controls when adding explicit state transitions and public-history policies; do not label this an attack on an unspecified protocol."
+    },
+    {
+      "id": "refresh-retained-knowledge",
+      "track_ids": [
+        "history-refresh"
+      ],
+      "statement": "Appending observations cannot reduce information or expected optimal guessing about a fixed secret for an observer retaining history.",
+      "status": "established",
+      "novelty": "known_foundation",
+      "source_ids": [
+        "hidden-markov2015",
+        "forward-backward2017",
+        "refresh-attacks2023",
+        "updatable2018"
+      ],
+      "local_evidence": [
+        "theory-notes.md"
+      ],
+      "assumptions": [
+        "Fixed target and retained history; changing the target or forgetting observations changes the experiment."
+      ],
+      "next_check": "State refresh benefits as future conditional increments or a precise linkage task."
+    },
+    {
+      "id": "ribbon-span-containment",
+      "track_ids": [
+        "ribbon-law"
+      ],
+      "statement": "The pinned zero-free-variable builder keeps raw outputs within the span of programmed values/physical stored words; this does not establish every nonmember output or its probability.",
+      "status": "established_local_invariant",
+      "novelty": "known_linear_algebra_specialization",
+      "source_ids": [
+        "ribbon2026",
+        "xor2020"
+      ],
+      "local_evidence": [
+        "../papers/codec-controlled-retrieval/paper/codec_retrieval.tex",
+        "../framework/src/trapdoor_framework/backends/gf2.py"
+      ],
+      "assumptions": [
+        "Pinned builder uses zero free variables and no independent additive mask."
+      ],
+      "next_check": "Use raw containment checks and keep all-input span distinct from nonmember support/span."
+    },
+    {
+      "id": "uniform-span-model",
+      "track_ids": [
+        "ribbon-law"
+      ],
+      "statement": "The codec mass formula based on Uniform(W) is conditional on that output law; actual band support alone does not imply it.",
+      "status": "model_conditional",
+      "novelty": "existing_local_assumption",
+      "source_ids": [
+        "ribbon2026",
+        "rb-okvs2023"
+      ],
+      "local_evidence": [
+        "../papers/codec-controlled-retrieval/paper/codec_retrieval.tex",
+        "../framework/src/trapdoor_framework/backends/gf2.py"
+      ],
+      "assumptions": [
+        "Uniform draw from the physical output-word span."
+      ],
+      "next_check": "Measure the finite native law with low-rank controls; compare to the stated M1 model without calling an assumption a measured theorem."
+    },
+    {
+      "id": "window-affine-law",
+      "track_ids": [
+        "ribbon-law"
+      ],
+      "statement": "Artificial fair tail coefficients produce a local affine-coset law; start-weighted mixtures admit rank and parity diagnostics.",
+      "status": "derived_baseline",
+      "novelty": "known_tools_candidate_application",
+      "source_ids": [
+        "ribbon2026",
+        "small-bias1993"
+      ],
+      "local_evidence": [
+        "theory-notes.md",
+        "experiments/ribbon-law/README.md"
+      ],
+      "assumptions": [
+        "Fair independent remaining coefficients conditional on start is an additional idealization."
+      ],
+      "next_check": "Separate actual conditional hash bias from window geometry, including mixtures that become uniform despite proper local subspaces."
+    },
+    {
+      "id": "native-frequency-law",
+      "track_ids": [
+        "ribbon-law"
+      ],
+      "statement": "A useful bound on native-law deviation in terms of actual local geometry and class redundancy may extend current evidence.",
+      "status": "candidate",
+      "novelty": "construction_specific_unverified",
+      "source_ids": [
+        "ribbon2026",
+        "rb-okvs2023",
+        "small-bias1993"
+      ],
+      "local_evidence": [
+        "../papers/codec-controlled-retrieval/FINDINGS.md",
+        "experiments/ribbon-law/README.md"
+      ],
+      "assumptions": [
+        "Fixed keys, explicit assignments, successful seed, and declared finite query law."
+      ],
+      "next_check": "Compare controlled profiles and identify a quantified statement not already covered by closest results."
+    },
+    {
+      "id": "coding-marginals",
+      "track_ids": [
+        "ribbon-law"
+      ],
+      "statement": "Dual-distance coordinate-uniformity claims require the uniform codeword law; support containment is insufficient.",
+      "status": "established",
+      "novelty": "known_foundation",
+      "source_ids": [
+        "dual-distance2016",
+        "small-bias1993"
+      ],
+      "local_evidence": [
+        "theory-notes.md"
+      ],
+      "assumptions": [
+        "Uniform draw from the relevant binary subspace."
+      ],
+      "next_check": "Contrast actual native parity/coordinate marginals with the uniform-span baseline."
+    },
+    {
+      "id": "randomized-codec-boundary",
+      "track_ids": [
+        "ribbon-law"
+      ],
+      "statement": "Correction8 establishes full support as sufficient, not necessary; saturation alone is insufficient and stale lower-ledger wording remains.",
+      "status": "needs_reconciliation",
+      "novelty": "existing_local_correction",
+      "source_ids": [],
+      "local_evidence": [
+        "../papers/codec-controlled-retrieval/FINDINGS.md"
+      ],
+      "assumptions": [
+        "Use correction8 rather than the earlier correction1 or stale summary."
+      ],
+      "next_check": "Audit every restatement and gate against the documented saturated-but-not-full-support counterexample before paper revision."
+    },
+    {
+      "id": "independent-error-product",
+      "track_ids": [
+        "composition-errors"
+      ],
+      "statement": "The product-of-success expression needs conditional local bounds and is not generally an exact final-error identity because errors can cancel.",
+      "status": "needs_scope_audit",
+      "novelty": "known_probability_foundation",
+      "source_ids": [
+        "probabilistic-semantics1981"
+      ],
+      "local_evidence": [
+        "../framework/tests/test_analysis.py",
+        "experiments/composition-errors/README.md"
+      ],
+      "assumptions": [
+        "Bounds conditioned on a correct prefix, not merely uniform-domain average errors."
+      ],
+      "next_check": "Test cancellation, shared seeds and upstream concentration; attach conditions to each composition claim."
+    },
+    {
+      "id": "state-compression",
+      "track_ids": [
+        "composition-errors",
+        "history-refresh"
+      ],
+      "statement": "A state abstraction preserving future observations and decoded correctness could make exact analysis scale for useful construction families.",
+      "status": "candidate",
+      "novelty": "unresolved_against_close_prior_art",
+      "source_ids": [
+        "hidden-markov2015",
+        "probabilistic-semantics1981",
+        "adaptive-qif2015",
+        "abstract-channels2014",
+        "partial-simulations2025",
+        "kuifje2020",
+        "storm2022",
+        "libqif"
+      ],
+      "local_evidence": [
+        "experiments/composition-errors/README.md"
+      ],
+      "assumptions": [
+        "Explicit admitted actions and retained hidden state."
+      ],
+      "next_check": "Define a restricted construction family; derive a certified abstraction directly from compact artifacts and compare end-to-end cost and precision with existing tools."
+    },
+    {
+      "id": "not-operation-scope",
+      "track_ids": [
+        "artifact-observation"
+      ],
+      "statement": "Approximate-NOT limitations must be scoped to their representation/operation construction, not all opaque computation.",
+      "status": "needs_scope_audit",
+      "novelty": "scope_correction",
+      "source_ids": [
+        "free-xor2008"
+      ],
+      "local_evidence": [
+        "../CLAUDE.md",
+        "../papers/algebraic-cipher-types/CLAUDE.md"
+      ],
+      "assumptions": [
+        "Changing labels/encodings or allowing explicit lookup changes the admissible operation model."
+      ],
+      "next_check": "Compare theorem hypotheses with the exact relabeling/table controls before importing a universal impossibility claim."
+    },
+    {
+      "id": "graded-realizability",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "statement": "The existing graded law theorem parametrizes attainable uniform-span laws by projected subspaces; efficient feasibility and construction-constrained synthesis remain open.",
+      "status": "existing_theorem_candidate_extension",
+      "novelty": "application_priority_unresolved",
+      "source_ids": [
+        "ordered-codes2009",
+        "partition-enumerators2015"
+      ],
+      "local_evidence": [
+        "../papers/codec-controlled-retrieval/paper/codec_retrieval.tex",
+        "novelty-assessment.md"
+      ],
+      "assumptions": [
+        "Uniform-span law.",
+        "Arbitrary subspaces, canonical representative stores and freely selected representative stores are distinct feasible sets."
+      ],
+      "next_check": "Formalize target-law feasibility with a prefix tree, allowed classes/representatives and storage budget; audit reductions before claiming a new synthesis problem."
+    },
+    {
+      "id": "graded-robustness",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "statement": "Per-rung cogirth is established; under complete affine partitions whole-law total variation equals baseline mass of lost classes, reducing robustness to weighted class-hit interdiction.",
+      "status": "existing_corollary_candidate_extension",
+      "novelty": "application_priority_unresolved",
+      "source_ids": [
+        "generalized-weights2024",
+        "cogirth2022",
+        "relative-weights2017"
+      ],
+      "local_evidence": [
+        "../papers/codec-controlled-retrieval/paper/codec_retrieval.tex",
+        "novelty-assessment.md",
+        "theory-notes.md"
+      ],
+      "assumptions": [
+        "Common deletion set acts on all projections.",
+        "Class hit/miss conditions are retained alongside ranks.",
+        "Deletions remove stored row occurrences and laws are uniform on the resulting spans.",
+        "Complete affine decoder partition; a non-affine reject region needs separate treatment."
+      ],
+      "next_check": "Compare weighted class-hit interdiction with pointed-matroid and relative-weight optimization before claiming a new whole-law algorithm."
+    },
+    {
+      "id": "affine-full-support",
+      "track_ids": [
+        "ribbon-law",
+        "representation-design"
+      ],
+      "statement": "A linear subspace hitting every cell of a complete affine-subspace partition realizes each ambient cell share under its uniform law.",
+      "status": "derived_corollary",
+      "novelty": "elementary_no_priority_claim",
+      "source_ids": [],
+      "local_evidence": [
+        "theory-notes.md",
+        "../papers/codec-controlled-retrieval/paper/codec_retrieval.tex"
+      ],
+      "assumptions": [
+        "Complete affine partition of a finite vector space.",
+        "Every class intersects the linear subspace.",
+        "Uniform-span law, not an arbitrary native output distribution."
+      ],
+      "next_check": "Use the dimension-inequality proof to simplify the existing full-support theorem when the manuscript is revised."
+    },
+    {
+      "id": "robust-representative-support",
+      "track_ids": [
+        "representation-design"
+      ],
+      "statement": "For a complete prefix codec, full Kraft-law control under every representative choice is equivalent to blocking every nonzero annihilating hyperplane by a stored affine class.",
+      "status": "derived_dual_criterion",
+      "novelty": "elementary_reformulation_priority_unresolved",
+      "source_ids": [
+        "ordered-codes2009",
+        "partition-enumerators2015"
+      ],
+      "local_evidence": [
+        "theory-notes.md"
+      ],
+      "assumptions": [
+        "Every within-class representative may be chosen independently.",
+        "Worst case over choices, rather than a probability-of-success guarantee.",
+        "Uniform-span output model."
+      ],
+      "next_check": "Use the equivalent polynomial prefix-rank tests to verify a fixed support; audit the distinct minimum-support optimization against affine blocking, covering and matrix completion."
+    }
+  ],
+  "open_literature_gates": [
+    "Constrained code enumerators, affine-subspace transversals and structured matrix completion for the exact operational codec synthesis problem.",
+    "Pointed-matroid interdiction, relative-weight optimization and affine blocking for coupled robustness/minimal robust support.",
+    "Approximate probabilistic bisimulation, belief-state minimization, symbolic QIF and algebraic leakage analysis for a specific proposed abstraction.",
+    "Forward/backward citations for multi-table typed symmetry and representation families.",
+    "Full-proof review of OKVS2021 and updatable encryption; broader recent work before submission."
+  ],
+  "publication_gate": [
+    "State a precise contribution beyond established foundations.",
+    "Compare closest result under matched observations, randomness and computational assumptions.",
+    "Supply proof or reproducible empirical evidence and falsification controls.",
+    "Reconcile dependent manuscript claims and provenance."
+  ],
+  "doctoral_agenda": {
+    "path": "doctoral-agenda.md",
+    "central_question": "How do representation geometry and construction choices determine correctness and observable information when encoded computations are composed and reused?",
+    "anchor": "Codec-controlled linear retrieval",
+    "contribution_targets": [
+      "Tractable attainable-law characterization or synthesis beyond subspace parametrization",
+      "Construction-specific native-law conditions or tight deviation bounds",
+      "Sound useful concrete-to-composition contracts beyond generic QIF semantics"
+    ],
+    "status": "conditional research agenda; novelty and doctoral suitability require substantive results and advisor review"
+  },
+  "novelty_assessment": "novelty-assessment.md"
+}

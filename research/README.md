@@ -1,0 +1,93 @@
+# Trapdoor computing research program
+
+This program develops testable claims about encoded computation, construction
+behavior, and observations across executions. It connects the papers to the
+[finite framework](../framework/README.md) through separate, reproducible studies.
+The aim is a small set of defensible contributions with explicit assumptions.
+
+The initial assessment is that channel metrics, hidden versus visible channel
+choice, homophonic encoding, and ordinary probability-kernel composition are
+established foundations. The strongest candidates for further work concern
+construction-specific output laws, public artifact structure, and contracts that
+carry these facts through composed computations. Novelty remains a question to
+resolve against the closest work, not a label inferred from different terminology.
+
+## Research tracks
+
+| Track | Question | First experiment | Theory target |
+| --- | --- | --- | --- |
+| [Artifact observation](experiments/artifact-observation/README.md) | Which latent distinctions survive inspection of the public program? | AND under separate/joint codecs and original/canonical table order | Characterize posterior equivalence classes for specified public representations |
+| [Ribbon output laws](experiments/ribbon-law/README.md) | When does a real non-member law resemble the assumed uniform span law? | Exhaust a small query universe with controlled low-rank outputs | Conditions or tight bounds separating window geometry from hashing |
+| [History and refresh](experiments/history-refresh/README.md) | What does a sequence reveal that individual epochs hide? | Correlated versus independent key histories | State-aware observations and limits of refresh |
+| [Composition errors](experiments/composition-errors/README.md) | How do errors propagate through shared data and reused maps? | Compare exact joint kernels with marginal approximations | Sufficient reusable correctness contracts |
+| [Codec and representation design](experiments/representation-design/README.md) | Which laws can a constrained store realize and preserve? | Enumerate tiny feasible stores and deletion sets | Operational synthesis and coupled robustness; later, observation-aware allocation |
+
+The artifact and history baselines are now implemented. Next, pursue operational
+codec synthesis and native ribbon-law experiments independently. Use the history
+counterexample before adding stateful execution. Develop kernel contracts when
+at least two experiments need them. Observation-aware representation optimization
+comes after its objective and construction law are trustworthy.
+
+## Evidence and related work
+
+- [Unpublished-work novelty assessment](novelty-assessment.md) distinguishes
+  existing codec results from stronger open contribution targets.
+- [Doctoral agenda](doctoral-agenda.md) connects the tracks to one central
+  question, candidate contributions, evaluation standards and decision gates.
+- [Related work](related-work.md) gives the closest comparisons and a novelty
+  assessment, with dated search scope and reading limits.
+- [Theory notes](theory-notes.md) contain narrow derivations and counterexamples.
+- [Program and claim ledger](program.json) tracks questions, prerequisites,
+  claim status, falsifiers, and framework implications.
+- [Source catalog](sources.json) records primary sources, verified links,
+  inspection depth, and the specific claims each supports.
+
+Keep the research tracks in this repository so they share semantics, codebooks,
+and provenance. Separate experiments by directory and configuration. A track is
+not automatically a separate paper or package. Decide publication boundaries
+after a contribution survives its closest comparison and falsification tests.
+
+## Experiment contract
+
+Every study specifies the secret, public observations, input/key/construction
+laws, artifact visibility, query policy, and decoder before reporting leakage.
+Distinguish a fixed artifact from an average over builds or keys. Record member
+correctness, reject behavior, and the exact or sampled domain. Include a control
+that would expose an invalid assumption. Preserve negative results.
+
+Store commands, deterministic configurations, revision/pin information, seeds
+when applicable, and result JSON together. Enumerated finite laws are exact for
+their declared domain; statistical estimates require sample counts and uncertainty.
+Mutual information is numerical even when probability masses are exact fractions.
+Do not call identical deterministic rebuilds independent trials.
+
+## Framework development gates
+
+1. Use existing APIs for the first studies. Keep study-specific models beside
+   their experiments; avoid adding a general abstraction for one example.
+2. Extract a typed public-artifact description only after two backends need the
+   same observation contract. A digest is an exact-model identifier, not a
+   computational indistinguishability argument.
+3. Add explicit joint representation kernels when independent root draws prevent
+   a required experiment. Add hidden state and policies before adaptive claims.
+4. Extend backend diagnostics for seeds, window geometry, and provenance only
+   after the ribbon experiment identifies the needed evidence. Synced native
+   sources retain their upstream/pin workflow.
+5. Promote a model to a reusable feature with regression tests, integration
+   tests, documented assumptions, and reviewed evidence. Keep finite oracle and
+   empirical scaling paths distinguishable.
+
+## Claim audit before publication
+
+Several historical statements need reconciliation before being reused. An orbit
+or transcript containing a few words can still distinguish many secrets; its
+cardinality is not the number of possible observations. The codec paper's own
+correction 8 replaces saturation sufficiency with full-support sufficiency, while
+parts of the lower scope ledger still repeat the old wording. Its proof using
+member witnesses does not show that non-member outputs alone span the same space.
+The new ledger records these issues; this research setup does not rewrite the
+canonical formalism or manuscripts.
+
+This is a research baseline dated **October 13, 2026**. Existing framework
+acceptance results remain in [framework validation](../framework/VALIDATION.md);
+new experiment evidence is summarized in [research validation](VALIDATION.md).

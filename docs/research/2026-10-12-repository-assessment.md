@@ -124,3 +124,9 @@ prioritize construction-specific non-member distributions, joint error kernels,
 explicit key/codec ensembles for observer analysis, and finite transition
 systems for closures and rekeying. Paper revisions can then cite tested
 contracts and separately stated assumptions.
+
+Follow-up, October 13, 2026: the [research program](../../research/README.md)
+organizes separate studies, a primary-source comparison and a claim ledger. The
+[doctoral agenda](../../research/doctoral-agenda.md) identifies conditional
+contribution targets and research decision gates. These updates build on this
+dated assessment without treating every candidate as an established novelty.
