@@ -7,6 +7,9 @@
 > promised-realizable full-tail feasibility. Exact law-preservation thresholds
 > reduce to code distance. The narrowed targets concern unpromised inverse laws,
 > positive deletion severity under restrictions, and native construction behavior.
+> The [deletion-design follow-up](dossiers/deletion-design.md) now supplies an
+> exact finite optimizer and coding reductions. Its native counterexample makes
+> query-law validation under logical deletion/rebuild the next bounded priority.
 
 
 This is a plausible doctoral program, conditional on a sharper novelty audit and

@@ -1,6 +1,8 @@
 # Direction 1: constrained decoder laws and deletion severity
 
-Status: reviewed conditional feasibility theorems and exhaustive finite pilots.
+Status: reviewed conditional feasibility, exact fixed-subspace deletion design
+at bounded rank, coding reductions and finite pilots. The latest focused
+[deletion-design dossier](deletion-design.md) records the new results and limits.
 The fixed-label follow-up resolves part of the proposed question using established
 matroid theory. Historical priority for the prefix specializations remains
 unestablished; no foundational novelty or native-construction guarantee is claimed.
@@ -20,8 +22,8 @@ Three requests need separate answers:
    prefix classes, positivity, the sharp minimum row count and one rank test per
    stored depth decide prescribed-label feasibility.
 3. **Arbitrary proposed law or robust design:** deciding inverse realizability,
-   constructing a witness without one, and optimizing positive deletion severity
-   under representative restrictions remain separate targets.
+constructing a witness without one, and obtaining useful structural or scalable
+positive-severity algorithms beyond the new finite DP remain separate targets.
 
 The first two are no longer unsolved novelty targets. A native Ribbon build's
 physical words and actual query distribution remain a different experiment.
@@ -102,7 +104,7 @@ No unrestricted-policy crossing occurred within this finite box; that is not a
 general theorem. Validation and limitations are in
 [the follow-up validation record](../FIXED-LABEL-VALIDATION.md).
 
-## Narrowed contribution target and falsifiers
+## Deletion-design follow-up and falsifiers
 
 Start with **fixed-subspace severity design**: an explicit `U`, a distinct-leaf
 unequal-depth codec, prescribed labels, affine representative restrictions and a
@@ -116,9 +118,23 @@ baselines. Feasibility alone and the onset of any loss already have the reductio
 above. Falsify a design by an illegal row, a wrong baseline law, an omitted worst
 deletion set, or an advantage that disappears under an equivalent known method.
 
-The next bounded experiment should use selected unequal-depth codecs and fixed
-minimal witnesses, extending row budgets only for those families. Compare direct
-row-deletion enumeration with a surviving-flat formulation and retain leaf-hit
-identities. Prove a useful special case or identify its exact prior-art reduction
-before building a general optimizer. The [native-law experiment](../experiments/ribbon-law/README.md)
-remains a separate prerequisite for backend claims.
+That bounded investigation is now recorded in the [focused dossier](deletion-design.md).
+Worst indexed-deletion loss equals maximum missed-leaf mass over subspaces with
+at most t selected positions outside. Maximal bad subspaces give exact threshold
+cuts; a capped-multiplicity DP is FPT in required rank and budget for explicit
+affine slots. It is a finite exact algorithm with large rank dependence, not a
+general scaling result. Two families reduce to generalized weights. Singleton
+restrictions give a matched binary minimum-distance hardness reduction for
+zero-loss verification, not hardness of unrestricted representative choice.
+
+The 124-case study finds equal rank-loss curves with unequal decoded severity,
+but no strict advantage over the best TV attained among all maximum-distance
+stores within its bounds. The [fresh prior-art comparison](../reviews/2026-10-13-deletion-design-prior-art.md)
+includes Bentert and selectively traced references and subsequent work.
+Historical priority remains unresolved.
+
+The native probe establishes a span mapping for successful logical rebuilds and
+a physical-compaction counterexample to uniform-span law prediction. The next
+bounded experiment therefore measures native query-law deviations after logical
+deletion and rebuild. Require a useful transfer bound or retain its failure;
+neither the abstract optimizer nor support containment supplies that guarantee.

@@ -7,6 +7,10 @@
 > also resolves full-tail feasibility conditional on target-law realizability and
 > reduces exact law-preservation thresholds to code distance. Restricted positive
 > deletion severity, unpromised inverse realization and native laws remain separate.
+> The latest [deletion-design dossier](dossiers/deletion-design.md) adds reviewed
+> subspace cuts and a small-rank exact algorithm, reduces two families to coding
+> theory, and finds a native-law mismatch. Correctness is supported; historical
+> novelty and a practical advantage over matched baselines remain unestablished.
 
 
 **Assessment date: October 13, 2026.** There are credible candidates for a

@@ -40,24 +40,45 @@ are valid outcomes. A broader framework is not itself the completion criterion.
   matched the preservation checkpoint. Details are in [VALIDATION.md](VALIDATION.md)
   and the [structured record](validation.json).
 
-## Bounded next goals
+## Fixed-label checkpoint `a0d6ee3`
 
 The first follow-up is complete. The [fixed-label record](fixed-label-progress.md)
 adds reviewed feasibility/deletion results, the full depth-four/four-row study,
-and [fresh validation](FIXED-LABEL-VALIDATION.md). The current ledger has 64 claims
+and [fresh validation](FIXED-LABEL-VALIDATION.md). That checkpoint has 64 claims
 and 69 source records; the integrated suite passes 383 tests with zero skips.
 
-1. Study quantitative deletion-severity design for selected unequal-depth codecs
-   with a **required** supplied subspace and affine representative restrictions.
-   Compare exact row-deletion and surviving-flat oracles, then prove a tractable
-   case or a matched reduction. The earlier full-tail feasibility and exact-
-   preservation threshold questions are now solved within their stated models.
+## Decoder-aware deletion-design follow-up
+
+The [focused dossier](dossiers/deletion-design.md),
+[checkpoint history](deletion-design-progress.md) and
+[validation](DELETION-DESIGN-VALIDATION.md) extend `a0d6ee3` with:
+
+- Exact indexed-deletion/flat/subspace equivalence, maximal bad-space cuts and
+  a reviewed capped-multiplicity DP, FPT in required rank and deletion budget.
+- Equal-depth and repeated-coarse families reduced to generalized weights;
+  restricted zero-loss verification reduced to binary minimum-distance hardness.
+- A 124-case pilot with 8,625 spanning stores and 1,548,192 indexed deletion
+  subsets: zero method disagreements, 19 rank-profile counterexamples,
+  46 distance-tie ambiguities and zero strict distance conflicts in these bounds.
+- A pinned native span mapping for logical rebuilds and a physical-compaction
+  counterexample to uniform-span prediction. The abstract model cannot supply
+  an unconditional native robustness guarantee.
+- Independent mathematical and code reviews, including a fixed ambient-space
+  preprocessing defect; separately reproducible checks and a 400-test integrated
+  suite. The ledger now contains 74 claims and 83 source records.
+
+## Bounded next goals
+
+1. Validate low-rank native query laws under **logical deletion and rebuild**.
+   Declare the finite query law and build/key assumptions, compare local-window
+   and uniform-span controls, and seek a useful deviation bound uniformly over
+   the selected deletions. A bounded mismatch report is a valid outcome.
 2. Connect observer-aware allocation to one concrete finite range codec, measuring
    build/space costs and comparing standard optimization baselines on the same
    feasible set. Include dependence and private-decoder controls.
-3. Validate low-rank native Ribbon laws before implementing the six-node compiler
-   legality oracle. Extend shared framework contracts only when needed by two
-   concrete studies.
+3. Use those findings to choose one justified structural severity question or
+   the six-node compiler legality oracle. Extend shared framework contracts
+   only when needed by two concrete studies; avoid unstructured search expansion.
 
 Historical novelty remains unresolved. Further citation tracing, native-law and
 cost experiments, alternate-version reading and advisor review are explicit gaps;

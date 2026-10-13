@@ -6,7 +6,14 @@ The three current candidate dossiers are [codec construction](dossiers/codec-con
 [observer-aware allocation](dossiers/observer-design.md), and
 [contract-aware compilation](dossiers/contract-compiler.md).
 
-The [fixed-label follow-up](fixed-label-progress.md) is complete: full-tail
+The latest [deletion-design dossier](dossiers/deletion-design.md) gives exact
+subspace cuts and a bounded-rank optimizer, reduces two families to coding theory,
+and records a native failure-model mismatch. Novelty remains unresolved; the next
+bounded target is native query-law validity under logical deletion and rebuild.
+See its [validation](DELETION-DESIGN-VALIDATION.md) and
+[progress record](deletion-design-progress.md).
+
+The earlier [fixed-label follow-up](fixed-label-progress.md) is complete: full-tail
 feasibility for a known realizable law has an explicit rank criterion, while
 positive deletion severity remains a narrower design target. Its
 [experiment](experiments/fixed-label-codecs/README.md),
@@ -39,7 +46,9 @@ The artifact and history baselines are implemented. The prospectus phase adds
 [codec geometry](experiments/codec-geometry/README.md) and
 [observer design](experiments/observer-design/README.md) as separate exact studies.
 The subsequent [fixed-label study](experiments/fixed-label-codecs/README.md)
-enumerates representative-policy feasibility and deletion profiles.
+enumerates representative-policy feasibility and deletion profiles, and the
+[deletion-design study](experiments/deletion-design/README.md) implements exact
+affine-slot optimization with independent indexed-deletion controls.
 The freely chosen-label canonical-law gap is closed by a constructive lemma;
 prescribed full-tail labels are now characterized conditional on realizability.
 Restricted representative optimization and actual native query laws remain
@@ -110,6 +119,7 @@ canonical formalism or manuscripts.
 This is a reviewed prospectus checkpoint dated **October 13, 2026**. Existing framework
 acceptance results remain in [framework validation](../framework/VALIDATION.md);
 the original four-study acceptance is in [research validation](VALIDATION.md),
-and the five-study follow-up is in [fixed-label validation](FIXED-LABEL-VALIDATION.md).
+the five-study follow-up is in [fixed-label validation](FIXED-LABEL-VALIDATION.md),
+and the latest six-study record is [deletion-design validation](DELETION-DESIGN-VALIDATION.md).
 [Progress and next goals](progress.md)
 distinguish this completed evidence bundle from the remaining research program.

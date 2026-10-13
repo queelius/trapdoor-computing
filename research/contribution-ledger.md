@@ -1,10 +1,10 @@
 # Audited contribution ledger
 
-Review date: 2026-10-13, including the fixed-label follow-up to `198228a`. [program.json](program.json) is the structured source of truth: each claim records assumptions, evidence, source IDs, origin, novelty status and next check. A local result is not automatically original. Audit derivations are distinct from claims already in Alexander Towell’s source material.
+Review date: 2026-10-13, including the decoder-aware deletion-design follow-up to `a0d6ee3`. [program.json](program.json) is the structured source of truth: each claim records assumptions, evidence, source IDs, origin, novelty status and next check. A local result is not automatically original. Audit derivations are distinct from claims already in Alexander Towell’s source material.
 
-There are **64 tracked claims**: 10 prior-art entries, 24 local results/models, 19 invalid or underspecified claims, 6 unresolved novelty candidates and 5 proposed extensions. Some claims support the same direction; only three research directions are selected. “Invalid” applies to the stated scope or cited evidence, not every restricted version.
+There are **74 tracked claims**: 10 prior-art entries, 33 local results/models, 20 invalid or underspecified claims, 6 unresolved novelty candidates and 5 proposed extensions. Only three research directions are selected. “Invalid” applies to the stated scope or cited evidence, not every restricted version.
 
-The [source catalog](sources.json) contains 69 records: 66 external research/software comparisons at varying inspection depth and three author-publication/provenance records. This targeted audit is not a novelty clearance. The [fixed-label derivation](derivations/fixed-label-feasibility.md), [exact study](experiments/fixed-label-codecs/README.md) and [matched prior-art review](reviews/2026-10-13-fixed-label-prior-art.md) close or narrow several earlier targets.
+The [source catalog](sources.json) contains 83 records: 80 external research/software comparisons at varying inspection depth and three author-publication/provenance records. This targeted audit is not a novelty clearance. The [deletion-design dossier](dossiers/deletion-design.md) records exact subspace cuts and a bounded-rank algorithm, two coding reductions, a native-law mismatch, independent reviews and the unresolved contribution boundary.
 
 ## Established prior art
 
@@ -49,6 +49,15 @@ The [source catalog](sources.json) contains 69 records: 66 external research/sof
 | `prefix-rank-loss-severity` | Even the entire surviving prefix-rank profile and deletion count do not determine nonzero decoded-law TV: a single depth-three store gives losses one quarter and three eighths. | [Record](derivations/fixed-label-feasibility.md) |
 | `repeated-label-single-erasure` | For all rows in leaf 1 and singleton zero-leading leaves at dimension d, the full-space law survives every single deletion with minimum row count d+1 for odd d and d+2 for even d. | [Record](derivations/fixed-label-feasibility.md) |
 | `restricted-deletion-pareto` | The one-free-tail-bit policy has a depth-four fixed-label/fixed-law group whose Pareto profiles cross: one-deletion optimum and two-deletion optimum require different stores. | [Record](experiments/fixed-label-codecs/README.md) |
+| `deletion-occupancy` | Worst decoded-law TV after at most t indexed deletions equals the maximum loss of a subspace W of required U with at most t selected row positions outside W. | [Record](derivations/deletion-design.md) |
+| `maximal-bad-subspace-cover` | A TV threshold is equivalent to placing at least t+1 selected rows outside each inclusion-maximal subspace whose loss exceeds the threshold, plus independent baseline spanning constraints. | [Record](derivations/deletion-design.md) |
+| `capped-multiplicity-design` | Capping each nonzero-vector multiplicity at t+1 gives an exact fixed-U design DP with at most (t+2)^(2^d-1) states per layer, fixed-parameter tractable in binary rank d and deletion budget t for explicit slots. | [Record](derivations/deletion-design.md) |
+| `repeated-label-weight-reduction` | For repeated 1-leading rows with singleton zero-branch leaves, the entire deletion-severity curve before total deletion is one half of the ordinary generalized-weight rank-loss curve; total deletion has loss 1-2^(-d). | [Record](derivations/deletion-design.md) |
+| `restricted-zero-loss-hardness` | A polynomial-size comb decoder with singleton affine slots reduces binary minimum-distance decision to existence of a law-changing deletion; fixed-store zero-loss verification is coNP-complete. | [Record](derivations/deletion-design.md) |
+| `logical-rebuild-span-correspondence` | For successful nonempty pinned Ribbon rebuilds, the physical solution-word span equals the surviving logical RHS-value span, but the actual native query law is not thereby uniform. | [Record](reviews/2026-10-13-deletion-native-mapping.md) |
+| `native-compaction-law-mismatch` | A native-builder-derived 65-cell state can be compacted to an accepted 64-cell layout with unchanged rank-one span yet constant nonzero output; its decoded law has exact TV 1/2 from Uniform(span). | [Record](reviews/2026-10-13-deletion-native-mapping.md) |
+| `native-deletion-model-transfer` | If actual pre/post-rebuild raw laws differ from their respective uniform-span laws by delta_0 and delta_E, actual decoded before/after TV differs from modeled deletion TV by at most delta_0+delta_E. | [Record](reviews/2026-10-13-deletion-native-mapping.md) |
+| `rank-hierarchy-severity-gap` | Two legal fixed-U comb stores can have identical complete worst-rank-loss curves (hence identical generalized-weight hierarchies) and unequal worst decoded-TV curves; maximum-distance ties can contain different severities. | [Record](experiments/deletion-design/README.md) |
 
 ## Invalid, underspecified or unsupported claims
 
@@ -73,6 +82,7 @@ The [source catalog](sources.json) contains 69 records: 66 external research/sof
 | `security-tuple-composition` | The claimed security tuple lacks a joint secret/channel experiment, relies on an invalid orbit bound and admits an open composition component. | [Record](reviews/2026-10-13-security.md) |
 | `neighbor-positioning` | Approximate FHE and reusable garbling invalidate blanket exact-only and one-shot-only comparisons. | [Record](reviews/2026-10-13-security.md) |
 | `archival-collision-binomial` | The number of keys participating in collisions is not generally binomial under ordinary uniform hashing. | [Record](reviews/2026-10-13-history.md) |
+| `span-coverage-submodularity-shortcut` | Ordinary submodular set-coverage algorithms do not automatically apply to decoder leaves reached by a linear span: XOR combinations create new hits and violate submodularity in a two-dimensional counterexample. | [Record](reviews/2026-10-13-deletion-design-prior-art.md) |
 
 ## Unresolved novelty candidates
 
@@ -83,7 +93,7 @@ The [source catalog](sources.json) contains 69 records: 66 external research/sof
 | `state-compression` | A state abstraction preserving future observations and decoded correctness could make exact analysis scale for useful construction families. | [Record](experiments/composition-errors/README.md) |
 | `finite-acceptance-design` | Optimize Bayes membership risk over positive finite-width regions under an exact build-success constraint. | [Record](experiments/observer-design/README.md) |
 | `contract-aware-compiler` | Synthesize/check finite cipher-map DAGs with representation, input-law, noise and declared-observation obligations. | [Record](dossiers/contract-compiler.md) |
-| `quantitative-deletion-design` | For a required supplied subspace, prescribed labels and affine representative restrictions, choose spanning representatives minimizing the worst positive decoded-law TV under an indexed-row deletion budget. | [Record](derivations/fixed-label-feasibility.md) |
+| `quantitative-deletion-design` | Find a useful structural or scalable improvement for choice-dependent positive deletion severity beyond the exact finite subspace formulation and capped-multiplicity DP, under a required U and affine representative constraints. | [Record](derivations/fixed-label-feasibility.md) |
 
 ## Proposed extensions
 
@@ -97,8 +107,8 @@ The [source catalog](sources.json) contains 69 records: 66 external research/sof
 
 ## Priority and novelty discipline
 
-The constructive free-label canonical-realization lemma resolves a local gap using elementary linear algebra. The fixed-label follow-up now also characterizes full-tail feasibility for a known realizable target law: Rado–Perfect selection and nested prefix kernels give explicit tests. Exact law-preservation thresholds reduce to ordinary projected code distance. These useful results are not evidence of a new foundation for confidential computation. Historical priority for the particular specializations remains unestablished.
+Free-label canonical realization and promised-realizable full-tail feasibility now have constructive proofs; the latter specializes Rado–Perfect selection. Exact preservation thresholds reduce to projected code distance. The latest fixed-U investigation adds exact occupancy/cut formulations and an explicit-slot cap DP, with severe rank dependence. Equal-depth and repeated-coarse families reduce to generalized weights; singleton-fiber zero-loss hardness imports binary minimum-distance hardness.
 
-The narrower optimization target concerns **positive deletion severity** under explicit representative restrictions, with the required span specified. A representative-family compression can preserve feasibility and worsen robustness; equal surviving prefix ranks can hide different lost-leaf mass; one restricted policy has crossing deletion-budget optima. Those counterexamples identify necessary information and constraints, but do not establish a novel optimization algorithm. Unpromised inverse-law realizability remains a separate question.
+An asymmetric comb retains information missing from complete rank-loss curves. The finite comparison exposes ambiguous maximum-distance ties but no strict advantage over the best TV among those ties. The algorithm is correct within its model; neither an original general algorithm nor a practically superior construction is established. The native probe preserves a span while violating uniform-span prediction, so logical deletion/rebuild query laws are the next bounded priority.
 
-The Bayes correction and continuous allocation relaxation remain useful elementary baselines. Potential doctoral contributions require a constrained result, operational cost/risk tradeoff or contract-aware compiler capability that survives matched prior-art and native-construction comparisons. Several broad framework claims remain unsupported: marginal entropy is not a secrecy definition, orbit size is not a general entropy bound, totality does not guarantee hiding or safe noise elimination, and trusted decoding is not an untrusted attack.
+The Bayes correction and continuous allocation relaxation remain elementary baselines. Potential doctoral contributions require a useful constrained theorem, measured construction/risk tradeoff or contract-aware compiler capability that survives matched primary-art and native comparisons. Broad framework claims remain unsupported: marginal entropy is not secrecy, orbit size is not a general entropy bound, totality does not guarantee hiding or safe noise elimination, and trusted decoding is not an untrusted attack.

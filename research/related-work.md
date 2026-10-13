@@ -1,5 +1,12 @@
 # Related work and contribution assessment
 
+The latest focused reviews are [fixed-label feasibility](reviews/2026-10-13-fixed-label-prior-art.md)
+and [decoder-aware deletion design](reviews/2026-10-13-deletion-design-prior-art.md).
+The latter checks Bentert et al., selected references and 2026 subsequent work,
+matched binary coding reductions, unequal protection and decoder-sensitive loss.
+The current catalog contains 83 records; the comparisons below preserve the
+earlier broad research context and do not imply that all sources were read fully.
+
 The initial search finds substantial overlap with quantitative information flow,
 homophonic coding, opaque algebra, static retrieval, and encrypted-data leakage.
 The broad idea of computing with hidden representations is established. A
@@ -27,7 +34,7 @@ algorithm, or empirical result goes beyond its closest comparison.
 | Leakage-preserving reduction and typed refinement | [McIver et al. 2014](https://trustworthy.systems/publications/nicta_full_text/7522.pdf); [Chen et al. 2025](https://arxiv.org/html/2506.08437v1) | Reduced channels and sound hidden-state datatype simulations are close general precedents. An artifact-specific tractable abstraction needs a substantive new result. |
 | Executable QIF and exact analysis tools | [Kuifje](https://www.cs.ox.ac.uk/people/jeremy.gibbons/publications/kuifje.pdf); [libqif](https://github.com/chatziko/libqif); [Storm](https://doi.org/10.1007/s10009-021-00633-z) | Program-to-hyperdistribution semantics, rational channel analysis and probabilistic state reduction already exist. Benchmark end-to-end artifact translation and analysis, not metrics alone. |
 
-The [35-source catalog](sources.json) contains author/year metadata, DOI when
+The [source catalog](sources.json) contains author/year metadata, DOI when
 verified, the inspected sections, and limitations. It also includes XOR/binary
 fuse filters, OKVS foundations, file-injection attacks, and forward/backward
 private search definitions for the individual track comparisons.

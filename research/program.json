@@ -36,9 +36,9 @@
     {
       "id": "ribbon-law",
       "priority": 2,
-      "status": "designed",
+      "status": "native_span_mapping_and_failure_mismatch_verified_full_law_study_next",
       "path": "experiments/ribbon-law/README.md",
-      "question": "Which fixed-artifact native nonmember laws follow from physical window geometry and actual hashing?",
+      "question": "Can actual native query-law deviation from Uniform(span) be bounded usefully and uniformly over declared logical deletions and successful rebuilds?",
       "depends_on": [],
       "source_ids": [
         "ribbon2026",
@@ -53,7 +53,8 @@
       "experiments": [
         "Exhaust a two-byte nonmember universe at low output rank",
         "Balanced versus thin class counts with fixed keys, support and recorded construction choices",
-        "Separate native, affine-window and global uniform-span laws"
+        "Separate native, affine-window and global uniform-span laws",
+        "Completed: pinned logical-rebuild span check and physical-compaction counterexample; next: exact finite query laws across logical deletions."
       ],
       "theory_target": "Useful construction-specific conditions or tight deviation bounds, rather than assuming the global output law.",
       "framework_gate": "Expose successful seed/window diagnostics with pinned provenance when needed for the first comparison.",
@@ -124,7 +125,7 @@
     {
       "id": "representation-design",
       "priority": 1,
-      "status": "exact_feasibility_and_deletion_pilots_implemented",
+      "status": "exact_fixed_subspace_design_implemented_and_independently_reviewed",
       "path": "experiments/representation-design/README.md",
       "question": "Which target laws can constrained codec stores realize and preserve, and how should representations then be allocated for a declared observer?",
       "depends_on": [],
@@ -139,15 +140,20 @@
         "relative-weights2017",
         "welsh-transversal-matroids1969",
         "representative-families2016",
-        "matroid-rank-reduction2015"
+        "matroid-rank-reduction2015",
+        "fault-tolerant-bases2025",
+        "basis-interdiction2026",
+        "quotient-sparsification2024",
+        "minimum-distance-stoc1997"
       ],
       "experiments": [
         "Tiny operational-store feasibility versus arbitrary-subspace witnesses",
         "Common deletion sets and whole-law total-variation budgets",
         "Minimal support guaranteeing full control under every representative choice",
-        "Later: exact tiny Pareto sets for factorized/joint and multiplicity allocations under a validated observer"
+        "Later: exact tiny Pareto sets for factorized/joint and multiplicity allocations under a validated observer",
+        "Three-family fixed-U affine-slot design: indexed deletion versus flats/cuts/DP; complete distance-optimal tie ranges."
       ],
-      "theory_target": "Unpromised inverse realizability and quantitative deletion-severity design; promised-law full-tail feasibility and exact-preservation thresholds now have explicit reductions.",
+      "theory_target": "Useful structural or scalable positive-severity design beyond exact subspace cuts and a fixed-rank DP; preserve known coding reductions and distinguish unpromised inverse realizability.",
       "framework_gate": "Add optimization only after its objective and construction law are validated.",
       "stop_or_reframe": "Rediscovering proportional homophone allocation alone is a reproduced baseline.",
       "later_allocation_dependencies": [
@@ -720,7 +726,9 @@
         "theory-notes.md",
         "derivations/fixed-label-feasibility.md",
         "experiments/fixed-label-codecs/README.md",
-        "reviews/2026-10-13-fixed-label-prior-art.md"
+        "reviews/2026-10-13-fixed-label-prior-art.md",
+        "derivations/deletion-design.md",
+        "reviews/2026-10-13-deletion-native-mapping.md"
       ],
       "assumptions": [
         "Common deletion set acts on all projections.",
@@ -728,7 +736,7 @@
         "Deletions remove stored row occurrences and laws are uniform on the resulting spans.",
         "Complete affine decoder partition; a non-affine reject region needs separate treatment."
       ],
-      "next_check": "Compare fixed-subspace minimax positive-TV design under affine representative restrictions with generalized-weight, flat-interdiction and coding baselines.",
+      "next_check": "Use the exact subspace/annihilator formulation; validate native query-law deviations and seek only matched improvements beyond known controls.",
       "classification": "local_result",
       "origin": "Baseline audit at ee60b6a; see local_evidence for author-source versus investigation provenance.",
       "origin_kind": "existing_local_conditional_result_or_model",
@@ -1901,9 +1909,9 @@
     {
       "id": "quantitative-deletion-design",
       "classification": "novelty_candidate",
-      "statement": "For a required supplied subspace, prescribed labels and affine representative restrictions, choose spanning representatives minimizing the worst positive decoded-law TV under an indexed-row deletion budget.",
-      "status": "bounded_followup_target",
-      "novelty": "unresolved_requires_matched_reduction",
+      "statement": "Find a useful structural or scalable improvement for choice-dependent positive deletion severity beyond the exact finite subspace formulation and capped-multiplicity DP, under a required U and affine representative constraints.",
+      "status": "exact_parameterized_formulation_with_remaining_scaling_and_native_gates",
+      "novelty": "unresolved_after_known_reductions_and_exact_finite_algorithm",
       "track_ids": [
         "representation-design",
         "ribbon-law"
@@ -1915,21 +1923,338 @@
         "welsh-transversal-matroids1969",
         "generalized-weights2024",
         "matroid-rank-reduction2015",
-        "representative-families2016"
+        "representative-families2016",
+        "fault-tolerant-bases2025",
+        "basis-interdiction2026",
+        "quotient-sparsification2024",
+        "minimum-distance-stoc1997"
       ],
       "local_evidence": [
         "derivations/fixed-label-feasibility.md",
         "experiments/fixed-label-codecs/README.md",
         "reviews/2026-10-13-fixed-label-prior-art.md",
-        "reviews/2026-10-13-fixed-label-math-review.md"
+        "reviews/2026-10-13-fixed-label-math-review.md",
+        "derivations/deletion-design.md",
+        "reviews/2026-10-13-deletion-design-prior-art.md",
+        "reviews/deletion-design-theory-checks.json",
+        "experiments/deletion-design/README.md",
+        "reviews/2026-10-13-deletion-native-mapping.md"
       ],
       "assumptions": [
         "Unequal-depth distinct prefix leaves, exact uniform-span law and a specified deletion budget.",
         "Selected rows must span the supplied U; allowing any span with the same law is a separate broader problem."
       ],
-      "next_check": "Resolve a tractable restricted family or an exact reduction; compare coding and flat-interdiction baselines before claiming a new algorithm.",
+      "next_check": "Prioritize a native-law validity bound or one sharply justified structural/scaling target; correct finite optimization and unequal rank-profile severity do not establish historical novelty or a strict distance-baseline advantage.",
       "origin": "October 13 fixed-label follow-up to checkpoint 198228a; derived or tested during this investigation, not silently attributed to earlier author manuscripts.",
       "origin_kind": "proposed_in_followup"
+    },
+    {
+      "id": "deletion-occupancy",
+      "classification": "local_result",
+      "statement": "Worst decoded-law TV after at most t indexed deletions equals the maximum loss of a subspace W of required U with at most t selected row positions outside W.",
+      "status": "independently_reviewed_and_reproduced",
+      "novelty": "elementary_exact_reformulation_priority_unresolved",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13 decoder-aware deletion-design goal from a0d6ee3; derived or tested during this investigation, not attributed to earlier author manuscripts.",
+      "origin_kind": "deletion_design_audit_derivation_or_experiment",
+      "source_ids": [
+        "matroid-rank-reduction2015",
+        "quotient-sparsification2024"
+      ],
+      "local_evidence": [
+        "derivations/deletion-design.md",
+        "reviews/2026-10-13-deletion-design-prior-art.md",
+        "reviews/deletion-design-theory-checks.json",
+        "dossiers/deletion-design.md",
+        "reviews/2026-10-13-deletion-design-math-review.md",
+        "reviews/2026-10-13-deletion-design-code-review.md"
+      ],
+      "assumptions": [
+        "Selected rows span the required U; repetitions count separately.",
+        "Loss is monotone under subspace inclusion, as for distinct affine cells under uniform-span sampling."
+      ],
+      "next_check": "Use as an exact oracle; any scaling or native application requires a declared family and validated probability model."
+    },
+    {
+      "id": "maximal-bad-subspace-cover",
+      "classification": "local_result",
+      "statement": "A TV threshold is equivalent to placing at least t+1 selected rows outside each inclusion-maximal subspace whose loss exceeds the threshold, plus independent baseline spanning constraints.",
+      "status": "independently_reviewed_and_reproduced",
+      "novelty": "elementary_integer_formulation_not_polynomial_claim",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13 decoder-aware deletion-design goal from a0d6ee3; derived or tested during this investigation, not attributed to earlier author manuscripts.",
+      "origin_kind": "deletion_design_audit_derivation_or_experiment",
+      "source_ids": [
+        "fault-tolerant-bases2025",
+        "quotient-sparsification2024",
+        "basis-interdiction2026"
+      ],
+      "local_evidence": [
+        "derivations/deletion-design.md",
+        "reviews/2026-10-13-deletion-design-prior-art.md",
+        "reviews/deletion-design-theory-checks.json",
+        "dossiers/deletion-design.md",
+        "reviews/2026-10-13-deletion-design-math-review.md",
+        "reviews/2026-10-13-deletion-design-code-review.md"
+      ],
+      "assumptions": [
+        "Use strict loss > threshold and actual legal vectors.",
+        "Maximal bad spaces can have codimension greater than one; group only identical legal fibers."
+      ],
+      "next_check": "Seek exploitable bad-space structure only in a justified family; mixed-codimension cuts are necessary in the retained comb witness."
+    },
+    {
+      "id": "capped-multiplicity-design",
+      "classification": "local_result",
+      "statement": "Capping each nonzero-vector multiplicity at t+1 gives an exact fixed-U design DP with at most (t+2)^(2^d-1) states per layer, fixed-parameter tractable in binary rank d and deletion budget t for explicit slots.",
+      "status": "independently_reviewed_and_reproduced",
+      "novelty": "elementary_parameterized_algorithm_priority_unresolved",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13 decoder-aware deletion-design goal from a0d6ee3; derived or tested during this investigation, not attributed to earlier author manuscripts.",
+      "origin_kind": "deletion_design_audit_derivation_or_experiment",
+      "source_ids": [
+        "fault-tolerant-bases2025",
+        "generalized-weights2024"
+      ],
+      "local_evidence": [
+        "derivations/deletion-design.md",
+        "reviews/2026-10-13-deletion-design-prior-art.md",
+        "reviews/deletion-design-theory-checks.json",
+        "experiments/deletion-design/README.md",
+        "dossiers/deletion-design.md",
+        "reviews/2026-10-13-deletion-design-math-review.md",
+        "reviews/2026-10-13-deletion-design-code-review.md"
+      ],
+      "assumptions": [
+        "Finite binary U; explicit indexed slots; all actual affine points available.",
+        "Witness and exact optimum value returned; catalog/state sizes are exponential in rank.",
+        "No polynomial claim for variable rank or binary-encoded huge group capacities."
+      ],
+      "next_check": "Retain the exact small-rank baseline; pursue better scaling or historical originality only with a specific matched comparison."
+    },
+    {
+      "id": "repeated-label-weight-reduction",
+      "classification": "local_result",
+      "statement": "For repeated 1-leading rows with singleton zero-branch leaves, the entire deletion-severity curve before total deletion is one half of the ordinary generalized-weight rank-loss curve; total deletion has loss 1-2^(-d).",
+      "status": "independently_reviewed_and_reproduced",
+      "novelty": "exact_reduction_to_established_coding_objective",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13 decoder-aware deletion-design goal from a0d6ee3; derived or tested during this investigation, not attributed to earlier author manuscripts.",
+      "origin_kind": "deletion_design_audit_derivation_or_experiment",
+      "source_ids": [
+        "generalized-weights2024",
+        "wei-generalized-weights1991"
+      ],
+      "local_evidence": [
+        "derivations/deletion-design.md",
+        "reviews/2026-10-13-deletion-design-prior-art.md",
+        "reviews/deletion-design-theory-checks.json",
+        "dossiers/deletion-design.md",
+        "reviews/2026-10-13-deletion-design-math-review.md",
+        "reviews/2026-10-13-deletion-design-code-review.md"
+      ],
+      "assumptions": [
+        "Required U is full F2^d and every stored row starts with one.",
+        "The associated code contains the all-ones codeword; the explicit codec has exponentially many leaves in d."
+      ],
+      "next_check": "Retain as a solved coding control rather than a new decoder-specific severity target."
+    },
+    {
+      "id": "restricted-zero-loss-hardness",
+      "classification": "local_result",
+      "statement": "A polynomial-size comb decoder with singleton affine slots reduces binary minimum-distance decision to existence of a law-changing deletion; fixed-store zero-loss verification is coNP-complete.",
+      "status": "independently_reviewed_and_reproduced",
+      "novelty": "matched_application_of_established_binary_code_hardness",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13 decoder-aware deletion-design goal from a0d6ee3; derived or tested during this investigation, not attributed to earlier author manuscripts.",
+      "origin_kind": "deletion_design_audit_derivation_or_experiment",
+      "source_ids": [
+        "minimum-distance-stoc1997",
+        "minimum-distance-journal1997"
+      ],
+      "local_evidence": [
+        "derivations/deletion-design.md",
+        "reviews/2026-10-13-deletion-design-prior-art.md",
+        "reviews/deletion-design-theory-checks.json",
+        "dossiers/deletion-design.md",
+        "reviews/2026-10-13-deletion-design-math-review.md",
+        "reviews/2026-10-13-deletion-design-code-review.md"
+      ],
+      "assumptions": [
+        "Full-rank binary generator columns form the unique allowed store; explicit comb has k+1 leaves.",
+        "Hardness concerns optimum-value evaluation or threshold feasibility; outputting the unique tuple is trivial."
+      ],
+      "next_check": "Do not transfer this to unrestricted full-prefix fibers, positive thresholds bounded away from zero or a claimed approximation lower bound."
+    },
+    {
+      "id": "span-coverage-submodularity-shortcut",
+      "classification": "invalid_or_underspecified",
+      "statement": "Ordinary submodular set-coverage algorithms do not automatically apply to decoder leaves reached by a linear span: XOR combinations create new hits and violate submodularity in a two-dimensional counterexample.",
+      "status": "independently_reviewed_and_reproduced",
+      "novelty": "invalid_proposed_algorithmic_shortcut",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13 decoder-aware deletion-design goal from a0d6ee3; derived or tested during this investigation, not attributed to earlier author manuscripts.",
+      "origin_kind": "deletion_design_audit_derivation_or_experiment",
+      "source_ids": [
+        "quotient-sparsification2024"
+      ],
+      "local_evidence": [
+        "reviews/2026-10-13-deletion-design-prior-art.md",
+        "dossiers/deletion-design.md"
+      ],
+      "assumptions": [
+        "Distinct singleton leaves of F2^2 suffice: hit masses are 1/4,1/2,1/2,1 for empty, two singleton row sets and their union."
+      ],
+      "next_check": "Require an independently proved objective reduction before using submodular approximation guarantees."
+    },
+    {
+      "id": "logical-rebuild-span-correspondence",
+      "classification": "local_result",
+      "statement": "For successful nonempty pinned Ribbon rebuilds, the physical solution-word span equals the surviving logical RHS-value span, but the actual native query law is not thereby uniform.",
+      "status": "independently_reviewed_and_reproduced",
+      "novelty": "code_backed_existing_linear_solver_invariant",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13 decoder-aware deletion-design goal from a0d6ee3; derived or tested during this investigation, not attributed to earlier author manuscripts.",
+      "origin_kind": "deletion_design_audit_derivation_or_experiment",
+      "source_ids": [],
+      "local_evidence": [
+        "reviews/2026-10-13-deletion-native-mapping.md",
+        "reviews/deletion-native-probe.py",
+        "reviews/deletion-native-probe.json",
+        "dossiers/deletion-design.md"
+      ],
+      "assumptions": [
+        "Distinct logical keys and successful member-verified build.",
+        "Elimination/back-substitution uses RHS XOR combinations and zero free variables; members recover each RHS."
+      ],
+      "next_check": "Measure actual query-law deviation after declared logical deletions and rebuilds; do not identify logical rows with physical cells."
+    },
+    {
+      "id": "native-compaction-law-mismatch",
+      "classification": "local_result",
+      "statement": "A native-builder-derived 65-cell state can be compacted to an accepted 64-cell layout with unchanged rank-one span yet constant nonzero output; its decoded law has exact TV 1/2 from Uniform(span).",
+      "status": "independently_reviewed_and_reproduced",
+      "novelty": "native_failure_semantics_counterexample",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13 decoder-aware deletion-design goal from a0d6ee3; derived or tested during this investigation, not attributed to earlier author manuscripts.",
+      "origin_kind": "deletion_design_audit_derivation_or_experiment",
+      "source_ids": [],
+      "local_evidence": [
+        "reviews/2026-10-13-deletion-native-mapping.md",
+        "reviews/deletion-native-probe.py",
+        "reviews/deletion-native-probe.json",
+        "dossiers/deletion-design.md"
+      ],
+      "assumptions": [
+        "Accepted post-compaction state, not a supported erase operation or a state emitted by the builder.",
+        "Pinned 64-slot windows force cell zero into every query at 64 rows; the sole nonzero cell is zero-indexed."
+      ],
+      "next_check": "Keep this as a mapping counterexample; do not use it as a native robustness guarantee or confuse post-state reference error with a before/after query-law TV."
+    },
+    {
+      "id": "native-deletion-model-transfer",
+      "classification": "local_result",
+      "statement": "If actual pre/post-rebuild raw laws differ from their respective uniform-span laws by delta_0 and delta_E, actual decoded before/after TV differs from modeled deletion TV by at most delta_0+delta_E.",
+      "status": "independently_reviewed_and_reproduced",
+      "novelty": "elementary_tv_triangle_and_decoder_contraction",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13 decoder-aware deletion-design goal from a0d6ee3; derived or tested during this investigation, not attributed to earlier author manuscripts.",
+      "origin_kind": "deletion_design_audit_derivation_or_experiment",
+      "source_ids": [],
+      "local_evidence": [
+        "reviews/2026-10-13-deletion-native-mapping.md",
+        "dossiers/deletion-design.md"
+      ],
+      "assumptions": [
+        "One declared raw-query law for each artifact and a common deterministic decoder.",
+        "For adversarial deletion guarantees, deviations must be bounded uniformly over the relevant surviving builds."
+      ],
+      "next_check": "Test whether a useful native deviation bound survives adversarially selected logical deletions before deploying the idealized optimizer."
+    },
+    {
+      "id": "rank-hierarchy-severity-gap",
+      "classification": "local_result",
+      "statement": "Two legal fixed-U comb stores can have identical complete worst-rank-loss curves (hence identical generalized-weight hierarchies) and unequal worst decoded-TV curves; maximum-distance ties can contain different severities.",
+      "status": "independently_reviewed_and_reproduced",
+      "novelty": "orientation_counterexample_priority_unresolved_no_strict_baseline_advantage",
+      "origin": "October 13 decoder-aware deletion-design goal from a0d6ee3; found during this investigation, not attributed to earlier manuscripts.",
+      "origin_kind": "deletion_design_audit_derivation_or_experiment",
+      "track_ids": [
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "source_ids": [
+        "generalized-weights2024",
+        "decoder-sensitive-loss2014"
+      ],
+      "local_evidence": [
+        "experiments/deletion-design/README.md",
+        "experiments/deletion-design/results.json",
+        "reviews/2026-10-13-deletion-design-code-review.md",
+        "dossiers/deletion-design.md"
+      ],
+      "assumptions": [
+        "Complete width-three comb, distinct leaves, U=F2^3, prescribed labels (0,1,2,3), full affine tails.",
+        "Rows (2,1,3,7) and (4,1,3,7) have rank-loss curve (0,1,1,2,3) and one-deletion TV 1/8 and 1/4 respectively.",
+        "The bounded study found zero strict conflicts with the best TV among all distance-optimal stores; a poor tie-break is not a matched algorithmic advantage."
+      ],
+      "next_check": "Seek a specific structural theorem or justified larger counterexample only if its outcome changes the research decision; prioritize native-law validity first."
     }
   ],
   "open_literature_gates": [
@@ -1937,7 +2262,8 @@
     "Pointed-matroid interdiction, relative-weight optimization and affine blocking for coupled robustness/minimal robust support.",
     "Approximate probabilistic bisimulation, belief-state minimization, symbolic QIF and algebraic leakage analysis for a specific proposed abstraction.",
     "Forward/backward citations for multi-table typed symmetry and representation families.",
-    "Full-proof review of OKVS2021 and updatable encryption; broader recent work before submission."
+    "Full-proof review of OKVS2021 and updatable encryption; broader recent work before submission.",
+    "Deletion-design priority remains unresolved after the fresh matched review: further backward/forward citation tracing for exact affine-choice occupancy optimization and a native-law contribution, including inaccessible original UEP and Wei texts."
   ],
   "publication_gate": [
     "State a precise contribution beyond established foundations.",
@@ -1977,9 +2303,9 @@
     {
       "id": "codec-construction",
       "priority": 1,
-      "status": "reviewed_feasibility_characterization_and_exhaustive_deletion_pilot",
+      "status": "reviewed_exact_small_rank_design_known_coding_reductions_native_gap",
       "dossier": "dossiers/codec-construction.md",
-      "question": "Which restricted representative designs minimize positive deletion loss, and which arbitrary proposed prefix laws are realizable?",
+      "question": "When can native query-law deviation be bounded across logical deletion and rebuild, and which positive-severity design families justify further structure or scaling beyond the exact finite DP?",
       "tracks": [
         "representation-design",
         "ribbon-law"
@@ -2020,6 +2346,26 @@
       "next_target": "quantitative-deletion-design",
       "validation": "FIXED-LABEL-VALIDATION.md",
       "validation_record": "fixed-label-validation.json"
+    },
+    {
+      "id": "deletion-design",
+      "base": "a0d6ee3",
+      "date": "2026-10-13",
+      "status": "complete_independently_reviewed_and_reproduced",
+      "progress": "deletion-design-progress.md",
+      "plan": "deletion-design-plan.md",
+      "derivation": "derivations/deletion-design.md",
+      "study": "experiments/deletion-design/README.md",
+      "prior_art_review": "reviews/2026-10-13-deletion-design-prior-art.md",
+      "native_mapping": "reviews/2026-10-13-deletion-native-mapping.md",
+      "source_record_aliases": {
+        "rank-reduction2015": "matroid-rank-reduction2015",
+        "generalized-weights-matroids2024": "generalized-weights2024"
+      },
+      "dossier": "dossiers/deletion-design.md",
+      "validation": "DELETION-DESIGN-VALIDATION.md",
+      "validation_record": "deletion-design-validation.json",
+      "next_target": "native-frequency-law"
     }
   ]
 }

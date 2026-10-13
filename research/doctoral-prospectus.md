@@ -40,21 +40,23 @@ code interfaces and thirteen archive families are represented. Exact-byte
 duplicates are recorded; near-duplicates and PDF/source equivalence remain
 explicit gaps.
 
-The [audited ledger](contribution-ledger.md) tracks 64 claims after the fixed-label
+The [audited ledger](contribution-ledger.md) tracks 74 claims after the deletion-design
 follow-up, separating prior
 art, local results, invalid/underspecified claims, unresolved novelty candidates
-and proposed extensions. The [source catalog](sources.json) has 69 records with
+and proposed extensions. The [source catalog](sources.json) has 83 records with
 inspection depth, including three author-publication/provenance records. Searches
 include primary work through 2026 but are targeted, not an exhaustive priority
 review. The [validation record](VALIDATION.md) gives exact commands, result hashes,
 test/coverage totals and independent review boundaries. The subsequent
-[fixed-label validation](FIXED-LABEL-VALIDATION.md) records the expanded study.
+[fixed-label validation](FIXED-LABEL-VALIDATION.md) records the expanded study;
+[deletion-design validation](DELETION-DESIGN-VALIDATION.md) records the latest
+optimizer, coding reductions, independent reviews and native mapping probe.
 
 ## Three selected directions
 
 | Priority | Direction | Current evidence | Contribution gate |
 | --- | --- | --- | --- |
-| 1 | [Constrained decoder laws and deletion severity](dossiers/codec-construction.md) | Reviewed canonical and promised-law fixed-label characterizations; exact deletion reductions and representative-policy counterexamples | Unpromised inverse realization or a quantitative severity-design result beyond known coding/matroid reductions; then a matched native construction |
+| 1 | [Constrained decoder laws and deletion severity](dossiers/codec-construction.md) | Reviewed feasibility, exact subspace cuts and small-rank DP; two severity families reduce to coding theory; native mismatch found | Validate a native-law contract, then demonstrate useful structure or scaling beyond the exact finite algorithm and known reductions |
 | 2 | [Observer-aware acceptance allocation](dossiers/observer-design.md) | Corrected Bayes objective, exact finite optimizer/frontiers and private-decoder countermodels | Useful constrained algorithm or measured construction/risk tradeoff beyond standard resource allocation |
 | 3 | [Contract-aware compilation](dossiers/contract-compiler.md) | Exact rewrite, transported-error and inactive-noise counterexamples; close compiler comparisons | Sound checker/planner with a new guarantee or capability; currently a proposal |
 
@@ -101,6 +103,27 @@ one-deletion loss from zero to one quarter. These are useful design constraints;
 they do not establish a novel general optimizer. Fixed-subspace and law-only
 optimization have different feasible sets and are reported separately.
 
+**The deletion-design follow-up narrows the remaining question.** Exact
+subspace occupancy cuts and a capped-multiplicity DP solve explicit-slot design
+at fixed required rank, with severe exponential rank dependence. A polynomial
+comb construction imports binary minimum-distance hardness for fixed-store
+zero-loss verification. The equal-depth and repeated-coarse-label families
+reduce to generalized-weight objectives. In an asymmetric comb, even identical
+complete rank-loss curves can conceal different severity. Across 124 selected
+cases and 1,548,192 deletion subsets, independent methods agree; 46 case/budget
+pairs have ambiguous distance-optimal ties, but none shows TV improvement over
+the best distance-optimal store. The [dossier](dossiers/deletion-design.md)
+retains that negative comparison. Correctness is supported; historical novelty
+and a practically superior algorithm remain unestablished.
+
+**Span correspondence does not establish a native probability law.** A successful
+logical deletion/rebuild preserves the relevant span mapping, but physical
+compaction is different. A pinned native example preserves its rank-one span
+yet has post-state law at TV `1/2` from the uniform-span prediction. A useful
+native robustness theorem needs pre/post query-law deviation bounds, uniformly
+over the declared failures. This moves native-law validation ahead of further
+unstructured optimizer searches.
+
 **Optimizing a designated attack can optimize the wrong quantity.** A codec can
 make the manuscript's coincidence classifier almost no better than chance while
 a Bayes observer remains about 99.5% accurate under the same declared tuple
@@ -143,24 +166,25 @@ they are not external peer review or novelty certification.
 
 ## Prioritized bounded next goals
 
-1. **Resolve one quantitative deletion-design family.** The four-row,
-   depth-four feasibility study is complete. Fix an unequal-depth codec, a
-   required subspace, label counts and affine representative restrictions;
-   compare worst positive-TV loss under specified deletion budgets. Extend row
-   counts only for selected families, compare a surviving-flat formulation and
-   coding baselines, then prove a tractable case or matched reduction. Stop if
-   an existing result already solves that exact problem.
+1. **Validate native laws under logical deletion and rebuild.** Fix the pinned
+   backend, a finite nonmember query universe, low output ranks, explicit key/build
+   laws and at most two justified layout families. Compare exact native laws with
+   local-window and uniform-span controls across small deletion budgets. Seek a
+   useful uniform deviation bound for transferring the abstract severity theorem,
+   or preserve a counterexample and explicit applicability limit. Finish with
+   independent review and reproduction before expanding the optimizer.
 2. **Connect the allocation pilot to construction.** Implement one finite
    range-codec family, measure build/space costs and Bayes risk against uniform,
    proportional, continuous and standard discrete-optimization baselines.
    Include dependence and private-decoder controls. Finish with an exact small
    oracle and reproducible measured tradeoff; drop the novelty claim if the
    advantage vanishes after matching constraints.
-3. **Validate the native-law contract before a general compiler.** Run low-rank
-   exhaustive Ribbon query experiments with physical-word provenance, separating
-   support/divisibility effects from window/hash behavior. Then build only the
-   six-node compiler legality oracle needed for the identified representation
-   and noise contracts. A broad optimizer waits for this evidence.
+3. **Choose the next theory or compiler target from those results.** Pursue one
+   justified positive-severity family with nontrivial affine choices only if a
+   matched baseline leaves a useful gap, or build the six-node compiler legality
+   oracle for the representation and noise contracts actually validated. Keep
+   unpromised inverse realization as a separate question. A broad optimizer
+   waits for evidence of need and a defensible construction model.
 
 Each goal is reviewable independently. A later application study can recover the
 historical phrase semantic-error floor or rank-loss objective without diverting
