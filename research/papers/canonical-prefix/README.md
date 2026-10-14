@@ -7,6 +7,10 @@ from a supplied witness. This is a candidate for peer review, not an accepted
 paper or a verified historical-first result. Human author verification and approval
 have not yet been recorded. No submission or public release has occurred.
 
+The follow-up [local review package](submission/README.md) prepares this same paper
+for The Computer Journal, Section A, in its current OUP layout. It preserves this
+initial draft and includes an unsent cover letter and pending author declarations.
+
 ## Contribution and scope
 
 For a complete binary prefix decoder with distinct leaf identities, every

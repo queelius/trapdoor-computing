@@ -59,3 +59,32 @@ pushing, contacting others or spending occurred.
 
 Final preservation and package checks are recorded in
 [publication-validation.json](publication-validation.json).
+
+## Local venue preparation after the completed goal
+
+The user's subsequent "proceed" authorized a bounded preparation pass from
+`3dd4ad3`; it did not record scientific approval or activate a new research goal.
+IPL's current guide remained blocked by HTTP 403 and a browser CAPTCHA. The
+already-shortlisted accessible fallback, The Computer Journal Section A, was
+selected for local formatting. Its official guide specifies OUP's Contemporary
+Large layout and AI disclosure in both manuscript and cover letter.
+
+The [new package](papers/canonical-prefix/submission/README.md) contains the same
+science in four template pages, an unsent cover letter, explicit pending author
+declarations, a pinned OUP 1.5 archive and portable canonical reproduction files.
+The initial six-page draft and all original results remain unchanged. Reference
+numbers now follow citation order. No new experiment or shared-code change was
+made. The larger native reproduction remains outside the small portable bundle,
+with that limitation stated beside its historical negative timing excerpt.
+
+The complete copied suite passed 23 tests from an extracted temporary directory.
+Existing coverage was inspected against the unchanged scientific hashes.
+A [fresh source-package reviewer](reviews/2026-10-14-submission-package-review.md)
+found no consequential issues. Final PDF, archive and preservation checks are in
+[submission-validation.json](submission-validation.json).
+
+Funding, interests, prior submission/publication history, complete author contact
+details, scientific approval and final disclosure remain for author confirmation.
+Live submission-form fields and optional fee/mandate details are not all verified.
+Historical priority and journal significance remain unresolved. This is a local
+author-review package; no submission, release, contact, push or payment occurred.

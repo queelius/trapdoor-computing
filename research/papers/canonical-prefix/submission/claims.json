@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-14",
+  "claims": [
+    {
+      "id": "P1",
+      "ledger_id": "canonical-free-label",
+      "statement": "Pointwise decoder-preserving linear map to a canonical span.",
+      "status": "proved_local_result; historical priority unresolved",
+      "paper": "Theorem 2",
+      "scope": "Complete finite binary prefix tree, distinct leaves, zero-padded representatives; freely replaced generator labels.",
+      "origin_evidence": [
+        "../../derivations/canonical-realizability.md",
+        "../../reviews/2026-10-13-canonical-independent.md",
+        "reproduction/results.json"
+      ],
+      "evidence": [
+        "paper.tex",
+        "reproduction/results.json"
+      ]
+    },
+    {
+      "id": "P2",
+      "ledger_id": "canonical-free-label",
+      "statement": "Minimum realizing dimension and nonzero canonical-generator count equal minus log2 of smallest positive mass.",
+      "status": "proved_local_result; historical priority unresolved",
+      "paper": "Corollary 3",
+      "scope": "Law already realizable by a uniform linear subspace; empty generators allowed for k=0.",
+      "origin_evidence": [
+        "../../derivations/canonical-realizability.md",
+        "reproduction/results.json"
+      ],
+      "evidence": [
+        "paper.tex",
+        "reproduction/results.json"
+      ]
+    },
+    {
+      "id": "P3",
+      "ledger_id": "canonical-free-label",
+      "statement": "Affine-fiber construction takes O(n L^3) naive field operations.",
+      "status": "constructive_local_result",
+      "paper": "Section 3",
+      "scope": "Explicit basis and leaf list supplied; not polynomial inverse synthesis from arbitrary q.",
+      "origin_evidence": [
+        "reproduction/run.py",
+        "reproduction/test_codec_geometry.py"
+      ],
+      "evidence": [
+        "paper.tex",
+        "reproduction/run.py",
+        "reproduction/test_codec_geometry.py"
+      ]
+    },
+    {
+      "id": "P4",
+      "ledger_id": "fixed-label-obstruction",
+      "statement": "Fixed labels invalidate unrestricted canonicalization; longest-hit greedy also fails.",
+      "status": "exact_counterexamples",
+      "paper": "Section 4",
+      "scope": "Two-dimensional fixed-label and fixed depth-four greedy witnesses; no assertion about every inverse algorithm.",
+      "origin_evidence": [
+        "reproduction/results.json",
+        "reproduction/independent-results.json"
+      ],
+      "evidence": [
+        "paper.tex",
+        "reproduction/results.json",
+        "reproduction/independent-results.json"
+      ]
+    },
+    {
+      "id": "P5",
+      "statement": "Native certificate gives no demonstrated efficiency advantage.",
+      "status": "existing_negative_measurement; standard Fourier reduction",
+      "paper": "Section 5",
+      "scope": "Same four fixtures and finite universe; warm/preprocessing costs separated; Python/C++ timing is not an asymptotic comparison.",
+      "origin_evidence": [
+        "native-boundary.json",
+        "../../dossiers/fixed-geometry.md"
+      ],
+      "evidence": [
+        "paper.tex",
+        "native-boundary.json"
+      ]
+    },
+    {
+      "id": "P6",
+      "statement": "Inspected partition, ordered-code and representative-selection results do not state the exact canonical-map theorem.",
+      "status": "bounded_primary_source_comparison; novelty unresolved",
+      "paper": "Section 5",
+      "scope": "No firstness, complete-search or acceptance claim.",
+      "origin_evidence": [
+        "../../reviews/2026-10-14-paper-prior-art.md",
+        "../../reviews/paper-source-records.json",
+        "bibliography-verification.json"
+      ],
+      "evidence": [
+        "paper.tex",
+        "bibliography-verification.json"
+      ]
+    }
+  ],
+  "new_experiments": 0,
+  "origin_evidence_base": "research/papers/canonical-prefix/ in original research checkout; provenance paths are not standalone dependencies."
+}

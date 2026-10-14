@@ -1,7 +1,9 @@
 # Trapdoor computing research program
 
-The current deliverable is the six-page local paper
-[*Canonical Realizations of Prefix-Decoded Linear Sources*](papers/canonical-prefix/README.md).
+The current deliverable is the [local author-review package](papers/canonical-prefix/submission/README.md)
+for The Computer Journal, Section A. It formats the same
+[*Canonical Realizations of Prefix-Decoded Linear Sources*](papers/canonical-prefix/README.md)
+paper in four journal-template pages and preserves its initial six-page draft.
 The [publication decision](publication-decision.md) explains why the backup theorem
 was selected after reviewing the native study. Exact reproduction, internal
 scientific review and the venue audit are retained. This is a candidate for human
