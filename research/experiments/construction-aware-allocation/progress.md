@@ -26,3 +26,17 @@
   guards, independent verification cost/time, total pipeline time, and split bank
   training/query hash calls. Initial run stays unchanged; reviewed results will
   be saved separately and compared.
+- Reviewed production saved under `results-reviewed/`; 60 scientific files are
+  byte-identical to initial production. All initial study and native-work fields
+  match; differences are additive accounting and source provenance only.
+- Final focused suite: 22 passed. Python coverage: math 100%, runner 98%, overall
+  99% including tests. Native coverage: 232/235 lines; snapshots 14/14 lines.
+- Native useful gain over repaired uniform occurs in 3/6 comparisons. Gain over
+  the best repaired baseline never reaches 1/64. This is a bounded finite effect,
+  with expensive oracle preprocessing; it does not establish optimizer novelty.
+- Native physical preprocessing is 8,394,752 primitive hash calls, 435,829 training
+  predicates, 98,455,552 query predicates, 950,107 ordered pairs and 60,806,848
+  popcounts, with shared-bank reuse explicit. Additional Python checks are charged
+  through verification and analysis phases.
+- Parent owns independent reproduction, scoped review and integrated full-suite
+  checks. No original checkout, archived source or manuscript was edited.

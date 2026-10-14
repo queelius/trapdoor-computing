@@ -120,3 +120,33 @@ therefore do not estimate a standalone baseline's runtime. Shared-host timing is
 observational; no speedup comparison across languages or cached work is made.
 The frozen guard validates canonical structured JSON hashes from commit `41498cc`,
 so whitespace changes are permitted while any parameter/draw deviation fails.
+
+## Frozen outcome
+
+Lower mean fixed-pair Bayes accuracy is better for the measured tuple observer.
+The exact oracle's gain over repaired uniform meets the declared 1/64 useful
+finite threshold in three of six comparisons:
+
+| Mode | Scenario | Uniform accuracy | Native accuracy | Native cut | Gain over best other baseline |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Unbiased | Balanced | 0.745555 | 0.706197 | 182 | 0.000068 |
+| Unbiased | Skew query | 0.748979 | 0.614177 | 223 | 0.000106 |
+| Unbiased | Reversed training | 0.743126 | 0.738411 | 140 | 0 |
+| Biased | Balanced | 0.716710 | 0.706425 | 121 | 0.010285 |
+| Biased | Skew query | 0.682965 | 0.614238 | 190 | 0.000484 |
+| Biased | Reversed training | 0.752530 | 0.752530 | 82 | 0 |
+
+No gain over the best repaired non-native baseline reaches 1/64. The uniform
+comparison therefore supports a bounded allocation effect while known baseline
+proposals and feasibility repair account for most of it. It does not support a
+novel or practical optimizer. With shared-bank reuse, native preprocessing costs
+8,394,752 hash primitive calls, 435,829 training predicates, 98,455,552 query
+predicates, 950,107 ordered pairs and 60,806,848 popcounts. Independent Python
+verification and analysis are additional measured phases.
+
+Twenty unique measured batches retain 41 failed artifacts: one in the biased
+repaired reversed-training batch and 20 each in its transferred cuts 128/140.
+Repeated method aliases do not create extra physical builds. Failure histories
+remain explicit in requests and records; no failed build is decoded as rejection.
+See `production-comparison.json`, `coverage.md` and the parent's independent
+reproduction/review for evidence and limits.
