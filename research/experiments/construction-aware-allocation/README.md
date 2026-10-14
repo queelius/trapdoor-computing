@@ -9,7 +9,8 @@ historical novelty claim. FNV/SplitMix is noncryptographic.
 
 ## Reproduce
 
-From the repository root, with CMake 3.20+, a C++23 compiler, Python and pytest:
+From the repository root, with CMake 3.20+, a C++23 compiler on a platform with
+at least 64-bit `size_t`, Python and pytest:
 
 ```sh
 cmake -S research/experiments/construction-aware-allocation -B research/experiments/construction-aware-allocation/build -DCMAKE_BUILD_TYPE=Release

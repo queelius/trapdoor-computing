@@ -2,6 +2,15 @@
 
 Alexander Richard Towell — working prospectus, October 14, 2026.
 
+## Current use of this prospectus
+
+On October 14, the user clarified that this corpus is peripheral to his main
+research and that the practical target is one **peer-reviewed side-project
+paper**. This prospectus remains an optional map of research directions, not his
+chosen dissertation program. The next execution priority is a bounded
+[publication extraction pass](publication-triage.md), using existing evidence;
+the compiler study and larger research extensions are deferred.
+
 ## Assessment
 
 This corpus supports a plausible doctoral research program, with a narrower
@@ -40,27 +49,29 @@ code interfaces and thirteen archive families are represented. Exact-byte
 duplicates are recorded; near-duplicates and PDF/source equivalence remain
 explicit gaps.
 
-The [audited ledger](contribution-ledger.md) tracks 87 claims after the fixed-geometry
-follow-up, separating prior
+The [audited ledger](contribution-ledger.md) tracks 93 claims after the native
+allocation follow-up, separating prior
 art, local results, invalid/underspecified claims, unresolved novelty candidates
-and proposed extensions. The [source catalog](sources.json) has 88 records with
-inspection depth, including three author-publication/provenance records. Searches
+and proposed extensions. The [source catalog](sources.json) has 94 records with
+explicit inspection depth and author-publication/provenance boundaries. Searches
 include primary work through 2026 but are targeted, not an exhaustive priority
 review. The [validation record](VALIDATION.md) gives exact commands, result hashes,
 test/coverage totals and independent review boundaries. The subsequent
 [fixed-label validation](FIXED-LABEL-VALIDATION.md) records the expanded study;
 [deletion-design validation](DELETION-DESIGN-VALIDATION.md) records the
 optimizer and coding reductions. The [native-law validation](NATIVE-LAW-VALIDATION.md) adds actual logical rebuilds
-and complete finite query laws. The latest [fixed-geometry validation](FIXED-GEOMETRY-VALIDATION.md)
-adds prospective coupled certificates, matched costs and independent reviews.
+and complete finite query laws. The [fixed-geometry validation](FIXED-GEOMETRY-VALIDATION.md)
+adds prospective coupled certificates and matched costs. The latest
+[allocation validation](ALLOCATION-VALIDATION.md) records 474 passing integrated
+tests, independent native reproduction, failure accounting and reviewed scope.
 
 ## Three selected directions
 
 | Priority | Direction | Current evidence | Contribution gate |
 | --- | --- | --- | --- |
 | 1 | [Constrained decoder laws and deletion severity](dossiers/codec-construction.md) | Known coding reductions; native counterexamples; useful fixed-family coupled certificates | A further structural or algorithmic contribution beyond shared exact Fourier evaluation; current fixed-geometry gate is complete |
-| 2 | [Observer-aware acceptance allocation](dossiers/observer-design.md) | Corrected Bayes objective, exact finite optimizer/frontiers and private-decoder countermodels | Useful constrained algorithm or measured construction/risk tradeoff beyond standard resource allocation |
-| 3 | [Contract-aware compilation](dossiers/contract-compiler.md) | Exact rewrite, transported-error and inactive-noise counterexamples; close compiler comparisons | Sound checker/planner with a new guarantee or capability; currently a proposal |
+| 2 | [Observer-aware acceptance allocation](dossiers/observer-design.md) | Reviewed native tradeoff and known optimization reduction; no 1/64 gain over the best other baseline | Current construction gate complete; reopening needs an application and contribution beyond the exact oracle |
+| 3 | [Contract-aware compilation](dossiers/contract-compiler.md) | Exact rewrite, transported-error and inactive-noise counterexamples; close compiler comparisons | Optional later research: a bounded sound checker/planner with a useful guarantee or an explicit known-work reduction |
 
 The first two have been investigated with derivations, counterexample search and
 reproducible code. The third is deliberately bounded by the contracts those
@@ -169,8 +180,33 @@ make the manuscript's coincidence classifier almost no better than chance while
 a Bayes observer remains about 99.5% accurate under the same declared tuple
 observations. The unconstrained correction reduces to standard majorization.
 Finite positive regions and a build-success constraint produce a different
-frontier, demonstrated by exact enumeration. The next research step needs
-construction costs and a competitive algorithm, not another entropy proxy.
+frontier, demonstrated by exact enumeration.
+
+**The native allocation gate yields a tradeoff, not a superior optimizer.** The
+[construction-aware study](dossiers/construction-aware-allocation.md) preserves
+the original entropy-map evaluator and adds a bounded research builder. On one
+binary range-codec family, three frozen scenarios and two hash modes, the exact
+native optimizer reduces mean fixed-pair Bayes accuracy by at least 1/64 versus
+repaired uniform in three of six cases. Against the strongest other matched
+baseline, all six gains are below 1/64; small positive gains remain. Generic
+ideal allocation reduces to established resource optimization, with an elementary
+six-candidate exact binary specialization.
+
+The full 1,530-allocation oracle and 2,560 measured builds retain 41 failures,
+including unrepaired transfers that violate the actual construction floor.
+Independent reproduction agrees on every raw bank word, stored ordered-pair
+diagonal and scoped risk/build record. Exact bank success predicts iid capped
+work; decoder cardinalities alone do not. Independent builds on the same query
+key need not have product output laws, and scoring a pooled channel can
+understate the risk of a calibrated fixed-artifact observer.
+
+This is useful bounded construction evidence, with no historical novelty or
+practical efficiency claim. A public 256-seed bank, noncryptographic FNV/SplitMix,
+two/four training keys and one known 4,096-key nonmember population are decisive
+limits. The exact optimizer sees that entire population and pays its preparation
+cost. No held-out, adaptive-query or full public-artifact security conclusion
+follows. Further allocation searches need an application and a richer validated
+observer, rather than a larger version of this finite oracle.
 
 **Observed ciphertext distributions need not identify latent distributions.**
 The same public maps and token histories can correspond to different private
@@ -206,27 +242,35 @@ they are not external peer review or novelty certification.
 
 ## Prioritized bounded next goals
 
-1. **Connect the allocation pilot to construction.** This is the next bounded
-   execution priority; codec theory remains the program's corpus anchor. Implement
-   one finite range-codec family, measure genuine build/space costs and exact
-   Bayes risk, and compare uniform, proportional, continuous and standard discrete
-   optimization baselines on the same feasible set. State observer access and
-   include dependence, successful-build conditioning and private-decoder limits.
-   Finish with an exact small oracle and a reproducible tradeoff, or reduce the
-   proposal to established optimization. The [paste-ready goal](next-goal.md)
-   records the scope and stop conditions.
+**Immediate user priority: extract one modest paper.** Assess the native
+rebuilding/fixed-geometry result as a concise technical contribution, with the
+prefix-decoder result as a backup. Verify a peer-reviewed venue's fit and prepare
+one local manuscript if a clear external contribution survives. Do not start a
+new research program to force a paper. The [next goal](next-goal.md) is proposed,
+not active; [publication triage](publication-triage.md) records current route
+checks and stop conditions. The research goals below are deferred options.
+
+1. **Test a bounded contract-sensitive compiler.** If substantive research is
+   resumed, this is the next research option; codec theory remains the corpus anchor. On at most six
+   finite DAG nodes, test whether transported representation laws and inactive-arm
+   obligations permit sound, cost-reducing rewrites. Compare with full fusion,
+   separate primitives and standard representation-assignment planning under
+   identical costs and admissible contracts. Require an exact small legality
+   oracle and a closest-theorem comparison. A known-work reduction or negative
+   result closes the gate. The [deferred goal](contract-compiler-goal.md) preserves
+   the scope without activating it.
 2. **Gate further native theory on a concrete mechanism.** The fixed-geometry
    control now succeeds as a finite certificate and fails as a faster evaluator.
    Pursue a broader structural guarantee only if specified query laws or update
    geometry can reduce the parity work beyond exact evaluation. Otherwise retain
    the current result as a construction/difference contract. Do not infer a
    universal impossibility from this implementation's negative timing result.
-3. **Choose a justified synthesis or compiler target from those results.** A
-   positive-severity family with nontrivial affine choices needs a useful gap
-   against matched coding/optimization baselines. Alternatively test the six-node
-   compiler legality oracle on validated representation and noise contracts.
-   Keep unpromised inverse realization separate; broad optimizers and framework
-   expansion wait for evidence of need.
+3. **Reopen allocation or constrained synthesis only with a new mechanism.** A
+   larger finite search does not resolve the competitive gap. A concrete
+   application must justify its observer, construction scale and resource budget.
+   Positive-severity design needs a useful gap against matched coding baselines;
+   unpromised inverse realization remains separate. Broad optimizers and shared
+   framework expansion wait for evidence of need.
 
 Each goal is reviewable independently. A later application study can recover the
 historical phrase semantic-error floor or rank-loss objective without diverting

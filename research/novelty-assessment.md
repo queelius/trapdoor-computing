@@ -19,6 +19,14 @@
 > difference certificate for all 256 controls, but matched exact evaluation is
 > faster and exposes the same parity-mask union. Its ingredients reduce to known
 > Fourier and linear-algebra tools; historical novelty remains unestablished.
+> The [native allocation study](dossiers/construction-aware-allocation.md) now
+> supports a bounded construction/risk tradeoff. Three of six gains over repaired
+> uniform reach 1/64, but none over the strongest other baseline does. Generic
+> ideal allocation reduces to established resource optimization, and the native
+> oracle has no demonstrated practical efficiency advantage. The next bounded
+> research option tests transported-law compiler contracts against existing planners.
+> The user subsequently prioritized [one peer-reviewed side-project paper](publication-triage.md)
+> from existing evidence; the broader research agenda is optional backlog.
 
 
 **Assessment date: October 13, 2026.** There are credible candidates for a
@@ -143,6 +151,15 @@ assumption failures and connect papers to concrete executions. Calling it a
 new foundational theory would currently outrun the evidence.
 
 ## Recommendation
+
+**October 14 follow-up:** the concrete allocation gate is complete, including
+fresh homophonic/QIF/constrained-channel/seed-search comparisons and independent
+native reproduction. The exact binary candidate lemma is elementary, and the
+construction effects do not establish historical priority or foundational novelty.
+The [claim ledger](contribution-ledger.md) therefore removes generic ideal
+allocation from the active novelty candidates while preserving its earlier
+classification and the limits of that reduction. Broader native applications
+remain open, but need a mechanism beyond enlarging the frozen oracle.
 
 Anchor the [doctoral agenda](doctoral-agenda.md) in operational codec synthesis
 and distribution robustness, with actual retrieval laws as the implementation

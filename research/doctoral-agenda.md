@@ -12,7 +12,15 @@
 > query-law validation necessary. The [native-law](dossiers/native-law-deletion.md)
 > and [fixed-geometry](dossiers/fixed-geometry.md) follow-ups now supply finite
 > evidence and a useful difference certificate, without a matched speed advantage.
-> The next bounded execution priority is construction-aware observer allocation.
+> The [allocation follow-up](dossiers/construction-aware-allocation.md) is also
+> complete: a measured finite tradeoff and known optimization reduction, with no
+> 1/64 improvement over the best other matched baseline. The next bounded
+> research option is transported-law and inactive-arm contracts for at most
+> six finite DAG nodes, compared with standard representation planning. This is
+> a bounded research checker, not a commitment to a general compiler.
+> Later user steering makes [one peer-reviewed side-project paper](publication-triage.md)
+> the immediate objective. These doctoral directions are optional backlog rather
+> than the user's central PhD plan.
 
 
 This is a plausible doctoral program, conditional on a sharper novelty audit and

@@ -1,7 +1,7 @@
 # Independent allocation mathematics review
 
 Reviewer: independent research-review agent. Date: October 14, 2026.
-Status: mathematical/specification pass complete; native result pass pending.
+Status: mathematical/specification and bounded native-result passes complete.
 
 ## Scope and decision
 
@@ -14,8 +14,7 @@ checker/results alongside it.
 **No blocking mathematical defect found.** The proposed outcome is supportable
 as a finite construction study and specialization of established optimization
 and Bayes-risk ingredients. This review does not establish historical novelty,
-cryptographic confidentiality, a scalable native optimizer, or an empirical
-advantage before the native result pass.
+cryptographic confidentiality, a scalable native optimizer, or a practical efficiency advantage.
 
 ## Accepted claims and their precise scope
 
@@ -102,33 +101,152 @@ checks, not extra empirical scenarios or an enlargement of the frozen study.
 
 ## Findings and correction requests
 
-**Low severity, reporting ambiguity:** The initial derivation paragraph said
+**Low severity, reporting ambiguity — resolved:** The initial derivation paragraph said
 that “the optimizer” uses only the ideal surrogate, whereas its subsequent
 native oracle necessarily inspects the frozen query population. Distinguish
-“ideal optimizer” from “native exhaustive oracle” consistently. Root confirmed
-that the theory author is making this correction.
+“ideal optimizer” from “native exhaustive oracle” consistently. The final derivation now explicitly distinguishes the two methods and their
+information requirements; verified resolved in the native-result pass.
 
-**Low severity, baseline ambiguity:** “Continuous balanced-prior relaxation”
+**Low severity, baseline ambiguity — resolved:** “Continuous balanced-prior relaxation”
 could be read as imposing uniform member-label prior even in skew-query cases.
 Root clarified that balanced refers to membership prior `pi=1/2` and that the
 relaxation uses each scenario's actual member-label prior `p`. State this in the
-specification and output metadata. The continuous result must remain a
+specification and output metadata. The final specification explicitly states
+`pi=1/2` with the scenario member-label prior retained; verified resolved. The
+continuous result must remain a
 surrogate bound, with rounding and actual-bank repair disclosed.
 
-**Native pass remains necessary:** At this review checkpoint the experiment
-package/results were not yet present. This report therefore does not validate
-native hash parity, pinned snapshots, serialized bytes, builder attempt
-records, oracle multiplicities, all-allocation optimum claims, timings, or
-baseline repairs. The result pass should inspect those consequential records,
-verify selected exact means independently, and confirm that any `>=1/64`
-improvement claim uses the declared exact mean and repaired uniform comparator.
+**Native pass complete:** The independently reproduced experiment and both initial
+and reviewed native results are now present. The bounded result checks below
+close the outcome-review dependency. This review relies on the separate full
+native reproduction for source/hash parity and all-allocation reconstruction;
+it independently recomputes selected channels and audits the consequential
+claims without repeating that full workload.
 
 ## Claim limits to carry into the final dossier
 
-The strongest currently justified statement is that the proposed probability
-model and bounded optimization reductions are internally consistent and pass
-independent finite checks. Any native advantage remains conditional on the
+The probability model, bounded optimization reductions and native finite
+outcomes are supported by independent checks. Any native advantage remains
+conditional on the
 frozen bank/universe and calibrated decoded-tuple observer. A practical claim
 must include the query-law preprocessing cost, cap failures, actual storage,
 and the fact that the oracle uses the evaluation population. No mathematical
 finding here requires manufacturing a positive novelty conclusion.
+
+
+## Bounded native-result pass
+
+Read `dossiers/construction-aware-allocation.md`, the full independent native
+reproduction report, both result directories' study records, scenario allocation
+records, raw matrices, and measured build records. Extended the independent
+checker with an optional result-directory argument; no experiment or other
+checker implementation is imported. Executed successfully against both:
+
+```text
+python3 research/reviews/allocation-independent-check.py research/experiments/construction-aware-allocation/results
+python3 research/reviews/allocation-independent-check.py research/experiments/construction-aware-allocation/results-reviewed
+```
+
+The two checks returned identical scientific summaries with no discrepancies:
+
+- Recomputed the full four-cell joint law and likelihood-table Bayes accuracy
+  for **5,573 ordered pairs** across the six selected native optima, starting
+  directly from the native raw matrices. Re-derived successful seed sets from
+  training cells. All six exact mean fixed-pair scores and pooled scores match.
+  This is an independent arithmetic check conditional on the supplied raw
+  matrices; the separate full reproduction independently establishes those
+  matrices' hash provenance and values.
+- Checked all 1,530 saved allocation rows for the known-pair/pooled inequality
+  where successful channels exist, and recovered each native minimum with its
+  lexicographic tie-break from the actual feasible rows. This scalar scan is
+  not a fresh reconstruction of all pair laws.
+- Verified all **30** main selections against nearest actual-feasible-set
+  projection and their recorded displacement, build floor and 32-byte pair
+  format. Four baseline proposals in biased/reversed-training repair to 82;
+  native-exact directly selects feasible 82 with zero repair displacement.
+- Counted **2,560** unique measured builds, **42,568** attempted candidates and
+  **41** failures. Every failed build retains 128 attempts and a null main
+  pair law. Failures are 20 at biased `(n0,n1)=(1,3), k=128`, 20 at the same
+  counts with `k=140`, and one at feasible `k=82`. The first two are unrepaired
+  transfer controls outside the main feasibility budget.
+
+| Mode / scenario | Native cut | Exact mean fixed-pair accuracy | Gap above pooled accuracy | Exact expected unbounded trials |
+| --- | ---: | --- | --- | --- |
+| Unmodified / balanced | 182 | 2314067/3276800 | 2173/3276800 | 32/5 |
+| Unmodified / skew query | 223 | 76099/123904 | 233/1982464 | 128/11 |
+| Unmodified / reversed training | 140 | 96785/131072 | 207/32768 | 16 |
+| Biased / balanced | 121 | 13894677/19668992 | 5669/9834496 | 256/49 |
+| Biased / skew query | 190 | 2898337/4718592 | 3/32768 | 32/3 |
+| Biased / reversed training | 82 | 1578169/2097152 | 0 | 16 |
+
+**Outcome decision:** Exactly three of six comparisons meet the frozen `1/64`
+improvement threshold over repaired uniform. Exactly zero meet it over the best
+other matched baseline. These are exact finite-population comparisons, not
+claims based on noisy averages of 64 pairs. There is no need for sampling error
+bars around the enumerated population means. The measured means are different
+quantities, and the dossier correctly keeps their work and risk interpretation
+separate.
+
+The known-versus-pooled distinction is numerically consequential even at an
+optimum: unmodified/reversed-training differs by `207/32768`, about 0.006317.
+A nonzero gap need not occur everywhere; the biased/reversed-training optimum
+has zero gap. Neither equality in a particular case nor small marginal bias
+permits substituting the pooled objective generally.
+
+**Low severity, outcome wording — resolved:** The initial dossier said all five
+biased/reversed-training proposals “repair” to one cut. More precisely four
+baseline proposals repair, while the native oracle directly chooses that cut.
+Requested wording: “all five methods select the same cut after baseline repair.”
+
+**Medium severity, overly categorical absence-of-advantage claim — resolved:** The dossier's
+initial conclusion said it does not establish “a native optimizer advantage over
+the strongest matched simple baseline.” Positive exact advantages do exist in
+four cases; the largest is about 0.010284519, below the chosen 1/64 threshold.
+The supported statement is **no advantage meeting the predeclared effect
+threshold over the strongest other matched baseline, and no demonstrated
+practical efficiency advantage**. The broad negative sentence must not erase
+those smaller exact gains. This is a reporting correction, not a failed
+experiment or a change to its frozen decision criterion. Both wording requests
+were communicated to the root author before finalization.
+
+The query-law preprocessing charge, 256 public seeds, noncryptographic hash,
+known query population, very small training sets and decoded-tuple observer are
+all explicit in the dossier. Baselines' information eligibility is established,
+but an independently timed standalone baseline pipeline was not run. Therefore
+no timing speedup, scaling claim or practical optimizer superiority follows.
+The finite tradeoff and reduction-to-known-work conclusion is supported; the
+study need not be enlarged to manufacture a novelty claim.
+
+
+## Final synthesis review and closure
+
+Reviewed the updated construction-aware allocation dossier, allocation-related
+passages of `doctoral-prospectus.md`, the six new claims in `program.json`, and
+the `finite-acceptance-design` reclassification. No computation was repeated in
+this final editorial pass.
+
+Both native-pass wording findings are **closed**. The dossier now distinguishes
+the four repaired baseline proposals from the already-feasible native choice,
+and explicitly acknowledges smaller positive native gains while limiting the
+negative conclusion to the `1/64` threshold and absent demonstrated practical
+efficiency advantage.
+
+The six new claim records accurately preserve the mathematical boundaries:
+ideal six-candidate optimization versus actual feasibility; capped
+with-replacement work and successful-pair conditioning; common-key and pooled
+law obstructions; the three-of-six primary effect result; the zero-of-six
+additional competitive threshold result; and the unrepaired transfer-budget
+counterexample. Their assumptions prevent extending these findings to a
+cryptographic, adaptive-observer or held-out-population guarantee. The
+`finite-acceptance-design` reclassification applies to the generic ideal
+optimization core and explicitly leaves broader native variants unresolved;
+it does not turn a local lack of threshold improvement into a general
+impossibility theorem.
+
+The prospectus carries the same bounded result and treats contract-sensitive
+compilation as a next research question, not an established capability. The
+complete claim package is mathematically consistent with the audited outputs.
+No unresolved consequential mathematical or scope finding remains. The
+reported 474-test integrated validation, fresh native reproduction and parent
+66-file scientific rerun are separate validation evidence supplied by their
+owners; this final pass does not claim to have rerun those checks.

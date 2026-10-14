@@ -10,9 +10,17 @@ The latest [fixed-geometry dossier](dossiers/fixed-geometry.md) gives a useful
 finite-family difference certificate: coupled bounds meet 1/8 for all 256 fixed
 controls, even though individual concentrated laws remain far from uniform.
 Matched exact Fourier evaluation and native enumeration are faster. See its
-[validation](FIXED-GEOMETRY-VALIDATION.md), [progress](fixed-geometry-progress.md)
-and [next-goal draft](next-goal.md). The next bounded study connects observer-aware
-allocation to an actual construction. Historical novelty remains unresolved.
+[validation](FIXED-GEOMETRY-VALIDATION.md) and [progress](fixed-geometry-progress.md).
+The completed [construction-aware allocation dossier](dossiers/construction-aware-allocation.md)
+connects observer-aware allocation to a native evaluator. Three of six gains over
+repaired uniform meet 1/64; none over the best other baseline meets that margin.
+Known optimization explains the generic ideal problem. Its
+[validation](ALLOCATION-VALIDATION.md) records 474 passing tests, independent
+reproduction and all build failures. Following the user's clarification, the
+[next proposed goal](next-goal.md) extracts one modest peer-reviewed paper from
+existing evidence. See [publication triage](publication-triage.md). The compiler
+study is deferred; no further goal is active. Historical novelty remains
+unestablished.
 
 The preceding [native-law dossier](dossiers/native-law-deletion.md) preserves
 individual-law certificates and logical-rebuild counterexamples on the same finite
@@ -62,6 +70,9 @@ The [native-law study](experiments/native-law-deletion/README.md) connects that
 model to 266 actual rebuilt artifacts and exhausts their finite query laws.
 The [fixed-geometry study](experiments/fixed-geometry/README.md) adds 516 matched
 original/default/control states, prospective certificates and exact baselines.
+The [native allocation study](experiments/construction-aware-allocation/README.md)
+adds 1,530 exact allocation scores, 2,560 genuine capped builds, shared-key and
+bias controls, and charged oracle preprocessing.
 The freely chosen-label canonical-law gap is closed by a constructive lemma;
 prescribed full-tail labels are now characterized conditional on realizability.
 Restricted representative optimization and actual native query laws remain
@@ -135,6 +146,7 @@ the original four-study acceptance is in [research validation](VALIDATION.md),
 the five-study follow-up is in [fixed-label validation](FIXED-LABEL-VALIDATION.md),
 the six-study record is [deletion-design validation](DELETION-DESIGN-VALIDATION.md),
 the seven-study record is [native-law validation](NATIVE-LAW-VALIDATION.md),
-and the latest eight-study record is [fixed-geometry validation](FIXED-GEOMETRY-VALIDATION.md).
+the eight-study record is [fixed-geometry validation](FIXED-GEOMETRY-VALIDATION.md),
+and the latest nine-study record is [allocation validation](ALLOCATION-VALIDATION.md).
 [Progress and next goals](progress.md)
 distinguish this completed evidence bundle from the remaining research program.

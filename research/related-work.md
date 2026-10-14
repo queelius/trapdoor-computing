@@ -135,3 +135,33 @@ The matched native control yields useful coupled certificates but no measured
 advantage over exact Fourier or native evaluation. This is a finite application
 of established methods, not evidence of historical priority from absent search
 hits. The [dossier](dossiers/fixed-geometry.md) states the tested contribution gate.
+
+## Construction-aware allocation follow-up, October 14
+
+The [focused primary review](reviews/2026-10-14-allocation-prior-art.md) compares
+homophonic allocation, exact Bayes vulnerability, constrained channel design,
+finite multiple-choice resource allocation, and actual seed-search accounting.
+The source catalog now has **94 records**; six additions and six dated
+reinspections preserve the earlier inspection history.
+
+[Optimal channel design](https://pmc.ncbi.nlm.nih.gov/articles/PMC7513200/)
+already treats vulnerability under utility constraints. The inspected finite
+multiple-choice methods supply a close generic optimization baseline; the local
+binary six-candidate result specializes elementary log-concavity and convexity.
+[Seed Search Encoding](https://drops.dagstuhl.de/storage/00lipics/lipics-vol351-esa2025/html/LIPIcs.ESA.2025.109/LIPIcs.ESA.2025.109.html)
+provides a particularly close prior account of probabilistic seed-search costs.
+These overlap claims do not substitute ideal independent outputs for this
+experiment's actual successful-seed bank.
+
+The retained author's evaluator dates to the 2022 repository history. The live
+[entropy-map article](https://queelius.github.io/post/entropy-map/) carries a
+2024 date and later 2026 updates; the review does not backdate every current
+passage. FNV and SplitMix sources establish implementation provenance and their
+noncryptographic boundary, not a random-oracle assumption. Native reproduction
+validates the finite arithmetic, not historical priority.
+
+The [result dossier](dossiers/construction-aware-allocation.md) supports a bounded
+tradeoff but no 1/64 gain over the best other matched allocation baseline and no
+demonstrated practical efficiency advantage. Broader native applications and
+compiler contracts need their own closest-result comparisons. Missing a literal
+matching hash/decoder example in the reviewed literature is not novelty evidence.

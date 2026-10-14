@@ -76,3 +76,13 @@ The [source catalog](sources.json) distinguishes substantive selective paper ins
 - Native Ribbon query-law behavior, full construction-cost scaling and dataset experiments remain open. Finite exact studies establish only their stated models.
 - Some primary PDFs could not be retrieved fully. Catalog entries say exactly what was inspected; missing search results are never counted as evidence of novelty.
 - Original AGENTS.md, archives and manuscript sources remain preserved. [Preservation checkpoint](preservation.json) and source hashes support the final read-only comparison.
+
+## Focused allocation follow-up, October 14
+
+Two focused reading records were added without enlarging the historical corpus:
+the original 2022 hash-map evaluator/archived builder and the pinned 33-line hash
+primitive. Their exact provenance and practical mismatch are in the
+[construction mapping](reviews/2026-10-14-allocation-construction-mapping.md).
+The inventory still has 1,344 files and 48 structural families; it now retains
+50 reading records. Every inventoried file remains unchanged. New experimental
+outputs are outside this historical-source inventory.

@@ -1,7 +1,9 @@
 # Direction 2: observer-aware acceptance allocation
 
-Status: corrected theory and exact finite optimization pilot. A substantive
-construction/algorithm contribution and its novelty remain unestablished.
+Status: corrected theory and completed native construction study. A bounded
+tradeoff is supported; no practical algorithmic advantage or historical novelty
+is established. The [native dossier](construction-aware-allocation.md) records
+the complete follow-up.
 
 ## Precise question
 
@@ -69,7 +71,32 @@ versus one. The existing realized-recovery script calls trusted decoding; it
 does not establish untrusted recovery. These controls concern identifiability
 under a different observer and are not pooled with the public-codec experiment.
 
-## Contribution target, falsifier and next experiment
+## Native construction gate and contribution boundary
+
+The [frozen follow-up](../construction-aware-allocation-spec.md) uses the original
+2022 entropy-map evaluator, a new bounded rejection builder, a 256-seed bank,
+4,096 fixed nonmembers and a binary range decoder. It compares the four proposals
+below with the exact mean fixed-pair native optimum, including equal seed pairs,
+on the same actual successful-seed floor and 32-byte pair format. Baseline
+proposals are repaired to the actual feasible set; the ideal interval alone
+does not determine feasibility.
+
+Across three frozen scenarios and two hash modes, three native gains over
+repaired uniform meet the predeclared 1/64 threshold. None over the strongest
+other baseline meets that margin, although smaller positive native gains occur.
+All 2,560 measured builds and 41 failures are retained and independently checked.
+The generic ideal problem reduces to known finite resource allocation; the binary
+case uses at most six endpoint/transition candidates. Full native enumeration
+is an oracle for the known query population, with no demonstrated efficiency
+advantage or held-out guarantee. See [validation](../ALLOCATION-VALIDATION.md).
+
+The revised native formulas retain actual joint query laws, successful-build
+conditioning and the distinction between fixed-artifact and pooled inference.
+The shared-key variance identity and dependency controls rule out substituting
+independent construction for independent nonmember outputs. FNV/SplitMix and a
+small public seed bank do not establish a cryptographic trapdoor.
+
+## Reopening criterion and falsifiers
 
 Seek a constructive finite-code allocation method with an exact or approximate
 optimality guarantee and measured build/space/attack tradeoffs. Compare it with
@@ -82,9 +109,11 @@ advantage; or known algorithms provide the same guarantee and capability.
 Changing the observer, allowing an unavailable decoder, or averaging over hidden
 build randomness cannot rescue a failed fixed-observer claim.
 
-Next, implement one concrete finite range-codec allocation with two or three
-labels and compare measured construction work against B. Add shared/biased
-filler-output controls to expose independence failures. Complete a focused
-backward/forward literature search for this exact constrained problem before
-making a contribution claim. Public-only latent recovery is a separate bounded
-follow-up, requiring specified auxiliary information and an identifiable target.
+The requested construction and bias/dependence controls are now complete. Reopen
+this direction only for a concrete application, a validated observer and a
+mechanism that could beat the matched simple baselines at meaningful scale.
+Public-only latent recovery is a separate bounded follow-up, requiring specified
+auxiliary information and an identifiable target. The next program priority is
+the bounded [compiler-contract study](contract-compiler.md) if research resumes.
+The user's current practical priority is [publication extraction](../publication-triage.md)
+from existing results, with additional research kept bounded.

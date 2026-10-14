@@ -145,6 +145,108 @@ def witnesses():
             "feasible_pair_availability_floor":float((1-F(15,16)**128)**2)}
 
 
+def native_result_spots(directory):
+    """Recompute six selected means from raw cells, and audit scalar claims."""
+    from pathlib import Path
+    from struct import unpack
+    root = Path(directory)
+    study = json.loads((root / 'study.json').read_text())
+    fraction = lambda record: F(record['numerator'], record['denominator'])
+    summaries = []
+    counted_pairs = 0
+    for scenario in study['scenarios']:
+        records = json.loads((root / scenario['all_allocations']).read_text())
+        feasible = [r for r in records if fraction(r['B_bank']) >= F(1,16)]
+        for r in records:
+            if r['native_mean_fixed_accuracy'] is not None:
+                assert fraction(r['native_mean_fixed_accuracy']) >= fraction(r['pooled_accuracy'])
+        methods = {m['method']:m for m in scenario['comparisons']}
+        native = methods['native-exact']
+        chosen = native['allocation']
+        score = fraction(chosen['native_mean_fixed_accuracy'])
+        expected = min(feasible, key=lambda r:(fraction(r['native_mean_fixed_accuracy']),r['k']))
+        assert chosen['k'] == expected['k']
+        for method in methods.values():
+            selection = method['selection']
+            raw = selection['raw_k']
+            repaired = min((r['k'] for r in feasible), key=lambda k:(abs(k-raw),k))
+            assert selection['k'] == repaired
+            assert selection['repair_distance'] == abs(raw-repaired)
+            assert fraction(method['allocation']['B_bank']) >= F(1,16)
+            assert selection['storage_bytes_two_artifacts'] == 32
+        bank = root / study['banks'][scenario['bank']]['path']
+        data = (bank/'raw-matrix.u16le').read_bytes()
+        cells = unpack('<' + str(len(data)//2) + 'H', data)
+        n = sum(scenario['n'])
+        width = n + 4096
+        selected = []
+        for seed in range(256):
+            training = cells[seed*width:seed*width+n]
+            if all(v < chosen['k'] for v in training[:scenario['n'][0]]) and all(v >= chosen['k'] for v in training[scenario['n'][0]:]):
+                selected.append(seed)
+        assert selected == chosen['successful_indices']
+        bits = []
+        for seed in selected:
+            row = cells[seed*width+n:(seed+1)*width]
+            bits.append(int(''.join('1' if v < chosen['k'] else '0' for v in row),2))
+        mask = (1<<4096)-1
+        p0,p1 = (F(*p) for p in scenario['p'])
+        member = {(0,0):p0,(1,1):p1}
+        pi = F(*scenario['pi'])
+        scores = []
+        average = Counter()
+        for left,right in product(bits,repeat=2):
+            counts = {(0,0):(left & right).bit_count(),
+                      (0,1):(left & (right ^ mask)).bit_count(),
+                      (1,0):((left ^ mask) & right).bit_count(),
+                      (1,1):((left ^ mask) & (right ^ mask)).bit_count()}
+            law = {z:F(c,4096) for z,c in counts.items()}
+            scores.append(accuracy(member,law,pi))
+            for z,mass in law.items():
+                average[z] += mass/len(bits)**2
+        assert sum(scores)/len(scores) == score
+        assert accuracy(member,dict(average),pi) == fraction(chosen['pooled_accuracy'])
+        counted_pairs += len(scores)
+        uniform_gain = fraction(methods['uniform']['allocation']['native_mean_fixed_accuracy'])-score
+        other_gain = min(fraction(m['allocation']['native_mean_fixed_accuracy']) for name,m in methods.items() if name != 'native-exact')-score
+        assert uniform_gain == fraction(scenario['native_improvement_over_uniform'])
+        assert bool(uniform_gain >= F(1,64)) == scenario['useful_finite_effect']
+        expected_work = 1/fraction(chosen['B_bank'])
+        assert expected_work == fraction(native['measured']['bank_unbounded_expected_attempts'])
+        summaries.append({'mode':scenario['mode'],'scenario':scenario['scenario'],
+                          'k':chosen['k'],'mean':str(score),
+                          'known_minus_pooled':str(score-fraction(chosen['pooled_accuracy'])),
+                          'gain_uniform':str(uniform_gain),'gain_best_other':str(other_gain),
+                          'unbounded_work':str(expected_work)})
+    builds = failures = attempts = 0
+    failing_batches = {}
+    for alias in study['execution_aliases']:
+        records = [json.loads(line) for line in (root/'builds'/alias['record_id']/'records.jsonl').read_text().splitlines()]
+        fail = 0
+        for record in records:
+            for replica in ('first','second'):
+                build = record[replica]
+                builds += 1
+                attempts += build['attempts']
+                if not build['success']:
+                    failures += 1
+                    fail += 1
+                    assert build['attempts'] == 128
+                    assert record['joint_counts'] is None
+        if fail:
+            failing_batches[alias['record_id']] = fail
+    assert builds == 2560 and failures == 41
+    assert sum(F(s['gain_uniform']) >= F(1,64) for s in summaries) == 3
+    assert sum(F(s['gain_best_other']) >= F(1,64) for s in summaries) == 0
+    return {'selected_pair_laws_recomputed':counted_pairs,'scenarios':summaries,
+            'builds':builds,'failures':failures,'attempts_including_failed':attempts,
+            'failing_batches':failing_batches,'mismatches':0}
+
+
 if __name__ == '__main__':
+    import sys
+    if len(sys.argv) > 1:
+        print(json.dumps(native_result_spots(sys.argv[1]), indent=2))
+        raise SystemExit(0)
     print(json.dumps({"cap":cap_checks(), "finite_bank":bank_checks(),
                       "candidate_geometry":candidate_checks(), "witnesses":witnesses()}, indent=2))

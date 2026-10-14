@@ -113,26 +113,33 @@ All 1,344 preserved corpus files and the original AGENTS.md remain unchanged.
 The ledger has 87 claims and the source catalog 88 entries. No historical novelty
 or new algorithmic advantage is asserted; no shared framework change was needed.
 
-## Bounded next goals
+## Allocation completion, October 14, 2026
 
-1. Connect observer-aware allocation to one concrete finite range codec, measuring
-   genuine build/space costs and exact Bayes risk against standard optimization
-   baselines on the same feasible set. Include dependence, successful-build
-   conditioning and explicit observer/private-decoder limits. The
-   [next-goal command](next-goal.md) was activated on October 14; its
-   [frozen specification](construction-aware-allocation-spec.md) and
-   [progress](construction-aware-allocation-progress.md) track execution.
-2. Reopen native-certificate optimization only with a specific structural
-   mechanism that could beat shared exact evaluation or yield a broader
-   query-law guarantee. The current finite control is complete; its cost result
-   does not prove every useful certificate impossible.
-3. Use those findings to select one justified restricted severity question or
-   the six-node compiler legality oracle. Keep inverse realization separate and
-   extend shared framework contracts only where concrete studies need them.
+The [native allocation dossier](dossiers/construction-aware-allocation.md) closes
+one concrete construction gate with exact finite laws and genuine capped builds.
+Three of six gains over repaired uniform reach 1/64; none over the strongest
+other baseline reaches that margin. Generic ideal allocation reduces to known
+resource optimization. All 41 failures remain explicit. Smaller positive native
+gains are acknowledged, without a practical efficiency or historical novelty
+claim. Independent mathematics/code review, full native reproduction, 474 passing
+integrated tests and coverage/preservation checks are recorded in
+[allocation validation](ALLOCATION-VALIDATION.md). The ledger now has 93 claims;
+94 scholarly source records and 50 focused reading records retain provenance.
 
-Remaining gaps include historical priority, guarantees beyond the frozen query
-law, optimized same-language competitors, construction-scale costs and unread
-alternate versions. No publication, push or spending was performed.
+## Current priority and deferred goals
+
+The user clarified that this work is a side project and that the desired outcome
+is **a peer-reviewed paper**. The next proposed action is a bounded manuscript
+extraction pass using the completed results. The [publication triage](publication-triage.md)
+recommends assessing a short native rebuild/stability paper first, with explicit
+novelty and venue-fit gates. The [next goal command](next-goal.md) is not active.
+
+The [compiler-contract goal](contract-compiler-goal.md) is deferred. Native
+certificate optimization, larger allocation studies and inverse realization also
+remain backlog unless a concrete mechanism justifies further research. The
+prospectus is an optional map, not a commitment to make this the user's
+central dissertation topic. Publication readiness does not guarantee acceptance,
+review speed or satisfaction of the user's institution-specific requirements.
 
 ## Evidence policy
 
