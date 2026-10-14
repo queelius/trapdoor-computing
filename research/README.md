@@ -6,13 +6,18 @@ The three current candidate dossiers are [codec construction](dossiers/codec-con
 [observer-aware allocation](dossiers/observer-design.md), and
 [contract-aware compilation](dossiers/contract-compiler.md).
 
-The latest [native-law dossier](dossiers/native-law-deletion.md) gives conditional
-parity certificates and actual logical-rebuild counterexamples on a fixed finite
-query universe. Diffuse layouts behave well, but structural certificates narrowly
-miss the predeclared strict target; concentrated and short layouts show substantial
-model mismatch. See its [validation](NATIVE-LAW-VALIDATION.md) and
-[progress record](native-law-deletion-progress.md). The next bounded control holds
-physical geometry fixed and tests reusable certificates. Novelty remains unresolved.
+The latest [fixed-geometry dossier](dossiers/fixed-geometry.md) gives a useful
+finite-family difference certificate: coupled bounds meet 1/8 for all 256 fixed
+controls, even though individual concentrated laws remain far from uniform.
+Matched exact Fourier evaluation and native enumeration are faster. See its
+[validation](FIXED-GEOMETRY-VALIDATION.md), [progress](fixed-geometry-progress.md)
+and [next-goal draft](next-goal.md). The next bounded study connects observer-aware
+allocation to an actual construction. Historical novelty remains unresolved.
+
+The preceding [native-law dossier](dossiers/native-law-deletion.md) preserves
+individual-law certificates and logical-rebuild counterexamples on the same finite
+query universe; its original results and [validation](NATIVE-LAW-VALIDATION.md)
+remain unchanged.
 
 The earlier [deletion-design dossier](dossiers/deletion-design.md) gives exact
 subspace cuts and a bounded-rank optimizer and reduces two families to coding theory.
@@ -55,6 +60,8 @@ enumerates representative-policy feasibility and deletion profiles, and the
 affine-slot optimization with independent indexed-deletion controls.
 The [native-law study](experiments/native-law-deletion/README.md) connects that
 model to 266 actual rebuilt artifacts and exhausts their finite query laws.
+The [fixed-geometry study](experiments/fixed-geometry/README.md) adds 516 matched
+original/default/control states, prospective certificates and exact baselines.
 The freely chosen-label canonical-law gap is closed by a constructive lemma;
 prescribed full-tail labels are now characterized conditional on realizability.
 Restricted representative optimization and actual native query laws remain
@@ -122,11 +129,12 @@ member witnesses does not show that non-member outputs alone span the same space
 The new ledger records these issues; this research setup does not rewrite the
 canonical formalism or manuscripts.
 
-This is a reviewed prospectus checkpoint dated **October 13, 2026**. Existing framework
+This is a reviewed prospectus checkpoint dated **October 14, 2026**. Existing framework
 acceptance results remain in [framework validation](../framework/VALIDATION.md);
 the original four-study acceptance is in [research validation](VALIDATION.md),
 the five-study follow-up is in [fixed-label validation](FIXED-LABEL-VALIDATION.md),
 the six-study record is [deletion-design validation](DELETION-DESIGN-VALIDATION.md),
-and the latest seven-study record is [native-law validation](NATIVE-LAW-VALIDATION.md).
+the seven-study record is [native-law validation](NATIVE-LAW-VALIDATION.md),
+and the latest eight-study record is [fixed-geometry validation](FIXED-GEOMETRY-VALIDATION.md).
 [Progress and next goals](progress.md)
 distinguish this completed evidence bundle from the remaining research program.

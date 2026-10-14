@@ -9,7 +9,10 @@
 > positive deletion severity under restrictions, and native construction behavior.
 > The [deletion-design follow-up](dossiers/deletion-design.md) now supplies an
 > exact finite optimizer and coding reductions. Its native counterexample makes
-> query-law validation under logical deletion/rebuild the next bounded priority.
+> query-law validation necessary. The [native-law](dossiers/native-law-deletion.md)
+> and [fixed-geometry](dossiers/fixed-geometry.md) follow-ups now supply finite
+> evidence and a useful difference certificate, without a matched speed advantage.
+> The next bounded execution priority is construction-aware observer allocation.
 
 
 This is a plausible doctoral program, conditional on a sharper novelty audit and

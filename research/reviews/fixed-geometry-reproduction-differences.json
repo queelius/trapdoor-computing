@@ -1,0 +1,139 @@
+{
+  "arithmetic_and_artifact_records_identical": true,
+  "certificate_snapshot_byte_identical": false,
+  "scientific_result_byte_identical": false,
+  "retained_snapshot_sha256": "e3c3a00fccfe7e038d4b9ba505eb20fa450744330c7c57471cb9b1987ac927c9",
+  "reproduced_snapshot_sha256": "8d16465d0649aa9b86fd00f2977c7c3728089d231020b6c061390594543e9ae4",
+  "retained_result_sha256": "0e5b62571fd9a1181ccb42b93683e3f3f7cbca1341bb83190964c7d32fc805d2",
+  "reproduced_result_sha256": "615632564d9552f21f683f9fc576777753721a75daf338fb53ecb5aa10b85533",
+  "certificate_differences": [
+    {
+      "path": [
+        "banks",
+        0,
+        "resident_bytes"
+      ],
+      "retained": 16501200,
+      "reproduced": 16505964
+    },
+    {
+      "path": [
+        "banks",
+        0,
+        "work_before_oracle",
+        "preprocessing_peak_bytes_estimate"
+      ],
+      "retained": 12097346,
+      "reproduced": 12099462
+    },
+    {
+      "path": [
+        "banks",
+        0,
+        "work_before_oracle",
+        "resident_bytes"
+      ],
+      "retained": 9201028,
+      "reproduced": 9203144
+    },
+    {
+      "path": [
+        "banks",
+        1,
+        "resident_bytes"
+      ],
+      "retained": 16850112,
+      "reproduced": 16854692
+    },
+    {
+      "path": [
+        "banks",
+        1,
+        "work_before_oracle",
+        "preprocessing_peak_bytes_estimate"
+      ],
+      "retained": 12092295,
+      "reproduced": 12094427
+    },
+    {
+      "path": [
+        "banks",
+        1,
+        "work_before_oracle",
+        "resident_bytes"
+      ],
+      "retained": 9194676,
+      "reproduced": 9196808
+    },
+    {
+      "path": [
+        "banks",
+        2,
+        "resident_bytes"
+      ],
+      "retained": 16085364,
+      "reproduced": 16089356
+    },
+    {
+      "path": [
+        "banks",
+        2,
+        "work_before_oracle",
+        "preprocessing_peak_bytes_estimate"
+      ],
+      "retained": 12102098,
+      "reproduced": 12104138
+    },
+    {
+      "path": [
+        "banks",
+        2,
+        "work_before_oracle",
+        "resident_bytes"
+      ],
+      "retained": 9201836,
+      "reproduced": 9203876
+    },
+    {
+      "path": [
+        "banks",
+        3,
+        "resident_bytes"
+      ],
+      "retained": 16751536,
+      "reproduced": 16755336
+    },
+    {
+      "path": [
+        "banks",
+        3,
+        "work_before_oracle",
+        "preprocessing_peak_bytes_estimate"
+      ],
+      "retained": 12097885,
+      "reproduced": 12099769
+    },
+    {
+      "path": [
+        "banks",
+        3,
+        "work_before_oracle",
+        "resident_bytes"
+      ],
+      "retained": 9195556,
+      "reproduced": 9197440
+    }
+  ],
+  "result_differences": [
+    {
+      "path": [
+        "certificate_snapshot_sha256"
+      ],
+      "retained": "e3c3a00fccfe7e038d4b9ba505eb20fa450744330c7c57471cb9b1987ac927c9",
+      "reproduced": "8d16465d0649aa9b86fd00f2977c7c3728089d231020b6c061390594543e9ae4"
+    }
+  ],
+  "certificate_after_omitting_exactly_twelve_memory_estimates_sha256": "57c6c04ce09d91e5a94b190174a154b8b98ac2a974ec716c09dde7ac09ebd0e4",
+  "normalization": "For each of four banks omit resident_bytes, work_before_oracle.resident_bytes and work_before_oracle.preprocessing_peak_bytes_estimate only; compare all other values exactly. Canonical digest uses json.dumps(sort_keys=True,separators=(comma,colon)), UTF-8. Scientific results differ only in the correctly linked snapshot digest.",
+  "interpretation": "Runtime object-memory estimates are not portable arithmetic evidence. No mask, fraction, physical word, output count, source hash, result or bound difference is excluded."
+}

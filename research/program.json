@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "date": "2026-10-13",
+  "date": "2026-10-14",
   "author": {
     "name": "Alexander Richard Towell",
     "email": "lex@metafunctor.com"
@@ -1009,7 +1009,7 @@
         "reviews/2026-10-13-distribution.md"
       ],
       "assumptions": [
-        "Original src/cipher-maps/experiments/realized_attack.py:98–126."
+        "Original src/cipher-maps/experiments/realized_attack.py:98\u2013126."
       ],
       "next_check": "Build a public-only inference interface before reusing these results as an attack benchmark.",
       "origin": "October 13 audit; linked report distinguishes original author passages from new derivations.",
@@ -1698,7 +1698,7 @@
     {
       "id": "fixed-subspace-transversal",
       "classification": "prior_art",
-      "statement": "With every obligatory row fiber nonempty, selecting representatives spanning a supplied subspace is exactly the Rado–Perfect partial-transversal / linear-partition matroid-intersection problem.",
+      "statement": "With every obligatory row fiber nonempty, selecting representatives spanning a supplied subspace is exactly the Rado\u2013Perfect partial-transversal / linear-partition matroid-intersection problem.",
       "status": "established_primary_match",
       "novelty": "established_prior_art",
       "track_ids": [
@@ -2465,7 +2465,200 @@
         "All 266 raw and 260 transfer certificates improve their support-only ceilings.",
         "The strict structural target fails although the exact finite diffuse deviations meet it; certificates were not tuned by expanding searches."
       ],
-      "next_check": "Compare fixed-geometry rebuilding and reusable coefficient-side certificates; retain the same usefulness threshold and exact enumeration baseline."
+      "next_check": "The fixed-geometry follow-up closes this control: coupled B meets the frozen criterion but has no measured advantage over matched exact evaluation."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "ribbon-law",
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13-14 fixed-geometry certificate goal from 0f02543; derived or tested in this investigation, not attributed to the preserved author manuscripts.",
+      "origin_kind": "fixed_geometry_audit_derivation_or_experiment",
+      "id": "reusable-affine-fourier-evaluation",
+      "classification": "prior_art",
+      "statement": "Bit-sliced parity evaluation, affine-indicator Fourier expansion and signed aggregation provide standard reusable evaluation of finite linear-query laws; coefficient caching or the Fourier inequality alone is not a new contribution.",
+      "novelty": "established_ingredients_and_elementary_specialization",
+      "source_ids": [
+        "ribbon2026",
+        "random-band2019",
+        "bitslice-des1997",
+        "walsh-algorithms2017",
+        "small-bias1993",
+        "carlet-boolean2021",
+        "differential-dataflow2013"
+      ],
+      "local_evidence": [
+        "reviews/2026-10-13-fixed-geometry-prior-art.md",
+        "reviews/fixed-geometry-source-records.json"
+      ],
+      "assumptions": [
+        "Finite fixed query law and literal mapper identity; preprocessing, union-mask growth and storage are charged.",
+        "Exact signed evaluation gets the same bank and cache privileges as the certificate."
+      ],
+      "next_check": "Require a matched capability or cost improvement before promoting an implementation specialization to novelty."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "ribbon-law",
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13-14 fixed-geometry certificate goal from 0f02543; derived or tested in this investigation, not attributed to the preserved author manuscripts.",
+      "origin_kind": "fixed_geometry_audit_derivation_or_experiment",
+      "id": "coupled-decoder-deletion-certificate",
+      "classification": "local_result",
+      "statement": "Under a common query mapper, subtracting canonical affine-prefix coefficients before taking absolute values yields a valid decoded deletion prediction-error certificate; the complete-partition subset-event form is no looser than its leafwise form.",
+      "novelty": "elementary_fourier_tv_specialization_no_priority_claim",
+      "source_ids": [
+        "small-bias1993",
+        "carlet-boolean2021",
+        "differential-dataflow2013"
+      ],
+      "local_evidence": [
+        "derivations/fixed-geometry-certificates.md",
+        "reviews/2026-10-13-fixed-geometry-math-review.md",
+        "reviews/fixed-geometry-independent-math.json"
+      ],
+      "assumptions": [
+        "Complete distinct-leaf decoder; augmented dependent constraints reduced correctly; physical words may be inspected, output-count oracle excluded.",
+        "Unequal spans use their separate ideal laws; different mappers require tagged coefficient blocks or A fallback.",
+        "Capping at one certifies scalar prediction error, not an arbitrary intermediate signed-measure norm."
+      ],
+      "next_check": "Use the conditional bound only with covered parity masks and a declared query law; a new theorem needs additional structural content."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "ribbon-law",
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13-14 fixed-geometry certificate goal from 0f02543; derived or tested in this investigation, not attributed to the preserved author manuscripts.",
+      "origin_kind": "fixed_geometry_audit_derivation_or_experiment",
+      "id": "zero-free-deletion-difference-rank",
+      "classification": "local_result",
+      "statement": "For successful fixed-mapper zero-free canonical rebuilds, deleting t indexed coefficient equations changes physical words within the span of at most t original freed-pivot words; unchanged coefficient rank implies identical words.",
+      "novelty": "standard_linear_algebra_specialized_to_pinned_builder",
+      "source_ids": [
+        "ribbon2026",
+        "random-band2019"
+      ],
+      "local_evidence": [
+        "derivations/fixed-geometry-certificates.md",
+        "reviews/fixed-geometry-build-probe.json",
+        "reviews/fixed-geometry-theory-checks.json"
+      ],
+      "assumptions": [
+        "Same actual seed, physical cell count and mapper; nonempty successful builds.",
+        "Coefficient-row rank is distinct from the rank of stored values.",
+        "All 256 frozen fixed controls have rank-one-or-zero word differences; 23 are unchanged."
+      ],
+      "next_check": "Do not infer a small law change from the difference rank alone; retain the nested-system falsifier."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "ribbon-law",
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13-14 fixed-geometry certificate goal from 0f02543; derived or tested in this investigation, not attributed to the preserved author manuscripts.",
+      "origin_kind": "fixed_geometry_audit_derivation_or_experiment",
+      "id": "fixed-geometry-native-control",
+      "classification": "local_result",
+      "statement": "All 256 genuine fixed192 single-deletion controls meet the 1/8 criterion with coupled certificate B, whose maximum is 8343/131072; actual prediction error is at most 365/16384. Separate-artifact A certifies none. All 128 default concentrated comparisons actually violate 1/8.",
+      "novelty": "supported_finite_family_guarantee_no_general_native_hash_theorem",
+      "source_ids": [
+        "ribbon2026",
+        "random-band2019",
+        "small-bias1993"
+      ],
+      "local_evidence": [
+        "dossiers/fixed-geometry.md",
+        "experiments/fixed-geometry/results.json",
+        "experiments/fixed-geometry/results-certificates.json",
+        "reviews/fixed-geometry-build-probe.json"
+      ],
+      "assumptions": [
+        "Exactly four frozen long fixtures, seeds42/43, fixed representatives/decoder, all single indexed deletions and 65536 common nonmember queries.",
+        "516 successful states, no retries; fixed192 shares actual mappers while default189 changes them.",
+        "Concentrated absolute laws remain far from uniform: this is stable biased behavior, not restored baseline uniformity."
+      ],
+      "next_check": "Retain as a finite difference contract; future artifacts, query populations, retries and adaptive queries need their own guarantees."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "ribbon-law",
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13-14 fixed-geometry certificate goal from 0f02543; derived or tested in this investigation, not attributed to the preserved author manuscripts.",
+      "origin_kind": "fixed_geometry_audit_derivation_or_experiment",
+      "id": "fixed-geometry-matched-cost",
+      "classification": "local_result",
+      "statement": "Under matched coefficient-bank reuse, the implemented B certificate has no measured cost advantage: 256 warm deletions take about 14.55 s versus 4.77 s for exact Fourier and 0.861 s for native lookup/aggregation. Their nonzero parity union is identical on fixed192.",
+      "novelty": "negative_algorithmic_comparison_not_a_complexity_lower_bound",
+      "source_ids": [
+        "bitslice-des1997",
+        "walsh-algorithms2017",
+        "carlet-boolean2021"
+      ],
+      "local_evidence": [
+        "experiments/fixed-geometry/results-benchmarks.json",
+        "dossiers/fixed-geometry.md",
+        "reviews/2026-10-13-fixed-geometry-code-review.md"
+      ],
+      "assumptions": [
+        "Original preparation charged once; identical256 deletion keys and separate cold caches; exact Fourier gets equal reuse.",
+        "Python Fraction versus C++ measurements with two timing passes and background load; no language-independent superiority inferred.",
+        "Warm passes reuse coefficient masks; they are not unseen artifacts with guaranteed zero additional preprocessing."
+      ],
+      "next_check": "Do not expand the same certificate search without a specific structural or algorithmic mechanism that could beat matched exact evaluation."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "ribbon-law",
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October 13-14 fixed-geometry certificate goal from 0f02543; derived or tested in this investigation, not attributed to the preserved author manuscripts.",
+      "origin_kind": "fixed_geometry_audit_derivation_or_experiment",
+      "id": "fixed-geometry-implies-small-loss",
+      "classification": "invalid_or_underspecified",
+      "statement": "Fixed geometry, equal output spans and rank-one word differences alone do not ensure small decoded deletion loss: a nested zero-free linear-system deletion has prediction error one.",
+      "novelty": "explicit_synthetic_scope_counterexample_no_native_realizability_claim",
+      "source_ids": [
+        "small-bias1993",
+        "ribbon2026"
+      ],
+      "local_evidence": [
+        "reviews/fixed-geometry-independent-math.json",
+        "reviews/2026-10-13-fixed-geometry-math-review.md",
+        "derivations/fixed-geometry-certificates.md"
+      ],
+      "assumptions": [
+        "Width-one words in three cells: constraints z0=1,z1=1 give (1,1,0); deleting the first gives (0,1,0).",
+        "A fixed synthetic query mapper selects cell zero; both spans remain{0,1}.",
+        "This is a reduced-band linear-system witness, not a pinned-native-hash fixture or impossibility of every useful guarantee."
+      ],
+      "next_check": "Require quantitative coefficient/decoder conditions in addition to geometry and difference rank."
     }
   ],
   "open_literature_gates": [
@@ -2491,7 +2684,8 @@
       "Construction-specific native-law conditions or tight deviation bounds",
       "Sound useful concrete-to-composition contracts beyond generic QIF semantics"
     ],
-    "status": "conditional research agenda; novelty and doctoral suitability require substantive results and advisor review"
+    "status": "conditional research agenda; novelty and doctoral suitability require substantive results and advisor review",
+    "next_bounded_goal": "Connect observer-aware finite allocation to one concrete construction, exact Bayes risk and measured build costs under matched constraints."
   },
   "novelty_assessment": "novelty-assessment.md",
   "completion_deliverables": [
@@ -2514,9 +2708,9 @@
     {
       "id": "codec-construction",
       "priority": 1,
-      "status": "reviewed_native_conditional_certificate_and_bounded_model_mismatch",
+      "status": "reviewed_finite_difference_certificate_no_measured_speedup",
       "dossier": "dossiers/codec-construction.md",
-      "question": "Can stable native geometry and reusable parity certificates support useful predictive deletion guarantees; which abstract severity optimizations remain justified after that contract?",
+      "question": "Which constrained decoder designs or native contracts provide a useful contribution beyond the reviewed finite-family stability result and standard coding/Fourier reductions?",
       "tracks": [
         "representation-design",
         "ribbon-law"
@@ -2592,6 +2786,21 @@
       "validation": "NATIVE-LAW-VALIDATION.md",
       "validation_record": "native-law-validation.json",
       "next_target": "fixed-geometry-predictive-native-certificate"
+    },
+    {
+      "id": "fixed-geometry",
+      "base": "0f02543",
+      "date": "2026-10-14",
+      "status": "complete_independently_reviewed_and_reproduced",
+      "progress": "fixed-geometry-progress.md",
+      "plan": "fixed-geometry-plan.md",
+      "derivation": "derivations/fixed-geometry-certificates.md",
+      "study": "experiments/fixed-geometry/README.md",
+      "prior_art_review": "reviews/2026-10-13-fixed-geometry-prior-art.md",
+      "dossier": "dossiers/fixed-geometry.md",
+      "validation": "FIXED-GEOMETRY-VALIDATION.md",
+      "validation_record": "fixed-geometry-validation.json",
+      "next_target": "observer-allocation-construction"
     }
   ]
 }

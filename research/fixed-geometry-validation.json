@@ -1,0 +1,912 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-14",
+  "started": "2026-10-13",
+  "baseline_commit": "0f025434dd4575378d7edfdd83dd11da02df36c4",
+  "status": "validated_fixed_geometry_finite_difference_contract_no_measured_speedup",
+  "environment": {
+    "system_python": "3.10.20",
+    "framework_python": "Python 3.11.15",
+    "pytest": "pytest 9.1.1",
+    "coverage": "Coverage.py, version 7.16.2 with C extension\nFull documentation is at https://coverage.readthedocs.io/en/7.16.2",
+    "compiler": {
+      "id": "GNU",
+      "path": "/usr/bin/c++",
+      "version": "13.3.0"
+    },
+    "native_bridge_used_for_integrated_suite": "research/experiments/fixed-geometry/build/framework_native/ribbon_bridge",
+    "timing_scope": "Two observational cold/warm passes on shared host with background CPU activity; no confidence interval or language-independent claim."
+  },
+  "execution": [
+    {
+      "stage": "tests",
+      "command": [
+        "/home/spinoza/.codex/worktrees/9c46/trapdoor-computing-oai/framework/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=research/fixed-geometry-coverage.ini",
+        "-m",
+        "pytest",
+        "framework/tests",
+        "research/experiments",
+        "-q"
+      ],
+      "duration_seconds": 238.275,
+      "exit_code": 0,
+      "stdout": "........................................................................ [ 15%]\n........................................................................ [ 31%]\n........................................................................ [ 47%]\n........................................................................ [ 63%]\n........................................................................ [ 79%]\n........................................................................ [ 95%]\n....................                                                     [100%]\n452 passed in 237.74s (0:03:57)\n",
+      "stderr": ""
+    },
+    {
+      "stage": "full_cli",
+      "command": [
+        "/home/spinoza/.codex/worktrees/9c46/trapdoor-computing-oai/framework/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--append",
+        "--rcfile=research/fixed-geometry-coverage.ini",
+        "research/experiments/fixed-geometry/study.py",
+        "--profile",
+        "full",
+        "--skip-benchmarks",
+        "--output",
+        "/tmp/fixed-geometry-covered-results.json"
+      ],
+      "duration_seconds": 464.76,
+      "exit_code": 0,
+      "stdout": "long-diffuse-42 certificates constructed; output oracle withheld\nlong-concentrated-42 certificates constructed; output oracle withheld\nlong-diffuse-43 certificates constructed; output oracle withheld\nlong-concentrated-43 certificates constructed; output oracle withheld\nSaved certificate seal 8d16465d0649aa9b86fd00f2977c7c3728089d231020b6c061390594543e9ae4; native oracle now enabled\n{\"failed_builds\": 0, \"fixture_regimes\": [{\"A_target_passes\": 62, \"B_target_passes\": 0, \"actual_target_violations\": 0, \"available_comparisons\": 64, \"combined_target_passes\": 62, \"config\": \"long-diffuse-42\", \"failed_deletions\": 0, \"regime\": \"default\", \"shared_mapper_deletions\": 0, \"successful_deletions\": 64, \"unavailable_comparisons\": 0, \"worst_A\": \"4112582638521/32000000000000\", \"worst_actual_prediction_error\": \"1193/65536\", \"worst_combined\": \"4112582638521/32000000000000\"}, {\"A_target_passes\": 0, \"B_target_passes\": 64, \"actual_target_violations\": 0, \"available_comparisons\": 64, \"combined_target_passes\": 64, \"config\": \"long-diffuse-42\", \"failed_deletions\": 0, \"regime\": \"fixed192\", \"shared_mapper_deletions\": 64, \"successful_deletions\": 64, \"unavailable_comparisons\": 0, \"worst_A\": \"9149119390003/64000000000000\", \"worst_actual_prediction_error\": \"469/32768\", \"worst_combined\": \"8343/131072\"}, {\"A_target_passes\": 0, \"B_target_passes\": 0, \"actual_target_violations\": 64, \"available_comparisons\": 64, \"combined_target_passes\": 0, \"config\": \"long-concentrated-42\", \"failed_deletions\": 0, \"regime\": \"default\", \"shared_mapper_deletions\": 0, \"successful_deletions\": 64, \"unavailable_comparisons\": 0, \"worst_A\": \"33898414694529/64000000000000\", \"worst_actual_prediction_error\": \"8373/32768\", \"worst_combined\": \"33898414694529/64000000000000\"}, {\"A_target_passes\": 0, \"B_target_passes\": 64, \"actual_target_violations\": 0, \"available_comparisons\": 64, \"combined_target_passes\": 64, \"config\": \"long-concentrated-42\", \"failed_deletions\": 0, \"regime\": \"fixed192\", \"shared_mapper_deletions\": 64, \"successful_deletions\": 64, \"unavailable_comparisons\": 0, \"worst_A\": \"60064557551447/64000000000000\", \"worst_actual_prediction_error\": \"679/32768\", \"worst_combined\": \"91/2048\"}, {\"A_target_passes\": 62, \"B_target_passes\": 0, \"actual_target_violations\": 0, \"available_comparisons\": 64, \"combined_target_passes\": 62, \"config\": \"long-diffuse-43\", \"failed_deletions\": 0, \"regime\": \"default\", \"shared_mapper_deletions\": 0, \"successful_deletions\": 64, \"unavailable_comparisons\": 0, \"worst_A\": \"8445434012051/64000000000000\", \"worst_actual_prediction_error\": \"1501/65536\", \"worst_combined\": \"8445434012051/64000000000000\"}, {\"A_target_passes\": 0, \"B_target_passes\": 64, \"actual_target_violations\": 0, \"available_comparisons\": 64, \"combined_target_passes\": 64, \"config\": \"long-diffuse-43\", \"failed_deletions\": 0, \"regime\": \"fixed192\", \"shared_mapper_deletions\": 64, \"successful_deletions\": 64, \"unavailable_comparisons\": 0, \"worst_A\": \"935462429467/6400000000000\", \"worst_actual_prediction_error\": \"925/65536\", \"worst_combined\": \"8235/131072\"}, {\"A_target_passes\": 0, \"B_target_passes\": 0, \"actual_target_violations\": 64, \"available_comparisons\": 64, \"combined_target_passes\": 0, \"config\": \"long-concentrated-43\", \"failed_deletions\": 0, \"regime\": \"default\", \"shared_mapper_deletions\": 0, \"successful_deletions\": 64, \"unavailable_comparisons\": 0, \"worst_A\": \"1077863233307/2000000000000\", \"worst_actual_prediction_error\": \"16269/65536\", \"worst_combined\": \"1077863233307/2000000000000\"}, {\"A_target_passes\": 0, \"B_target_passes\": 64, \"actual_target_violations\": 0, \"available_comparisons\": 64, \"combined_target_passes\": 64, \"config\": \"long-concentrated-43\", \"failed_deletions\": 0, \"regime\": \"fixed192\", \"shared_mapper_deletions\": 64, \"successful_deletions\": 64, \"unavailable_comparisons\": 0, \"worst_A\": \"2999366152357/3200000000000\", \"worst_actual_prediction_error\": \"365/16384\", \"worst_combined\": \"3075/65536\"}], \"mapper_groups\": 4, \"requested_states\": 516, \"retries\": 0, \"successful_builds\": 516}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "coverage_json",
+      "command": [
+        "/home/spinoza/.codex/worktrees/9c46/trapdoor-computing-oai/framework/.venv/bin/python",
+        "-m",
+        "coverage",
+        "json",
+        "--rcfile=research/fixed-geometry-coverage.ini",
+        "-o",
+        "/tmp/fixed-geometry-coverage.json"
+      ],
+      "duration_seconds": 0.519,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Wrote JSON report to /tmp/fixed-geometry-coverage.json\n"
+    },
+    {
+      "stage": "independent_math",
+      "command": [
+        "python3",
+        "research/reviews/fixed-geometry-independent-math.py",
+        "--output",
+        "/tmp/fixed-geometry-independent-math-reproduced.json"
+      ],
+      "duration_seconds": 6.141,
+      "exit_code": 0,
+      "stdout": "{\n  \"coverage\": {\n    \"absent_starts\": 343,\n    \"changed_mapper_pairs\": 240,\n    \"consistent_affine_indicators\": 3454,\n    \"dependent_affine_indicators\": 1448,\n    \"inconsistent_affine_indicators\": 2320,\n    \"pairs\": 4578,\n    \"signed_norm_above_one\": 22,\n    \"states\": 788,\n    \"strict_subset_improvements\": 2180,\n    \"unequal_span_pairs\": 2560,\n    \"zero_rank_states\": 1\n  },\n  \"nested_single_deletion_counterexample\": {\n    \"actual_tv\": \"1\",\n    \"ideal_tv\": \"0\",\n    \"leaf_bound\": \"1\",\n    \"prediction_error\": \"1\",\n    \"signed_error_norm\": \"1\",\n    \"subset_bound\": \"1\"\n  },\n  \"scope\": \"Exact weighted synthetic laws; direct Walsh tables and ambient character restrictions; no native guarantee or speed claim.\",\n  \"status\": \"pass\",\n  \"unequal_span_signed_norm_witness\": {\n    \"actual_tv\": \"1\",\n    \"ideal_tv\": \"1/4\",\n    \"leaf_bound\": \"5/4\",\n    \"prediction_error\": \"3/4\",\n    \"signed_error_norm\": \"5/4\",\n    \"subset_bound\": \"5/4\"\n  }\n}\n",
+      "stderr": ""
+    }
+  ],
+  "tests": {
+    "passed": 452,
+    "failed": 0,
+    "skipped": 0,
+    "new_study_tests": 15,
+    "native_bridge_enabled": true
+  },
+  "experiment": {
+    "path": "experiments/fixed-geometry/results.json",
+    "bytes": 16330454,
+    "sha256": "0e5b62571fd9a1181ccb42b93683e3f3f7cbca1341bb83190964c7d32fc805d2",
+    "certificate_snapshot": {
+      "path": "experiments/fixed-geometry/results-certificates.json",
+      "bytes": 77119333,
+      "sha256": "e3c3a00fccfe7e038d4b9ba505eb20fa450744330c7c57471cb9b1987ac927c9",
+      "saved_before_output_oracle": true
+    },
+    "source_hash_entries_verified": 48,
+    "requested_states": 516,
+    "successful_builds": 516,
+    "failed_builds": 0,
+    "retries": 0,
+    "deletion_comparisons": 512,
+    "fixed_control_comparisons": 256,
+    "queries_per_artifact": 65536,
+    "artifact_query_pairs_per_full_run": 33816576,
+    "prior_original_default_artifacts_and_counts_matched": 260,
+    "summary": {
+      "failed_builds": 0,
+      "fixture_regimes": [
+        {
+          "A_target_passes": 62,
+          "B_target_passes": 0,
+          "actual_target_violations": 0,
+          "available_comparisons": 64,
+          "combined_target_passes": 62,
+          "config": "long-diffuse-42",
+          "failed_deletions": 0,
+          "regime": "default",
+          "shared_mapper_deletions": 0,
+          "successful_deletions": 64,
+          "unavailable_comparisons": 0,
+          "worst_A": "4112582638521/32000000000000",
+          "worst_actual_prediction_error": "1193/65536",
+          "worst_combined": "4112582638521/32000000000000"
+        },
+        {
+          "A_target_passes": 0,
+          "B_target_passes": 64,
+          "actual_target_violations": 0,
+          "available_comparisons": 64,
+          "combined_target_passes": 64,
+          "config": "long-diffuse-42",
+          "failed_deletions": 0,
+          "regime": "fixed192",
+          "shared_mapper_deletions": 64,
+          "successful_deletions": 64,
+          "unavailable_comparisons": 0,
+          "worst_A": "9149119390003/64000000000000",
+          "worst_actual_prediction_error": "469/32768",
+          "worst_combined": "8343/131072"
+        },
+        {
+          "A_target_passes": 0,
+          "B_target_passes": 0,
+          "actual_target_violations": 64,
+          "available_comparisons": 64,
+          "combined_target_passes": 0,
+          "config": "long-concentrated-42",
+          "failed_deletions": 0,
+          "regime": "default",
+          "shared_mapper_deletions": 0,
+          "successful_deletions": 64,
+          "unavailable_comparisons": 0,
+          "worst_A": "33898414694529/64000000000000",
+          "worst_actual_prediction_error": "8373/32768",
+          "worst_combined": "33898414694529/64000000000000"
+        },
+        {
+          "A_target_passes": 0,
+          "B_target_passes": 64,
+          "actual_target_violations": 0,
+          "available_comparisons": 64,
+          "combined_target_passes": 64,
+          "config": "long-concentrated-42",
+          "failed_deletions": 0,
+          "regime": "fixed192",
+          "shared_mapper_deletions": 64,
+          "successful_deletions": 64,
+          "unavailable_comparisons": 0,
+          "worst_A": "60064557551447/64000000000000",
+          "worst_actual_prediction_error": "679/32768",
+          "worst_combined": "91/2048"
+        },
+        {
+          "A_target_passes": 62,
+          "B_target_passes": 0,
+          "actual_target_violations": 0,
+          "available_comparisons": 64,
+          "combined_target_passes": 62,
+          "config": "long-diffuse-43",
+          "failed_deletions": 0,
+          "regime": "default",
+          "shared_mapper_deletions": 0,
+          "successful_deletions": 64,
+          "unavailable_comparisons": 0,
+          "worst_A": "8445434012051/64000000000000",
+          "worst_actual_prediction_error": "1501/65536",
+          "worst_combined": "8445434012051/64000000000000"
+        },
+        {
+          "A_target_passes": 0,
+          "B_target_passes": 64,
+          "actual_target_violations": 0,
+          "available_comparisons": 64,
+          "combined_target_passes": 64,
+          "config": "long-diffuse-43",
+          "failed_deletions": 0,
+          "regime": "fixed192",
+          "shared_mapper_deletions": 64,
+          "successful_deletions": 64,
+          "unavailable_comparisons": 0,
+          "worst_A": "935462429467/6400000000000",
+          "worst_actual_prediction_error": "925/65536",
+          "worst_combined": "8235/131072"
+        },
+        {
+          "A_target_passes": 0,
+          "B_target_passes": 0,
+          "actual_target_violations": 64,
+          "available_comparisons": 64,
+          "combined_target_passes": 0,
+          "config": "long-concentrated-43",
+          "failed_deletions": 0,
+          "regime": "default",
+          "shared_mapper_deletions": 0,
+          "successful_deletions": 64,
+          "unavailable_comparisons": 0,
+          "worst_A": "1077863233307/2000000000000",
+          "worst_actual_prediction_error": "16269/65536",
+          "worst_combined": "1077863233307/2000000000000"
+        },
+        {
+          "A_target_passes": 0,
+          "B_target_passes": 64,
+          "actual_target_violations": 0,
+          "available_comparisons": 64,
+          "combined_target_passes": 64,
+          "config": "long-concentrated-43",
+          "failed_deletions": 0,
+          "regime": "fixed192",
+          "shared_mapper_deletions": 64,
+          "successful_deletions": 64,
+          "unavailable_comparisons": 0,
+          "worst_A": "2999366152357/3200000000000",
+          "worst_actual_prediction_error": "365/16384",
+          "worst_combined": "3075/65536"
+        }
+      ],
+      "mapper_groups": 4,
+      "requested_states": 516,
+      "retries": 0,
+      "successful_builds": 516
+    },
+    "reproduction": {
+      "arithmetic_and_artifact_records_identical": true,
+      "certificate_snapshot_byte_identical": false,
+      "scientific_result_byte_identical": false,
+      "retained_snapshot_sha256": "e3c3a00fccfe7e038d4b9ba505eb20fa450744330c7c57471cb9b1987ac927c9",
+      "reproduced_snapshot_sha256": "8d16465d0649aa9b86fd00f2977c7c3728089d231020b6c061390594543e9ae4",
+      "retained_result_sha256": "0e5b62571fd9a1181ccb42b93683e3f3f7cbca1341bb83190964c7d32fc805d2",
+      "reproduced_result_sha256": "615632564d9552f21f683f9fc576777753721a75daf338fb53ecb5aa10b85533",
+      "certificate_differences": [
+        {
+          "path": [
+            "banks",
+            0,
+            "resident_bytes"
+          ],
+          "retained": 16501200,
+          "reproduced": 16505964
+        },
+        {
+          "path": [
+            "banks",
+            0,
+            "work_before_oracle",
+            "preprocessing_peak_bytes_estimate"
+          ],
+          "retained": 12097346,
+          "reproduced": 12099462
+        },
+        {
+          "path": [
+            "banks",
+            0,
+            "work_before_oracle",
+            "resident_bytes"
+          ],
+          "retained": 9201028,
+          "reproduced": 9203144
+        },
+        {
+          "path": [
+            "banks",
+            1,
+            "resident_bytes"
+          ],
+          "retained": 16850112,
+          "reproduced": 16854692
+        },
+        {
+          "path": [
+            "banks",
+            1,
+            "work_before_oracle",
+            "preprocessing_peak_bytes_estimate"
+          ],
+          "retained": 12092295,
+          "reproduced": 12094427
+        },
+        {
+          "path": [
+            "banks",
+            1,
+            "work_before_oracle",
+            "resident_bytes"
+          ],
+          "retained": 9194676,
+          "reproduced": 9196808
+        },
+        {
+          "path": [
+            "banks",
+            2,
+            "resident_bytes"
+          ],
+          "retained": 16085364,
+          "reproduced": 16089356
+        },
+        {
+          "path": [
+            "banks",
+            2,
+            "work_before_oracle",
+            "preprocessing_peak_bytes_estimate"
+          ],
+          "retained": 12102098,
+          "reproduced": 12104138
+        },
+        {
+          "path": [
+            "banks",
+            2,
+            "work_before_oracle",
+            "resident_bytes"
+          ],
+          "retained": 9201836,
+          "reproduced": 9203876
+        },
+        {
+          "path": [
+            "banks",
+            3,
+            "resident_bytes"
+          ],
+          "retained": 16751536,
+          "reproduced": 16755336
+        },
+        {
+          "path": [
+            "banks",
+            3,
+            "work_before_oracle",
+            "preprocessing_peak_bytes_estimate"
+          ],
+          "retained": 12097885,
+          "reproduced": 12099769
+        },
+        {
+          "path": [
+            "banks",
+            3,
+            "work_before_oracle",
+            "resident_bytes"
+          ],
+          "retained": 9195556,
+          "reproduced": 9197440
+        }
+      ],
+      "result_differences": [
+        {
+          "path": [
+            "certificate_snapshot_sha256"
+          ],
+          "retained": "e3c3a00fccfe7e038d4b9ba505eb20fa450744330c7c57471cb9b1987ac927c9",
+          "reproduced": "8d16465d0649aa9b86fd00f2977c7c3728089d231020b6c061390594543e9ae4"
+        }
+      ],
+      "certificate_after_omitting_exactly_twelve_memory_estimates_sha256": "57c6c04ce09d91e5a94b190174a154b8b98ac2a974ec716c09dde7ac09ebd0e4",
+      "normalization": "For each of four banks omit resident_bytes, work_before_oracle.resident_bytes and work_before_oracle.preprocessing_peak_bytes_estimate only; compare all other values exactly. Canonical digest uses json.dumps(sort_keys=True,separators=(comma,colon)), UTF-8. Scientific results differ only in the correctly linked snapshot digest.",
+      "interpretation": "Runtime object-memory estimates are not portable arithmetic evidence. No mask, fraction, physical word, output count, source hash, result or bound difference is excluded."
+    },
+    "independent_full_width_fixed_artifact_hashes_matched": 256
+  },
+  "benchmarks": {
+    "path": "experiments/fixed-geometry/results-benchmarks.json",
+    "sha256": "9d99712e9676a5d84d288444ef426179009961e486952ee52fce8db3135addb6",
+    "matched_fixed192_comparison": [
+      {
+        "baseline_upfront_seconds": 0.12426018575206399,
+        "cold_mapper_groups": 2,
+        "cold_preprocessing_seconds": 1.6975908842869103,
+        "first_pass_artifact_evaluations": 260,
+        "first_pass_seconds": 7.544685021974146,
+        "method": "A",
+        "warm_artifact_evaluations_per_pass": 256,
+        "warm_pass_seconds": 10.012831886764616
+      },
+      {
+        "baseline_upfront_seconds": 0.07679848512634635,
+        "cold_mapper_groups": 2,
+        "cold_preprocessing_seconds": 3.076440816745162,
+        "first_pass_artifact_evaluations": 256,
+        "first_pass_seconds": 19.416254026349634,
+        "method": "B",
+        "warm_artifact_evaluations_per_pass": 256,
+        "warm_pass_seconds": 14.548643152229488
+      },
+      {
+        "baseline_upfront_seconds": 0.09563006553798914,
+        "cold_mapper_groups": 2,
+        "cold_preprocessing_seconds": 1.7345211911015213,
+        "first_pass_artifact_evaluations": 260,
+        "first_pass_seconds": 5.273149885702878,
+        "method": "exact_Fourier",
+        "warm_artifact_evaluations_per_pass": 256,
+        "warm_pass_seconds": 4.767519639804959
+      },
+      {
+        "baseline_upfront_cpp_seconds": 0.012700204500000001,
+        "cpp_lookup_and_aggregation_pass_seconds": 0.8741728384999998,
+        "first_pass_artifact_evaluations": 260,
+        "method": "direct_native",
+        "process_pass_seconds_divided_two": 5.792850581696257,
+        "warm_artifact_evaluations_per_pass": 256,
+        "warm_cpp_lookup_and_aggregation_pass_seconds": 0.8614726339999997
+      }
+    ],
+    "matched_scope": "First pass pays original baseline once for each fixture; warm passes reuse A baseline bounds, B baseline prefixes, exact baseline laws and native baseline laws equally and evaluate only the same successful shared-mapper fixed deletion keys. First/warm parity caches are separately algorithm-owned; cold preprocessing selects only shared192 mappers.",
+    "coefficient_reuse_audit": {
+      "calculation_recipe": "For each actual192 mapper, union nonzero (start,mask) pairs from retained A parities, B differences and regenerated prefix_table(words). Assert exact set equality; XOR work is sum popcount(mask) over the union. Mask-set digests hash json.dumps(sorted(pairs),separators=(comma,colon)). No output counts consumed.",
+      "certificate_snapshot_sha256": "e3c3a00fccfe7e038d4b9ba505eb20fa450744330c7c57471cb9b1987ac927c9",
+      "extra_exact_zero_mask_entries": 258,
+      "records": [
+        {
+          "bitplane_xors_to_fill_nonzero_union": 440292,
+          "mapper": [
+            517903087452778646,
+            192,
+            "281f79f89f0121c31db2bea5d7151db246349b25f5901c114505c18bfaa50ba1",
+            "be92fa6f1ea982f0758851e830e3a9aee94ee357"
+          ],
+          "mask_set_sha256": "13c3415c2579edf8acf0ed1294adcd664b147a50e134cddc4ca27fb473e16e1f",
+          "nonzero_masks_each_method": 27831,
+          "same_nonzero_mask_set_all_three": true
+        },
+        {
+          "bitplane_xors_to_fill_nonzero_union": 478267,
+          "mapper": [
+            13930160852258120406,
+            192,
+            "281f79f89f0121c31db2bea5d7151db246349b25f5901c114505c18bfaa50ba1",
+            "be92fa6f1ea982f0758851e830e3a9aee94ee357"
+          ],
+          "mask_set_sha256": "db15a9af53141487eec23ddc7f3106795c86c883fa350d9021d0da576d8efef2",
+          "nonzero_masks_each_method": 29950,
+          "same_nonzero_mask_set_all_three": true
+        }
+      ],
+      "scope": "Exactly frozen original/fixed192 states; prospective coefficients only, no output counts.",
+      "total_bitplane_xors_each_method": 918559,
+      "total_nonzero_masks_each_method": 57781
+    },
+    "memory_scope": "Peak process RSS includes retained scientific records and the currently timed algorithm banks, feature protocol bytes and temporary bitplanes. Resident byte estimates account Python tuple/int/dict/Fraction objects, not allocator overhead. Native child/compiler peak RSS is not measured.",
+    "python_peak_process_rss_kib": 936480,
+    "independent_timing_reexecution": false,
+    "independent_arithmetic_and_workload_audit": true
+  },
+  "coverage": {
+    "measurement": "Fresh complete framework/eight-study suite plus covered full fixed-geometry CLI (benchmark skipped there; quick benchmark exercised in tests). Python only; native C++ coverage unmeasured. Old unchanged full study CLIs not repeated.",
+    "groups": {
+      "framework_python": {
+        "covered_lines": 877,
+        "num_statements": 904,
+        "covered_branches": 259,
+        "num_branches": 280,
+        "missing_lines": 27,
+        "missing_branches": 21,
+        "num_partial_branches": 21
+      },
+      "all_research_python": {
+        "covered_lines": 2586,
+        "num_statements": 2697,
+        "covered_branches": 842,
+        "num_branches": 950,
+        "missing_lines": 111,
+        "missing_branches": 108,
+        "num_partial_branches": 98
+      },
+      "fixed_geometry_python": {
+        "covered_lines": 622,
+        "num_statements": 662,
+        "covered_branches": 211,
+        "num_branches": 252,
+        "missing_lines": 40,
+        "missing_branches": 41,
+        "num_partial_branches": 41
+      }
+    },
+    "new_study_files": {
+      "research/experiments/fixed-geometry/fgstudy/__init__.py": {
+        "summary": {
+          "covered_lines": 0,
+          "num_statements": 0,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100",
+          "num_branches": 0,
+          "num_partial_branches": 0,
+          "covered_branches": 0,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "research/experiments/fixed-geometry/fgstudy/certificates.py": {
+        "summary": {
+          "covered_lines": 164,
+          "num_statements": 173,
+          "percent_covered": 92.88537549407114,
+          "percent_covered_display": "93",
+          "missing_lines": 9,
+          "excluded_lines": 0,
+          "percent_statements_covered": 94.79768786127168,
+          "percent_statements_covered_display": "95",
+          "num_branches": 80,
+          "num_partial_branches": 9,
+          "covered_branches": 71,
+          "missing_branches": 9,
+          "percent_branches_covered": 88.75,
+          "percent_branches_covered_display": "89"
+        },
+        "missing_lines": [
+          16,
+          20,
+          28,
+          45,
+          106,
+          109,
+          170,
+          212,
+          219
+        ],
+        "missing_branches": [
+          [
+            15,
+            16
+          ],
+          [
+            19,
+            20
+          ],
+          [
+            25,
+            28
+          ],
+          [
+            44,
+            45
+          ],
+          [
+            105,
+            106
+          ],
+          [
+            108,
+            109
+          ],
+          [
+            169,
+            170
+          ],
+          [
+            211,
+            212
+          ],
+          [
+            218,
+            219
+          ]
+        ]
+      },
+      "research/experiments/fixed-geometry/fgstudy/coefficients.py": {
+        "summary": {
+          "covered_lines": 94,
+          "num_statements": 100,
+          "percent_covered": 91.54929577464789,
+          "percent_covered_display": "92",
+          "missing_lines": 6,
+          "excluded_lines": 0,
+          "percent_statements_covered": 94.0,
+          "percent_statements_covered_display": "94",
+          "num_branches": 42,
+          "num_partial_branches": 6,
+          "covered_branches": 36,
+          "missing_branches": 6,
+          "percent_branches_covered": 85.71428571428571,
+          "percent_branches_covered_display": "86"
+        },
+        "missing_lines": [
+          18,
+          20,
+          28,
+          56,
+          103,
+          105
+        ],
+        "missing_branches": [
+          [
+            17,
+            18
+          ],
+          [
+            19,
+            20
+          ],
+          [
+            27,
+            28
+          ],
+          [
+            55,
+            56
+          ],
+          [
+            102,
+            103
+          ],
+          [
+            104,
+            105
+          ]
+        ]
+      },
+      "research/experiments/fixed-geometry/fgstudy/native_adapter.py": {
+        "summary": {
+          "covered_lines": 64,
+          "num_statements": 74,
+          "percent_covered": 79.41176470588235,
+          "percent_covered_display": "79",
+          "missing_lines": 10,
+          "excluded_lines": 0,
+          "percent_statements_covered": 86.48648648648648,
+          "percent_statements_covered_display": "86",
+          "num_branches": 28,
+          "num_partial_branches": 11,
+          "covered_branches": 17,
+          "missing_branches": 11,
+          "percent_branches_covered": 60.714285714285715,
+          "percent_branches_covered_display": "61"
+        },
+        "missing_lines": [
+          39,
+          46,
+          52,
+          55,
+          61,
+          65,
+          73,
+          75,
+          81,
+          84
+        ],
+        "missing_branches": [
+          [
+            14,
+            19
+          ],
+          [
+            38,
+            39
+          ],
+          [
+            45,
+            46
+          ],
+          [
+            51,
+            52
+          ],
+          [
+            54,
+            55
+          ],
+          [
+            60,
+            61
+          ],
+          [
+            64,
+            65
+          ],
+          [
+            72,
+            73
+          ],
+          [
+            74,
+            75
+          ],
+          [
+            80,
+            81
+          ],
+          [
+            83,
+            84
+          ]
+        ]
+      },
+      "research/experiments/fixed-geometry/fgstudy/runner.py": {
+        "summary": {
+          "covered_lines": 297,
+          "num_statements": 312,
+          "percent_covered": 92.96116504854369,
+          "percent_covered_display": "93",
+          "missing_lines": 15,
+          "excluded_lines": 0,
+          "percent_statements_covered": 95.1923076923077,
+          "percent_statements_covered_display": "95",
+          "num_branches": 100,
+          "num_partial_branches": 14,
+          "covered_branches": 86,
+          "missing_branches": 14,
+          "percent_branches_covered": 86.0,
+          "percent_branches_covered_display": "86"
+        },
+        "missing_lines": [
+          22,
+          91,
+          107,
+          193,
+          201,
+          213,
+          216,
+          232,
+          234,
+          249,
+          256,
+          396,
+          487,
+          488,
+          493
+        ],
+        "missing_branches": [
+          [
+            21,
+            22
+          ],
+          [
+            90,
+            91
+          ],
+          [
+            106,
+            107
+          ],
+          [
+            192,
+            193
+          ],
+          [
+            200,
+            201
+          ],
+          [
+            212,
+            213
+          ],
+          [
+            215,
+            216
+          ],
+          [
+            231,
+            232
+          ],
+          [
+            233,
+            234
+          ],
+          [
+            248,
+            249
+          ],
+          [
+            255,
+            256
+          ],
+          [
+            395,
+            396
+          ],
+          [
+            486,
+            487
+          ],
+          [
+            492,
+            493
+          ]
+        ]
+      },
+      "research/experiments/fixed-geometry/study.py": {
+        "summary": {
+          "covered_lines": 3,
+          "num_statements": 3,
+          "percent_covered": 80.0,
+          "percent_covered_display": "80",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100",
+          "num_branches": 2,
+          "num_partial_branches": 1,
+          "covered_branches": 1,
+          "missing_branches": 1,
+          "percent_branches_covered": 50.0,
+          "percent_branches_covered_display": "50"
+        },
+        "missing_lines": [],
+        "missing_branches": [
+          [
+            5,
+            -1
+          ]
+        ]
+      }
+    },
+    "gap_assessment": "Remaining new-study gaps mostly malformed-input/response and invariant-failure guards, plus full benchmark CLI dispatch and import guards. Normal full scientific paths, changed mapper fallback, original-failure accounting, seal tampering, native layout rejection and matched benchmark accounting are exercised. No arbitrary coverage threshold or claim of native branch coverage."
+  },
+  "independent_review": {
+    "mathematical": "reviews/2026-10-13-fixed-geometry-math-review.md",
+    "code_and_full_results": "reviews/2026-10-13-fixed-geometry-code-review.md",
+    "primary_comparison": "reviews/2026-10-13-fixed-geometry-prior-art.md",
+    "probes": {
+      "fixed-geometry-build-probe": {
+        "path": "reviews/fixed-geometry-build-probe.json",
+        "sha256": "41dc687443711cf13e8221a9b5bc36203d0295dbc974a0ca74e08ce0ee07462a",
+        "byte_identical_parent_reproduction": true
+      },
+      "fixed-geometry-theory-checks": {
+        "path": "reviews/fixed-geometry-theory-checks.json",
+        "sha256": "aa07a8a5541653fadea5009c63c36f7b3f00504d73fd065b74a3188aa139f5aa",
+        "byte_identical_parent_reproduction": true
+      },
+      "fixed-geometry-independent-math": {
+        "path": "reviews/fixed-geometry-independent-math.json",
+        "sha256": "8b85993eac4dcb2b9db29d74b1b290c725d2bd11c86cc4c163b5706f91f70bf3",
+        "byte_identical_parent_reproduction": true
+      }
+    },
+    "scope": "Separate internal agents and parent reproduction; not external peer review or novelty clearance.",
+    "build_probe_summary": {
+      "deletion_rebuilds_verified": 256,
+      "difference_word_rank_at_most_one_all": true,
+      "first_attempt_shared_mapper_all": true,
+      "originals_verified": 4,
+      "unchanged_word_vectors": 23
+    }
+  },
+  "preservation": {
+    "checked_files": 1344,
+    "changed": [],
+    "missing": [],
+    "agents_sha256": "4086ba1cf4376a0e835c280aeebd88aad52b2c0b245084d0a924e20faac03b9a",
+    "agents_unchanged": true,
+    "original_git_status_unchanged": true,
+    "original_git_status_entries": 118,
+    "prior_result_sha256": "8f8e6df5d9707f8ed44a63a70a6d52fda5cd6769bf552adb9f5f3dfebac40c51",
+    "tracked_changes_outside_research": []
+  },
+  "research_index": {
+    "claims": 87,
+    "claim_classes": {
+      "prior_art": 12,
+      "local_result": 43,
+      "novelty_candidate": 6,
+      "invalid_or_underspecified": 21,
+      "proposed_extension": 5
+    },
+    "sources": 88,
+    "selected_directions": 3,
+    "changed_markdown_documents_checked": 20,
+    "local_links_checked": 238,
+    "claim_evidence_paths_valid": true
+  },
+  "limitations": [
+    "Realized artifacts and one declared finite uniform query population; not future or adaptive queries or random-build averages.",
+    "No baseline uniformity/privacy theorem; concentrated controls retain biased laws.",
+    "Standard algebra and identical nonzero mask union; no historical novelty or efficient-algorithm claim.",
+    "Object-memory estimates differ across the covered reproduction; every arithmetic/artifact result agrees exactly.",
+    "Measured B is slower; no impossibility claim for other certificates.",
+    "No native C++ coverage or independent repetition of observational timing; raw timing arithmetic audited."
+  ]
+}

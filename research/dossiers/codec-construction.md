@@ -145,7 +145,16 @@ explain the native observations within 0.009 across the complete study.
 
 The [native-law dossier](native-law-deletion.md) distinguishes established
 Fourier tools, actual measured masks, unsupported empty rebuilds and unresolved
-priority. The next bounded experiment holds physical geometry fixed across the
-same long-fixture deletions and tests mapper-level certificate reuse against
-complete enumeration. No predictive guarantee or algorithmic advantage has yet
-been established; neither the abstract optimizer nor support containment supplies it.
+priority. The [fixed-geometry follow-up](fixed-geometry.md) now closes the declared
+control: all 256 genuine fixed192 deletions are certified within 1/8 by coupled
+B, while A certifies none. Concentrated biased laws remain stable rather than
+becoming uniform. A zero-free deletion invariant and a nested-system TV=1
+counterexample delimit the generalization.
+
+Matched exact Fourier evaluation and native enumeration beat the implemented
+certificate, and all methods use the same nonzero parity-mask union. This is a
+useful finite-family difference contract, with standard underlying algebra;
+no broader native-hash theorem or new efficient algorithm is established. Further
+work needs a specific structural mechanism beyond shared exact evaluation. The
+next bounded execution priority is the other developed pilot: construction-aware
+observer allocation, as described in the [prospectus](../doctoral-prospectus.md).

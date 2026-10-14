@@ -14,8 +14,11 @@
 > The subsequent [native-law dossier](dossiers/native-law-deletion.md) verifies
 > conditional Fourier certificates and genuine logical-rebuild counterexamples.
 > The general tools are prior art; the finite native findings do not establish
-> a new foundational theorem or a predictive algorithm. The next control tests
-> fixed geometry and reusable coefficient-side certificates.
+> a new foundational theorem or a predictive algorithm. The
+> [fixed-geometry control](dossiers/fixed-geometry.md) now supplies a useful finite
+> difference certificate for all 256 controls, but matched exact evaluation is
+> faster and exposes the same parity-mask union. Its ingredients reduce to known
+> Fourier and linear-algebra tools; historical novelty remains unestablished.
 
 
 **Assessment date: October 13, 2026.** There are credible candidates for a

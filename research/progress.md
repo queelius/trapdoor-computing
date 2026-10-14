@@ -94,26 +94,43 @@ novelty claim. It does not establish a predictive native small-bias theorem or
 an algorithmic advantage over enumeration. Certificate slack is distinguished
 from actual threshold violations. No shared framework extension was necessary.
 
+## Fixed-geometry completion, October 14, 2026
+
+The [dossier](dossiers/fixed-geometry.md) and [validation](FIXED-GEOMETRY-VALIDATION.md)
+close the matched control. All 516 states succeed without retries; coupled B
+certifies all 256 fixed192 deletions within 1/8, with maximum bound about 0.06365
+and actual maximum about 0.02228. A certifies none of those controls. All 128
+default concentrated comparisons actually violate the target. Concentrated fixed
+laws stay biased rather than becoming uniform, supporting a useful finite
+before/after difference contract.
+
+Matched cost tests are negative: B is slower than exact Fourier and native
+lookup, while all three expose the same 57,781 nonzero parity keys. Independent
+mathematical/code review and full reproduction support the arithmetic and scope.
+452 tests pass. The snapshot's twelve runtime memory-estimate differences are
+listed explicitly; no artifact, output count, parity or bound differs.
+All 1,344 preserved corpus files and the original AGENTS.md remain unchanged.
+The ledger has 87 claims and the source catalog 88 entries. No historical novelty
+or new algorithmic advantage is asserted; no shared framework change was needed.
+
 ## Bounded next goals
 
-1. Test fixed physical geometry and reusable parity certificates on the **same
-   four long fixtures**. Compare default 192-to-189 rebuilds with a documented
-   fixed-192-cell control; check actual returned seeds before mapper reuse.
-   Retain the query law, decoder, representatives, single deletions and 1/8
-   criterion. Compare prospective certification with exact native enumeration.
-   A failed certificate is not proof that every useful guarantee is impossible;
-   bounded inconclusive outcomes remain valid.
-2. Connect observer-aware allocation to one concrete finite range codec, measuring
-   build/space costs and comparing standard optimization baselines on the same
-   feasible set. Include dependence and private-decoder controls.
-3. Use those findings to choose one justified structural severity question or
-   the six-node compiler legality oracle. Extend shared framework contracts
-   only when needed by two concrete studies; avoid unstructured search expansion.
+1. Connect observer-aware allocation to one concrete finite range codec, measuring
+   genuine build/space costs and exact Bayes risk against standard optimization
+   baselines on the same feasible set. Include dependence, successful-build
+   conditioning and explicit observer/private-decoder limits. The
+   [next-goal draft](next-goal.md) gives a bounded command; it is not activated.
+2. Reopen native-certificate optimization only with a specific structural
+   mechanism that could beat shared exact evaluation or yield a broader
+   query-law guarantee. The current finite control is complete; its cost result
+   does not prove every useful certificate impossible.
+3. Use those findings to select one justified restricted severity question or
+   the six-node compiler legality oracle. Keep inverse realization separate and
+   extend shared framework contracts only where concrete studies need them.
 
-Historical novelty remains unresolved. Further citation tracing, predictive
-native-law and cost experiments, alternate-version reading and advisor review are explicit gaps;
-none is silently promoted to completed evidence. See the prospectus for falsifiers
-and stop conditions. No publication, push or spending was performed.
+Remaining gaps include historical priority, guarantees beyond the frozen query
+law, optimized same-language competitors, construction-scale costs and unread
+alternate versions. No publication, push or spending was performed.
 
 ## Evidence policy
 

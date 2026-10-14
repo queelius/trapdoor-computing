@@ -1,5 +1,8 @@
 # Proposed next autonomous research goal
 
+Historical prospectus goal, retained for provenance. The latest bounded proposal
+after the fixed-geometry study is in [next-goal.md](next-goal.md).
+
 This is a draft for activation by the user; writing this file does not activate
 a Codex goal. Continue from the existing research records rather than restart.
 

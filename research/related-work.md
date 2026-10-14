@@ -122,3 +122,16 @@ searches for its nearest results, inspect their assumptions and proof scope, and
 write the exact difference in a comparison table. For state compression and
 general multi-table symmetry, additional literature coverage is a prerequisite.
 Absence of a matching title or search hit is not evidence of novelty.
+
+
+## Fixed-geometry follow-up comparison
+
+The [October 13 focused review](reviews/2026-10-13-fixed-geometry-prior-art.md)
+compares Ribbon scalar products, Naor–Naor parity bounds, standard affine Fourier
+indicators, bit slicing and signed aggregation. The source catalog now has 88
+records with retained inspection boundaries. Four new records cover Biham,
+Serre–Püschel, Carlet and differential dataflow; repeated inspections reuse IDs.
+The matched native control yields useful coupled certificates but no measured
+advantage over exact Fourier or native evaluation. This is a finite application
+of established methods, not evidence of historical priority from absent search
+hits. The [dossier](dossiers/fixed-geometry.md) states the tested contribution gate.

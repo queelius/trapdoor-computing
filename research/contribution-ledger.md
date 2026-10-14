@@ -1,10 +1,10 @@
 # Audited contribution ledger
 
-Review date: 2026-10-13, including native query laws after logical deletion from `c61df92`. [program.json](program.json) is the structured source of truth: each claim records assumptions, evidence, source IDs, origin, novelty status and next check. A local result is not automatically original. Audit derivations are distinct from claims already in Alexander Towell's source material.
+Review date: 2026-10-14, including fixed-geometry deletion certificates from `0f02543`. [program.json](program.json) is the structured source of truth: each claim records assumptions, evidence, source IDs, origin, novelty status and next check. A local result is not automatically original. Audit derivations are distinct from claims already in Alexander Towell's source material.
 
-There are **81 tracked claims**: 11 prior-art entries, 39 local results/models, 20 invalid or underspecified claims, 6 unresolved novelty candidates and 5 proposed extensions. Only three research directions are selected. “Invalid” applies to the stated scope or cited evidence, not every restricted version.
+There are **87 tracked claims**: 12 prior-art entries, 43 local results/models, 21 invalid or underspecified claims, 6 unresolved novelty candidates and 5 proposed extensions. Only three research directions are selected. “Invalid” applies to the stated scope or cited evidence, not every restricted version.
 
-The [source catalog](sources.json) contains 84 records: 81 external research/software comparisons at varying inspection depth and three author-publication/provenance records. This targeted audit is not a novelty clearance. The latest [native-law dossier](dossiers/native-law-deletion.md) records conditional parity certificates, genuine rebuild counterexamples, independent reviews, failed approaches and the unresolved predictive contribution boundary. The [deletion-design dossier](dossiers/deletion-design.md) preserves the preceding exact optimizer and coding reductions.
+The [source catalog](sources.json) contains 88 records: 85 external research/software comparisons at varying inspection depth and three author-publication/provenance records. This targeted audit is not a novelty clearance. The latest [fixed-geometry dossier](dossiers/fixed-geometry.md) records a useful finite-family difference certificate, matched native controls, independent reviews and a negative speed comparison against exact evaluation. The [native-law dossier](dossiers/native-law-deletion.md) preserves the earlier individual-law certificates and rebuild counterexamples. The [deletion-design dossier](dossiers/deletion-design.md) preserves the preceding exact optimizer and coding reductions.
 
 ## Established prior art
 
@@ -21,6 +21,8 @@ The [source catalog](sources.json) contains 84 records: 81 external research/sof
 | `attack-forecasting-precursor` | Attack-threshold forecasting and bootstrap appear in the author's published 2016 work; later archived forecasts are not a new generic idea. | [Record](reviews/2026-10-13-history.md) |
 | `fixed-subspace-transversal` | With every obligatory row fiber nonempty, selecting representatives spanning a supplied subspace is exactly the Rado–Perfect partial-transversal / linear-partition matroid-intersection problem. | [Record](derivations/fixed-label-feasibility.md) |
 | `small-bias-fourier-tv` | Nontrivial output parity biases bound TV from a uniform binary span by one half their Euclidean norm; affine indicator Fourier expansions give decoder-specific refinements. | [Record](reviews/2026-10-13-native-law-prior-art.md) |
+
+| `reusable-affine-fourier-evaluation` | Bit-sliced parity evaluation, affine-indicator Fourier expansion and signed aggregation provide standard reusable evaluation of finite linear-query laws; coefficient caching or the Fourier inequality alone is not a new contribution. | [Record](reviews/2026-10-13-fixed-geometry-prior-art.md) |
 
 ## Local conditional results and audit lemmas
 
@@ -66,6 +68,11 @@ The [source catalog](sources.json) contains 84 records: 81 external research/sof
 | `native-logical-deletion-mismatch` | The complete 266-state native study has 260 successful deletion comparisons with zero ideal span loss, yet actual decoded loss reaches 27307/65536 on a short fixture and 8373/32768 on a concentrated fixture. | [Record](experiments/native-law-deletion/README.md) |
 | `native-diffuse-deletion-certificate` | For the two diffuse 64-row fixtures, exact delta0+deltaE is at most 1371/32768 and 453/8192 over every single deletion; structural raw/decoder certificates have maxima about 0.129 and 0.132 and miss the predeclared 1/8 target on two deletions each. | [Record](experiments/native-law-deletion/results.json) |
 
+| `coupled-decoder-deletion-certificate` | Under a common query mapper, subtracting canonical affine-prefix coefficients before taking absolute values yields a valid decoded deletion prediction-error certificate; the complete-partition subset-event form is no looser than its leafwise form. | [Record](derivations/fixed-geometry-certificates.md) |
+| `zero-free-deletion-difference-rank` | For successful fixed-mapper zero-free canonical rebuilds, deleting t indexed coefficient equations changes physical words within the span of at most t original freed-pivot words; unchanged coefficient rank implies identical words. | [Record](derivations/fixed-geometry-certificates.md) |
+| `fixed-geometry-native-control` | All 256 genuine fixed192 single-deletion controls meet the 1/8 criterion with coupled certificate B, whose maximum is 8343/131072; actual prediction error is at most 365/16384. Separate-artifact A certifies none. All 128 default concentrated comparisons actually violate 1/8. | [Record](dossiers/fixed-geometry.md) |
+| `fixed-geometry-matched-cost` | Under matched coefficient-bank reuse, the implemented B certificate has no measured cost advantage: 256 warm deletions take about 14.55 s versus 4.77 s for exact Fourier and 0.861 s for native lookup/aggregation. Their nonzero parity union is identical on fixed192. | [Record](experiments/fixed-geometry/results-benchmarks.json) |
+
 ## Invalid, underspecified or unsupported claims
 
 | Claim | Assessment | Evidence |
@@ -90,6 +97,8 @@ The [source catalog](sources.json) contains 84 records: 81 external research/sof
 | `neighbor-positioning` | Approximate FHE and reusable garbling invalidate blanket exact-only and one-shot-only comparisons. | [Record](reviews/2026-10-13-security.md) |
 | `archival-collision-binomial` | The number of keys participating in collisions is not generally binomial under ordinary uniform hashing. | [Record](reviews/2026-10-13-history.md) |
 | `span-coverage-submodularity-shortcut` | Ordinary submodular set-coverage algorithms do not automatically apply to decoder leaves reached by a linear span: XOR combinations create new hits and violate submodularity in a two-dimensional counterexample. | [Record](reviews/2026-10-13-deletion-design-prior-art.md) |
+
+| `fixed-geometry-implies-small-loss` | Fixed geometry, equal output spans and rank-one word differences alone do not ensure small decoded deletion loss: a nested zero-free linear-system deletion has prediction error one. | [Record](reviews/fixed-geometry-independent-math.json) |
 
 ## Unresolved novelty candidates
 

@@ -1,6 +1,6 @@
 # Doctoral research prospectus: constrained representations for encoded computation
 
-Alexander Richard Towell — working prospectus, October 13, 2026.
+Alexander Richard Towell — working prospectus, October 14, 2026.
 
 ## Assessment
 
@@ -40,25 +40,25 @@ code interfaces and thirteen archive families are represented. Exact-byte
 duplicates are recorded; near-duplicates and PDF/source equivalence remain
 explicit gaps.
 
-The [audited ledger](contribution-ledger.md) tracks 81 claims after the native-law
+The [audited ledger](contribution-ledger.md) tracks 87 claims after the fixed-geometry
 follow-up, separating prior
 art, local results, invalid/underspecified claims, unresolved novelty candidates
-and proposed extensions. The [source catalog](sources.json) has 84 records with
+and proposed extensions. The [source catalog](sources.json) has 88 records with
 inspection depth, including three author-publication/provenance records. Searches
 include primary work through 2026 but are targeted, not an exhaustive priority
 review. The [validation record](VALIDATION.md) gives exact commands, result hashes,
 test/coverage totals and independent review boundaries. The subsequent
 [fixed-label validation](FIXED-LABEL-VALIDATION.md) records the expanded study;
 [deletion-design validation](DELETION-DESIGN-VALIDATION.md) records the
-optimizer and coding reductions. The latest
-[native-law validation](NATIVE-LAW-VALIDATION.md) adds actual logical rebuilds,
-conditional certificates, independent reviews and complete finite query laws.
+optimizer and coding reductions. The [native-law validation](NATIVE-LAW-VALIDATION.md) adds actual logical rebuilds
+and complete finite query laws. The latest [fixed-geometry validation](FIXED-GEOMETRY-VALIDATION.md)
+adds prospective coupled certificates, matched costs and independent reviews.
 
 ## Three selected directions
 
 | Priority | Direction | Current evidence | Contribution gate |
 | --- | --- | --- | --- |
-| 1 | [Constrained decoder laws and deletion severity](dossiers/codec-construction.md) | Reviewed feasibility and small-rank design; known coding reductions; native rebuild counterexamples and conditional parity certificates | Make native certificates predictive and reusable under matched construction constraints, then justify further severity optimization |
+| 1 | [Constrained decoder laws and deletion severity](dossiers/codec-construction.md) | Known coding reductions; native counterexamples; useful fixed-family coupled certificates | A further structural or algorithmic contribution beyond shared exact Fourier evaluation; current fixed-geometry gate is complete |
 | 2 | [Observer-aware acceptance allocation](dossiers/observer-design.md) | Corrected Bayes objective, exact finite optimizer/frontiers and private-decoder countermodels | Useful constrained algorithm or measured construction/risk tradeoff beyond standard resource allocation |
 | 3 | [Contract-aware compilation](dossiers/contract-compiler.md) | Exact rewrite, transported-error and inactive-noise counterexamples; close compiler comparisons | Sound checker/planner with a new guarantee or capability; currently a proposal |
 
@@ -138,6 +138,32 @@ The target failure is certificate slack there, not observed failure of the actua
 yet an efficient predictive construction theorem. Failed empty rebuilds are
 recorded explicitly, and no build-average or all-keys conclusion is claimed.
 
+**Fixed geometry supports stability without restoring uniformity.** The
+[matched control](dossiers/fixed-geometry.md) rebuilds the same four long fixtures
+at fixed 192 cells. All 516 requested original/default/control states succeed
+without retries. Coupled decoder certificate B, saved before output enumeration,
+certifies all 256 fixed controls within the unchanged 1/8 target. Its worst bound
+is about 0.06365; actual prediction error is at most 0.02228. The separate-artifact
+certificate A certifies none of these controls. In contrast, all 128 default
+concentrated deletions actually violate the target.
+
+This is a useful finite **difference contract**, not an individual uniform-law
+guarantee: concentrated control laws remain roughly 0.44 from uniform in raw TV.
+Their shared bias cancels when comparing deletions. The successful zero-free
+builder also has a reviewed deletion invariant: removing t equations changes
+words along at most t freed-pivot directions. A nested-system counterexample
+shows that this rank condition and fixed geometry alone permit TV change one.
+
+The computational gate did not survive matched comparison. B and exact Fourier
+need the same 57,781 nonzero parity masks on the two fixed mappers. Measured warm
+costs for the same 256 deletions are about 14.55 s for B, 4.77 s for exact Fourier
+and 0.861 s for native lookup/aggregation, before B's preprocessing. These are
+implementation-specific measurements, not a complexity lower bound. The theorem
+uses established Fourier and linear-algebra ingredients; no foundational novelty
+or faster evaluator is established. The bounded study and independent full
+validation are complete. Further work on this line needs a specific new
+mechanism, not a larger search over the same certificate.
+
 **Optimizing a designated attack can optimize the wrong quantity.** A codec can
 make the manuscript's coincidence classifier almost no better than chance while
 a Bayes observer remains about 99.5% accurate under the same declared tuple
@@ -180,28 +206,27 @@ they are not external peer review or novelty certification.
 
 ## Prioritized bounded next goals
 
-1. **Test a predictive native contract under fixed geometry.** Use the same four
-   long fixtures and single deletions. Compare default 192-to-189 rebuilding with
-   a documented fixed-192-cell control, retaining representatives, decoder and
-   query law. Record successful seeds and failures; mapper reuse must be checked.
-   Evaluate whether coefficient-side union-mask certificates can be reused without
-   reconstructing every output law, against exact native enumeration and standard
-   Fourier evaluation. Retain the 1/8 criterion. Seek a useful simultaneous
-   guarantee and measured evaluation advantage, or an actual same-mapper
-   threshold violation. Certificate slack alone only rejects that certificate;
-   a bounded inconclusive outcome is also valid. This control is not yet tested.
-2. **Connect the allocation pilot to construction.** Implement one finite
-   range-codec family, measure build/space costs and Bayes risk against uniform,
-   proportional, continuous and standard discrete-optimization baselines.
-   Include dependence and private-decoder controls. Finish with an exact small
-   oracle and reproducible measured tradeoff; drop the novelty claim if the
-   advantage vanishes after matching constraints.
-3. **Choose the next theory or compiler target from those results.** Pursue one
-   justified positive-severity family with nontrivial affine choices only if a
-   matched baseline leaves a useful gap, or build the six-node compiler legality
-   oracle for the representation and noise contracts actually validated. Keep
-   unpromised inverse realization as a separate question. A broad optimizer
-   waits for evidence of need and a defensible construction model.
+1. **Connect the allocation pilot to construction.** This is the next bounded
+   execution priority; codec theory remains the program's corpus anchor. Implement
+   one finite range-codec family, measure genuine build/space costs and exact
+   Bayes risk, and compare uniform, proportional, continuous and standard discrete
+   optimization baselines on the same feasible set. State observer access and
+   include dependence, successful-build conditioning and private-decoder limits.
+   Finish with an exact small oracle and a reproducible tradeoff, or reduce the
+   proposal to established optimization. The [paste-ready goal](next-goal.md)
+   records the scope and stop conditions.
+2. **Gate further native theory on a concrete mechanism.** The fixed-geometry
+   control now succeeds as a finite certificate and fails as a faster evaluator.
+   Pursue a broader structural guarantee only if specified query laws or update
+   geometry can reduce the parity work beyond exact evaluation. Otherwise retain
+   the current result as a construction/difference contract. Do not infer a
+   universal impossibility from this implementation's negative timing result.
+3. **Choose a justified synthesis or compiler target from those results.** A
+   positive-severity family with nontrivial affine choices needs a useful gap
+   against matched coding/optimization baselines. Alternatively test the six-node
+   compiler legality oracle on validated representation and noise contracts.
+   Keep unpromised inverse realization separate; broad optimizers and framework
+   expansion wait for evidence of need.
 
 Each goal is reviewable independently. A later application study can recover the
 historical phrase semantic-error floor or rank-loss objective without diverting
@@ -211,8 +236,8 @@ workload planners remain a backlog, not additional active directions.
 ## Remaining gaps and readiness
 
 Novelty for the constrained targets needs focused backward/forward citation
-review and advisor feedback. Predictive native contracts beyond the measured
-finite families, large-scale construction costs and competitor implementations
+review and advisor feedback. Native contracts beyond the measured
+finite families, optimized same-language competitors and large-scale construction costs
 have not yet been established. Many
 notebooks, alternate versions and historical empirical tables remain unread or
 unreproduced; the coverage map identifies the boundary. Manuscript corrections
