@@ -15,3 +15,14 @@
 - Ruling: shared banks and duplicate measured allocations are evaluated once,
   with aliases and saved work explicit, as permitted by the frozen spec. This
   does not cache candidates within a measured build.
+- Initial production run saved under `results/`; useful threshold met in 3/6
+  comparisons against repaired uniform. Twenty unique batches retain 41 failed
+  artifacts. Source/parameter tuning was not used to obtain these effects.
+- Parent code review identified three P2 issues: native output streams were not
+  checked, independent verification timing was omitted, and frozen config fields
+  were copied without validating the supported contract. Three regression tests
+  failed for these defects before fixes; all three passed after fixes.
+- Fixes add open/write/flush/close stream errors, complete canonical frozen-input
+  guards, independent verification cost/time, total pipeline time, and split bank
+  training/query hash calls. Initial run stays unchanged; reviewed results will
+  be saved separately and compared.

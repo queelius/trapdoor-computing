@@ -6,8 +6,11 @@ import json
 import struct
 import subprocess
 import sys
+import os
+import runpy
 
 ROOT = Path(__file__).resolve().parents[1]
+EXECUTABLE = Path(os.environ.get('ALLOCATION_NATIVE', ROOT/'build'/'allocation_native'))
 sys.path.insert(0, str(ROOT))
 
 
@@ -71,7 +74,7 @@ def test_exact_candidate_reduction_agrees_with_exhaustion():
 
 def test_native_independent_hash_and_rejection():
     m = study()
-    exe = ROOT / 'build' / 'allocation_native'
+    exe = EXECUTABLE
     assert exe.is_file(), 'native facade not built yet'
     for mode in (0, 1):
         for key in (0, 1, 1024, 5119, 2**64-1):
@@ -84,7 +87,7 @@ def test_native_independent_hash_and_rejection():
 
 def test_native_builder_success_failure_and_full_attempt_work(tmp_path):
     m = study()
-    exe = ROOT / 'build' / 'allocation_native'
+    exe = EXECUTABLE
     assert exe.is_file(), 'native facade not built yet'
     seeds = m.seed_bank()
     good = next(j for j,s in enumerate(seeds) if m.raw_hash(0,s,0)<128<=m.raw_hash(1,s,0))
@@ -106,7 +109,7 @@ def test_native_builder_success_failure_and_full_attempt_work(tmp_path):
 
 def test_native_zero_success_unsupported_label_control(tmp_path):
     m = study()
-    exe = ROOT / 'build' / 'allocation_native'
+    exe = EXECUTABLE
     assert exe.is_file(), 'native facade not built yet'
     # E=2 k=1: use a fixed bank candidate rejecting a required member.
     bad = next(j for j,s in enumerate(m.seed_bank()) if m.raw_hash(0,s,0)>=2)
@@ -122,7 +125,7 @@ def test_native_zero_success_unsupported_label_control(tmp_path):
 def test_oracle_saved_matrix_exact_pair_laws_and_scores(tmp_path):
     m = study()
     runner = importlib.import_module('allocation_runner')
-    exe = ROOT/'build'/'allocation_native'
+    exe = EXECUTABLE
     subprocess.run([str(exe),'bank',str(tmp_path),'0','1','1'],check=True)
     rows = runner.analyze_bank(tmp_path,(F(3,4),F(1,4)),(1,1))
     assert len(rows)==255
@@ -179,7 +182,7 @@ def test_logarithmic_interval_exact_threshold_plateau_and_empty():
 
 def test_native_preprocessing_charges_exact_training_work(tmp_path):
     runner=importlib.import_module('allocation_runner')
-    exe=ROOT/'build'/'allocation_native'
+    exe=EXECUTABLE
     subprocess.run([str(exe),'bank',str(tmp_path),'1','1','3'],check=True)
     work=json.loads((tmp_path/'native-work.json').read_text())
     validation=runner.verify_bank(tmp_path,(1,3),1)
@@ -191,7 +194,7 @@ def test_native_timing_is_separate_from_scientific_records(tmp_path):
     request=tmp_path/'request.bin'
     request.write_bytes(runner.request_bytes(0,128,(1,1),[[[0]*128,[0]*128]]))
     timing=tmp_path/'timings.jsonl'
-    exe=ROOT/'build'/'allocation_native'
+    exe=EXECUTABLE
     result=subprocess.run([str(exe),'build',str(request),str(timing)],capture_output=True)
     assert result.returncode==0, result.stderr
     scientific=json.loads(result.stdout)
@@ -201,11 +204,13 @@ def test_native_timing_is_separate_from_scientific_records(tmp_path):
     assert not any('seconds' in k for k in scientific['first'])
 
 
-def test_frozen_study_reproduces_every_scientific_file(tmp_path):
+def test_frozen_study_reproduces_every_scientific_file(tmp_path,monkeypatch):
     runner=importlib.import_module('allocation_runner')
     a=tmp_path/'a'; b=tmp_path/'b'
     result=runner.run_study(a)
-    repeated=runner.run_study(b)
+    monkeypatch.setattr(sys,'argv',[str(ROOT/'run.py'),'--output',str(b)])
+    runpy.run_path(str(ROOT/'run.py'),run_name='__main__')
+    repeated=json.loads((b/'study.json').read_text())
     assert result==repeated
     assert len(result['scenarios'])==6
     assert len(result['controls'])==15
@@ -235,7 +240,7 @@ def test_invalid_laws_artifacts_modes_and_binary_requests(tmp_path):
     (tmp_path/'ordered-pair-diagonals.u16le').write_bytes(bytes(2))
     with pytest.raises(ValueError):
         runner.read_pairs(tmp_path,{'pair_byte_offset':0,'pair_count':1})
-    exe=ROOT/'build'/'allocation_native'
+    exe=EXECUTABLE
     request=tmp_path/'request.bin'
     for data in (b'\x00',runner.request_bytes(0,128,(0,1),[[[0]*128,[0]*128]]),
                  runner.request_bytes(0,128,(1,1),[[[0]*128,[0]*128]])+b'\x00'):
@@ -255,3 +260,103 @@ def test_actual_empty_feasible_set_and_zero_success_prediction():
     assert result['totals']['attempts']==256
     assert result['observed_mean_fixed_accuracy'] is None
     assert result['bank_predictions']['success_probability']['value']==0
+
+
+def test_malformed_oracle_and_provenance_are_rejected(tmp_path,monkeypatch):
+    import pytest
+    runner=importlib.import_module('allocation_runner')
+    with pytest.raises(ValueError):
+        runner.analyze_bank(tmp_path,(F(1,3),F(2,3)),(1,1))
+    (tmp_path/'allocations.jsonl').write_text('')
+    with pytest.raises(ValueError):
+        runner.analyze_bank(tmp_path,(F(1,2),F(1,2)),(1,1))
+    (tmp_path/'config.json').write_text(json.dumps({'sources':[{'file':'bad.hpp','sha256':'0'*64}]}))
+    (tmp_path/'bad.hpp').write_text('modified snapshot')
+    monkeypatch.setattr(runner,'ROOT',tmp_path)
+    with pytest.raises(ValueError):
+        runner.source_manifest(EXECUTABLE)
+
+
+def test_native_successful_reject_queries_and_complete_zero_success_bank(tmp_path):
+    m=study(); runner=importlib.import_module('allocation_runner')
+    seeds=m.seed_bank()
+    good=next(j for j,s in enumerate(seeds) if m.raw_hash(0,s,0)<73<=m.raw_hash(1,s,0)<200)
+    request=tmp_path/'request.bin'
+    request.write_bytes(runner.request_bytes(0,73,(1,1),[[[good]*128,[good]*128]],e=200))
+    row=json.loads(subprocess.check_output([str(EXECUTABLE),'build',str(request)]))
+    assert row['first']['success'] and row['second']['success']
+    assert len(row['joint_counts'])==9 and sum(row['joint_counts'])==4096
+    assert row['joint_counts'][8]>0
+    assert all(m.decode(m.raw_hash(0,s,0),1,2)!=0 or m.decode(m.raw_hash(1,s,0),1,2)!=1 for s in seeds)
+    request.write_bytes(runner.request_bytes(0,1,(1,1),[[list(range(128)),list(range(128,256))]],e=2))
+    row=json.loads(subprocess.check_output([str(EXECUTABLE),'build',str(request)]))
+    assert not row['first']['success'] and not row['second']['success']
+    assert row['first']['attempts']==row['second']['attempts']==128
+
+
+def test_native_rejects_unwritable_timing_and_bank_files(tmp_path):
+    runner=importlib.import_module('allocation_runner')
+    request=tmp_path/'request.bin'
+    request.write_bytes(runner.request_bytes(0,128,(1,1),[[[0]*128,[0]*128]]))
+    bad_timing=tmp_path/'timing-is-directory'; bad_timing.mkdir()
+    result=subprocess.run([str(EXECUTABLE),'build',str(request),str(bad_timing)],capture_output=True)
+    assert result.returncode!=0, 'native accepted unusable timing sink'
+    for name in ('raw-matrix.u16le','ordered-pair-diagonals.u16le','allocations.jsonl','native-work.json'):
+        bank=tmp_path/name.replace('.','-'); bank.mkdir()
+        (bank/name).mkdir()
+        result=subprocess.run([str(EXECUTABLE),'bank',str(bank),'0','1','1'],capture_output=True)
+        assert result.returncode!=0, 'native accepted unusable bank sink: '+name
+
+
+def test_frozen_contract_rejects_config_and_stream_deviations_before_output(tmp_path,monkeypatch):
+    import pytest
+    runner=importlib.import_module('allocation_runner')
+    config=json.loads((ROOT/'config.json').read_text())
+    streams=json.loads((ROOT/'streams.json').read_text())
+    monkeypatch.setattr(runner,'ROOT',tmp_path)
+    (tmp_path/'streams.json').write_text(json.dumps(streams))
+    for field in ('width','E','replicas','seed_bank_size','query_start','query_count','pairs','cap','rng_seed'):
+        altered={**config,field:config[field]+1}
+        (tmp_path/'config.json').write_text(json.dumps(altered))
+        output=tmp_path/('out-'+field)
+        with pytest.raises(ValueError,match='frozen'):
+            runner.run_study(output,EXECUTABLE)
+        assert not output.exists()
+    (tmp_path/'config.json').write_text(json.dumps(config))
+    for altered in (streams[:-1],[[pair[0][:-1],pair[1]]for pair in streams],[[[256]*128,pair[1]]for pair in streams]):
+        (tmp_path/'streams.json').write_text(json.dumps(altered))
+        with pytest.raises(ValueError,match='frozen'):
+            runner.run_study(tmp_path/'out-streams',EXECUTABLE)
+        assert not (tmp_path/'out-streams').exists()
+
+
+def test_split_preprocessing_and_verification_timing_accounting(tmp_path):
+    runner=importlib.import_module('allocation_runner')
+    result=runner.run_study(tmp_path/'run')
+    times=json.loads((tmp_path/'run'/'timings.json').read_text())
+    assert times['total_pipeline_seconds']>0
+    assert set(times['verification'])==set(result['banks'])
+    for bank_id,bank in result['banks'].items():
+        work=bank['work']; n=sum(bank['training_counts'])
+        assert work['bank_training_hash_primitive_calls']==2*256*n
+        assert work['bank_query_hash_primitive_calls']==2*256*4096
+        assert work['bank_hash_primitive_calls']==work['bank_training_hash_primitive_calls']+work['bank_query_hash_primitive_calls']
+        assert times['verification'][bank_id]>=0
+        assert result['validation'][bank_id]['independent_python_hash_primitive_calls']==2*result['validation'][bank_id]['independent_hash_outputs_checked']
+
+
+def test_native_detects_buffered_write_failure_at_close(tmp_path):
+    # /dev/full accepts open but rejects every write, including a final flush.
+    import pytest
+    if not Path('/dev/full').exists():
+        pytest.skip('requires Linux full-device failure sink')
+    runner=importlib.import_module('allocation_runner')
+    request=tmp_path/'request.bin'
+    request.write_bytes(runner.request_bytes(0,128,(1,1),[[[0]*128,[0]*128]]))
+    timing=tmp_path/'timings.jsonl'; timing.symlink_to('/dev/full')
+    result=subprocess.run([str(EXECUTABLE),'build',str(request),str(timing)],capture_output=True)
+    assert result.returncode!=0
+    bank=tmp_path/'bank'; bank.mkdir()
+    (bank/'native-work.json').symlink_to('/dev/full')
+    result=subprocess.run([str(EXECUTABLE),'bank',str(bank),'0','1','1'],capture_output=True)
+    assert result.returncode!=0

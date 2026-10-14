@@ -66,6 +66,11 @@ std::string artifact(unsigned mode, unsigned e, unsigned k, uint64_t seed) {
 void put16(std::ostream& out, unsigned x) {
     out.put(static_cast<char>(x & 255)); out.put(static_cast<char>(x >> 8));
 }
+std::ofstream checked_output(const std::filesystem::path& path, bool binary = false) {
+    std::ofstream output(path, std::ios::out | (binary ? std::ios::binary : std::ios::openmode{}));
+    output.exceptions(std::ios::failbit | std::ios::badbit);
+    return output;
+}
 unsigned get8(std::istream& in) {
     const int value = in.get();
     if (value == std::char_traits<char>::eof()) throw std::runtime_error("truncated binary request");
@@ -86,7 +91,10 @@ void bank(const std::filesystem::path& output, unsigned mode, unsigned n0, unsig
     const unsigned n = n0+n1;
     std::vector<std::vector<uint16_t>> raw(bank_size, std::vector<uint16_t>(n+queries));
     std::array<uint64_t, 256> query_hist{};
-    std::ofstream matrix(output/"raw-matrix.u16le", std::ios::binary);
+    auto matrix = checked_output(output/"raw-matrix.u16le", true);
+    auto pair_file = checked_output(output/"ordered-pair-diagonals.u16le", true);
+    auto summary = checked_output(output/"allocations.jsonl");
+    auto work = checked_output(output/"native-work.json");
     for (unsigned j = 0; j < bank_size; ++j) {
         Evaluator eval(Hash{mode}, Identity{}, bank_seeds[j], 0.0);
         for (unsigned i = 0; i < n+queries; ++i) {
@@ -96,8 +104,7 @@ void bank(const std::filesystem::path& output, unsigned mode, unsigned n0, unsig
             if (i >= n) ++query_hist[raw[j][i]];
         }
     }
-    std::ofstream pair_file(output/"ordered-pair-diagonals.u16le", std::ios::binary);
-    std::ofstream summary(output/"allocations.jsonl");
+    matrix.close();
     uint64_t offset = 0, pair_count_total = 0, predicates = 0, training_predicates = 0;
     for (unsigned k = 1; k < 256; ++k) {
         std::vector<unsigned> successful;
@@ -144,14 +151,18 @@ void bank(const std::filesystem::path& output, unsigned mode, unsigned n0, unsig
                 << ",\"unconditioned_query_zero\":" << unconditioned_zero << "}\n";
         offset += 4*pairs; pair_count_total += pairs; predicates += successful.size()*queries;
     }
-    std::ofstream work(output/"native-work.json");
     work << "{\"bank_raw_evaluations\":" << bank_size*(n+queries)
          << ",\"bank_hash_primitive_calls\":" << 2*bank_size*(n+queries)
+         << ",\"bank_training_raw_evaluations\":" << bank_size*n
+         << ",\"bank_training_hash_primitive_calls\":" << 2*bank_size*n
+         << ",\"bank_query_raw_evaluations\":" << bank_size*queries
+         << ",\"bank_query_hash_primitive_calls\":" << 2*bank_size*queries
          << ",\"training_cut_predicates_upper_bound\":" << 255*bank_size*n
          << ",\"training_cut_predicates\":" << training_predicates
          << ",\"oracle_query_predicates\":" << predicates
          << ",\"ordered_pairs\":" << pair_count_total
          << ",\"pair_popcounts\":" << pair_count_total*(queries/64) << "}\n";
+    pair_file.close(); summary.close(); work.close();
 }
 
 struct Build {
@@ -204,7 +215,7 @@ void build_json(std::ostream& out, const Build& b, unsigned mode, unsigned e, un
 void measured(const std::filesystem::path& request, const std::filesystem::path& timing_path = {}) {
     std::ifstream in(request,std::ios::binary);
     std::ofstream timings;
-    if (!timing_path.empty()) timings.open(timing_path);
+    if (!timing_path.empty()) timings = checked_output(timing_path);
     unsigned mode = get8(in), e = get16(in), k = get16(in);
     unsigned n0 = get16(in), n1 = get16(in), pairs = get16(in);
     check(mode,e,k);
@@ -255,6 +266,7 @@ void measured(const std::filesystem::path& request, const std::filesystem::path&
         std::cout << ",\"shared_control_query_calls\":" << (first.success ? queries : 0) << "}\n";
     }
     if (in.peek() != std::char_traits<char>::eof()) throw std::runtime_error("trailing request bytes");
+    if (timings.is_open()) timings.close();
 }
 } // namespace study
 
@@ -274,6 +286,8 @@ int main(int argc,char** argv) {
         } else if ((argc == 3 || argc == 4) && std::string(argv[1]) == "build") {
             study::measured(argv[2],argc == 4 ? argv[3] : "");
         } else throw std::runtime_error("usage: probe KEY SEED MODE E K | bank DIR MODE N0 N1 | build REQUEST");
+        std::cout.flush();
+        if (!std::cout) throw std::runtime_error("failed scientific output stream");
         return 0;
     } catch (const std::exception& error) {
         std::cerr << error.what() << '\n'; return 2;

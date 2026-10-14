@@ -13,6 +13,19 @@ import allocation_study as math
 
 ROOT = Path(__file__).resolve().parent
 U = 4096
+FROZEN_CONFIG_CANONICAL_SHA256 = '4a8378e18ce769d23a0b62477f31b192f85f260e9513aac2eebb1247f399d023'
+FROZEN_STREAMS_CANONICAL_SHA256 = 'cebe89e20fb4166c3b7cc4b0af0ebb411c9884f1b1093fb436de8b448d65e1ba'
+
+
+def validate_frozen_inputs(config, streams):
+    """Pin the entire structured supported contract, independent of whitespace.
+
+    The hashes derive from inputs frozen in 41498cc before native outcomes.
+    Changing any declared parameter or saved draw is explicitly unsupported.
+    """
+    canonical = lambda data: hashlib.sha256(json.dumps(data, sort_keys=True, separators=(',',':')).encode()).hexdigest()
+    if canonical(config) != FROZEN_CONFIG_CANONICAL_SHA256 or canonical(streams) != FROZEN_STREAMS_CANONICAL_SHA256:
+        raise ValueError('unsupported deviation from frozen config/streams contract')
 
 
 def write_json(path, data):
@@ -110,6 +123,7 @@ def verify_bank(directory,n,mode):
                 successful.append(j)
         assert successful==row['successful_indices'], 'training-success discrepancy'
     return {'independent_hash_outputs_checked':checked,'all_training_cuts_checked':255,
+            'independent_python_hash_primitive_calls':2*checked,
             'training_cut_predicates':predicates,'discrepancies':0}
 
 
@@ -201,7 +215,11 @@ def source_manifest(executable):
 
 
 def run_study(output,executable=None):
+    pipeline_start=time.perf_counter()
     executable=executable or ROOT/'build'/'allocation_native'
+    config=json.loads((ROOT/'config.json').read_text())
+    streams=json.loads((ROOT/'streams.json').read_text())
+    validate_frozen_inputs(config,streams)
     output=Path(output)
     if output.exists() and any(output.iterdir()):
         raise ValueError('output directory must be empty to preserve prior results')
@@ -209,11 +227,9 @@ def run_study(output,executable=None):
     # Freeze production provenance before asking native code for any outcome.
     manifest=source_manifest(executable)
     write_json(output/'sources.json',manifest)
-    config=json.loads((ROOT/'config.json').read_text())
-    streams=json.loads((ROOT/'streams.json').read_text())
     (output/'config.json').write_bytes((ROOT/'config.json').read_bytes())
     (output/'streams.json').write_bytes((ROOT/'streams.json').read_bytes())
-    timings={'native_banks':{},'analysis':{},'selections':{},'measured_builds':{}}
+    timings={'native_banks':{},'verification':{},'analysis':{},'selections':{},'measured_builds':{}}
     banks={}; validations={}; measured={}; result={'schema_version':1,'scenarios':[],'banks':{},'controls':[]}
     selections={}
     for mode in config['hash_modes']:
@@ -225,7 +241,9 @@ def run_study(output,executable=None):
                 start=time.perf_counter()
                 subprocess.run([str(executable),'bank',str(directory),str(mode['code']),*map(str,n)],check=True)
                 timings['native_banks'][bank_id]=time.perf_counter()-start
+                start=time.perf_counter()
                 validations[bank_id]=verify_bank(directory,n,mode['code'])
+                timings['verification'][bank_id]=time.perf_counter()-start
                 banks[bank_id]=directory
                 work=json.loads((directory/'native-work.json').read_text())
                 work['training_cut_predicates_actual']=validations[bank_id]['training_cut_predicates']
@@ -304,5 +322,6 @@ def run_study(output,executable=None):
     result['validation']=validations
     result['scientific_reproduction_files_exclude']=['timings.json','builds/*/native.timings.jsonl','sources.json:native_executable_sha256 (toolchain-dependent)']
     write_json(output/'study.json',result)
+    timings['total_pipeline_seconds']=time.perf_counter()-pipeline_start
     write_json(output/'timings.json',timings)
     return result

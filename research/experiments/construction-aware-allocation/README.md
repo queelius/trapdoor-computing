@@ -99,3 +99,24 @@ separately, and it is not an equal-cost main competitor. Query identity, raw
 words, metadata and visible construction failure are outside the tuple observer.
 Failures and attempts are reported separately. No scenario or bank enlargement
 is permitted by the frozen specification.
+
+## Accounting review and preserved runs
+
+The initial production evidence is retained unchanged in `results/`. The reviewed
+run in `results-reviewed/` adds checked native output streams, rejects any change
+to the entire frozen structured config/draw contract before producing outputs,
+splits native bank training/query hash calls, and charges independent verification
+hash calls and wall time separately. `total_pipeline_seconds` includes validation,
+source hashing, native oracle work, Python verification, analysis, optimization,
+measured execution and scientific serialization; writing the timing file itself
+is excluded. The comparison file records any scientific differences from the
+initial run. Per-artifact training/verification and joint lookup timings are in
+each batch's separate timing log.
+
+The baseline methods are eligible to select cuts using training-side bank
+information alone. This study's execution prepares the complete query oracle for
+all methods so their finite risks can be compared. Reported pipeline timings
+therefore do not estimate a standalone baseline's runtime. Shared-host timing is
+observational; no speedup comparison across languages or cached work is made.
+The frozen guard validates canonical structured JSON hashes from commit `41498cc`,
+so whitespace changes are permitted while any parameter/draw deviation fails.
