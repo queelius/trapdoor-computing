@@ -118,6 +118,6 @@ Files owned by implementer: new `experiments/fixed-geometry/` only.
   independent native/result reproduction and benchmark sanity checks.
 - [x] Update claim/source records, focused dossier, negative findings, progress
   and doctoral prospectus. Preserve previous results and all corpus hashes.
-- [ ] Save local commits. Conclude with a conditional guarantee/algorithm,
+- [x] Save local commits. Conclude with a conditional guarantee/algorithm,
   known-work reduction, actual counterexample or bounded inconclusive outcome.
   Certificate >1/8 alone cannot refute every useful guarantee.

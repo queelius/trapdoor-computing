@@ -95,5 +95,5 @@ The [dossier](dossiers/fixed-geometry.md), [validation](FIXED-GEOMETRY-VALIDATIO
 finite-family difference contract, standard underlying mathematics, and no
 measured speed improvement. The prospectus prioritizes construction-aware
 observer allocation next; the [goal draft](next-goal.md) is not activated.
-Local committing is the final repository checkpoint. No publication, push,
-external contact or spending is authorized or performed.
+The reviewed research checkpoint is saved in local commit `d979169`.
+No publication, push, external contact or spending was performed.
