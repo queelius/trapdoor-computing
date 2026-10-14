@@ -7,8 +7,13 @@ Alexander Richard Towell — working prospectus, October 14, 2026.
 On October 14, the user clarified that this corpus is peripheral to his main
 research and that the practical target is one **peer-reviewed side-project
 paper**. This prospectus remains an optional map of research directions, not his
-chosen dissertation program. The next execution priority is a bounded
-[publication extraction pass](publication-triage.md), using existing evidence;
+chosen dissertation program. The bounded [publication extraction pass](publication-decision.md)
+selected a six-page [canonical-prefix theorem note](papers/canonical-prefix/README.md).
+Its normal-form theorem, sharp dimension bound and witness construction are
+mathematically reviewed; publication significance and historical priority remain
+unresolved. Native stability is supporting context because its certificate uses
+known theory and is slower than exact evaluation. No additional experiment was
+used. The next step is author review and one selected venue's final requirements;
 the compiler study and larger research extensions are deferred.
 
 ## Assessment

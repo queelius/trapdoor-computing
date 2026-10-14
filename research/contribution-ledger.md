@@ -4,6 +4,14 @@ Review date: 2026-10-14, including construction-aware allocation from `c5de2dc`.
 
 There are **93 tracked claims**: 13 prior-art entries, 47 local results/models, 23 invalid or underspecified claims, 5 unresolved novelty candidates and 5 proposed extensions. Only three research directions are selected. “Invalid” applies to the stated scope or cited evidence, not every restricted version.
 
+The bounded [publication pass](publication-decision.md) packages the existing
+`canonical-free-label` and `fixed-label-obstruction` results into one
+[local theorem note](papers/canonical-prefix/README.md). No new scientific claim
+or experimental family is added. Its [claim-to-evidence map](papers/canonical-prefix/claims.json)
+and [fresh primary comparison](reviews/2026-10-14-paper-prior-art.md) preserve
+unresolved priority. The coupled native Fourier bound is an application of
+published general identities, and its negative cost comparison remains explicit.
+
 The [source catalog](sources.json) contains 94 records at varying inspection depth. This targeted audit is not a novelty clearance. The latest [allocation dossier](dossiers/construction-aware-allocation.md) reports a finite native tradeoff: three of six improvements over repaired uniform meet 1/64; none over the best other baseline meets that margin. Generic ideal allocation reduces to established resource optimization. The prior [fixed-geometry](dossiers/fixed-geometry.md), [native-law](dossiers/native-law-deletion.md) and [deletion-design](dossiers/deletion-design.md) results remain intact.
 
 ## Established prior art

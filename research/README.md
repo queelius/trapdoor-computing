@@ -1,5 +1,12 @@
 # Trapdoor computing research program
 
+The current deliverable is the six-page local paper
+[*Canonical Realizations of Prefix-Decoded Linear Sources*](papers/canonical-prefix/README.md).
+The [publication decision](publication-decision.md) explains why the backup theorem
+was selected after reviewing the native study. Exact reproduction, internal
+scientific review and the venue audit are retained. This is a candidate for human
+author review, not a submitted, accepted or historically certified first result.
+
 Start with the [doctoral prospectus](doctoral-prospectus.md), then the
 [corpus coverage map](coverage.md) and [audited contribution ledger](contribution-ledger.md).
 The three current candidate dossiers are [codec construction](dossiers/codec-construction.md),
@@ -17,10 +24,10 @@ repaired uniform meet 1/64; none over the best other baseline meets that margin.
 Known optimization explains the generic ideal problem. Its
 [validation](ALLOCATION-VALIDATION.md) records 474 passing tests, independent
 reproduction and all build failures. Following the user's clarification, the
-[next proposed goal](next-goal.md) extracts one modest peer-reviewed paper from
-existing evidence. See [publication triage](publication-triage.md). The compiler
-study is deferred; no further goal is active. Historical novelty remains
-unestablished.
+bounded [publication goal](publication-goal.md) extracted one modest theorem note
+from existing evidence. See [publication triage](publication-triage.md) and the
+[next bounded task](next-goal.md). The compiler study is deferred. Historical
+novelty remains unestablished.
 
 The preceding [native-law dossier](dossiers/native-law-deletion.md) preserves
 individual-law certificates and logical-rebuild counterexamples on the same finite

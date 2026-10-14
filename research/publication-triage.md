@@ -1,5 +1,16 @@
 # Publication triage: a bounded side-project paper
 
+**Current outcome, October 14:** the completed gate selected
+[*Canonical Realizations of Prefix-Decoded Linear Sources*](papers/canonical-prefix/README.md).
+The six-page local draft, proof checks, claim map and bibliography are ready for
+author review. The native note below was the initial candidate; fresh comparison
+found its certificate directly covered by general Fourier methods, with no
+measured efficiency advantage. The exact canonical-map theorem is not subsumed
+by the inspected nearby results. Priority and journal significance remain open.
+See the [decision](publication-decision.md), [validation](publication-validation.json)
+and updated [three-venue audit](reviews/2026-10-14-paper-venues.md).
+No additional experiment was used. The remainder preserves the initial triage.
+
 October 14, 2026. The user clarified that this work is peripheral to his main
 research and that the desired outcome is **a peer-reviewed paper**. The earlier
 prospectus remains an optional research map, not his dissertation commitment.

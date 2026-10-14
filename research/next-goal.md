@@ -1,25 +1,29 @@
-# Proposed next goal: one defensible peer-reviewed side-project paper
+# Next bounded task: author review, then one venue
 
-The user clarified on October 14, 2026 that this is peripheral to his main research
-and that a **peer-reviewed paper** is the useful outcome. Prioritize publication
-extraction over more framework development. See the [triage](publication-triage.md).
-This goal is **proposed, not activated**. The [compiler goal](contract-compiler-goal.md)
-is deferred; the [allocation goal](construction-aware-allocation-goal.md) is complete.
+The [publication preparation goal](publication-goal.md) produced the six-page
+[*Canonical Realizations of Prefix-Decoded Linear Sources*](papers/canonical-prefix/README.md)
+package. The native study remains supporting context. No new research goal is
+automatically activated, and the compiler/dissertation agenda stays deferred.
+
+The useful next step is the author's review of the central proof, concrete value,
+and primary-source comparison. If he considers the contribution worth submitting,
+one bounded follow-up can resolve a selected journal's requirements and prepare
+its exact files. Existing venue access gaps are in the
+[three-venue audit](reviews/2026-10-14-paper-venues.md). No additional experiment
+is currently justified.
+
+After author review, a suitable command is:
 
 ```text
-/goal Prepare the smallest defensible peer-reviewed paper from the completed trapdoor-computing studies.
+/goal Finalize the canonical-prefix theorem note for one selected peer-reviewed journal.
 
-Treat this as a bounded side-project publication opportunity, not a new dissertation program. Continue from the completed construction-aware allocation checkpoint in codex/finite-trapdoor-framework. Preserve the original checkout, AGENTS.md, manuscripts, archived sources and all existing results. Work locally without publishing, pushing, contacting others or spending money.
+Continue from the local paper in research/papers/canonical-prefix and its publication decision, validation and independent reviews. Incorporate my recorded scientific corrections and author decisions. Keep one concise paper; preserve the original checkout, AGENTS.md, archived sources, existing manuscripts and evidence.
 
-Begin with research/publication-triage.md and the reviewed native-law/fixed-geometry dossiers. First assess a short paper on decoded-law stability under rebuilding in banded retrieval. Use the prefix-decoder realization/preservation results only as a backup if they have a clearer defensible contribution. Select one coherent paper; do not bundle all experiments or split related corrections into thin papers.
+Recheck the precise contribution against any new relevant primary theorem. If an exact known result subsumes it, reframe honestly or stop. Do not start new experiments or broaden the research program to manufacture significance.
 
-State the exact contribution beyond the closest primary work under matched assumptions. Distinguish a useful construction-specific application or negative result from standard Fourier, coding, matroid and Bayes identities. Do not portray corrections to our unpublished model as refutations of published Ribbon guarantees. No positive novelty claim is required; an early no-go is valid if a publishable distinction cannot be supported.
+Choose one route from the existing three-venue audit using my preferences. Resolve its current article type, formatting, anonymity, fees, substantive AI-use policy, preprint rules and supplementary-material requirements from official sources. Preserve uncertainties if access remains blocked; do not call the package submission-ready while a mandatory requirement is unresolved. Do not assume institutional publication-credit rules.
 
-Shortlist at most three current peer-reviewed venues or archival short-paper tracks. Verify scope, article type, current requirements, fees, AI-use policy and preprint rules using primary sources. Distinguish manuscript readiness from acceptance and review time. A preprint, DOI alone, poster or non-refereed abstract does not meet the selected outcome. Do not assume a venue satisfies my program's requirements without evidence.
+Prepare the venue-formatted manuscript, accurate disclosures, cover letter and reproducibility files locally. Record only author verification and approval that actually occurred. Rebuild, inspect every page, check sources and links, and run only validation warranted by changes. Save a local commit and list any remaining submission decisions.
 
-If a credible route survives, create a concise local manuscript of roughly 5–8 pages before venue formatting, a claim-to-evidence table, primary bibliography and minimal reproducibility package from the existing results. Clearly state the fixed-artifact/query model, limitations, negative cost comparison and unresolved priority boundaries. Use only experiments necessary to close a named submission-blocking gap, at most one bounded additional experiment; do not launch the compiler or expand fixture searches merely to find a positive effect.
-
-Obtain independent mathematical and code/claim review where needed. Run relevant tests and manuscript builds, inspect the rendered paper, check citations and reproduce all tables/figures. Record AI assistance accurately; do not label internal agent review as external peer review or assert that human author verification has happened before it has.
-
-Finish with a submission-ready local draft and verified venue recommendation, or a concise no-go explaining the remaining gap and estimated kind of work required. Save focused local commits and an advisor-review checklist. Do not submit, release or contact anyone. Preserve the broader research agenda as an optional backlog.
+Do not publish, submit, push, contact anyone or spend money. Finish with a reviewable local submission package or a precise no-go; acceptance is outside this goal.
 ```
