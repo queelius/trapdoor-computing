@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+project(construction_aware_allocation LANGUAGES CXX)
+add_executable(allocation_native native/allocation_native.cpp)
+target_compile_features(allocation_native PRIVATE cxx_std_23)
+target_compile_options(allocation_native PRIVATE -Wall -Wextra -Wpedantic)

@@ -3,3 +3,15 @@
 - Frozen config and 64 paired draw streams before native outcomes.
 - Eight regression contracts failed as expected before implementation (missing allocation_study module).
 - Owner is the experiment worker; parent handles task and branch reviews.
+- Native facade, bounded builder, full all-cut ordered-pair oracle, Python exact
+  analysis and logarithmic ideal candidate method implemented.
+- `cmake ... -DCMAKE_BUILD_TYPE=Release`, `cmake --build ... -j2`, and focused
+  pytest: **16 passed**, including two full deterministic study executions.
+- Runtime timing is separate from scientific records, including per-artifact
+  training/verification and pair/control lookup timing.
+- Exact threshold, infeasible floor, plateau and empty-feasible tests cover the
+  logarithmic candidate interval; native preprocessing charges are independently
+  reconstructed from raw training rows.
+- Ruling: shared banks and duplicate measured allocations are evaluated once,
+  with aliases and saved work explicit, as permitted by the frozen spec. This
+  does not cache candidates within a measured build.

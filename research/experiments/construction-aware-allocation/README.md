@@ -1,0 +1,101 @@
+# Construction-aware finite allocation study
+
+This standalone experiment instantiates the unchanged historical
+`bernoulli::hash_map` evaluator with a new research-only hash facade and bounded
+rejection builder. It studies the observer and finite bank in
+[`../../construction-aware-allocation-spec.md`](../../construction-aware-allocation-spec.md).
+It makes no security, random-oracle instantiation, scalable optimization, or
+historical novelty claim. FNV/SplitMix is noncryptographic.
+
+## Reproduce
+
+From the repository root, with CMake 3.20+, a C++23 compiler, Python and pytest:
+
+```sh
+cmake -S research/experiments/construction-aware-allocation -B research/experiments/construction-aware-allocation/build -DCMAKE_BUILD_TYPE=Release
+cmake --build research/experiments/construction-aware-allocation/build -j2
+python research/experiments/construction-aware-allocation/run.py --output /tmp/allocation-reproduction
+python -m pytest research/experiments/construction-aware-allocation/tests -q
+```
+
+The native executable is `build/allocation_native` inside this experiment. The
+runner can instead accept `--native /absolute/path/to/allocation_native`.
+Output directories must be empty. No external data or Python dependencies beyond
+pytest for tests are required. Native compilation has no network dependencies.
+Frozen inputs and streams were committed as `41498cc` before native outcomes.
+Pinned evaluator commit/blob and both exact source hashes are in `config.json`
+and each production run's `sources.json`. The snapshots are byte-for-byte copies;
+new adapter/builder logic is exclusively in `native/allocation_native.cpp`.
+
+## Saved data and exact objectives
+
+`study.json` records six scenario/mode comparisons, all selections and repairs,
+15 no-repair transfer comparisons, exact expectations, measured work, dependence
+controls, and execution aliases. `allocations/<mode>/<scenario>.json` contains
+all 255 cuts, including zero-success cuts. Probabilities and accuracies are exact
+rational records `{numerator, denominator, value}`; `value` is a display float.
+Decisions use the rational fields. The full ordered-pair objective averages
+accuracies calibrated to each fixed pair, including equal seeds. The accuracy
+of the pooled ensemble law is a separate diagnostic.
+
+Each `banks/<mode>-n<n0>-<n1>/` contains:
+
+- `raw-matrix.u16le`: 256 seed-major rows, each the label-ordered training outputs
+  followed by keys 1024 through 5119; each raw output is a uint16 little-endian.
+- `allocations.jsonl`: ascending cuts, successful bank indices, full aggregate
+  joint counts, diagonal-risk integer numerators, and pair byte offsets.
+- `ordered-pair-diagonals.u16le`: for each cut, the ordered pairs of ascending
+  successful indices, row-major including equal seeds; each record is
+  `n00,n11`, both uint16 little-endian. This suffices for every fixed-pair Bayes
+  accuracy and its histogram; the raw matrix reconstructs full joint laws.
+- `native-work.json`: bank hash evaluations, actual training predicates, query
+  predicates, ordered pairs and popcounts. Banks are shared only across the two
+  scenarios with identical training counts; this reuse is explicit.
+
+For p0=r/4, pi=1/2, U=4096 and M successful seeds, the mean fixed accuracy is
+`1 - sum_min_r/(8*U*M*M)`, where each ordered pair contributes
+`min(r*U,4*n00)+min((4-r)*U,4*n11)`. Python independently sums every saved pair's
+score and checks the native aggregate. Native/Python hash agreement is checked
+for every training key/seed, sparse queries for every seed, and all queries for
+eight distributed seeds. Native popcount enumeration uses the shared query key;
+independent replica seeds do not imply product marginals. The saved variance gap
+is `E_x eta_x(y)^2 - (E_x eta_x(y))^2`.
+
+Each unique measured allocation has `builds/<id>/request.bin` and
+`records.jsonl`. The binary request is big-endian mode uint8, E, k, n0, n1,
+pair-count uint16, followed by first then second 128-byte bank-index streams for
+each pair. Every capped failed build is retained. Repeated draws incur fresh
+training evaluation; the native builder never reads bank files or caches
+candidates. Successful candidates are verified by a new complete training pass.
+Artifacts are the specified 16-byte version/width/mode/reserved/E/k/seed format.
+Duplicate methods/scenarios refer to the same saved execution with aliases and
+saved batch counts. This reduces experiment execution, not candidate work.
+
+`timings.json` and `builds/*/native.timings.jsonl` contain observational wall times
+separately. They are not deterministic scientific data. Shared-host measurements
+are not quiet timing experiments. The executable hash also depends on toolchain;
+source hashes and every scientific result are deterministic for identical inputs.
+
+## Baselines and limits
+
+Uniform, probability-proportional, continuous balanced-membership-prior
+relaxation, and ideal exact discrete proposals all retain the ideal uniform raw
+mass surrogate in both modes. Every baseline is projected onto its mode's actual
+finite-bank feasible set using nearest cut, smaller-cut ties. Raw proposals,
+infeasibility, distances and actual B are saved. Biased transfer controls retain
+the unbiased selected cuts without repair. The continuous lower bound uses
+80-digit Decimal algebra; its rounded integer is exact thereafter. Ideal
+integer optimization uses exact rational products and scores. A log-concave
+product interval is found with O(log E) comparisons, then at most six integer
+crossing/endpoint candidates are independently checked against exhaustive search.
+Those ideal helpers use the full raw range R=E; E<R rejection tests are separate.
+
+The native exhaustive query oracle is expensive preprocessing and is charged
+separately from baseline optimization and actual construction. It is a finite
+oracle, not a scalable new optimizer. Its measured artifact space is the same
+32 bytes per successful pair as the main baselines. The reused-artifact control
+has one build, one 16-byte artifact and one lookup per key; its costs are reported
+separately, and it is not an equal-cost main competitor. Query identity, raw
+words, metadata and visible construction failure are outside the tuple observer.
+Failures and attempts are reported separately. No scenario or bank enlargement
+is permitted by the frozen specification.
