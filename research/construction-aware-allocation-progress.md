@@ -26,3 +26,24 @@ task. The native task produces structured outputs consumed by validation and
 dossier writing. Its configuration is fixed by the specification, including
 baseline repair and all oracle costs. Documentation integration alone updates
 the common ledger/source catalog, avoiding concurrent writes.
+
+The predeclaration is committed as `22ff160`. The theory checker independently
+compares 12,100 ideal binary problems (594,060 allocations) and 768 finite-bank
+cases. Initial review accepts the main probability/optimization arguments.
+The primary native objective is explicit: exact mean of fixed-pair Bayes
+accuracies over all ordered successful seed pairs, including identical seeds.
+Pooled-channel accuracy remains a different observer diagnostic. The continuous
+baseline retains each scenario's label prior while fixing membership prior 1/2.
+
+Fresh primary-source review adds six source records and appends six dated
+inspections without discarding earlier reading records. Generic finite coding,
+Bayes design, resource allocation and seed-search accounting have strong prior
+matches, including the 2025 seed-search-and-encoding formulation. No optimizer
+or seed-search novelty claim follows from the planned implementation.
+
+Independent mathematics review finds no blocking defect. Its separate checker
+passes 56 stopping models, 19,683 finite-bank cases and 31,680 ideal optimization
+cases. Parent reruns of both checkers reproduce their saved structured results
+exactly. The active native experiment is still pending. All 1,344 inventoried
+source hashes, the original AGENTS.md hash and original checkout status match
+the preservation checkpoint. Two focused source reading records were appended.

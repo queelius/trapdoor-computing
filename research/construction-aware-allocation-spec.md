@@ -93,7 +93,8 @@ Enumerate all 255 positive allocations before selecting methods. Save both the
 ideal product objective and the exact successful-build mean fixed-pair objective.
 The latter is an expensive finite oracle, not a scalable new optimizer.
 
-Compare uniform, probability-proportional, continuous balanced-prior relaxation,
+Compare uniform, probability-proportional, continuous balanced-membership-prior
+(`pi=1/2`, retaining each scenario's member-label p) relaxation,
 ideal exact discrete optimizer and native exhaustive mean fixed-pair optimum. For any rounded
 baseline outside the actual feasible set, choose its nearest feasible integer k
 (smaller k breaks a tie), and disclose the raw proposal, reason and repair cost.

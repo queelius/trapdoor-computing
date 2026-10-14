@@ -2,7 +2,9 @@
 
 The fixed-geometry study gives a useful finite-family certificate but no measured
 advantage over exact evaluation. The next priority tests the other developed
-pilot against a concrete construction. This draft does not activate a new goal.
+pilot against a concrete construction. The user activated this command on
+October 14, 2026; see the [frozen study specification](construction-aware-allocation-spec.md)
+and [progress record](construction-aware-allocation-progress.md).
 
 ```text
 /goal Determine whether construction-aware acceptance allocation improves the Bayes-risk and build-cost tradeoff of a concrete finite codec.

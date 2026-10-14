@@ -119,7 +119,9 @@ or new algorithmic advantage is asserted; no shared framework change was needed.
    genuine build/space costs and exact Bayes risk against standard optimization
    baselines on the same feasible set. Include dependence, successful-build
    conditioning and explicit observer/private-decoder limits. The
-   [next-goal draft](next-goal.md) gives a bounded command; it is not activated.
+   [next-goal command](next-goal.md) was activated on October 14; its
+   [frozen specification](construction-aware-allocation-spec.md) and
+   [progress](construction-aware-allocation-progress.md) track execution.
 2. Reopen native-certificate optimization only with a specific structural
    mechanism that could beat shared exact evaluation or yield a broader
    query-law guarantee. The current finite control is complete; its cost result
