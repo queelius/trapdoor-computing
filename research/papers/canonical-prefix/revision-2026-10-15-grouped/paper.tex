@@ -1,0 +1,569 @@
+% Local integrated revision; all earlier manuscripts and evidence are frozen.
+\documentclass[webpdf,contemporary,large,nocrop]{oup-authoring-template}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,microtype}
+\hypersetup{pdftitle={Linear Sources for Prefix Decoders: Leaf Laws and Grouped Outputs},
+  pdfauthor={Alexander Richard Towell},bookmarksdepth=section}
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Unif}{\operatorname{Unif}}
+\newcommand{\societylogo}{}
+\makeatletter
+\def\ps@localdraft{%
+  \def\@oddhead{}\let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\def\ps@opening{\ps@localdraft
+  \def\@oddhead{\footnotesize Local author-review draft: 15 October 2026\hfil
+    Technical note; not submitted}}
+\makeatother
+\pagestyle{localdraft}
+\begin{document}
+\journaltitle{Local research manuscript}
+\pubyear{}\copyrightyear{}\vol{}\issue{}\DOI{}\access{}\appnotes{}
+\firstpage{1}
+\title[Leaf laws and grouped outputs]{Linear Sources for Prefix Decoders: Leaf Laws and Grouped Outputs}
+\author[1,$\ast$]{Alexander Richard Towell\ORCID{0000-0001-6443-9897}}
+\address[1]{\orgname{Southern Illinois University Edwardsville},
+  \orgaddress{Edwardsville, Illinois, USA}}
+\corresp[$\ast$]{Corresponding author. \href{mailto:lex@metafunctor.com}{lex@metafunctor.com}\\
+  Short title: Leaf laws and grouped outputs}
+\abstract{A fixed binary prefix decoder partitions the Boolean cube into
+leaf cylinders. We ask whether a prescribed output law can be realized by a
+uniform homogeneous binary linear subspace, and with what minimum dimension.
+For an explicit complete tree and exact rational masses on distinct leaves,
+synchronized fair branching and consistent homogeneous deterministic choices
+give a polynomial recognition and minimum-dimension construction. Its
+stopped-path invariant permits arbitrary consistent linear completion without
+backtracking. If the same representation instead fixes a map from leaves to
+two semantic labels and prescribes only their total masses, exact feasibility
+is NP-complete. A sparse forbidden-point trie translates binary-matroid
+critical number and linear Boolean classification into this law problem;
+an elementary extraction argument covers sources of arbitrary dimension.
+The reduced semantic denominator also ceases to determine minimum dimension:
+a four-bit quadratic labeling realizes probability $3/8$ only at minimum
+dimension four. Classical quadratic weights give an unbounded additive gap.
+The distinction concerns choosing a linear source before a fixed decoder,
+not evaluating a supplied source or improving unrestricted exact sampling.
+We give explicit encoding costs, exact finite checks, and limits on the
+connection to retrieval constructions.}
+\keywords{prefix decoding, linear sources, exact realization, grouped labels, critical number}
+\maketitle
+\pagestyle{localdraft}
+
+\section{A fixed decoder, two observation models}\label{sec:model}
+Consider an XOR circuit driven by independent fair seed bits, followed by a
+fixed prefix decoder. The circuit matrix may be chosen freely; the decoder
+may not. Its raw output is uniform on the image of that matrix, a binary
+linear subspace. Prescribing the probability of every decoder leaf determines
+which internal splits must occur. Prescribing only the total probabilities
+of groups of leaves leaves those internal choices unspecified. This note
+establishes a polynomial-versus-NP-complete distinction between these two
+inverse problems under the same explicit-tree representation.
+
+Let $T$ be a finite complete binary prefix tree of maximum depth $D$.
+Each leaf $v\in\mathcal V$ has a binary prefix $c_v$ of length $\ell_v$;
+the leaf identities are distinct, even when their eventual output labels
+coincide. For $x\in\F^D$, write $d_T(x)$ for the reached leaf and
+\[
+ C_v=\{x\in\F^D:\pi_{\ell_v}x=c_v\},
+\]
+where $\pi_j$ projects onto the first $j$ coordinates. The root-only tree
+and the zero subspace are allowed. A source is $X\sim\Unif(U)$ for a
+homogeneous subspace $U\leq\F^D$, with $r=\dim U$. Thus zero is always
+sampled with positive mass. Affine translations are not allowed. Dependent
+or repeated generators still induce this uniform image law if their
+coefficients are independent fair bits, because all fibers have equal size.
+
+In the \emph{leaf problem}, the input prescribes a nonnegative rational
+law $q(v)$ summing to one and asks for
+\[
+ q_U(v):=\Pr[d_T(X)=v]=q(v)\quad(v\in\mathcal V).
+\]
+In the \emph{grouped problem}, it specifies a map
+$g:\mathcal V\to\{0,1\}$ and a rational $p\in[0,1]$, asking for
+\[
+ \Pr[f(X)=1]=p,\qquad f=g\circ d_T.
+\]
+The tree and grouping are fixed within an instance, but vary across input
+instances. Their explicit nodes and labels, together with ordinary binary
+numerators and denominators, are part of the input. Neither a circuit for
+$f$ nor a succinctly encoded truth table replaces the tree.
+
+Both problems ask for feasibility and, if feasible, minimum dimension.
+Allowing an ambient width $L\geq D$ changes neither answer: projection of
+a uniform linear source onto its first $D$ coordinates is uniform on its
+image and cannot increase dimension; zero extension gives the converse.
+A $D$-bit basis with implicit zero tails is therefore sufficient. Printing
+a width-$L$ basis explicitly costs $O(Lr)$ bits.
+
+The observer receives only the leaf identity or its semantic label.
+No programmed key--value constraints, artifact observation, timing or
+adaptive interaction are included. In particular these are source-design
+problems, not security claims. The author's earlier multiple-prefix entropy
+maps motivate grouped observations, but their hash-seed search and training
+constraints do not assert this uniform-linear model~\cite{towell2024}.
+
+\paragraph{Results and relation to established methods.}
+Section~\ref{sec:leaf} gives the leaf criterion and its stopped-path
+completion proof. Section~\ref{sec:grouped} turns classical subspace
+avoidance into grouped NP-completeness, including the required arbitrary-rank
+implication and explicit trie encoding. Section~\ref{sec:quadratic} gives a
+rank obstruction from classical quadratic weights. The contribution is an
+elementary inverse characterization for prescribed stopped leaf laws and its
+contrast with exact two-label feasibility under the same explicit-tree input
+model. The hard sparse family translates the established linear-classification
+and critical problem through an arbitrary-rank probability extraction and
+polynomial trie encoding. The quadratic specialization illustrates the failure
+of the leaf rank formula after grouping.
+
+\section{Prescribed leaf laws admit polynomial synthesis}\label{sec:leaf}
+For a node $a$, let $Q(a)$ be the sum of the target masses below it, and
+set $m=\max_{q(v)>0}\ell_v$. A parent $a$ at depth $j-1$ is \emph{active}
+if it is internal and $Q(a)>0$. Paths that have already stopped impose no
+later conditions.
+
+\begin{lemma}[Synchronized branching]\label{lem:branch}
+For a uniform linear source, write $W_j=\pi_j(U)$. At each depth $j$,
+either $W_j=W_{j-1}\times\F$, or $W_j$ is the graph of a linear
+functional on $W_{j-1}$. Accordingly all reachable prefixes at that depth
+have either two equally likely continuations or one homogeneous linear
+continuation, with the same alternative for every prefix.
+\end{lemma}
+\begin{proof}
+The projection $W_j\to W_{j-1}$ is onto, with kernel dimension zero or
+one. In the first case its inverse defines a linear graph; in the second
+case both extensions of each prefix occur. The pushforward of the uniform
+law is uniform because the fibers of a linear map have equal cardinality.
+\end{proof}
+This is the standard projection structure of a linear code, also visible
+in its trellis layers~\cite[Section IV]{mceliece1996}.
+
+\begin{theorem}[Exact leaf realization]\label{thm:leaf}
+The prescribed leaf law is realizable if and only if, for every
+$1\leq j\leq m$, one of the following holds:
+\begin{enumerate}
+\item Every active parent splits fairly:
+$Q(a0)=Q(a1)=Q(a)/2$.
+\item Every active parent has one child $ab(a)$ of mass $Q(a)$ and the
+other of mass zero, and the simultaneous equations
+\[
+ h_j\cdot a=b(a)\quad\text{for all active }a
+\]
+have a solution $h_j\in\F^{j-1}$.
+\end{enumerate}
+If feasible, the minimum dimension is
+\[
+ k=-\log_2\min_{q(v)>0}q(v),
+\]
+and a realizing basis can be constructed in time polynomial in the explicit
+tree, rational input and output sizes.
+\end{theorem}
+\begin{proof}
+Necessity follows from Lemma~\ref{lem:branch}. A functional on
+$W_{j-1}$ extends to the ambient prefix space, giving the equations in
+the deterministic case. Fair and deterministic active parents cannot be
+mixed at the same depth.
+
+For sufficiency, start with $W_0=\{()\}$. At a fair level take
+$W_j=W_{j-1}\times\F$. At a deterministic level choose any solution
+$h_j$ and set
+\[
+ W_j=\{(x,h_j\cdot x):x\in W_{j-1}\}.
+\]
+Pad with zeros after depth $m$. By induction, each internal tree node
+reached at a tested depth has its prescribed mass: the root has mass one,
+zero-mass parents remain unreachable, and every active parent has precisely
+its required split. A leaf retains its mass once reached. Hence the
+constructed uniform source realizes all the leaf masses.
+
+Unspecified functional values affect only reachable prefixes whose paths
+have already stopped. Such prefixes never become internal nodes later in
+the same tree. Every future active prefix already has its prescribed mass
+by the induction. Thus any consistent extension is safe; no backtracking
+over choices of $h_j$ is needed.
+
+Let $r_j$ count fair levels through $j$. Every positive node of depth $j$
+has mass $2^{-r_j}$. A deepest positive leaf has mass $2^{-r_m}$, and
+all other positive leaves have at least that mass. The construction has
+dimension $r_m=k$. A uniform source of dimension $s$ gives every nonempty
+event probability at least $2^{-s}$, so its smallest required positive
+mass forces $s\geq k$. If the tree consists only of the root, no level is
+tested and dimension zero suffices.
+\end{proof}
+
+\paragraph{A stopped-path completion example.}
+Use the tree with leaves $00,01,10,110,111$. Give mass $1/4$ to each
+of the first four leaves and zero to $111$. The first two levels are fair. At depth three
+the only active parent is $11$, whose prescribed next bit is zero.
+Both $h_3(x)=0$ and $h_3(x)=x_1+x_2$ satisfy that equation. They
+produce the rank-two sources
+\[
+ \begin{gathered}
+ U_0=\{(z_1,z_2,0):z\in\F^2\},\\
+ U_1=\{(z_1,z_2,z_1+z_2):z\in\F^2\}.
+ \end{gathered}
+\]
+The raw outputs differ at prefixes $01$ and $10$, but these paths have
+already stopped. Both sources have exactly the required leaf law. This is
+why completion need not preserve the raw code and why later interpolation
+does not require a search over earlier consistent choices.
+
+\paragraph{Construction and bit costs.}
+Compute subtree masses, check the split type at each active level, and
+solve the interpolation equations for each homogeneous functional by
+elimination. At a fair
+level append zero to existing basis rows and add the new coordinate unit
+row. At a deterministic level append $h_j\cdot x$ to each basis row $x$.
+There is no support enumeration. Equivalently, the deterministic levels
+give triangular parity checks
+$x_j+\sum_{i<j}h_{ji}x_i=0$ with distinct last nonzero positions.
+
+Let $n=|\mathcal V|$, $S=\sum_v\ell_v$, and let $B$ be the total bit
+length of the rational input. A feasible positive leaf mass is
+$2^{-e}$ with $e\leq\ell_v$. Test this first, then scale surviving
+masses to denominator $2^D$, which has $D+1$ binary bits. At most $n-1$
+equations of width at most $D$ occur across all levels. A conservative
+bound is $O(nD^2)$ binary field operations and polynomial ordinary bit
+arithmetic in $S+B+D$, plus the charged output cost. The bound does not
+treat rational operations as constant time.
+
+\paragraph{Why local splitting alone is insufficient.}
+On the depth-two tree, the law $(1/2,0,1/4,1/4)$ in lexicographic
+leaf order requires both a deterministic and a fair parent at depth two.
+On the depth-three tree, mass $1/4$ at each of $000,010,100,111$
+would require the third bit to be the AND of two fair bits. Its equations
+$h(00)=h(01)=h(10)=0$, $h(11)=1$ are inconsistent. Both laws admit
+ordinary fair-bit samplers; they fail the fixed homogeneous linear embedding.
+
+\section{Grouped outputs encode subspace avoidance}\label{sec:grouped}
+The leaf theorem can test a proposed refinement $q$ satisfying
+$\sum_{g(v)=1}q(v)=p$. It does not choose the refinement. Even with only
+two semantic labels, this remaining choice contains a classical hard problem.
+
+\begin{lemma}[Polynomial verification]\label{lem:verify}
+For an explicit tree and a supplied basis of $U$, the exact grouped law is
+computable in polynomial time. Grouped feasibility, with or without an upper
+bound on dimension, belongs to NP.
+\end{lemma}
+\begin{proof}
+For each leaf, solve the system asserting that a linear combination of
+basis rows has prefix $c_v$. If inconsistent its mass is zero. Otherwise
+rank--nullity gives
+\[
+ q_U(v)=2^{-\rank(\pi_{\ell_v}U)}.
+\]
+Sum these masses over leaves of label one. A common denominator $2^D$
+and cross multiplication against the input fraction require only polynomial
+bit length. A basis has at most $D$ rows of $D$ bits; its rank also checks
+a supplied dimension bound.
+\end{proof}
+Evaluation of a supplied source thus remains easy. The hardness below
+concerns synthesis.
+
+Fix a listed set $E\subseteq\F^D\setminus\{0\}$ of distinct words and
+define $f_E(x)=0$ on $\{0\}\cup E$, and $f_E(x)=1$ elsewhere. This
+labeling has a small explicit prefix tree: retain the trie paths of
+$\{0\}\cup E$ to depth $D$ and make every missing sibling a leaf
+of label one. The listed terminal words have label zero. The tree is
+complete, has $O(D(|E|+1))$ nodes, and requires
+$O(D^2(|E|+1))$ bits even if each leaf stores its prefix separately.
+This construction does not expand the ambient truth table.
+
+\begin{theorem}[Exact avoidance reduction]\label{thm:avoid}
+For $1\leq k\leq D$, the following are equivalent:
+\begin{enumerate}
+\item Some uniform linear source of any dimension satisfies
+$\Pr[f_E(X)=1]=1-2^{-k}$.
+\item There exists a $k$-dimensional subspace $W$ with $W\cap E=\varnothing$.
+\item The binary critical number of $E$ is at most $D-k$.
+\end{enumerate}
+Whenever feasible, the minimum source dimension is exactly $k$.
+\end{theorem}
+\begin{proof}
+An avoiding $k$-space has only one zero-labeled point, namely zero, so
+it realizes the target. Conversely, a rank-$r$ realization satisfies
+\[
+ 1+|E\cap U|=2^{r-k}.
+\]
+In particular $r\geq k$. Put $h=r-k$. If $h=0$, $U$ already avoids
+$E$. Otherwise choose a uniformly random linear map $A:U\to\F^h$.
+Each fixed nonzero $e\in E\cap U$ lies in its kernel with probability
+$2^{-h}$. Therefore
+\[
+ \Pr[\ker A\cap E\ne\varnothing]
+ \leq (2^h-1)2^{-h}<1.
+\]
+Some kernel avoids $E$ and has dimension at least $r-h=k$; any
+$k$-subspace of it proves the implication. No event independence or
+surjectivity assumption is needed.
+
+The critical number is the minimum codimension of an avoiding subspace.
+If its conventional ambient space is $\operatorname{span}E$, extension
+by a direct complement and intersection in the reverse direction show that
+the minimum codimension agrees with that in $\F^D$. Set the critical
+number of the empty set to zero. This proves the third equivalence.
+Finally the reduced target denominator $2^k$ forces every realizing rank
+to be at least $k$.
+\end{proof}
+The extraction is existential. Its displayed lower bound on success
+probability is only $2^{-h}$; it is not a polynomial expected-time
+sampling algorithm.
+
+Critical number is an established matroid invariant; see
+Geelen and Nelson~\cite{geelen2016} for its definition and graphic relation,
+with attribution to Crapo and Rota. An even closer source-design
+formulation is linear Boolean classification~\cite{abbe2016}.
+For classes $S_1=\{0\}$ and $S_2=E$, a linear classifier $A$ must satisfy
+$Ae\ne0$ for every $e\in E$. The minimum classifier rank is
+\[
+ m^*(\{0\},E)=D-\max\{\dim W:W\cap E=\varnothing\}.
+\]
+Theorem~\ref{thm:avoid} translates its threshold $m^*\leq D-k$ into
+the exact law target. Minimizing classifier rank maximizes the feasible
+target exponent $k$; it is not the fixed-target minimum source-dimension
+objective, whose answer is already $k$ when feasible.
+
+\begin{corollary}[Two-label NP-completeness]\label{cor:hard}
+Exact grouped feasibility is NP-complete for explicit complete binary prefix
+trees, already for the sparse-point tries above. The dimension-bounded
+decision problem is also NP-complete. Computing minimum dimension with an
+infeasibility outcome is NP-hard.
+\end{corollary}
+\begin{proof}
+Let $G$ be a simple graph on $D\geq3$ vertices. Put
+\[
+ E_G=\{e_i+e_j:ij\in E(G)\},\qquad k=D-2.
+\]
+A proper coloring by the four vectors of $\F^2$ defines a linear map
+$A:\F^D\to\F^2$ by assigning the colors to the standard basis vectors.
+No edge vector is in its kernel, whose dimension is at least $D-2$;
+choose an avoiding $k$-space inside it. Conversely an avoiding
+$(D-2)$-space $W$ has a two-dimensional quotient $\F^D/W$. The images
+of $e_i$ give a proper four-coloring.
+
+By Theorem~\ref{thm:avoid}, $G$ is four-colorable exactly when its
+fixed trie labeling realizes $p=1-2^{-(D-2)}$, even if arbitrary source
+rank is allowed. Four-colorability is NP-complete: adding a universal
+vertex reduces ordinary three-colorability~\cite[Theorem 2.1]{garey1976}
+to it; isolated vertices may ensure $D\geq3$. The trie has polynomial
+size in the graph, and both numerator and denominator of $p$ have $O(D)$
+bits. Lemma~\ref{lem:verify} supplies NP membership. Adding the bound
+$\dim U\leq k$ gives the dimension-bounded claim. An optimum-or-infeasible
+solver also decides feasibility.
+\end{proof}
+The target varies with the instance. This proves neither fixed-probability
+hardness nor hardness under a promise that every input is feasible; all
+feasible instances of this reduction have the known optimum $k$.
+No approximation or native-query hardness is inferred.
+In particular, a polynomial exact solver for all grouped inputs would imply
+$\mathrm{P}=\mathrm{NP}$; the classification is not an unconditional
+separation of those complexity classes.
+
+\section{Grouped denominators do not determine rank}\label{sec:quadratic}
+Every probability from a rank-$r$ uniform source is an integer multiple of
+$2^{-r}$. A nonconstant grouped target with reduced denominator $2^k$
+therefore requires $r\geq k$. Unlike the leaf theorem, equality need not
+hold. Endpoints are simple: since zero is always sampled, the only
+realizable constant label is $f(0)$, and rank zero realizes it.
+
+Use a full-depth tree on $D=2m$ coordinates with fixed labeling
+\[
+ q_m(x)=x_1x_2+x_3x_4+\cdots+x_{2m-1}x_{2m}\pmod2.
+\]
+Its input contains all $2^{2m}$ leaves and labels; the formula is a
+convenient description, not a succinct-input claim.
+
+\begin{theorem}[Classical quadratic specialization]\label{thm:quad}
+For $m\geq1$, the attainable probabilities and minimum source dimensions
+for $q_m$ are exactly
+\[
+\begin{array}{c|c|c}
+ p&\text{range}&\min\dim U\\ \hline
+ 0&&0\\
+ 1/2&&1\\
+ 1/2-2^{-s-1}&1\leq s\leq m&2s\\
+ 1/2+2^{-s-1}&1\leq s<m&2s.
+\end{array}
+\]
+For $m=0$, only $p=0$ is attainable, with minimum dimension zero.
+\end{theorem}
+\begin{proof}
+We recall the quadratic-weight argument~\cite[Section 5.2.1,
+Proposition 55 in the preliminary version]{carlet2021}.
+Restrict $q_m$ to a rank-$r$ source, obtaining a quadratic form $Q$
+with $Q(0)=0$. Its polar form
+$B(a,b)=Q(a+b)+Q(a)+Q(b)$ has even rank $2s$ and radical $R$.
+For $S=\sum_x(-1)^{Q(x)}$, changing variables gives
+\[
+ S^2=2^r\sum_{a\in R}(-1)^{Q(a)}.
+\]
+The restriction $Q|_R$ is linear. If nonzero, the sum vanishes and the
+law is balanced. Otherwise $|S|=2^{r-s}$ and
+$\Pr[Q=1]=1/2\pm2^{-s-1}$. The $s=0$ case is linear or constant,
+so gives only $1/2$ or zero. A nonconstant unbalanced law has $s\geq1$
+and requires $r\geq2s$.
+
+The first $s$ coordinate pairs span a rank-$2s$ source of sign bias
+$2^{-s}$, attaining the lower-density branch. For the upper branch, the
+plane generated by $a=e_1+e_2$ and $b=e_1+e_3+e_4$ has all three
+nonzero points labeled one, hence bias $-1/2$. Adjoin $s-1$ disjoint
+coordinate pairs starting with coordinates $5,6$. This uses $s+1\leq m$
+pairs, has dimension $2s$ and bias $-2^{-s}$. The line generated by
+$e_1+e_2$ is balanced.
+
+At $s=m$, the required rank is at least $2m$, so the source must be the
+whole ambient space, whose bias is $+2^{-m}$. The upper branch is
+therefore absent. Polar rank cannot exceed $2m$, completing the list.
+These constructions preserve zero; no affine change of origin is used.
+\end{proof}
+
+For $m=2$, the full source has six one-labeled words out of sixteen.
+Thus $p=3/8$ is feasible, but its minimum dimension is four rather than
+its denominator exponent three. A rank-three restriction cannot have
+three ones out of eight by the weight formula. More generally,
+\[
+ p_m=\frac12-2^{-m-1}=\frac{2^m-1}{2^{m+1}}
+\]
+has denominator exponent $m+1$ and minimum rank $2m$. The additive
+gap $m-1$ is unbounded. This classical specialization gives no universal
+factor-two bound for arbitrary grouped decoders.
+There is no conflict with Theorem~\ref{thm:leaf}: at $m=2$, the full
+source has sixteen distinct positive leaf masses of $1/16$, whose smallest
+mass correctly requires rank four. Grouping hides that refinement.
+
+\section{Prior art, interpretation and limits}\label{sec:prior}
+\paragraph{Exact sampling and homophonic refinement.}
+Repeated labels and splitting a semantic mass among reciprocal-power
+homophones are classical~\cite{jendal1990}. DDG trees choose their
+structure and label positions to optimize fair-bit use; see
+Devroye~\cite[Chapter XV, Sections 2--3]{devroye1986} and
+Saad et al.~\cite{saad2020}. Here those physical prefixes and
+their labels are fixed, and the variable is a homogeneous linear source.
+Fixed seed dimension differs from expected stopping length.
+
+For a feasible leaf law, pruning zero-mass branches and contracting
+deterministic transitions gives a full DDG tree. Each positive original
+leaf survives distinctly because any positive divergence is fair and is
+retained. Its fair-bit depth is $-\log_2q(v)$, so maximum depth is $k$
+and expected fair-bit cost is $H(q)$. Drawing all seed bits upfront costs
+$k$; the physical decoder reads $\sum_vq(v)\ell_v$ coordinates on
+average. The leaf result does not improve unrestricted exact sampling.
+
+Choosing a free-tree homophonic optimum and testing just that refinement
+is not a grouped decision algorithm. For the depth-two decoder with label
+one on $00,01,10$ and zero on $11$, the full plane realizes $p=3/4$
+with four masses $1/4$. The unrestricted homophonic refinement has masses
+$1/2,1/4$ for label one and $1/4$ for label zero. Those unequal positive
+masses cannot be a uniform linear law on equal-depth leaves, yet the grouped
+instance is feasible. Failing one refinement is not infeasibility.
+
+\paragraph{Codes, partitions and critical number.}
+The leaf algorithm is triangular linear-code completion with a stopped-path
+invariant. Standard trellis projection facts supply its synchronized
+branches~\cite{mceliece1996}. Partition weight enumerators and MacWilliams
+identities count how a supplied code meets specified cells~\cite{gluesing2015}.
+Rameshwar and Kashyap~\cite[Theorem III.1 and Section IV-A]{rameshwar2023}
+both count constrained words by a Fourier identity and design codes with
+controlled 2-charge constrained counts. This is genuine design prior art,
+using a particular finite-state and Fourier structure. It does not supply an
+inverse procedure for arbitrary explicit stopped trees, and a compact
+constraint graph need not have a polynomial-size tree expansion. An enumerator
+identity alone does not select an unknown code with a given enumerator.
+Lemma~\ref{lem:verify} makes evaluation polynomial in our explicit tree,
+whereas Corollary~\ref{cor:hard} concerns synthesis.
+
+For the sparse family, linear Boolean classification with
+$S_1=\{0\}$ and $S_2=E$ is the established equivalent avoidance
+threshold~\cite[Sections 2.3--2.4]{abbe2016}.
+Theorem~\ref{thm:avoid} adds the exact-probability arbitrary-rank
+extraction, and the sparse trie supplies the polynomial explicit-tree
+encoding. The graph-coloring mechanism is classical. The quadratic example similarly specializes
+the established weight formula. These positive identifications, rather than
+absence of matching terminology, delimit the contribution. They do not
+establish historical priority for the precise combined formulation.
+
+\paragraph{Author precursor and application boundary.}
+The pinned February 2024 version of \emph{Entropy Maps}~\cite{towell2024}
+uses multiple acceptance prefixes per semantic value, sums their uniform-hash
+masses, and searches global or bucket seeds subject to training constraints.
+It motivates grouping but contains neither this source-optimization problem
+nor its complexity theorem. Conflicting earlier frontmatter dates do not
+establish first public availability; the present results are not backdated.
+
+The direct interpretation is exact design of a linear random source before a
+fixed decoder. Its relevance to native retrieval remains conditional.
+Ribbon-style retrieval constrains programmed keys, while nonmember replies
+are not required to follow the uniform logical-span law~\cite{ribbon2026}.
+Localized query coefficients and construction choices can violate that
+premise. Changing the source may also change stored values. Consequently the
+present results imply no native rebuild algorithm or confidentiality guarantee,
+and do not refute a published retrieval guarantee. The existing negative
+native-law and cost comparisons are retained separately in the repository.
+
+\section{Exact evidence and reproducibility}\label{sec:evidence}
+All computational checks use exact rational arithmetic and fixed finite
+domains. Code numbers the first prefix coordinate as the low bit; displayed
+words here place it first. No experiment was enlarged for this integration.
+
+\begin{table}[t]
+\centering\small
+\caption{Existing exact checks reused by this note. These are finite
+validation domains, not complexity measurements.}\label{tab:checks}
+\begin{tabular}{@{}p{.40\columnwidth}p{.52\columnwidth}@{}}
+\toprule
+Check & Scope and outcome\\
+\midrule
+Leaf inverse & 6,938 candidate laws through width 3: 278 feasible,
+6,660 rejected; all match subspace enumeration.\\
+Sparse avoidance & 138 forbidden sets, 402 targets through width 3:
+201 feasible; all optima and avoidance decisions agree.\\
+Graphic reduction & All 1,024 five-vertex graphs and 374 subspaces:
+382,976 source laws; only $K_5$ fails at $7/8$.\\
+Quadratic spectrum & All 73 sources for $m=0,1,2$ match the table.\\
+Rank-three obstruction & All 5,040 supports with three one-labeled and
+five zero-labeled points are rejected.\\
+Larger witnesses & Seven explicit $m=3$ witnesses; no width-six
+subspace-lattice enumeration.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The frozen leaf study additionally rechecks 45,805 tree/subspace laws
+through width four and tests rank-64 comb trees without support enumeration.
+For grouped outputs, the original sparse tries are checked by prefix-fiber
+linear systems against direct word counts. Full-depth refinement tests
+at width at most three are validation only, not a polynomial expansion
+method for arbitrary trees.
+
+A separate implementation enumerates subspaces by support extension and
+deduplication, uses ordinary four-color assignments, and rejects proposed
+linear supports by origin membership and XOR closure. It imports none of
+the primary inverse, geometry or grouped implementation. It reproduces all
+declared grouped semantic laws and optima; for the $3/8$ obstruction, 2,520
+supports omit zero and the remaining 2,520 fail XOR closure. The proofs
+establish the general claims; the exact enumerations provide finite checks
+of the stated constructions and obstructions. The repository records the
+independent implementation and claim-to-evidence comparisons.
+
+\section*{Data availability}
+The local repository contains the source, configuration, raw exact results,
+independent implementation, source hashes, claim-to-evidence records and
+reviews. The primary studies run under Python 3.11 with pytest for tests;
+the independent grouped checker uses the standard library. No public deposit
+or archival identifier has been created. Release and artifact licensing
+remain author decisions.
+
+\section*{Author-review declarations}
+Funding and competing-interest declarations have not yet been confirmed by
+the author. OpenAI Codex assisted with proofs, code, counterexample checks,
+literature comparison and manuscript preparation. Human verification of the
+arguments, references, generated text and final AI disclosure remains pending.
+This local draft has not been submitted.
+
+\bibliographystyle{comjnl-order}
+\bibliography{references}
+\end{document}
