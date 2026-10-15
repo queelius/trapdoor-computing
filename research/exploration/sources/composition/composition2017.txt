@@ -1,0 +1,1813 @@
+Logical Methods in Computer Science
+Vol. 13(3:11)2017, pp. 1–31                                                                             Submitted      Nov. 08, 2016
+https://lmcs.episciences.org/                                                                           Published      Aug. 15, 2017
+
+
+
+
+                             ON THE COMPOSITIONALITY OF
+                           QUANTITATIVE INFORMATION FLOW
+
+ YUSUKE KAWAMOTO, KONSTANTINOS CHATZIKOKOLAKIS, AND CATUSCIA PALAMIDESSI
+
+     AIST, Japan
+
+     CNRS and LIX, École Polytechnique, France
+
+     INRIA Saclay and LIX, École Polytechnique, France
+
+
+         Abstract. Information flow is the branch of security that studies the leakage of information
+         due to correlation between secrets and observables. Since in general such correlation cannot
+         be avoided completely, it is important to quantify the leakage. The most followed approaches
+         to defining appropriate measures are those based on information theory. In particular, one
+         of the most successful approaches is the recently proposed g-leakage framework, which
+         encompasses most of the information-theoretic ones. A problem with g-leakage, however, is
+         that it is defined in terms of a minimization problem, which, in the case of large systems,
+         can be computationally rather heavy. In this paper we study the case in which the
+         channel associated to the system can be decomposed into simpler channels, which typically
+         happens when the observables consist of multiple components. Our main contribution is
+         the derivation of bounds on the (multiplicative version of) g-leakage of the whole system
+         in terms of the g-leakages of its components. We also consider the particular cases of
+         min-entropy leakage and of parallel channels, generalizing and systematizing results from
+         the literature. We demonstrate the effectiveness of our method and evaluate the precision
+         of our bounds using examples.
+
+
+
+
+                                                1. Introduction
+The problem of preventing confidential information from being leaked is a fundamental
+concern in the modern society, where the pervasive use of automatized devices makes it hard to
+predict and control the information flow. For instance, the output of a program might reveal
+information about a sensitive variable, or side channel information might reveal the secret key
+stored in a smart card. While early research focused on trying to achieve non-interference (i.e.,
+no leakage), it is nowadays recognized that, in practical situations, some amount of leakage
+is unavoidable. Therefore an active area of research on information flow is dedicated to the
+development of theories to quantify the amount of leakage, and of methods to minimize it. See,
+for instance, [CHM01, Mal07, KB07, CPP08a, CPP08b, Bor09, Smi09, BPP11, ACKP17].
+   Key words and phrases: quantitative information flow, compositionality, information leakage, min-entropy
+leakage, g-leakage.
+   A preliminary version of this work, without proofs, appeared in [KCP14].
+
+
+
+l    LOGICAL METHODS
+     IN COMPUTER SCIENCE    DOI:10.23638/LMCS-13(3:11)2017
+                                                             c
+                                                             CC
+                                                                  Yusuke Kawamoto, Konstantinos Chatzikokolakis, and Catuscia Palamidessi
+                                                                  Creative Commons
+2     YUSUKE KAWAMOTO, KONSTANTINOS CHATZIKOKOLAKIS, AND CATUSCIA PALAMIDESSI
+
+
+
+
+     Among these theories, min-entropy leakage [Smi09, BCP09] has become quite popular,
+partly due to its clear operational interpretation in terms of one-try attacks. This quite basic
+setting has been recently extended to the g-leakage framework [ACPS12]. The main novelty
+consists in the introduction of gain functions, that permit to quantify the vulnerability of
+a secret in terms of the gain of the adversary, thus allowing to model a wide variety of
+operational scenarios and different adversaries 1. For instance, min-entropy, Shannon entropy
+and guessing entropy can all be seen as instances of g-vulnerability [ACPS12, ACM+ 14].
+     While g-leakage is appealing for its generality and flexible operational interpretation, its
+computation is not trivial. Like most of the quantitative approaches, its definition is based
+on the probabilistic correlation between the secrets and the observables. Such correlation
+is usually expressed in terms of an information-theoretic channel, where the secrets and
+the observables respectively constitute the input and the output. Note that the channel
+abstracts from the specific model describing the system. A program is usually expressed
+in a programming language while a protocol might be better described by an automaton.
+Still, in both cases, the leakage only depends on the conditional probabilities of each output
+given input, i.e., on the channel matrix. The computation of the channel matrix from the
+system can be performed via model checking (see, e.g., [APvRS10]), if a system is completely
+specified and it is not too complicated. Once the matrix is known, the computation of the
+g-leakage involves solving an optimization problem. In fact, computing leakage involves
+finding the “guess” that optimizes the expected gain of the adversary [ACPS12]. This can
+be quite costly when the matrix is large.
+     Worse yet, in many cases it is not possible to compute the channel matrix exactly, for
+instance because the system may be too complicated, or because the conditional probabilities
+are partially determined by unknown factors. Fortunately, there are statistical methods
+that allow to approximate the channel matrix and the leakage [CCG10, CKNP13, KBL16,
+BKLT17]. There is also a tool, leakiEst [CKN13], which allows to estimate min-entropy
+leakage from a set of trial runs [CKN14b, CK14]. However, if the cardinality of secrets
+and observables is large, such estimation becomes computationally heavy, due to the huge
+amount of trial runs that need to be performed.
+     In this paper we determine bounds on g-leakages in compositional terms, focusing on
+the multiplicative version of g-leakage. More precisely, we consider the parallel composition
+of channels, defined on the cross-products of the inputs and of the outputs. Then, we derive
+lower and upper bounds on the g-leakage of the whole channel in terms of the g-leakages
+of the components. Since the size of the whole channel is the product of the sizes of the
+components, there is an evident benefit in terms of computational cost. Table 1 illustrates the
+situation for the various kinds of channel matrices (small, large white-box, large black-box):
+the first three rows characterize the situation, and the last three express the feasibility of
+computing the leakage of the components, the matrix of the whole system, and the leakage
+of the whole system, respectively. This computation is meant to be exact in the first two
+columns, and statistical in the last one. The number of components is assumed to be huge.
+Note that the size of the whole channel matrix increases exponentially with the number of
+the components.
+     We evaluate our compositionality results on randomly generated channels and on Crowds,
+a protocol for anonymous communication, run on top of a mobile ad-hoc network (MANET).
+In such a network users are mobile, can communicate only with nearby nodes, and the
+    1In fact, all convex functions can be expressed in terms of g-vulnerability [ACM+ 16].
+             ON THE COMPOSITIONALITY OF QUANTITATIVE INFORMATION FLOW                         3
+
+
+
+
+        Kinds of systems         small   large white-box large black-box
+        Input distribution π    known         known           known
+        Component channels Ci   known         known      approx. statistically
+        Leakage of Ci with πi computable   computable    approx. statistically
+        Composed channel C    computable    unfeasible       unfeasible
+        Leakage of C with π   computable    unfeasible       unfeasible
+
+       Table 1: Computation of information leakage measures in various scenarios.
+
+network topology changes frequently. As a result, Crowds routes can become invalid forcing
+the user to re-execute the protocol to establish a new route. These protocol repetitions,
+modeled by the composition of the corresponding channels, lead to more information being
+leaked. Although the composed channel quickly becomes too big to compute the leakage
+directly, our compositionality results allow to obtain bounds on it.
+     The results of this paper are about the multiplicative version of g-leakage, which is the
+original one considered in [ACPS12]. Some of the auxiliary results are about the posterior
+g-vulnerability. There is also an additive version of g-leakage, investigated in [ACM+ 14].
+At a preliminary analysis, the adaption of our results to the additive one is not trivial. We
+leave this for future work.
+     The rest of the paper is organized as follows: Section 2 introduces basic notions of infor-
+mation theory, defines compositions of channels, and presents information leakage measures.
+Section 3 presents lower/upper bounds for g-leakages in compositional terms. Section 4
+instantiates these results to min-entropy leakages. Section 5 introduces a transformation
+technique which improves the precision of our method. Section 6 presents a way of computing
+leakage bounds using the cascade composition refinement. Section 7 compares our results
+on g-leakage with the compositionality results on Shannon mutual information. Section 8
+evaluates our results by experiments. Section 9 discusses related work.
+     A preliminary version of this paper, without proofs, appeared in [KCP14]. This paper
+improves the bounds on g-leakage. The new, tighter bounds are formally stated in Propo-
+sition 3.6, Lemma 3.7, Theorem 3.9 and Proposition 3.17. Furthermore, it extends some
+results to the case of n-ary composition (Propositions 3.17, 3.18, 5.5 and 5.6) and presents
+some new properties (Propositions 3.4, 3.5, 3.6). Finally, Section 6, 7 and 9 are new.
+
+                                     2. Preliminaries
+In this section we recall the notion of information-theoretic channels, define channel compo-
+sitions/decomposition, and recall some information leakage measures.
+
+2.1. Channels. A discrete channel is a triple (X , Y, C) consisting of a finite set X of
+secret input values, a finite set Y of observable output values, and an |X | × |Y| matrix C,
+called channel matrix, where each element C[x, y] represents the conditional probability
+p(y|x) of obtaining the output y ∈ Y given the input x ∈ X . The input values have a
+probability distribution, called input distribution or prior. Given a prior π on X , the joint
+4     YUSUKE KAWAMOTO, KONSTANTINOS CHATZIKOKOLAKIS, AND CATUSCIA PALAMIDESSI
+
+
+
+                             C1 × C2                                          C1 k C2
+                X1 -                      Y1 -                                             Y1 -
+                               C1                                        -      C1
+                                                                  X -
+                X2                        Y2                                               Y2
+                      -        C2              -                         -      C2               -
+
+                  (a) Composition C1 × C2                             (b) Composition C1 k C2
+                  with distinct inputs                                with shared input
+
+           Figure 1: The two kinds of parallel compositions on channels, × and k.
+
+distribution for X
+                 Xand Y is defined by p(x, y) = π[x]C[x, y]. The output distribution is
+given by p(y) =    π[x]C[x, y].
+                     x∈X
+
+
+2.2. Composition of Channels. We now introduce the two kinds of compositions which
+will be considered in the paper. Figure 1 illustrates their definitions:
+• In the parallel composition C1 × C2 with distinct inputs, two channels C1 and C2 separately
+  receive inputs drawn from two distributions X1 and X2 , respectively (Figure 1a).
+• In the parallel composition C1 k C2 with shared inputs, C1 and C2 receive an identical
+  input value drawn from a distribution X (Figure 1b).
+     In these compositions we assume that the channels are independent, in the sense that,
+given the respective inputs, the outcome of one channel does not influence the outcome of
+the other.
+     These two kinds of compositions are used to represent different situations. For example,
+in the Crowds protocol (explained in Section 8.1), an execution of the protocol is modeled as
+a channel C from secret senders X to observable outputs Y. Then repeated executions of the
+protocol with (possibly) different senders are described by the parallel composition C × C,
+while repeated executions with the same sender are described by the parallel composition
+with shared input C k C.
+     We start with defining parallel composition with separate inputs × (parallel composition
+for short). Note that the term “parallel” here does not carry a temporal meaning: the actual
+execution of the corresponding systems could take place simultaneously or in any order.
+Definition 2.1 (Parallel composition (with distinct inputs)). Given two discrete channels
+(X1 , Y1 , C1 ) and (X2 , Y2 , C2 ), their parallel composition (with distinct inputs) is the discrete
+channel (X1 × X2 , Y1 × Y2 , C1 × C2 ) where C1 × C2 is the (|X1 | · |X2 |) × (|Y1 | · |Y2 |) matrix
+such that for each x1 ∈ X1 , x2 ∈ X2 , y1 ∈ Y1 and y2 ∈ Y2 ,
+                           (C1 × C2 )[(x1 , x2 ), (y1 , y2 )] = C1 [x1 , y1 ] · C2 [x2 , y2 ].
+     The condition (C1 × C2 )[(x1 , x2 ), (y1 , y2 )] = C1 [x1 , y1 ] · C2 [x2 , y2 ] is what we mean by
+“the channels are independent”. Note that, although the output distributions Y1 and Y2
+may be correlated, they are conditionally independent, in the sense that p(y1 , y2 |x1 , x2 ) =
+p(y1 |x1 )p(y2 |x2 ).
+     Next, we define the parallel composition with shared input k.
+Definition 2.2 (Parallel composition with shared input). Given two discrete channels
+(X , Y1 , C1 ) and (X , Y2 , C2 ), their parallel composition with shared input is the discrete
+              ON THE COMPOSITIONALITY OF QUANTITATIVE INFORMATION FLOW                                5
+
+
+
+
+channel (X , Y1 × Y2 , C1 k C2 ) where C1 k C2 is the |X | × (|Y1 | · |Y2 |) matrix such that for
+each x ∈ X , y1 ∈ Y1 and y2 ∈ Y2 ,
+                            (C1 k C2 )[x, (y1 , y2 )] = C1 [x, y1 ] · C2 [x, y2 ].
+    Note that k is a special case of ×. In fact, (C1 k C2 )[x, (y1 , y2 )] = C1 [x, y1 ] · C2 [x, y2 ] =
+(C1 × C2 )[(x, x), (y1 , y2 )].
+
+2.3. Decomposition of Channels. Sometimes it can be useful to decompose a large
+system for analysis purposes: the components may be easier to analyze than the whole
+system. Here, given a channel that outputs pairs in Y1 × Y2 , we consider the sub-channels
+that output on Y1 and Y2 separately. Depending on whether we wish to perform an analogous
+separation also on the inputs or not, we obtain two kinds of decomposition.
+Definition 2.3 (Decomposition). The decomposition of a discrete channel (X , Y1 × Y2 , C)
+with respect to Y1 and Y2 is a pair of channels (X , Y1 , C|Y1 ) and (X , Y2 , C|Y2 ) where
+                                             X
+                             C|Y1 [x, y1 ] =     C[x, (y1 , y2 )]
+                                                    y2 ∈Y2
+                                                     X
+                                  C|Y2 [x, y2 ] =            C[x, (y1 , y2 )].
+                                                    y1 ∈Y1
+
+    For a channel (X , Y1 × Y2 , C1 k C2 ) with shared input, we have (C1 k C2 )|Yi = Ci for
+each i ∈ { 1, 2 }.
+
+2.4. Quantitative Information Leakage Measures. The information leakage of a chan-
+nel is measured as the difference between the prior uncertainty about the secret value of
+the channel’s input and the posterior uncertainty of the input after observing the channel’s
+output. The uncertainty is defined in terms of an attacker’s operational scenario. In this
+paper we will focus on min-entropy leakage, in which such measure, min-entropy, represents
+the difficulty for an attacker to guess the secret inputs in a single attempt.
+Definition 2.4 (Vulnerability). Given a prior π on X and a channel (X , Y, C), the prior
+vulnerability and the the posterior vulnerability are defined respectively as
+                                     V (π) = max π[x]
+                                             x∈X
+                                             X
+                                  V (π, C) =     max π[x]C[x, y].
+                                                         x∈X
+                                                y∈Y
+
+Definition 2.5 (Min-entropy leakage). Given a prior π on X and a channel (X , Y, C), the
+min-entropy H∞ (π) and conditional min-entropy H∞ (π, C) are defined by:
+                                        H∞ (π) = − log V (π)
+                                     H∞ (π, C) = − log V (π, C).
+The min-entropy leakage I∞ (π, C) and min-capacity C∞ (C) are defined by:
+                                  I∞ (π, C) = H∞ (π) − H∞ (π, C)
+                                     C∞ (C) = sup I∞ (π 0 , C).
+                                                    π0
+6    YUSUKE KAWAMOTO, KONSTANTINOS CHATZIKOKOLAKIS, AND CATUSCIA PALAMIDESSI
+
+
+
+
+    Min-entropy leakage has been generalized by g-leakage [ACPS12], which allows a wide
+variety of operational scenarios of attacks. These are modeled using a set W of possible
+guesses, and a gain function g : W × X → [0, 1] such that g(w, x) represents the gain of the
+attacker when the secret value is x and he makes a guess w on x.
+    Then g-vulnerability is defined as the maximum expected gain of the attacker:
+Definition 2.6 (g-vulnerability). Given a prior π on X and a channel (X , Y, C), the prior
+g-vulnerability and the posterior g-vulnerability are defined respectively by
+                                         X
+                           Vg (π) = max      π[x]g(w, x)
+                                      w∈W
+                                            x∈X
+                                      X           X
+                        Vg (π, C) =         max         π[x]C[x, y]g(w, x).
+                                            w∈W
+                                      y∈Y         x∈X
+
+    We now extend Definition 2.5 to the g-setting:
+Definition 2.7 (g-leakage, g-capacity). Given a prior π on X and a channel (X , Y, C), the
+g-entropy Hg (π), conditional g-entropy Hg (π, C) and g-leakage Ig (π, C) are defined by:
+                                 Hg (π) = − log Vg (π),
+                              Hg (π, C) = − log Vg (π, C),
+                               Ig (π, C) = Hg (π) − Hg (π, C).
+The g-capacity Cg (C) is defined as the maximum g-leakage over all priors.
+                                   Cg (C) = sup Ig (π 0 , C).
+                                                  π0
+
+    Here are a few examples of gain functions introduced in [ACPS12].
+Example 2.8 (Identity gain function). The identity gain function represents the situation
+in which an attacker’s guess w is worthy only when it is the correct secret value x. Formally,
+it is defined as the following function gid : X × X → [0, 1]:
+                                              
+                                                1 if x = w
+                                 gid (w, x) =
+                                                0 otherwise.
+The min-entropy notions are particular cases of the g-entropy ones, obtained by instantiating
+g to gid ; i.e., H∞ = Hgid , I∞ = Igid and C∞ = Cgid .
+Example 2.9 (Binary gain functions). The gain functions returning boolean values are
+called binary. They are parameterized with a collection W ⊆ 2X of guess sets such that the
+attacker gains when the correct secret belongs to his guessed set w ∈ W. Intuitively, they
+represent the gain of the adversary by guessing a secret partially. Formally, it is defined as
+the following function gW : W × X → [0, 1]:
+                                           
+                                              1 if x ∈ w
+                               gW (w, x) =
+                                              0 otherwise.
+The identity gain function gid in Example 2.8 is a particular case of a binary gain function.
+Example 2.10 (k-tries gain function). For any positive integer k, the k-tries gain function
+models a scenario in which an attacker is allowed to make guesses on the secret k times.
+Formally, the set of guesses is defined by:
+                                 Wk = {w ∈ 2X : #w ≤ k}.
+              ON THE COMPOSITIONALITY OF QUANTITATIVE INFORMATION FLOW                                  7
+
+
+
+
+          Composition       Measure                          Lower bound        Upper bound
+                            prior g-entropy                 Proposition 3.5    Proposition 3.6
+           Composition      posterior g-entropy             Lemma 3.7 (1)      Lemma 3.7 (2)
+           with distinct          with independent priors             Corollary 3.8
+           input ×          g-leakage                       Theorem 3.9 (1)    Theorem 3.9 (2)
+                                  with independent priors             Corollary 3.10
+                                        n-ary composition   Proposition 3.17   Proposition 3.17
+           Composition      posterior g-entropy              Theorem 3.12              —
+           with shared      g-leakage                             —             Theorem 3.13
+           input k                      n-ary composition         —            Proposition 3.18
+
+                           Table 2: Compositionality results for g-leakage.
+
+Then the k-tries gain function is defined as the binary gain function gWk .
+
+
+                         3. Compositionality Results on g-Leakage
+In this section we present compositionality results for g-leakage. To obtain them we
+introduce the notions of joint gain functions for composed channels (Section 3.1) and of
+jointly supported distributions (Section 3.2). Then we show compositionality theorems for
+g-leakage that provide a certain lower and an upper bound on the g-leakage of a composed
+system (Sections 3.3 and 3.4). Finally, we extend these results from binary to n-ary channels
+(Section 3.5). The summary of these results are shown in Table 2.
+
+3.1. Joint Gain Functions for Composed Channels. In this section we introduce the
+notion of joint gain functions, which will be used to formalize the g-leakages of composed
+channels.
+     A joint gain function g is defined as a function from (W1 ×W2 )×(X1 ×X2 ) to [0, 1]. When
+a joint secret input is (x1 , x2 ) ∈ X1 × X2 and the attacker’s joint guess is (w1 , w2 ) ∈ W1 × W2 ,
+the attacker’s joint gain from the guesses is represented by g((w1 , w2 ), (x1 , x2 )).
+     For the sake of generality, we do not assume any relation between g and the two gain
+functions g1 and g2 , except for the following: a joint guess is worthless iff at least one of the
+single guesses is worthless. Formally: g((w1 , w2 ), (x1 , x2 )) = 0 iff g1 (w1 , x1 )g2 (w2 , x2 ) = 0. 2
+     We say that g1 and g2 are independent if g((w1 , w2 ), (x1 , x2 )) = g1 (w1 , x1 )g2 (w2 , x2 ) for
+all x1 , x2 , w1 and w2 .
+
+3.2. Jointly Supported Distributions. In this section we define some notions on proba-
+bility distributions to obtain compositionality results on g-leakage.
+     Given aP joint distribution π on X1 × X2 , the marginal distribution π1 on X1 is defined
+as π1 [x1 ] = x2 ∈X2 π[x1 , x2 ] for all x1 ∈ X1 . The marginal distribution π2 on X2 is defined
+analogously. Note that π1 [x1 ] · π2 [x2 ] = 0 implies π[x1 , x2 ] = 0 . The converse does not hold
+in general, but occasionally we will assume it:
+  2This property holds, for example, when g, g , g are the identity gain functions.
+                                              1   2
+8    YUSUKE KAWAMOTO, KONSTANTINOS CHATZIKOKOLAKIS, AND CATUSCIA PALAMIDESSI
+
+
+
+
+Definition 3.1. A joint distribution π on X1 × X2 is jointly supported if, for all x1 ∈ X1
+and x2 ∈ X2 , π1 [x1 ] · π2 [x2 ] 6= 0 implies π[x1 , x2 ] 6= 0.
+     Essentially, this condition rules out all the distributions in which there exist two events
+that happen with a non-zero probability, but that never happen together, i.e., events that
+are incompatible with each other.
+     For example, π is jointly supported when π1 and π2 are independent; i.e., π[x1 , x2 ] =
+π1 [x1 ] · π2 [x2 ] for all x1 ∈ X1 and x2 ∈ X2 . Hereafter we denote such π by π1 × π2 .
+
+3.3. The g-Leakage of Parallel Composition with Distinct Input. In this section we
+present a lower and an upper bound for the g-leakage of C1 × C2 in terms of the g-leakages of
+C1 and C2 . We first introduce some notations to represent the bounds (Section 3.3.1). Then
+we present compositionality results on the prior g-entropy Hg (π) (Section 3.3.2), the posterior
+g-entropy Hg (π, C1 × C2 ) (Section 3.3.3) and the g-leakage Ig (π, C1 × C2 ) (Section 3.3.4).
+
+3.3.1. Measures Mg,πmin and M max . We introduce two measures M min and M max that capture
+                              g,π                                 g,π       g,π
+certain relationships between the joint prior/gain function and their marginals, which will be
+used to provide the lower and upper bounds on the g-leakage of composed channels. These
+measures are defined using the following set:
+Definition 3.2. Let π be a prior on X1 × X2 , and g : (W1 × W2 ) × (X1 × X2 ) → [0, 1] be a
+joint gain function. For w1 ∈ W1 and w2 ∈ W2 , their support with respect to g is defined as:
+             Sw1 ,w2 = {(x1 , x2 ) ∈ X1 × X2 | π[x1 , x2 ] · g((w1 , w2 ), (x1 , x2 )) 6= 0} .
+                      min and M max are defined as follows.
+    The two measures Mg,π      g,π
+
+Definition 3.3. Let g be a joint gain function from (W1 × W2 ) × (X1 × X2 ) to [0, 1]. Let
+g1 , g2 be two gain functions from W1 × X1 to [0, 1] and from W2 × X2 to [0, 1] respectively.
+                                         min and M max by:
+Given a prior π on X1 × X2 , we define Mg,π          g,π
+
+             min                                      π1 [x1 ]g1 (w1 , x1 ) · π2 [x2 ]g2 (w2 , x2 )
+            Mg,π =         min               min
+                      w1 ∈W1 ,w2 ∈W2 (x1 ,x2 )∈Sw1 ,w2 π[x1 , x2 ] · g((w1 , w2 ), (x1 , x2 ))
+
+
+            max                                          π1 [x1 ]g1 (w1 , x1 ) · π2 [x2 ]g2 (w2 , x2 )
+           Mg,π =          max              max                                                        .
+                      w1 ∈W1 ,w2 ∈W2 (x1 ,x2 )∈Sw1 ,w2     π[x1 , x2 ] · g((w1 , w2 ), (x1 , x2 ))
+                     min and M max represent how the joint distribution π and joint gain
+     Intuitively, Mg,π           g,π
+function g are far from the cases where π1 and g1 are respectively independent of π2 and of
+g2 . Computing these values do not involve the channel matrix, and has a time complexity
+of O(#W1 × #W2 × #X1 × #X2 ), which is smaller than the complexity of computing the
+g-leakage of the composed channel: O(#W1 × #W2 × #X1 × #X2 × #Y1 × #Y2 ). Note
+that the definition of Mg,πmax is different from the preliminary version [KCP14] of this work
+
+in that we take the maximum over Sw1 ,w2 instead of the summation over them. Thanks to
+this improvement we obtain better compositionality results (Proposition 3.6, Lemma 3.7,
+Theorem 3.9 and Proposition 3.17).
+     These two measures Mg,π  min and M max satisfy the following properties. When π and π
+                                          g,π                                        1      2
+                                                        min     max
+are independent and g1 and g2 are independent, Mg,π = Mg,π = 1. In addition, for any
+            min is strictly positive.
+prior π, Mg,π
+               ON THE COMPOSITIONALITY OF QUANTITATIVE INFORMATION FLOW                                      9
+
+
+
+
+                                                                 min > 0.
+Proposition 3.4. For any prior π and any joint gain function g, Mg,π
+Proof. Let π be any prior on X1 × X2 and g be any gain function from (W1 × W2 ) × (X1 × X2 )
+to [0, 1]. Since probabilities and gains are non-negative, it suffices to show that Mg,π        min =
+                                                                                                    6 0. Let
+w1 ∈ W1 , w2 ∈ W2 and (x1 , x2 ) ∈ Sw1 ,w2 . We have π[x1 , x2 ] 6= 0 and g((w1 , w2 ), (x1 , x2 )) 6= 0.
+Then, by the definition of joint gain functions, g1 (w1 , x1 )g2 (w2 , x2 ) 6= 0. In addition, we
+obtain π1 [x1 ] · π2 [x2 ] 6= 0 from π[x1 , x2 ] 6= 0. Hence π1 [x1 ]g1 (w1 , x1 ) · π2 [x2 ]g2 (w2 , x2 ) 6= 0
+Therefore Mg,π min 6= 0.
+
+
+
+
+3.3.2. The g-Entropy of Joint Prior. In this section we present a lower and an upper bound
+on the (prior) g-entropy Hg (π).
+     The g-entropy Hg (π) of a joint prior π is bounded from below by the summation of
+       min and the g-entropies of its two marginals π , π :
+log Mg,π                                             1 2
+
+Proposition 3.5. For any prior π on X1 × X2 ,
+                                                                     min
+                               Hg (π) ≥ Hg1 (π1 ) + Hg2 (π2 ) + log Mg,π .
+Proof. See Appendix A.
+
+     To obtain an upper bound for the g-entropy Hg (π) of a joint prior π, we assume that π is
+jointly supported. Then the upper bound is the summation of log Mg,π  max and the g-entropies
+
+of its two marginals π1 , π2 :
+Proposition 3.6. For any jointly supported prior π on X1 × X2 ,
+                                                                    max
+                              Hg (π) ≤ Hg1 (π1 ) + Hg2 (π2 ) + log Mg,π .
+Proof. See Appendix A.
+
+3.3.3. The Posterior g-Entropy of Parallel Composition. Next we show a lower and an upper
+bound on the posterior g-entropy Hg (π, C1 × C2 ).
+Lemma 3.7. For any prior π on X1 × X2 with marginals π1 and π2 , and two channels
+(X1 , Y1 , C1 ), (X2 , Y2 , C2 ),
+                                                               min
+(1) Hg (π, C1 × C2 ) ≥ Hg1 (π1 , C1 ) + Hg2 (π2 , C2 ) + log Mg,π
+                                                              max
+(2) Hg (π, C1 × C2 ) ≤ Hg1(π1 , C1 ) + Hg2(π2 , C2 ) + log Mg,π if π is jointly supported.
+Proof. . See Appendix A.
+
+     The equalities in Lemma 3.7 hold if the priors and the gain functions are independent:
+Corollary 3.8. If g((w1 , w2 ), (x1 , x2 )) = g1 (w1 , x1 )g2 (w2 , x2 ) for all x1 , x2 , w1 and w2 , then,
+for any π1 and π2 , we have
+                        Hg (π1 × π2 , C1 × C2 ) = Hg1 (π1 , C1 ) + Hg2 (π2 , C2 ).
+                                                                          min = M max = 1.
+Proof. By the independence of the priors and the gain functions, we have Mg,π    g,π
+Hence the claim follows.
+10   YUSUKE KAWAMOTO, KONSTANTINOS CHATZIKOKOLAKIS, AND CATUSCIA PALAMIDESSI
+
+
+
+
+3.3.4. The g-Leakage of Parallel Composition. Now we show a lower and an upper bound
+for the g-leakage of the parallel composition. To obtain this we assume that the prior is
+jointly supported.
+Theorem 3.9. Let π be a jointly supported prior on X1 × X2 with marginals π1 and π2 . Let
+(X1 , Y1 , C1 ), (X2 , Y2 , C2 ) be two channels. Then:
+                                                             M max
+(1) Ig (π, C1 × C2 ) ≥ Ig1 (π1 , C1 ) + Ig2 (π2 , C2 ) − log Mg,π
+                                                              min ,
+                                                                g,π
+                                                           M max
+(2) Ig (π, C1 × C2 ) ≤ Ig1(π1 ,C1 ) + Ig2(π2 ,C2 ) + log Mg,π
+                                                          min .
+                                                              g,π
+
+Proof.
+         Ig (π, C1 × C2 )
+     = Hg (π) − Hg (π, C1 × C2 )
+                                                       min
+     ≤ Hg (π) − Hg1 (π1 , C1 ) − Hg2 (π2 , C2 ) − log Mg,π                          (By Lemma 3.7)
+                                                                          max        min
+     ≤ (Hg1 (π1 ) − Hg1 (π1 , C1 )) + (Hg2 (π2 ) − Hg2 (π2 , C2 )) + log Mg,π − log Mg,π
+                                                                               (By Proposition 3.6)
+                                             max
+                                            Mg,π
+     = Ig1 (π1 , C1 ) + Ig2 (π2 , C2 ) + log min .
+                                            Mg,π
+The other inequality is proven using Lemma 3.7 and Proposition 3.5 in an analogous way.
+     Again, the equality holds if the priors and gain functions are independent:
+Corollary 3.10. If two gain functions g1 and g2 are independent, then Ig (π1 ×π2 , C1 ×C2 ) =
+Ig1 (π1 , C1 ) + Ig2 (π2 , C2 ).
+                                                                          min = M max = 1.
+Proof. By the independence of the priors and the gain functions, we have Mg,π    g,π
+Hence the claim follows.
+
+
+3.4. The g-Leakage of Parallel Composition with Shared Input. In this section we
+present compositionality results for g-leakage when two channels share the same input value.
+     The parallel composition with shared input corresponds to the parallel composition with
+two identical inputs values: (C1 kC2 )[x, (y1 , y2 )] = C1 [x, y1 ]C2 [x, y2 ] = (C1 ×C2 )[(x, x), (y1 , y2 )].
+To give the same input value x to both C1 and C2 , the prior π † on X × X is defined from a
+prior π on X by:
+                                                            if x = x0
+                                           
+                               †     0         π[x]
+                              π [x, x ] =
+                                               0            otherwise
+Then Hg (π, C1 k C2 ) = Hg (π † , C1 × C2 ). In addition, π1† [x] = π2† [x] = π[x].
+    As we see in the definition, the attacker’s gain is determined solely from a secret input
+x and his guess w on x (and independently of channels that receive x as input). Let g
+be a gain function from W × X to [0, 1]. Since C1 and C2 receive input from the same
+domain X , we use the same gain function g to calculate both the g-leakages of C1 and C2 .
+Since an identical input value x is given to C1 and C2 in the composed channel C1 k C2
+               ON THE COMPOSITIONALITY OF QUANTITATIVE INFORMATION FLOW                              11
+
+
+
+
+and the attacker makes a single guess w on the secret x, we define the joint gain function
+g † : W × W × X × X → [0, 1] from g by:
+                                          g(w, x) (if w = w0 and x = x0 )
+                                        
+                  †      0        0
+                 g ((w, w ), (x, x )) =
+                                          0      (otherwise)
+If π † [x, x0 ] · g † ((w, w0 ), (x, x0 )) 6= 0, then w = w0 and x = x0 . Let (W × X )+ = { (w, x) ∈
+W × X | π[x]g(w, x) 6=P           0 }. By π1† [x] = π2† [x] = π[x], Mπmin
+                                                                       †  = min(w,x)∈(W×X )+ π[x]g(w, x)
+and Mπ† = maxw∈W x∈X π[x]g(w, x). Then Hg (π) = − log Mπmax
+         max
+                                                                              † .
+     To describe compositionality results, we introduce the following notation.
+Definition 3.11. For any prior π on X and any gain function g : W × X → [0, 1], we define
+Hgmin (π) by:
+              Hgmin (π) = − log min {π[x]g(w, x) : x ∈ X , w ∈ W, π[x]g(w, x) 6= 0} .
+   Then, for any prior π, Hgmin (π) = − log Mπmin
+                                                †  and Hgmin (π) ≥ Hg (π). Note that
+computing Hgmin (π) does not involve the channel matrix, and has a time complexity of
+O(#W × #X ), which is smaller than the complexity of computing the g-leakage of the
+composed channel: O(#W × #X × #Y1 × #Y2 ).
+
+    Since π † is not jointly supported, we can instantiate compositionality results only on a
+lower bound for the posterior g-entropy in Lemma 3.7 (1). The lower bound for the posterior
+g-entropy Hg (π, C1 k C2 ) of a channel composed in parallel with shared inputs is described
+using Hgmin (π) and the posterior g-entropies of its two components:
+Theorem 3.12. For any prior π on X and two channels (X , Y1 , C1 ) and (X , Y2 , C2 ),
+                       Hg (π, C1 k C2 ) ≥ Hg (π, C1 ) + Hg (π, C2 ) − Hgmin (π).
+Proof. We instantiate Lemma 3.7 by taking g1 and g2 as g, π as π † and X1 = X2 = X :
+                     Hg (π † , C1 × C2 ) ≥ Hg (π1† , C1 ) + Hg (π2† , C2 ) + log Mπmin
+                                                                                    † .
+
+
+By π1† [x] = π2† [x] = π[x] for all x ∈ X , log Mπmin
+                                                   †  = −Hgmin (π) and Hg (π, C1 k C2 ) =
+Hg (π † , C1 × C2 ), the theorem follows.
+    An upper bound on the g-leakage Ig (π, C1 k C2 ) of a channel composed in parallel with
+shared inputs is described using the g-leakages of its two components in the following theorem.
+On the other hand, since π † is not jointly supported, we cannot instantiate Theorem 3.9
+hence cannot obtain a lower bound for the leakage.
+Theorem 3.13. For any prior π on X and two channels (X , Y1 , C1 ) and (X , Y2 , C2 ),
+                   Ig (π, C1 k C2 ) ≤ Ig (π, C1 ) + Ig (π, C2 ) + Hgmin (π) − Hg (π).
+Proof.
+           Ig (π, C1 k C2 )
+         = Hg (π) − Hg (π, C1 k C2 )
+         ≤ Hg (π) − Hg (π, C1 ) − Hg (π, C2 ) + Hgmin (π)                    (By Theorem 3.12)
+         ≤ (Hg (π) − Hg (π, C1 )) + (Hg (π) − Hg (π, C2 )) − Hg (π) + Hgmin (π)
+         = Ig (π, C1 ) + Ig (π, C2 ) + Hgmin (π) − Hg (π).
+12    YUSUKE KAWAMOTO, KONSTANTINOS CHATZIKOKOLAKIS, AND CATUSCIA PALAMIDESSI
+
+
+
+
+    We emphasize this result holds for any prior. Note that in the right-hand side of the
+above inequality, Hgmin (π) − Hg (π) is necessary as the following illustrates.
+Example 3.14. Let us consider the channel (X , Y, C) where X = Y = { 0, 1 } and C
+is the 2 × 2 matrix defined by C[0, 0] = C[1, 1] = 0.9 and C[0, 1] = C[1, 0] = 0.1. Let
+g be the identity gain function gid and π be the prior on X such that π[0] = 0.1 and
+π[1] = 0.9. Then Hg (π) = Hg (π, C) = − log 0.9, Hg (π, C k C) = − log 0.972. Therefore
+Ig (π, C k C) = log 1.08 > 0 = Ig (π, C) + Ig (π, C).
+     Note that the inequality of Theorem 3.13 does not give a useful upper bound when the
+prior π is very far from the uniform distribution. In this example, by Hgmin (π)−Hg (π) = log 9,
+the left-hand side is log 1.08 ≈ 0.111 while the right-hand side is log 9 ≈ 3.170.
+     On the other hand, the result may not hold when the composition of channels is done
+in a dependent way, which is not a parallel composition. The following is a counterexample:
+Example 3.15. Let X = Y1 = Y2 = {0, 1}, π be the uniform distribution on X and g be
+the identity gain function. We consider the channel that, given an input x ∈ X , outputs a
+bit y1 uniformly drawn from Y1 and the exclusive OR y2 of x and y1 . Then the g-leakage
+of the channel is 1 while both of the g-leakages from X to Y1 and from X to Y2 are 0 and
+Hgmin (π) − Hg (π) = 0. Hence the property expressed by Theorem 3.13 in general does not
+hold if we replace k with some other kind of composition.
+
+
+3.5. Extension to n-ary composition. In this section we extend some of the previous
+compositionality results to the case of n-ary parallel compositions. Let I = {1, 2, . . . , n} be
+the
+Q index set. The n-ary compositions, with distinct and shared inputs, are denoted             by:
+                                                                                         min
+  i∈I Ci = C1 × C2 × · · · × Cn and ki∈I Ci = C1 k C2 k · · · k Cn . The definitions of Mg,π and
+   max are extended to n-ary compositions as follows.
+Mg,π
+Definition 3.16. Let W = W1 × · · · × Wn , X = X1 × · · · × Xn and g be a joint gain function
+from W × X to [0, 1]. For i ∈ I, let gi be a gain function from Wi × Xi to [0, 1]. Given a
+prior π on X , we define:
+                                             Q
+                                                   πi [xi ]gi (wi , xi )
+                          Mg,π = min min i∈I
+                            min
+                                  w∈W x∈Sw       π[x] · g(w, x)
+                                             Q
+                                                   πi [xi ]gi (wi , xi )
+                          Mg,π = max max i∈I
+                           max
+                                  w∈W x∈Sw       π[x] · g(w, x)
+where w = (w1 , w2 , · · · , wn ) and x = (x1 , x2 , · · · , xn ).
+
+   For the n-ary composition with distinct input we obtain the following extension of
+                                          min and M max for the n-ary composition.
+Theorem 3.9 by using the above measures Mg,π       g,π
+
+Proposition 3.17. For any jointly supported prior π on X and channels (Xi , Yi , Ci ) for
+i ∈ I,
+        X                       max
+                               Mg,π      Y  X                            max
+                                                                          Mg,π
+           Igi (πi , Ci ) − log min ≤ Ig π, Ci ≤      Igi (πi , Ci ) + log min .
+                               Mg,π                                       Mg,π
+            i∈I                                       i∈I            i∈I
+
+Proof. The proof is by Theorem 3.9 and by induction on I.
+             ON THE COMPOSITIONALITY OF QUANTITATIVE INFORMATION FLOW                                  13
+
+
+
+
+ Composition             Measure               Lower bound                           Upper bound
+  Composition     posterior min-entropy       Corollary 4.1 (1)              Corollary 4.1 (2)
+  with distinct     with independent priors                  Corollary 4.1 (3)
+  input ×          min-entropy leakage        Corollary 4.2 (1)              Corollary 4.2 (2)
+                    with independent priors                  Corollary 4.2 (3)
+                      min-capacity                     Corollary 4.3 (first appeared in [BK11])
+  Composition     posterior min-entropy       Corollary 4.4 (1)          Corollary 4.4 (2)
+  with shared      min-entropy leakage        Corollary 4.4 (3)          Corollary 4.4 (4)
+  input k             min-capacity                   —          Corollary 4.5 (first appeared in [ES13])
+
+                  Table 3: Compositionality results for min-entropy leakage.
+
+
+    Theorem 3.13 also extends naturally to the n-ary shared input case:
+Proposition 3.18. For any prior π on X and channels (X , Yi , Ci ) for i ∈ I,
+                               X
+                                 Ig (π, Ci ) + (#I − 1) · Hgmin (π) − Hg (π) .
+                                                                            
+            Ig (π, ki∈I Ci ) ≤
+                                  i∈I
+
+Proof. The proof is by Theorem 3.13 and by induction on I.
+
+
+               4. Compositionality Results on Min-Entropy Leakage
+In this section we present compositionality results for min-entropy leakage, which we recall
+is a particular case of g-leakage obtained when g is the identity gain function. The results
+here are instances of the results for g-leakage in the previous section while they yield
+compositionality theorems for min-capacity. The summary of these results are shown in
+Table 3.
+
+4.1. Min-Entropy Leakage of Parallel Composition with Distinct Input. In this
+section we derive bounds for the min-entropy leakage of the parallel composition with distinct
+input.
+     We start by remarking that, when the gain functions are identity gain functions, Mg,π min
+       max             min         max
+and Mg,π reduce to M∞,π and M∞,π defined as:
+                              min                              π1 [x1 ] · π2 [x2 ]
+                             M∞,π =            min
+                                        (x1 ,x2 )∈(X1 ×X2 )+      π[x1 , x2 ]
+                              max                              π1 [x1 ] · π2 [x2 ]
+                             M∞,π =            max
+                                        (x1 ,x2 )∈(X1 ×X2 )+      π[x1 , x2 ]
+where (X1 × X2 )+ = {(x1 , x2 ) ∈ X1 × X2 : π[x1 , x2 ] 6= 0}.
+   The next results are consequences of the results of Section 3:
+Corollary 4.1. For any prior π on X1 × X2 and two channels (X1 , Y1 , C1 ), (X2 , Y2 , C2 ),
+                                                             min ,
+(1) H∞ (π, C1 × C2 ) ≥ H∞ (π1 , C1 ) + H∞ (π2 , C2 ) + log M∞,π
+                                                            max
+(2) H∞ (π, C1 × C2 ) ≤ H∞ (π1 , C1 ) + H∞ (π2 , C2 ) + log M∞,π if π is jointly supported,
+(3) if π = π1 × π2 , then H∞ (π1 × π2 , C1 × C2 ) = H∞ (π1 , C1 ) + H∞ (π2 , C2 ).
+14   YUSUKE KAWAMOTO, KONSTANTINOS CHATZIKOKOLAKIS, AND CATUSCIA PALAMIDESSI
+
+
+
+
+Proof. By taking g, g1 , g2 as the identity gain functions, Hg (π1 × π2 , C1 × C2 ) = H∞ (π1 ×
+                                                                                 min = M min and
+π2 , C1 × C2 ), Hg1 (π1 , C1 ) = H∞ (π1 , C1 ), Hg2 (π2 , C2 ) = H∞ (π2 , C2 ), Mg,π      ∞,π
+   max = M max . Then the first and second claims follow from (1) and (2) of Lemma 3.7
+Mg,π        ∞,π
+respectively. If π1 and π2 are independent we have M∞,π      min = M max = 1, hence the last claim
+                                                                    ∞,π
+follows.
+Corollary 4.2. For any jointly supported prior π on X1 × X2 and two channels (X1 , Y1 , C1 ),
+(X2 , Y2 , C2 ),
+                                                          M max
+(1) I∞ (π, C1 × C2 ) ≥ I∞ (π1 , C1 )+I∞ (π2 , C2 ) − log M∞,π
+                                                          min ,
+                                                            ∞,π
+                                                          M max
+(2) I∞ (π, C1 × C2 ) ≤ I∞ (π1 , C1 )+I∞ (π2 , C2 ) + log M∞,π
+                                                          min ,
+                                                            ∞,π
+(3) if π = π1 × π2 , then I∞ (π1 × π2 , C1 × C2 ) = I∞ (π1 , C1 ) + I∞ (π2 , C2 ).
+Proof. By taking g, g1 , g2 as the identity gain functions, Ig (π1 × π2 , C1 × C2 ) = I∞ (π1 ×
+                                                                                min = M min and M max =
+π2 , C1 ×C2 ), Ig1 (π1 , C1 ) = I∞ (π1 , C1 ), Ig2 (π2 , C2 ) = I∞ (π2 , C2 ), Mg,π    ∞,π       g,π
+   max
+M∞,π . Then the first and second claims follow from Theorem 3.9 and the last from
+Corollary 3.10 respectively.
+   The min-entropy leakage coincides with the min-capacity when the prior π is uniform.
+Thus we re-obtain the following result from the literature [BK11]:
+Corollary 4.3. For any two channels (X1 , Y1 , C1 ) and (X2 , Y2 , C2 ),
+                               C∞ (C1 × C2 ) = C∞ (C1 ) + C∞ (C2 ).
+Proof. Let π be the uniform distribution on X1 ×X2 . Then π = π1 ×π2 . Hence C∞ (C1 ×C2 ) =
+I∞ (π, C1 × C2 ) = I∞ (π1 , C1 ) + I∞ (π2 , C2 ) by Corollary 4.2. Since π1 and π2 are also
+uniformly distributed, we obtain I∞ (π1 , C1 ) = C∞ (C1 ) and I∞ (π2 , C2 ) = C∞ (C2 ). Therefore
+C∞ (C1 × C2 ) = C∞ (C1 ) + C∞ (C2 ).
+    Note that [BK11] does not present any compositionality result for min-entropy leakage
+while proving the result for min-capacity in a different way.
+
+4.2. Min-Entropy Leakage of Parallel Composition with Shared Input. In this
+section we show bounds on the min-entropy leakage of the parallel composition with shared
+input. As corollaries of Theorems 3.12 and 3.13 we obtain the compositionality results for
+the posterior min-entropy and the min-entropy leakage by taking g as the identity gain
+function gid . Then for any prior π on X , Hgmin (π) is instantiated to the following:
+                         H min (π) = − log min {π[x] | x ∈ X , π[x] 6= 0} .
+Then H min (π) ≥ log |X | ≥ H∞ (π).
+Corollary 4.4. For any prior π on X and channels (X , Y1 , C1 ) and (X , Y2 , C2 ),
+(1) H∞ (π, C1 k C2 ) ≥ H∞ (π, C1 ) + H∞ (π, C2 ) − H min (π),
+(2) H∞ (π, C1 k C2 ) ≤ min{H∞ (π, C1 ), H∞ (π, C2 )},
+(3) I∞ (π, C1 k C2 ) ≥ max{I∞ (π, C1 ), I∞ (π, C2 )},
+(4) I∞ (π, C1 k C2 ) ≤ I∞ (π, C1 ) + I∞ (π, C2 ) + H min (π) − H∞ (π).
+Proof. When w = x, π[x]gid (w, x) = π[x] holds . Hence Hgmin   id
+                                                                  (X) = H min (X). By definition,
+Hgid (π, C1 k C2 ) = H∞ (π, C1 k C2 ), Hgid (π, C1 ) = H∞ (π, C1 ), Hgid (π, C2 ) = H∞ (π, C2 ) and
+Hgid (π) = H∞ (π). Then the claims follow from Theorems 3.12 and 3.13.
+                ON THE COMPOSITIONALITY OF QUANTITATIVE INFORMATION FLOW                           15
+
+
+
+
+          Composition             Measure                   Lower bound      Upper bound
+           with distinct    min-entropy leakage             Theorem 5.3     Theorem 5.3
+           input ×                  n-ary composition      Proposition 5.5 Proposition 5.5
+           with shared      min-entropy leakage                     —         Theorem 5.4
+           input k                  n-ary composition               —        Proposition 5.6
+
+Table 4: Compositionality results for min-entropy leakage of black-box systems obtained by
+         input approximation.
+
+
+     The min-entropy leakage coincides with the min-capacity when the prior π is uniform.
+If π is uniform we have H min (π) = H∞ (π). Thus we re-obtain the following result from the
+literature [ES13]:
+Corollary 4.5. For any two channels (X , Y1 , C1 ) and (X , Y2 , C2 ),
+                            C∞ (C1 k C2 ) ≤ C∞ (C1 ) + C∞ (C2 ).
+    The following is an example of the above inequality.
+Example 4.6. Consider the channel (X , Y, C) shown in Example 3.14. Let π be the
+uniform prior on X . Then H∞ (π) = 1, H∞ (π, C) = H∞ (π, C k C) ≈ 0.152. Hence
+C∞ (C k C) = H∞ (π) − H∞ (π, C k C) ≈ 0.848 while C∞ (C) + C∞ (C) ≈ 1.696.
+
+
+                5. Improving Leakage Bounds by Input Approximation
+The compositionality results shown in the previous sections may not give good bounds when
+the prior is far from the uniform distribution, as illustrated in Example 3.14. In particular,
+probabilities that are closer to 0 in priors make our leakage bounds much worse.
+    Since such small probabilities do not affect true g-leakage values much, they can
+be removed from the priors while this may cause little error on g-leakage values. In
+the following we present a way of improving bad g-leakage bounds by removing small
+probabilities from priors. We call it input approximation technique. The idea of removing
+small probabilities is reminiscent of the notion of smooth entropy [Cac97], although the
+motivation and technicalities are different. For simplicity we will only show the case of
+min-entropy leakage, i.e., when g is the identity gain function. The summary of the results
+are shown in Table 4.
+
+5.1. Bounds for White-Box Channels. We first consider the case in which an analyst
+knows the channel components. Given a prior π on X we construct a sub-probability
+distribution of π from which small probabilities are removed as follows. Let X 0 be a
+non-empty proper subset of X such that
+                                   max π[x0 ] ≤ min π[x].
+                                  x0 ∈X 0            x∈X \X 0
+                                            X
+Then max π[x] = max π[x]. Let  =               π[x0 ]. We define a function π|X \X 0 : X → [0, 1] by:
+     x∈X \X 0         x∈X
+                                        x0 ∈X 0
+
+                                                                if x ∈ X 0
+                                             
+                                                  0
+                            π|X \X 0 [x] =
+                                                  π[x]          otherwise
+16    YUSUKE KAWAMOTO, KONSTANTINOS CHATZIKOKOLAKIS, AND CATUSCIA PALAMIDESSI
+
+
+
+                                                                                        X
+Then π|X \X 0 is a sub-probability distribution, as it does not sum up to 1; i.e.,            π|X \X 0 [x]
+                                                                                        x∈X
+< 1. However, the results in previous sections do not require π to be a probability distribution,
+and neither do the definitions of entropy and leakage. Errors caused by the above input
+approximation are bounded as follows:
+Theorem 5.1. For any prior π on X , channel (X , Y, C),  ≥ 0 and the set X 0 defined as
+above,
+                                                                                   
+                                                                         
+       I∞ (π|X \X 0 , C) ≤ I∞ (π, C) ≤ I∞ (π|X \X 0 , C) + log 1 +                    .
+                                                                   V (π|X \X 0 , C)
+Proof.
+                             X
+                V (π, C) =         max π[x]C[x, y]
+                                   x∈X
+                             y∈Y
+                             X                               X                     
+                                                                          0    0
+                         ≤           max π[x]C[x, y] +                 π[x ]C[x , y]
+                                    x∈X \X 0
+                             y∈Y                             x0 ∈X 0
+                             X                        X     X         
+                                                            0       0
+                         =           max π[x]C[x, y] +   π[x ]   C[x , y]
+                                    x∈X \X 0
+                             y∈Y                               x0 ∈X 0         y∈Y
+                             X                          
+                         =           max π[x]C[x, y] + 
+                                    x∈X \X 0
+                             y∈Y
+
+                         = V (π|X \X 0 , C) + .
+By max π[x] = max π[x], we have V (π|X \X 0 ) = V (π). Then
+     x∈X \X 0      x∈X
+
+                                          V (π, C)
+                   I∞ (π, C) = log
+                                         V (π|X \X 0 )
+                                    V (π|X \X 0 , C) + 
+                              ≤ log
+                                       V (π|X \X 0 )
+                                      V (π|X \X 0 , C) V (π|X \X 0 , C) + 
+                                                                            
+                              = log                   ·
+                                       V (π|X \X 0 )      V (π|X \X 0 , C)
+                                                                              
+                                                                       
+                              = I∞ (π|X \X 0 , C) + log 1 +                      .
+                                                              V (π|X \X 0 , C)
+On the other hand, by V (π|X \X 0 , C) ≤ V (π, C), we obtain I∞ (π|X \X 0 , C) ≤ I∞ (π, C).
+     So, the idea is to remove very small probabilities in priors and then apply our compo-
+sitional approach to derive bounds illustrated in a previous section. This will allow us to
+obtain better bounds, as small probabilities affect dramatically the precision of our approach,
+while removing them produces only relatively small errors as shown in Theorem 5.1.
+     More precisely, the technique works as follows. Consider a channel C composed of C1
+and C2 in parallel and a joint prior π on X1 × X2 . We take X1 × X2 as X in the input
+approximation procedure and Theorem 5.1. To apply our compositional approach, we take
+a X 0 ⊆ X1 × X2 so that π|X \X 0 is jointly supported. Then we apply Corollary 4.2 to obtain
+a lower and an upper bound for I∞ (π|X \X 0 , C). Finally we apply Theorem 5.1 to obtain
+bounds for the original I∞ (π, C).
+               ON THE COMPOSITIONALITY OF QUANTITATIVE INFORMATION FLOW                                   17
+
+
+
+
+                                                y0   y1   y2
+                                         x0    0.50 0.23 0.27
+                                         x1    0.20 0.40 0.40
+                                         x2    0.21 0.43 0.36
+
+                                      Figure 2: Channel matrix.
+
+Example 5.2. Consider the channel (X , Y, C) for X = {x0 , x1 , x2 }, Y = {y0 , y1 , y2 } and
+C is given in Figure 2. We assume the prior π such that π(x0 ) = 0.01, π(x1 ) = 0.49 and
+π(x2 ) = 0.50, is shared among channels. Then the min-entropy leakage of the channel C 10
+composed of ten C’s in parallel is 0.1319, while our upper bound is 0.7444 when  = 0.01.
+On the other hand, the upper bound obtained using min-capacity [BK11] is 4.114, which is
+much larger than ours.
+
+
+5.2. Bounds for Channels Composed of Black-Box Channels. In some situations
+an analyst may not know the channel matrices C1 , C2 and therefore cannot calculate
+I∞ (π|X \X 0 , Ci ) or V (π|X \X 0 , Ci ) (necessary to apply Corollary 4.2), while he may know the
+information leakages I∞ (π1 , C1 ) and I∞ (π2 , C2 ). Our input approximation technique allows
+us to obtain bounds also in this case, although less precise than in the case of known channels.
+Hereafter we let π 0 = π|X \X 0 . We obtain the following from Theorem 5.1:
+Theorem 5.3. For any jointly supported prior π on X1 × X2 , two channels (X1 , Y1 , C1 ) and
+(X2 , Y2 , C2 ),  > 0 and the sub-distribution π 0 defined as above,
+            I∞ (π, C1 × C2 ) ≥ I∞ (π1 , C1 ) + I∞ (π2 , C2 )
+                                    M∞,πmax
+                                             0        V (π1 , C1 )          V (π2 , C2 )
+                              − log min − log                       − log
+                                    M∞,π0          V (π1 , C1 ) −        V (π2 , C2 ) − 
+
+            I∞ (π, C1 × C2 ) ≤ I∞ (π1 , C1 ) + I∞ (π2 , C2 )
+                                    M∞,πmax
+                                            0         max(V (π1 , C1 ), V (π2 , C2 )
+                              + log min + log                                          .
+                                    M∞,π0          max(V (π1 , C1 ), V (π2 , C2 )) − 
+Proof. By the first claim in the proof for Theorem 5.1, V (π 0 , C1 × C2 ) ≥ V (π, C1 × C2 ) −  ≥
+max(V (π1 , C1 ), V (π2 , C2 )) − . Then
+                                                                  
+ I∞ (π, C1 × C2 ) ≤ I∞ (π 0 , C1 × C2 ) + log 1 + V (π0 ,C1 ×C2 )
+                                                                                  
+                   ≤ I∞ (π 0 , C1 × C2 ) + log 1 + max(V (π1 ,C1 ),V (π2 ,C2 ))−
+                                                           max
+                                                          M∞,π 0
+                                                                                                           
+                                                                              max(V (π1 ,C1 ),V (π2 ,C2 )
+                   ≤ I∞ (π10 , C1 ) + I∞ (π20 , C2 ) + log min + log max(V         (π1 ,C1 ),V (π2 ,C2 ))−
+                                                          M∞,π0
+                                                                                     (By Corollary 4.2)
+                                                          max
+                                                         M∞,π 0
+                                                                                                  
+                                                                     max(V (π1 ,C1 ),V (π2 ,C2 )
+                    ≤ I∞ (π1 , C1 ) + I∞ (π2 , C2 ) + log min + log max(V (π1 ,C1 ),V (π2 ,C2 ))−
+                                                         M∞,π0
+                                                                                     (By Theorem 5.1)
+18   YUSUKE KAWAMOTO, KONSTANTINOS CHATZIKOKOLAKIS, AND CATUSCIA PALAMIDESSI
+
+
+
+
+     The other inequality is shown as follows.
+I∞ (π, C1 × C2 ) ≥ I∞ (π 0 , C1 × C2 )                                                             (By Theorem 5.1)
+                                                           max
+                                                          M∞,π 0
+                            0               0
+                     ≥ I∞ (π1 , C1 ) + I∞ (π2 , C2 ) − log min                          (By Corollary 4.2)
+                                                          M∞,π0
+                                                           max
+                                                          M∞,π 0          0                    V (π 0 ,C2 )+
+                                                                                                           
+                     ≥ I∞ (π1 , C1 ) + I∞ (π2 , C2 ) − log min − log VV(π(π,C  1 )+
+                                                                            0 ,C )     − log           0
+                                                                                                V (π ,C2 )
+                                                          M∞,π0                  1
+
+
+                                                                                                   (By Theorem 5.1)
+                                                           max
+                                                          M∞,π 0
+                                                                                                    
+                     ≥ I∞ (π1 , C1 ) + I∞ (π2 , C2 ) − log min − log VV(π,C
+                                                                        (π,C1 )
+                                                                           1 )−
+                                                                                   − log    V (π,C2 )
+                                                                                           V (π,C2 )−
+                                                          M∞,π0
+
+
+Theorem 5.4. For any prior π on X , two channels (X , Y1 , C1 ) and (X , Y2 , C2 ),  > 0 and
+the sub-distribution π 0 defined as above,
+           I∞ (π, C1 k C2 ) ≤ I∞ (π1 , C1 ) + I∞ (π2 , C2 )
+                                        max(V (π1 , C1 ), V (π2 , C2 ))
+                               + log                                       + H min (π 0 ) − H∞ (π 0 ).
+                                       max(V (π1 , C1 ), V (π2 , C2 )) − 
+Proof. Recall that π 0 = π|X \X 0 . Then by Theorem 5.1 and Corollary 4.4,
+           I∞ (π, C1 k C2 )
+                                                          
+         ≤ I∞ (π 0 , C1 k C2 ) + log 1 + V (π0 ,C 1 kC2 )
+                                                                   
+                                      max(V (π1 ,C1 ),V (π2 ,C2 ))
+         ≤ I∞ (π 0 , C1 k C2 ) + log max(V (π1 ,C1 ),V (π2 ,C2 ))−
+                                                                                                                  
+                                                                                   max(V (π1 ,C1 ),V (π2 ,C2 )
+         ≤ I∞ (π10 , C1 ) + I∞ (π20 , C2 ) + H min (π 0 ) − H∞ (π 0 ) + log       max(V (π1 ,C1 ),V (π2 ,C2 ))−
+                                                                                                                  
+                                                                                   max(V (π1 ,C1 ),V (π2 ,C2 )
+         ≤ I∞ (π1 , C1 ) + I∞ (π2 , C2 ) + H min (π 0 ) − H∞ (π 0 ) + log         max(V (π1 ,C1 ),V (π2 ,C2 ))−
+
+    In the right-hand side of these theorems V (π1 , C1 ) and V (π2 , C2 ) are calculated from
+V (π1 ), V (π2 ), I∞ (π1 , C1 ) and I∞ (π2 , C2 ). So it is sufficient for an analyst to know only π,
+I∞ (π1 , C1 ) and I∞ (π2 , C2 ) to calculate the above leakage bounds.
+    It is easy to see that these bounds are not as good as those in Section 5.1. Also they
+are more sensitive to the choice of . If we take a very small , the input approximation
+                                                        M max0
+does not improve substantially, as neither M∞,π
+                                            min nor H min (π 0 ) − H∞ (π 0 ) decreases much.
+                                                          ∞,π 0
+In fact, when  = 0 these theorems coincide with Corollaries 4.2 and 4.4. If we take a
+very large , then the error caused by the input approximation is also very large, while
+ max
+M∞,π 0
+ min
+M∞,π
+          and H min (π 0 ) − H∞ (π 0 ) are close to 0. In Section 8.2 we will present experiments
+     0
+on the input approximation and illustrate that we should take  as a value less than
+max{V (π1 , C1 ), V (π2 , C2 )}.
+
+5.3. Extension to n-ary Composition. The input approximation techniques illustrated
+in Sections 5.1 and 5.2 can be extended to n-ary composition. The following results can be
+proven by induction on I, where the inductive steps are similar to the proofs of Theorems 5.3
+and 5.4, respectively. In the following X 0 is defined as in Section 5.1, and π 0 = π|X \X 0 .
+               ON THE COMPOSITIONALITY OF QUANTITATIVE INFORMATION FLOW                                           19
+
+
+
+
+Proposition 5.5. For any channels (Xi , Yi , Ci ) with i ∈ I, X = X1 × . . . × Xn and any
+jointly supported prior π on X ,
+           Y  X                                 V (π , C )          max
+                                                                         M∞,π
+                                                           i    i             0
+        I∞ π,     Ci ≥        I∞ (πi , Ci ) − log                   − log min
+                                                   V (πi , Ci ) −       M∞,π0
+              i∈I        i∈I
+                                                                                      
+                                X                               max V (πj , Cj )                max
+                                                                                                 M∞,π 0
+               Y                                                    j∈I
+       I∞ π,          Ci ≤              I∞ (πi , Ci ) + log                            + log
+                                                                                                  min
+                                                                                                          .
+                                                                max V (πj , Cj ) −              M∞,π 0
+                i∈I               i∈I                            j∈I
+
+Proposition 5.6. For any channels (X , Yi , Ci ) with i ∈ I and any prior π on X ,
+                                                                                             max V (πj , Cj ) !
+                     X
+                                                          min     0          0               j∈I
+I∞ (π, ki∈I Ci ) ≤          I∞ (πi , Ci ) + (#I − 1)·(H         (π ) − H∞ (π )) + log                              .
+                                                                                           max V (πj , Cj ) − 
+                      i∈I                                                                  j∈I
+
+
+
+                       6. Leakage Bounds by Channel Approximation
+The leakage bounds can be computed more efficiently by using simpler channels that
+over/under-approximate the original complicated system. In this section we show how to
+compute the leakage bounds using channels related by the cascade composition refinement.
+
+6.1. Comparing Composed Channels. The comparison of channels from the viewpoint of
+information leakage has been investigated in several studies such as [YT10, Mal15, ACPS12].
+The cascade composition refinement v is shown to be useful to compare the g-leakages of
+two channels.
+Definition 6.1. For any two channels (X , Z, C1 ) and (X , Y, C2 ), we write C1 v C2 if there
+exists a channel (Y, Z, C3 ) such that C1 [x, z] = C2 [x, y] · C3 [y, z] for any x ∈ X , y ∈ Y and
+z ∈ Z.
+Remark 6.2. Note that, for the relation C1 v C2 to be defined, C1 and C2 need to have
+the same input domain, but not necessarily the same output domain.
+    We obtain the following results.
+Proposition 6.3. Let C1 , C2 , C10 and C20 be channel matrices.
+(1) If C1 v C10 , then C1 × C2 v C10 × C2 .
+(2) If C1 v C10 and C2 v C20 , then C1 × C2 v C10 × C20 .
+(3) If C1 v C10 , then C1 k C2 v C10 k C2 .
+(4) If C1 v C10 and C2 v C20 , then C1 k C2 v C10 k C20 .
+Proof. Immediate from Definitions 2.1, 2.2 and 6.1.
+
+     The cascade composition refinement and the g-leakage ordering coincide: Alvim et
+al. [ACPS12] show that C1 v C2 implies Ig (π, C1 ) ≤ Ig (π, C2 ) for all priors π and gain
+functions g; McIver et al. [MMS+ 14] show the converse implication.
+20   YUSUKE KAWAMOTO, KONSTANTINOS CHATZIKOKOLAKIS, AND CATUSCIA PALAMIDESSI
+
+
+
+
+6.2. Approximate Leakage Bounds by Channel Approximation. In this section we
+show some refinement results that can be used to reason about lower/upper bounds on
+information leakage of huge channels. These are straightforward from Proposition 6.3 and
+compositionality results in previous sections.
+     Given two complicated systems modeled as channels (X1 , Y1 , C1 ) and (X2 , Y2 , C2 ) respec-
+tively, we consider simpler systems that are described as channel matrices C10 , C20 , C100 and C200
+such that C10 v C1 v C100 and C20 v C2 v C200 . The following result shows that an analyzer can
+learn a lower/upper bound on the g-leakage Ig (π, C1 × C2 ) from the knowledge/computation
+of Ig1 (π1 , C10 ) and Ig2 (π2 , C20 ) or that of Ig1 (π1 , C100 ) and Ig2 (π2 , C200 ), without calculating the
+g-leakages of the two original channels C1 and C2 :
+Proposition 6.4. For any jointly supported prior π on X1 × X2 ,
+                                                               M max
+(1) Ig (π, C1 × C2 ) ≥ Ig1 (π1 , C10 ) + Ig2 (π2 , C20 ) − log Mg,π
+                                                                min .
+                                                                 g,π
+                                                                M max
+(2) Ig (π, C1 × C2 ) ≤ Ig1 (π1 , C100 ) + Ig2 (π2 , C200 ) + log Mg,π
+                                                                  min .
+                                                                  g,π
+
+Proof. By [ACPS12, MMS+ 14], Ci0 v Ci v Ci00 iff Ig (πi , Ci0 ) ≤ Ig (πi , Ci ) ≤ Ig (πi , Ci00 ) for
+each i = 1, 2. Hence the claims are immediate from Proposition 6.3, Theorem 3.9.
+     Next we present a result for the case of shared input. Given two channels (X , Y1 , C1 ) and
+(X , Y2 , C2 ) we consider two channel matrices C10 and C20 such that C1 v C10 and C2 v C20 .
+Then an analyzer can learn an upper bound on the g-leakage Ig (π, C1 k C2 ) from the
+knowledge on Ig1 (π1 , C10 ) and Ig2 (π2 , C20 ), without calculating the g-leakages of two original
+channels C1 and C2 :
+Proposition 6.5. For any jointly supported prior π on X1 × X2 ,
+                  Ig (π, C1 k C2 ) ≤ Ig1 (π1 , C10 ) + Ig2 (π2 , C20 ) + Hgmin (π) − Hg (π).
+Proof. Immediate from Proposition 6.3 and Theorem 3.13.
+
+
+                                7. Shannon Mutual Information
+In this section we present compositionality results for Shannon mutual information for the
+completeness of this paper. These are easily obtained from Shannon information theory by
+applying it to our formalization of channel compositions.
+     Recall that, given a prior π on X and a discrete channel (X , Y, C), the mutual information
+is defined as:
+                                                                             
+                                 X                             C[x, y]
+                   I(π, C) =          π[x]C[x, y] log P            0    0
+                                                                                .
+                                 x∈X ,y∈Y                 x0 ∈X π[x ]C[x , y]
+
+    Similarly to Corollary 3.10 for g-leakage, the mutual information of channels composed
+in parallel is the summation of the mutual information of components when the priors are
+independent.
+Theorem 7.1. For any two priors π1 on X1 , π2 on X2 and any two discrete channels
+(X1 , Y1 , C1 ) and (X2 , Y2 , C2 ), we have
+                            I(π1 × π2 , C1 × C2 ) = I(π1 , C1 ) + I(π2 , C2 ).
+Proof. Immediate from the independency of the random variables.
+             ON THE COMPOSITIONALITY OF QUANTITATIVE INFORMATION FLOW                           21
+
+
+
+
+    In the case of shared input we have inequality like Theorem 3.13.
+Theorem 7.2. For any prior π on X and any two discrete channels (X , Y1 , C1 ) and
+(X , Y2 , C2 ), we have
+                        I(π, C1 k C2 ) ≤ I(π, C1 ) + I(π, C2 ).
+Proof. This is derived from a property of the interaction information as follows. Let X be
+the random variable for the input of the channels C1 and C2 , and Y1 and Y2 be the two
+random variables for the outputs of the two channels. Then
+                          I(π, C1 k C2 ) − I(π, C1 ) − I(π, C2 )
+                      =   I(X; Y1 Y2 ) − I(X; Y1 ) − I(X; Y2 )
+                      =   I(X; Y1 |Y2 ) + I(X; Y2 ) − I(X; Y1 ) − I(X; Y2 )
+                      =   I(X; Y1 |Y2 ) − I(X; Y1 )
+                      =   I(Y1 ; Y2 |X) − I(Y1 ; Y2 )
+                      =   −I(Y1 ; Y2 ) (by conditional independence)
+                      ≤   0.
+    These results can be extended to the n-ary compositions:
+Theorem 7.3. For any priors πi on Xi and any discrete channels (Xi , Yi , Ci ) for i ∈ I, we
+have                       Y        Y  X
+                         I      πi ,  Ci =      I(πi , Ci ).
+                                  i∈I    i∈I        i∈I
+
+Proof. By Theorem 7.1 and by induction on I.
+Theorem 7.4. For any prior π on X and any discrete channels (X , Yi , Ci ) for i ∈ I, we
+have                                        X
+                           I(π, ki∈I Ci ) ≤   I(π, Ci ).
+                                                  i∈I
+
+Proof. By Theorem 7.2 and by induction on I.
+   On the other hand, such a compositionality may not hold when the composition is
+adaptive, i.e., when the channels depend on each other.
+Proposition 7.5. There exist a prior π on X and a discrete channel (X , Y1 × Y2 , C) with
+two outputs such that I(π, C) > I(π, C|Y1 ) + I(π, C|Y2 ).
+Proof. For example, let X = Y1 = Y2 = {0, 1} and π be the uniform distribution on X . We
+consider the channel that, given an input x ∈ X , outputs a random bit y1 uniformly drawn
+from Y1 and the exclusive OR of the two bits x and y1 as the second output, i.e, y2 := x ⊕ y1 .
+    Formally, the channel matrix C is given by: C[0, (0, 0)] = C[0, (1, 1)] = 0.5, C[0, (0, 1)] =
+C[0, (1, 0)] = 0, C[1, (0, 0)] = C[1, (1, 1)] = 0 and C[1, (0, 1)] = C[1, (1, 0)] = 0.5. Recall the
+definition of decomposition of channels in Definition 2.3. Then, for all x ∈ X , y1 ∈ Y1 and
+y2 ∈ Y2 , C|Y1 [x, y1 ] = C|Y2 [x, y2 ] = 0.5.
+    The channel C leaks the bit x from y1 and y2 by x := y1 ⊕ y2 , while neither C|Y1 nor C|Y2
+leaks any information on x; i.e., I(π, C) = 1 and I(π, C|Y1 ) = I(π, C|Y2 ) = 0. Therefore
+I(π, C) > I(π, C|Y1 ) + I(π, C|Y2 ).
+22   YUSUKE KAWAMOTO, KONSTANTINOS CHATZIKOKOLAKIS, AND CATUSCIA PALAMIDESSI
+
+
+
+
+Remark 7.6. As shown in [ACM+ 14], Shannon entropy is a particular instance of g-
+vulnerability. However, due to the presence of the logarithm that we consider here, the
+compositionality of Shannon mutual information is not an instance of that of g-leakage.
+
+
+                               8. Experimental Evaluation
+In this section we evaluate our bounds in two use-cases: first, on the Crowds protocol for
+anonymous communication, running on a mobile ad-hoc network (MANET), and second, on
+randomly generated channels.
+
+8.1. Crowds Protocol on a MANET. Crowds [RR98] is a protocol for anonymous
+communication, in which participants achieve anonymity by forwarding messages through
+other users. A group of n users, called the Crowd, participate in the protocol, and one
+of them, called the initiator decides to send a message to some arbitrary recipient in the
+network, called the server. The protocol works as follows: first the initiator selects randomly
+(with uniform distribution) a member of the crowd, called the forwarder, and forwards the
+message to him. A forwarder, upon receiving a message, throws a (biased) probabilistic coin:
+with probability pf (a parameter of the system) he randomly selects a new forwarder and
+advances the message to him, and with probability 1 − pf he delivers the message directly
+to the server. Replies from the server follow the inverse path to arrive to the initiator and
+future requests use the already established route, to avoid repeating the protocol.
+     The goal of the protocol is to provide sender anonymity w.r.t. an attacker who does
+not control the whole network, but controls only some of the nodes and can only see traffic
+passing through them. Still, if the attacker controls some members of the crowd, strong
+anonymity is not satisfied. A forwarding request from user i is evidence that i is the initiator
+of the message. However, some anonymity is still provided since user i can always claim
+that he was in fact only forwarding a message from user j. If the number of corrupted users
+                                                                                        6 i) than
+is relatively small, it is more likely that i is innocent (i.e. the initiator is user j =
+guilty, offering a notion of anonymity called probable innocence [RR98].
+     In this section we consider an instance of Crowds running on a mobile ad-hoc network,
+in which users are mobile and can communicate only to neighbouring nodes hence the
+network topology changes frequently. Due to the network changes, routes become invalid
+and the initiator needs to rerun the protocol to establish a new route, which causes further
+information leakage. Our goal is to measure how quickly the leakage increases as a function
+of the number of re-executions. Concerning the attacker model, we assume that the attacker
+(i) knows the network topology (this could be achieved using known protocols for MANETs,
+e.g. [NND07]), (ii) controls some members of the crowd and (iii) controls the server. For a
+given network topology, the system is modeled by a channel with inputs initi , meaning that
+user i is the initiator. The observable events are forwj,k , meaning that user j forwarded
+the message to the corrupted node k (possibly the destination server). A matrix element
+C[initi , forwj,k ] gives the probability that forwj,k happens when i is the initiator. Finally,
+for channels C1 , C2 modeling the protocol under different network topologies, the repetition
+of the protocol is modeled as C1 k C2 .
+     As an anonymity metric, we use g-leakage with the 2-tries gain function gW2 , modeling
+an attacker who can guess the initiator twice. Recall that W2 is the set of all subsets of X
+with #X = 2, and gW2 (w, x) is 1 if x ∈ w and 0 otherwise.
+              ON THE COMPOSITIONALITY OF QUANTITATIVE INFORMATION FLOW                                  23
+
+
+
+
+     We evaluate our compositionality results on a Crowds instance with 25 users, of which
+one is corrupted, and with pf = 0.7. The network topology is generated by randomly adding
+a connection between any two users with probability 0.4. For a given topology, the matrix is
+computed by the PRISM model checker [KNP04], using a model similar to one of [Shm02].
+Although executions in Crowds can be infinite, a finite state model can be employed, keeping
+track of only the current forwarder instead of the full route. Then each element of the
+channel matrix can be computed by PRISM as the probability of reaching the corresponding
+state.
+     The g-leakage of a single execu-
+tion can be directly computed from
+
+
+
+
+                                                 composed channel under 2-tries gain function
+                                              5
+
+
+
+
+                                                   Upper bounds for g-leakages (bits) of the
+the channel; however, for multiple ex-            Maximum possible leakage
+ecutions, the channel quickly becomes
+                                              4
+too big to be of practical use (already
+at 5 repetitions). On the other hand,
+                                              3
+g-leakage can be bounded using the
+results in Section 4. The obtained
+bounds for up to 9 protocol repetitions       2
+
+
+are shown in Figure 3. Three varia-
+tions are given in which the topology         1
+                                                            Network topology changes every 2 observations
+changes every 2 executions, every 3 ex-                     Network topology changes every 3 observations
+                                                                           Network topology never changes
+ecutions or always stays the same. All        0
+                                                0     1    2      3      4      5       6      7      8   9
+bounds are computed using a uniform                          Time (the number of observations)
+prior and some randomly generated
+channels. The experiments show that        Figure 3: Numbers of observations and bounds.
+the compositionality technique allows
+us to obtain meaningful bounds when the system is too big to compute exact values.
+     Note that the assumption of uniformly chosen forwarders is standard for the Crowds
+protocol, however it would be interesting to study how our results would change if we
+considered non-uniform distributions. For instance, we could have a non-uniform distribution
+if the possible forwarders were equipped with a notion of trust, like in [SHY10]. We leave
+this for future work.
+
+8.2. Evaluation on Randomly Generated Channels. In this section we evaluate our
+bounds on min-entropy leakage using randomly generated channels. In particular, we
+evaluate the improvement on the bounds due to the input approximation technique, and
+the efficiency of our approach, which we have implemented as a library of leakiEst version
+1.3 [CKN14a] that is an extension of leakiEst [CKN13] and is available online.
+     We first compare the exact leakage values with their upper bounds calculated using
+the input approximation technique in the case of shared input. Figure 4 shows the average
+upper bounds obtained from Theorem 5.1, that can be applied when we know the channel
+matrix. Figure 5 shows those obtained from Theorem 5.4 that we can apply when we do
+not know it. For both experiments we use randomly generated 10 × 10 channel matrices
+C and a prior π that contains some input with very small probabilities. We set  = 0.1 in
+the first case and  = V (π, C)/3 in the second one. We calculated the min-entropy leakage
+I∞ (π, C k C k C k C k C k C) (composition of six C’s), and its lower and upper bounds, using
+Corollary 4.4, Theorem 5.1 with the analyst’s knowledge about C and Theorem 5.6 without
+the analyst’s knowledge about C.
+24                                                       YUSUKE KAWAMOTO, KONSTANTINOS CHATZIKOKOLAKIS, AND CATUSCIA PALAMIDESSI
+
+
+
+
+                                                                                                                              Min-entropy leakages (bits) of channels composed
+      Min-entropy leakages (bits) of channels composed
+
+
+                                                             3                                                                                                                        3
+
+
+
+
+                                                                                                                                  of 6 channels in parallel with shared input
+          of 6 channels in parallel with shared input
+
+
+                                                                                                                                                                                                                               Upper bounds
+
+                                                         2.5                                                                                                                      2.5
+
+                                                                                                    Upper bounds
+                                                             2                                                                                                                        2
+
+
+
+                                                         1.5                                                                                                                      1.5
+
+                                                                                                                                                                                                                               Exact values
+                                                             1                                                                                                                        1
+
+
+                                                                                                    Exact values                                                                  0.5
+                                                         0.5
+
+                                                                                                                                                                                                                               Lower bounds
+                                                                                                    Lower bounds
+                                                             0                                                                                                                        0
+                                                                 0              0.05        0.1        0.15          0.2                                                                  0             0.05          0.1            0.15            0.2
+                                                             Noise levels of randomly generated 10 ✕ 10 channel matrices                                                              Noise levels of randomly generated 10 ✕ 10 channel matrices
+
+
+
+ Figure 4: Min-entropy leakages and their                                                                                  Figure 5: Min-entropy leakages and their
+           bounds for known channels                                                                                                 bounds for unknown channels.
+     Min-entropy leakages (bits) of channels composed
+
+
+
+
+                                                                                                                           Average upper bounds for min-entropy leakages
+                                                                                                                            (bits) of composed channels with shared input
+                                                         7
+         of 6 channels in parallel with shared input
+
+
+
+
+                                                                                                                                                                                 10
+                                                         6
+
+                                                                                                                                                                                                                            Upper bounds
+                                                         5                                          Upper bounds                                                                  8
+
+                                                                                                                                                                                              Maximum possible leakage
+                                                         4
+                                                                                                                                                                                  6
+
+                                                         3           Maximum possible leakage
+                                                                                                                                                                                  4
+                                                         2
+
+                                                                                                    Exact values
+                                                         1                                                                                                                        2
+
+
+                                                                                                    Lower bounds                                                                                                            Lower bounds
+                                                         0
+                                                             0                0.05         0.1        0.15           0.2                                                          0
+                                                                                                                                                                                                2              4      6          8          10
+                                                             Noise levels of randomly generated 10 ✕ 10 channel matrices
+                                                                                                                                                                                              Numbers of components (different 100 ✕ 100 channels)
+
+
+ Figure 6: Min-entropy leakages and their                                                                                  Figure 7: Upper bounds on min-entropy
+           bounds when the analyst does                                                                                              leakages as a function of the
+           not know the channels and                                                                                                 numbers of components.
+           chooses  poorly
+
+     These cases give similar upper bounds as shown in Figures 4 and 5. The x-axis represents
+noise levels of randomly generated matrices, which we define as the maximum values (over
+rows of C) of the summations of the differences of probabilities from the uniform distributions.
+For instance, when the noise level is 0.10, the average upper bound is 1.699 in the first case
+(Figure 4) while it is 1.701 in the second (Figure 5).
+     These upper bounds depend on how we choose the parameter  for the input approxi-
+mation technique. In particular upper bounds strongly depend on  in the case of unknown
+channels. In Figure 5 we chose  = V (π, C)/3 which gives a relatively good upper bound.
+On the other hand, if we choose an  too large we may obtain useless bounds. Indeed, if we
+set for instance  = 0.2, then we obtain upper bounds above the maximum possible leakage,
+which is the (prior) min-entropy, and is always log 10 ≈ 3.322 (as shown in Figure 6) since
+the input is shared.
+     Figure 7 shows average upper bounds on min-entropy leakages of randomly generated
+100 × 100 channels, with randomly generated priors, noise level 0.1, and  = 0.005. As we
+can see from the figure, the gap between the lower and upper bounds increases with the
+number of components.
+                                                                  ON THE COMPOSITIONALITY OF QUANTITATIVE INFORMATION FLOW                                                                                                            25
+
+
+
+                                             4096
+                                                                                                                                                                1600
+
+
+
+
+                                                                                                                    min-entropy leakages of composed channels
+                                                               Exact min-entropy leakage values
+  Time (msec) to calculate the min-entropy
+
+
+
+
+                                                                                                                     Time (msec) to calculate upper bounds of
+                                             2048
+     leakage of the composed channel
+
+
+
+                                                        Upper bounds obtained with our approach                                                                 1400
+                                             1024
+
+                                              512                                                                                                               1200
+
+
+                                              256
+                                                                                                                                                                1000
+
+                                              128
+                                                                                                                                                                 800
+                                               64
+
+                                               32                                                                                                                600
+
+                                               16
+                                                                                                                                                                 400
+                                                8
+
+                                                                                                                                                                 200
+                                                4
+
+                                                2                                                                                                                  0
+                                                    0         1        2       3        4         5   6     7                                                          0            20         40         60          80        100
+                                                                  The numbers of components (randomly                                                                      The numbers of components (100 ✕ 100 channel matrices)
+                                                                   generated 10 ✕ 10 channel matrices)
+
+
+
+ Figure 8: Average time to calculate min-                                                                          Figure 9: Average time to calculate up-
+           entropy leakages and their up-                                                                                    per bounds as a function of the
+           per bounds                                                                                                        number of components.
+
+     Finally we evaluate the efficiency of our method. We consider here the min-entropy
+leakage. Figure 8 shows the execution time on a laptop (1.8 GHz Intel Core i5) for leakiEst
+to compute the exact min-entropy leakages of the channels composed of randomly generated
+10 × 10 component channels, in comparison with the time to compute their upper bounds.
+To compute the exact leakages, we used leakiEst with an option that calculates the leakages
+from exact matrices. As we can see, the execution time for the exact values increases rapidly.
+In fact, the size of composed channel increases exponentially with the number of components,
+so the complexity of this computation is at least exponential.
+     For a large number of components, the time to calculate upper bounds increases linearly
+as shown in Figure 9. As for the computation of the exact values with leakiEst, we expected
+an exponential blow-up, but we could not check it since we run out of memory because of
+the size of the matrices.
+
+                                                                                                          9. Related Work
+Compositionality of qualitative information flow properties has been widely studied e.g.
+in [Man02, McL94, ZL97]. Although security properties do not compose in general [McC88],
+most type systems for secure information flow are compositional, which facilitates qualitative
+analyses of programs [SM03].
+    On the other hand, compositionality of quantitative information flow is a more recent
+topic and not yet widely explored. In [Bor09], Boreale shows the compositionality of the
+leakage and that of the leakage rate for the Shannon entropy in a process calculus. In [BK11],
+Barthe and Köpf present the compositionality of the min-capacity for the parallel composition
+with distinct inputs. They also consider the min-capacity of an adaptive composition C1 +C2 ,
+which they call sequential composition, where the second channel C2 receives both input
+and output of C1 . In [ES13], Espinoza and Smith show the compositionality of min-entropy
+leakage and min-capacity for the parallel composition with shared input as well as for the
+cascade composition. We are not aware of any prior compositionality result for g-leakage.
+    Recently more fine-grained composition has been considered. Kawamoto and Given-
+Wilson [KG15] show that our compositionality result gives an upper bound on the information
+leakage in scheduler-dependent systems where a scheduler interleaves the outputs of different
+components.
+26   YUSUKE KAWAMOTO, KONSTANTINOS CHATZIKOKOLAKIS, AND CATUSCIA PALAMIDESSI
+
+
+
+
+                              10. Conclusion and Future Work
+We have investigated compositional methods to derive bounds on g-leakage. To improve the
+precision of the bounds, we have proposed a technique based on the idea of approximating
+priors by removing small probabilities up to a parameter . From our experimental results
+we have found that the dependency of the precision on  is not straightforward. We leave
+for future work the problem of determining optimal values for . We also want to explore
+a possible relation between our technique and the notion of smooth entropies from the
+information theory literature [Cac97]. This could allow us to develop a more principled
+approach to the input approximation technique.
+
+                                         Acknowledgment
+This work has been partially supported by the project ANR-12-IS02-001 PACE, by the
+INRIA Equipe Associée PRINCESS, by the INRIA Large Scale Initiative CAPPRIS, and
+by EU grant agreement no. 295261 (MEALS). The work of Yusuke Kawamoto has been
+partially supported by a postdoc grant funded by the IDEX Digital Society project. His
+work has also been partially supported by JSPS KAKENHI Grant Number JP17K12667
+and by JSPS and Inria under the Japan-France AYAME Program.
+
+                                             References
+[ACKP17] Mário S. Alvim, Konstantinos Chatzikokolakis, Yusuke Kawamoto, and Catuscia Palamidessi.
+          Information leakage games. CoRR, abs/1705.05030, 2017.
+[ACM+ 14] Mário S. Alvim, Konstantinos Chatzikokolakis, Annabelle McIver, Carroll Morgan, Catuscia
+          Palamidessi, and Geoffrey Smith. Additive and multiplicative notions of leakage, and their
+          capacities. In Proc. of CSF 2014, pages 308–322, 2014.
+[ACM+ 16] Mário S. Alvim, Konstantinos Chatzikokolakis, Annabelle McIver, Carroll Morgan, Catuscia
+          Palamidessi, and Geoffrey Smith. Axioms for information leakage. In Proc. of CSF 2016, pages
+          77–92, 2016.
+[ACPS12] Mário S. Alvim, Konstantinos Chatzikokolakis, Catuscia Palamidessi, and Geoffrey Smith.
+          Measuring information leakage using generalized gain functions. In Proc. of CSF 2012, pages
+          265–279. IEEE, 2012.
+[APvRS10] Miguel Andrés, Catuscia Palamidessi, Peter van Rossum, and Geoffrey Smith. Computing the
+          leakage of information-hiding systems. In Proc. of TACAS 2010, pages 373–389, 2010.
+[BCP09]   Christelle Braun, Konstantinos Chatzikokolakis, and Catuscia Palamidessi. Quantitative notions
+          of leakage for one-try attacks. In Proc. of MFPS 2009, volume 249 of ENTCS, pages 75–91.
+          Elsevier, 2009.
+[BK11]    Gilles Barthe and Boris Köpf. Information-theoretic bounds for differentially private mechanisms.
+          In Proc. of CSF 2011, pages 191–204. IEEE, 2011.
+[BKLT17] Fabrizio Biondi, Yusuke Kawamoto, Axel Legay, and Louis-Marie Traonouez. HyLeak: Hybrid
+          analysis tool for information leakage. In Proc. of ATVA 2017, 2017. To appear.
+[Bor09]   Michele Boreale. Quantifying information leakage in process calculi. Inf. Comput., 207(6):699–725,
+          2009.
+[BPP11]   Michele Boreale, Francesca Pampaloni, and Michela Paolini. Asymptotic information leakage
+          under one-try attacks. In Proc. of FOSSACS 2011, pages 396–410, 2011.
+[Cac97]   Christian Cachin. Smooth entropy and rényi entropy. In Proc. of EUROCRYPT 1997, pages
+          193–208, 1997.
+[CCG10]   Konstantinos Chatzikokolakis, Tom Chothia, and Apratim Guha. Statistical Measurement of
+          Information Leakage. In Proc. of TACAS 2010, LNCS, pages 390–404. Springer, 2010.
+              ON THE COMPOSITIONALITY OF QUANTITATIVE INFORMATION FLOW                                  27
+
+
+
+
+[CHM01]   David Clark, Sebastian Hunt, and Pasquale Malacaria. Quantitative analysis of the leakage of
+          confidential data. In Proc. of QAPL 2001, volume 59 (3) of ENTCS, pages 238–251. Elsevier,
+          2001.
+[CK14]    Tom Chothia and Yusuke Kawamoto. Statistical estimation of min-entropy leakage, April
+          2014. Manuscript available at https://www.cs.bham.ac.uk/research/projects/infotools/
+          leakiest/MEL-estimation.pdf.
+[CKN13]   Tom Chothia, Yusuke Kawamoto, and Chris Novakovic. A tool for estimating information leakage.
+          In Proc. of CAV 2013, pages 690–695, 2013.
+[CKN14a] Tom Chothia, Yusuke Kawamoto, and Chris Novakovic. leakiEst version 1.3, 2014. Available at
+          http://www.cs.bham.ac.uk/research/projects/infotools/.
+[CKN14b] Tom Chothia, Yusuke Kawamoto, and Chris Novakovic. LeakWatch: Estimating information
+          leakage from java programs. In Proc. of ESORICS 2014 Part II, pages 219–236, 2014.
+[CKNP13] Tom Chothia, Yusuke Kawamoto, Chris Novakovic, and David Parker. Probabilistic point-to-point
+          information leakage. In Proc. of CSF 2013, pages 193–205, 2013.
+[CPP08a] Konstantinos Chatzikokolakis, Catuscia Palamidessi, and Prakash Panangaden. Anonymity
+          protocols as noisy channels. Inf. and Comp., 206(2–4):378–401, 2008.
+[CPP08b] Konstantinos Chatzikokolakis, Catuscia Palamidessi, and Prakash Panangaden. On the Bayes
+          risk in information-hiding protocols. J. of Comp. Security, 16(5):531–571, 2008.
+[ES13]    Barbara Espinoza and Geoffrey Smith. Min-entropy as a resource. Information and Computation,
+          2013.
+[KB07]    Boris Köpf and David A. Basin. An information-theoretic model for adaptive side-channel attacks.
+          In Proc. of CCS 2007, pages 286–296. ACM, 2007.
+[KBL16]   Yusuke Kawamoto, Fabrizio Biondi, and Axel Legay. Hybrid statistical estimation of mutual
+          information for quantifying information flow. In Proc. of FM 2016, pages 406–425, 2016.
+[KCP14]   Yusuke Kawamoto, Konstantinos Chatzikokolakis, and Catuscia Palamidessi. Compositionality
+          results for quantitative information flow. In Proc. of QEST 2014, pages 368–383, 2014.
+[KG15]    Yusuke Kawamoto and Thomas Given-Wilson. Quantitative information flow for scheduler-
+          dependent systems. In Proc. of QAPL 2015, pages 48–62, 2015.
+[KNP04]   Marta Z. Kwiatkowska, Gethin Norman, and David Parker. PRISM 2.0: A tool for probabilistic
+          model checking. In Proc. of QEST 2004, pages 322–323. IEEE, 2004.
+[Mal07]   Pasquale Malacaria. Assessing security threats of looping constructs. In Proc. of POPL 2007,
+          pages 225–235. ACM, 2007.
+[Mal15]   Pasquale Malacaria. Algebraic foundations for quantitative information flow. Mathematical
+          Structures in Computer Science, 25(2):404–428, 2015.
+[Man02]   Heiko Mantel. On the composition of secure systems. In Proc. of S&P 2002, pages 88–101, 2002.
+[McC88]   Daryl McCullough. Noninterference and the composability of security properties. In Proc. of
+          S&P 1988, pages 177–186, 1988.
+[McL94]   John McLean. A general theory of composition for trace sets closed under selective interleaving
+          functions. In Proc. of S&P 1994, pages 79–93, 1994.
+[MMS+ 14] Annabelle McIver, Carroll Morgan, Geoffrey Smith, Barbara Espinoza, and Larissa Meinicke.
+          Abstract channels and their robust information-leakage ordering. In Proc. of POST 2014, pages
+          83–102, 2014.
+[NND07]   Bogdan Nassu, Takashi Nanya, and Elias Duarte. Topology discovery in dynamic and decentralized
+          networks with mobile agents and swarm intelligence. In Proc. of ISDA 2007, pages 685–690.
+          IEEE, 2007.
+[RR98]    Michael K. Reiter and Aviel D. Rubin. Crowds: anonymity for Web transactions. ACM Trans.
+          on Information and System Security, 1(1):66–92, 1998.
+[Shm02]   Vitaly Shmatikov. Probabilistic analysis of anonymity. In Proc. of CSFW 2002, pages 119–128.
+          IEEE, 2002.
+[SHY10]   Vladimiro Sassone, Sardaouna Hamadou, and Mu Yang. Trust in anonymity networks. In Proc.
+          of CONCUR 2010, pages 48–70, 2010.
+[SM03]    Andrei Sabelfeld and Andrew C. Myers. Language-based information-flow security. IEEE Journal
+          on Selected Areas in Communications, 21(1):5–19, 2003.
+[Smi09]   Geoffrey Smith. On the foundations of quantitative information flow. In Proc. of FOSSACS 2009,
+          volume 5504 of LNCS, pages 288–302. Springer, 2009.
+28   YUSUKE KAWAMOTO, KONSTANTINOS CHATZIKOKOLAKIS, AND CATUSCIA PALAMIDESSI
+
+
+
+
+[YT10]            Hirotoshi Yasuoka and Tachio Terauchi. Quantitative information flow - verification hardness
+                  and possibilities. In Proc. of CSF 2010, pages 15–27, 2010.
+[ZL97]            Aris Zakinthinos and E. Stewart Lee. A general theory of security properties. In Proc. of S&P
+                  1997, pages 94–102, 1997.
+
+
+                              Appendix A. Omitted Proofs from Section 3
+In this section we present omitted proofs. For brevity let X = X1 × X2 , Y = Y1 × Y2 and
+W = W1 × W2 .
+    The support Sw1 ,w2 , defined in Definition 3.2, satisfies the following:
+Lemma A.1. Let π be jointly supported, and g1 : W1 × X1 → [0, 1], g2 : W2 × X2 → [0, 1].
+Then for all (x1 , x2 ) ∈ X \ Sw1 ,w2 , π1 [x1 ] · g1 (w1 , x1 ) · π2 [x2 ] · g2 (w2 , x2 ) = 0.
+Proof. Let (x1 , x2 ) ∈ X \ Sw1 ,w2 . By definition, we have π[x1 , x2 ] · g((w1 , w2 ), (x1 , x2 )) = 0.
+Since π is jointly supported, π1 [x1 ] · π2 [x2 ] = 0. By the definition of joint gain functions,
+g1 (w1 , x1 )g2 (w2 , x2 ) = 0. Hence π1 [x1 ]g1 (w1 , x1 ) · π2 [x2 ]g2 (w2 , x2 ) = 0.
+     We present the proofs of Propositions 3.5, 3.6 and Lemma 3.7 as follows.
+Proof of Proposition 3.5.
+                     min
+           Vg (π) · Mg,π
+                      X
+         =   max         π[x1 , x2 ] · g((w1 , w2 ), (x1 , x2 ))
+              (w1 ,w2 )∈W
+                            (x1 ,x2 )∈X
+                                                π1 [x1 ]g1 (w1 , x1 ) · π2 [x2 ]g2 (w2 , x2 )
+              ·      min                 min
+                  (w1 ,w2 )∈W (x1 ,x2 )∈Sw1 ,w2    π[x1 , x2 ] · g((w1 , w2 ), (x1 , x2 ))
+                             X
+         ≤         max                  π[x1 , x2 ] · g((w1 , w2 ), (x1 , x2 ))
+              (w1 ,w2 )∈W
+                               (x1 ,x2 )∈X                                                              
+                                                        π1 [x1 ]g1 (w1 , x1 ) · π2 [x2 ]g2 (w2 , x2 )
+                                  ·        min
+                                      (x1 ,x2 )∈Sw1 ,w2   π[x1 , x2 ] · g((w1 , w2 ), (x1 , x2 ))
+                              X                                                  π1 [x1 ]g1 (w1 , x1 )π2 [x2 ]g2 (w2 , x2 )
+         ≤        max                   π[x1 , x2 ]g((w1 , w2 ), (x1 , x2 )) ·
+             (w1 ,w2 )∈W                                                           π[x1 , x2 ]g((w1 , w2 ), (x1 , x2 ))
+                           (x1 ,x2 )∈Sw1 ,w2
+
+                              (∵ For all (x1 , x2 ) ∈ X \ Sw1 ,w2 , π[x1 , x2 ]g((w1 , w2 ), (x1 , x2 )) = 0.)
+                               X
+         ≤        max                   π1 [x1 ]g1 (w1 , x1 ) · π2 [x2 ]g2 (w2 , x2 ))
+             (w1 ,w2 )∈W
+                           (x1 ,x2 )∈X
+                          X                                            X
+         =        max             π1 [x1 ] · g1 (w1 , x1 ) · max               π2 [x2 ] · g2 (w2 , x2 )
+              w1 ∈W1                                         w2 ∈W2
+                         x1 ∈X1                                       x2 ∈X2
+
+         = Vg1 (π1 ) · Vg2 (π2 ).
+             ON THE COMPOSITIONALITY OF QUANTITATIVE INFORMATION FLOW                                    29
+
+
+
+
+Therefore
+                           Hg (π) = − log Vg (π)
+                                                                                min
+                                       ≥ − log Vg1 (π1 ) − log Vg2 (π2 ) + log Mg,π
+                                                                     min
+                                       =Hg1 (π1 ) + Hg2 (π2 ) + log Mg,π .
+Proof of Proposition 3.6.
+                        max
+              Vg (π) · Mg,π
+                          X
+            =   max         π[x1 , x2 ] · g((w1 , w2 ), (x1 , x2 ))
+                (w1 ,w2 )∈W
+                           (x1 ,x2 )∈X
+                                                 π1 [x1 ]g1 (w1 , x1 ) · π2 [x2 ]g2 (w2 , x2 )
+                ·      max               max
+                    (w1 ,w2 )∈W (x1 ,x2 )∈Sw1 ,w2 π[x1 , x2 ] · g((w1 , w2 ), (x1 , x2 ))
+
+                                    X
+            ≥        max                    π[x1 , x2 ] · g((w1 , w2 ), (x1 , x2 ))
+                (w1 ,w2 )∈W
+                                 (x1 ,x2 )∈X                                                         !
+                                                     π1 [x1 ]g1 (w1 , x1 ) · π2 [x2 ]g2 (w2 , x2 )
+                                  ·       max
+                                    (x1 ,x2 )∈Sw1 ,w2 π[x1 , x2 ] · g((w1 , w2 ), (x1 , x2 ))
+                                    X
+            ≥        max                    π1 [x1 ]g1 (w1 , x1 ) · π2 [x2 ]g2 (w2 , x2 )
+                (w1 ,w2 )∈W
+                               (x1 ,x2 )∈Sw1 ,w2
+                                X
+            =        max               π1 [x1 ]g1 (w1 , x1 ) · π2 [x2 ]g2 (w2 , x2 ) (∵ Lemma A.1)
+                (w1 ,w2 )∈W
+                              (x1 ,x2 )∈X
+                              X                                 X                      
+            =         max              π1 [x1 ]g1 (w1 , x1 ) · max   π2 [x2 ]g2 (w2 , x2 )
+                     w1 ∈W1                                       w2 ∈W2
+                              x1 ∈X1                                       x2 ∈X2
+
+            = Vg1 (π1 ) · Vg2 (π2 ).
+Therefore
+                           Hg (π) = − log Vg (π)
+                                                                                max
+                                       ≤ − log Vg1 (π1 ) − log Vg2 (π2 ) + log Mg,π
+                                                                     max
+                                       =Hg1 (π1 ) + Hg2 (π2 ) + log Mg,π .
+30      YUSUKE KAWAMOTO, KONSTANTINOS CHATZIKOKOLAKIS, AND CATUSCIA PALAMIDESSI
+
+
+
+
+Proof of Lemma 3.7.
+                      min
+   Vg (π, C1 ×C2 ) · Mg,π
+   X                 X
+ =           max          π[x1 , x2 ] · (C1 ×C2 )[(x1 , x2 ), (y1 , y2 )] · g((w1 , w2 ), (x1 , x2 ))
+                   (w1 ,w2 )∈W
+     (y1 ,y2 )∈Y                 (x1 ,x2 )∈X
+                                 π1 [x1 ]g1 (w1 , x1 ) · π2 [x2 ]g2 (w2 , x2 )
+        ·    min                  min
+   (w1 ,w2 )∈W (x1 ,x2 )∈Sw1 ,w2   π[x1 , x2 ] · g((w1 , w2 ), (x1 , x2 ))
+   X                   X
+ ≤           max              π[x1 , x2 ] · (C1 ×C2 )[(x1 , x2 ), (y1 , y2 )] · g((w1 , w2 ), (x1 , x2 ))
+                   (w1 ,w2 )∈W
+     (y1 ,y2 )∈Y                   (x1 ,x2 )∈X
+                                                                                                    
+                                                      π1 [x1 ]g1 (w1 , x1 ) · π2 [x2 ]g2 (w2 , x2 )
+                                  ·       min
+                                    (x1 ,x2 )∈Sw1 ,w2   π[x1 , x2 ] · g((w1 , w2 ), (x1 , x2 ))
+        X                         X
+ ≤                    max             π1 [x1 ]g1 (w1 , x1 ) · π2 [x2 ]g2 (w2 , x2 ) · (C1 ×C2 )[(x1 , x2 ), (y1 , y2 )]
+                 (w1 ,w2 )∈W
+     (y1 ,y2 )∈Y            (x1 ,x2 )∈Sw1 ,w2
+                                   (∵ For all (x1 , x2 ) ∈ X \ Sw1 ,w2 , π[x1 , x2 ]g((w1 , w2 ), (x1 , x2 )) = 0.)
+        X                         X
+ ≤                    max            π1 [x1 ]g1 (w1 , x1 ) · π2 [x2 ]g2 (w2 , x2 ) · (C1 ×C2 )[(x1 , x2 ), (y1 , y2 )]
+                   (w1 ,w2 )∈W
+     (y1 ,y2 )∈Y                 (x1 ,x2 )∈X
+        X                         X                                              X                                      
+ =                    max                π1 [x1 ]C1 [x1 , y1 ] g1 (w1 , x1 ) ·        π2 [x2 ]C2 [x2 , y2 ] g2 (w2 , x2 )
+                   (w1 ,w2 )∈W
+     (y1 ,y2 )∈Y                   x1 ∈X1                                        x2 ∈X2
+       X                X                                           X     X                                    
+ =                 max           π1 [x1 ]C1 [x1 , y1 ] g1 (w1 , x1 ) ·   max   π2 [x2 ]C2 [x2 , y2 ] g2 (w2 , x2 )
+             w1 ∈W1                                                         w2 ∈W2
+        y1 ∈Y1    x1 ∈X1                                               y2 ∈Y2    x2 ∈X2
+
+ = Vg1 (π1 , C1 ) · Vg2 (π2 , C2 ).
+Therefore
+                      Hg (π, C1 × C2 ) = − log Vg (π, C1 × C2 )
+                                                                                                  min
+                                               ≥ − log Vg1 (π1 , C1 ) − log Vg2 (π2 , C2 ) + log Mg,π
+                                                                                       min
+                                               =Hg1 (π1 , C1 ) + Hg2 (π2 , C2 ) + log Mg,π .
+                   ON THE COMPOSITIONALITY OF QUANTITATIVE INFORMATION FLOW                                                                31
+
+
+
+
+                      max
+   Vg (π, C1 ×C2 ) · Mg,π
+   X                  X
+ =           max          π[x1 , x2 ] · (C1 ×C2 )[(x1 , x2 ), (y1 , y2 )] · g((w1 , w2 ), (x1 , x2 ))
+                (w1 ,w2 )∈W
+  (y1 ,y2 )∈Y                  (x1 ,x2 )∈X
+                                π1 [x1 ]g1 (w1 , x1 ) · π2 [x2 ]g2 (w2 , x2 )
+      ·    max                max
+    (w1 ,w2 )∈W (x1 ,x2 )∈Sw1 ,w2 π[x1 , x2 ] · g((w1 , w2 ), (x1 , x2 ))
+
+   X                  X
+ ≥           max               π[x1 , x2 ] · (C1 ×C2 )[(x1 , x2 ), (y1 , y2 )] · g((w1 , w2 ), (x1 , x2 ))
+                (w1 ,w2 )∈W
+  (y1 ,y2 )∈Y                   (x1 ,x2 )∈X
+                                                                                             
+                                                π1 [x1 ]g1 (w1 , x1 ) · π2 [x2 ]g2 (w2 , x2 )
+                              ·       max
+                                (x1 ,x2 )∈Sw1 ,w2 π[x1 , x2 ] · g((w1 , w2 ), (x1 , x2 ))
+     X                          X
+ ≥                 max                π1 [x1 ]g1 (w1 , x1 ) · π2 [x2 ]g2 (w2 , x2 ) · (C1 ×C2 )[(x1 , x2 ), (y1 , y2 )]
+                (w1 ,w2 )∈W
+  (y1 ,y2 )∈Y                 (x1 ,x2 )∈Sw1 ,w2
+     X                         X
+ =                 max               π1 [x1 ]g1 (w1 , x1 ) · π2 [x2 ]g2 (w2 , x2 ) · (C1 ×C2 )[(x1 , x2 ), (y1 , y2 )]
+                (w1 ,w2 )∈W
+  (y1 ,y2 )∈Y                  (x1 ,x2 )∈X
+                                                                                          (∵ Lemma A.1)
+      X                X                                          X     X                                    
+ =               max          π1 [x1 ]C1 [x1 , y1 ] g1 (w1 , x1 ) ·    max   π2 [x2 ]C2 [x2 , y2 ] g2 (w2 , x2 )
+            w1 ∈W1                                                             w2 ∈W2
+      y1 ∈Y1     x1 ∈X1                                                  y2 ∈Y2     x2 ∈X2
+
+ = Vg1 (π1 , C1 ) · Vg2 (π2 , C2 ).
+Therefore
+                    Hg (π, C1 × C2 ) = − log Vg (π, C1 × C2 )
+                                                                                                max
+                                             ≤ − log Vg1 (π1 , C1 ) − log Vg2 (π2 , C2 ) + log Mg,π
+                                                                                     max
+                                             =Hg1 (π1 , C1 ) + Hg2 (π2 , C2 ) + log Mg,π .
+
+
+
+
+                                                       This work is licensed under the Creative Commons Attribution-NoDerivs License. To view a
+                                                       copy of this license, visit https://creativecommons.org/licenses/by-nd/4.0/ or send a
+                                                       letter to Creative Commons, 171 Second St, Suite 300, San Francisco, CA 94105, USA, or
+                                                       Eisenacher Strasse 2, 10777 Berlin, Germany
+

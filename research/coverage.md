@@ -2,6 +2,18 @@
 
 Snapshot and review date: 2026-10-13. This map records **representative coverage of all 48 structural families**, not a claim to have read or verified every file. See [machine-readable inventory](corpus.json) for exact paths, SHA-256 hashes, byte-duplicate groups, roots and reading records.
 
+## October 15 incremental checkpoint
+
+The [versioned provenance increment](exploration/provenance.md) rechecked all
+1,344 source hashes: unchanged and none missing. It adds 18 version/metadata
+records, 47 passage locators, four private Bernoulli readings, recovered public
+entropy-map/blog versions, the moved thesis PDF, and three checksum-verified
+Zenodo deposits. These extend selected reading, not the old file-level inventory
+or a claim to read every alternate version. The previous DOI ambiguity is
+resolved to CloudCom 2016 DOI `10.1109/CLOUDCOM.2016.0066`; the scope note's cached
+Boolean-post modified date is corrected to July 8, 2026. Historical public-release
+claims remain bounded by the available evidence.
+
 ## Inventory and version policy
 
 The snapshot contains 1,344 selected files and 1,186 distinct byte contents. Its 102 duplicate groups account for 158 extra copies; 382 additional identical original/worktree mirrors were omitted. Revised text, PDFs, LaTeX sources and notebooks remain distinct unless their bytes match. Exact duplicates supply provenance links, not independent corroboration. Near-duplicate clustering and source/PDF equivalence were not inferred.

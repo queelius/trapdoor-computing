@@ -1,6 +1,9 @@
-# Proposed goal: paper development and research exploration
+# Activated goal: paper development and research exploration
 
-Prepared 2026-10-15 from research checkpoint `54f517a`. **Proposed, not activated.**
+Prepared 2026-10-15 from research checkpoint `54f517a`; saved as `8e5249e`.
+**Activated by the user on 2026-10-15.** The first finite cycle is complete;
+see [results](exploration/README.md), [validation](exploration/validation.md), and
+[execution plan](exploration/plan.md).
 The user requested renewed work on the current paper together with broader,
 prior-art-led exploration and periodic reconsideration of his public and private
 research corpus. This expands the proposed research scope; it does not approve

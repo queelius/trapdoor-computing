@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "date": "2026-10-14",
+  "date": "2026-10-15",
   "author": {
     "name": "Alexander Richard Towell",
     "email": "lex@metafunctor.com"
@@ -96,7 +96,7 @@
     {
       "id": "composition-errors",
       "priority": 5,
-      "status": "designed",
+      "status": "generic_compiler_reduced_to_known_semantics_and_assignment",
       "path": "experiments/composition-errors/README.md",
       "question": "Which reusable summaries preserve correctness and observation laws through shared-input compositions?",
       "depends_on": [
@@ -125,7 +125,7 @@
     {
       "id": "representation-design",
       "priority": 1,
-      "status": "exact_fixed_subspace_design_implemented_and_independently_reviewed",
+      "status": "exact_inverse_synthesis_and_constrained_approximation_reviewed",
       "path": "experiments/representation-design/README.md",
       "question": "Which target laws can constrained codec stores realize and preserve, and how should representations then be allocated for a declared observer?",
       "depends_on": [],
@@ -808,29 +808,43 @@
       "id": "canonical-free-label",
       "classification": "local_result",
       "statement": "Every complete all-valid prefix-decoded uniform-subspace law has a canonical-generator realization; the minimum generator count is minus log2 of its smallest positive mass.",
-      "status": "independently_reviewed_proof_and_reproducible_pilot",
+      "status": "independently_reviewed_proof_and_exhaustive_finite_checks",
       "novelty": "new_audit_lemma_priority_unresolved",
       "track_ids": [
         "representation-design",
         "ribbon-law"
       ],
-      "source_ids": [],
+      "source_ids": [
+        "prefix:mceliece1996",
+        "prefix:forney2011-shortest",
+        "partition-enumerators2015"
+      ],
       "local_evidence": [
         "derivations/canonical-realizability.md",
         "experiments/codec-geometry/README.md",
         "reviews/2026-10-13-canonical-independent.md",
         "papers/canonical-prefix/README.md",
-        "reviews/2026-10-14-canonical-paper-review.md"
+        "reviews/2026-10-14-canonical-paper-review.md",
+        "exploration/prefix-prior-art.md",
+        "exploration/reviews/manuscript-review.md"
       ],
       "assumptions": [
-        "Freely chosen stored labels; uniform subspace input; explicit complete prefix tree.",
-        "Polynomial construction takes a witnessing subspace, not only a target law."
+        "Uniform binary linear source; fixed complete explicit prefix tree with distinct observed leaves; free generator labels.",
+        "The original transformation takes a witness. The new inverse theorem now constructs one from exact rational leaf masses."
       ],
-      "next_check": "Historical priority remains unresolved; use the sharp witness-rank bound with the reviewed fixed-label depth criterion, without claiming arbitrary-target inverse synthesis.",
+      "next_check": "Targeted historical equivalence and human scientific review; no priority assertion.",
       "origin": "October 13 audit; linked report distinguishes original author passages from new derivations.",
       "origin_kind": "audit_derivation_or_experiment",
       "direction_ids": [
         "codec-construction"
+      ],
+      "assessment_history": [
+        {
+          "as_of": "2026-10-14",
+          "classification": "local_result",
+          "status": "independently_reviewed_proof_and_reproducible_pilot",
+          "next_check": "Historical priority remains unresolved; use the sharp witness-rank bound with the reviewed fixed-label depth criterion, without claiming arbitrary-target inverse synthesis."
+        }
       ]
     },
     {
@@ -863,31 +877,44 @@
     },
     {
       "id": "inverse-prefix-synthesis",
-      "classification": "proposed_extension",
-      "statement": "For an arbitrary, unpromised probability vector on distinct prefix leaves, decide whether a linear-subspace realization exists and construct one; distinguish this from the solved conditional fixed-label tests.",
-      "status": "open",
-      "novelty": "open_algorithmic_target",
+      "classification": "local_result",
+      "statement": "An exact rational law on distinct leaves of an explicit complete binary prefix tree is realizable iff every active level has uniformly fair splits or consistent linear deterministic choices. Gaussian elimination constructs a minimum-rank source without backtracking.",
+      "status": "independently_reviewed_and_reproduced",
+      "novelty": "problem_specific_derivation_from_classical_projection_structure_priority_unresolved",
       "track_ids": [
         "representation-design",
         "ribbon-law"
       ],
       "source_ids": [
-        "ordered-codes2009",
-        "partition-enumerators2015"
+        "prefix:mceliece1996",
+        "prefix:forney2011-shortest",
+        "prefix:saad2020-fldr"
       ],
       "local_evidence": [
-        "derivations/canonical-realizability.md",
-        "derivations/fixed-label-feasibility.md"
+        "exploration/prefix-prior-art.md",
+        "experiments/inverse-prefix/results.json",
+        "exploration/reviews/mathematical-review.md",
+        "exploration/reviews/code-review.md"
       ],
       "assumptions": [
-        "The given-U canonicalization theorem does not solve inverse synthesis.",
-        "Promised-realizable full-tail fixed-label decision reduces to explicit rank inequalities; it is not the unresolved problem here."
+        "Exact ordinary binary rational inputs; explicit tree/leaf representation.",
+        "Uniform linear source, distinct leaves and freely chosen generators.",
+        "Any consistent extension is safe only because stopped branches impose no future tree constraints.",
+        "Polynomial cost includes rational bit arithmetic and explicit/implicit zero-tail output."
       ],
-      "next_check": "Seek a complexity classification or reduction before building a general solver.",
-      "origin": "October 13 audit; linked report distinguishes original author passages from new derivations.",
-      "origin_kind": "proposed_in_audit",
+      "next_check": "Resolve equivalent older formulations; consider coarsened output labels only as a new bounded goal.",
+      "origin": "Proposed during October13 audit; solved by independent derivations and tests in the October15 cycle, not attributed retrospectively to earlier manuscripts.",
+      "origin_kind": "exploration_derivation_2026_10_15",
       "direction_ids": [
         "codec-construction"
+      ],
+      "assessment_history": [
+        {
+          "as_of": "2026-10-14",
+          "classification": "proposed_extension",
+          "status": "open",
+          "next_check": "Seek a complexity classification or reduction before building a general solver."
+        }
       ]
     },
     {
@@ -1029,7 +1056,7 @@
         "reviews/2026-10-13-distribution.md"
       ],
       "assumptions": [
-        "Original src/cipher-maps/experiments/realized_attack.py:98\u2013126."
+        "Original src/cipher-maps/experiments/realized_attack.py:98–126."
       ],
       "next_check": "Build a public-only inference interface before reusing these results as an attack benchmark.",
       "origin": "October 13 audit; linked report distinguishes original author passages from new derivations.",
@@ -1383,30 +1410,40 @@
     },
     {
       "id": "contract-aware-compiler",
-      "classification": "novelty_candidate",
-      "statement": "Synthesize/check finite cipher-map DAGs with representation, input-law, noise and declared-observation obligations.",
-      "status": "open",
-      "novelty": "systems_algorithm_priority_unresolved",
+      "classification": "prior_art",
+      "statement": "For a bounded finite program retaining the full joint build/representation/history state, contract checking is established kernel semantics; optimizing over the same legality and cost tables is ordinary constrained assignment.",
+      "status": "generic_candidate_eliminated_by_matched_reduction",
+      "novelty": "no_new_generic_semantics_or_optimizer_established",
       "track_ids": [
         "composition-errors"
       ],
       "source_ids": [
-        "hycc2018",
-        "conclave2019",
-        "existential-types1988",
-        "constant-time2016"
+        "composition:kozen1981",
+        "composition:cousot_monerau2012",
+        "composition:chen_mciver_morgan2025v3",
+        "composition:viaduct2021",
+        "composition:hycc2018"
       ],
       "local_evidence": [
-        "dossiers/contract-compiler.md"
+        "exploration/composition-prior-art.md"
       ],
       "assumptions": [
-        "Precisely bounded legal fusion/conversion family; no orbit-cardinality objective."
+        "Same candidate menus, joint laws, legality predicates and full costs for proposed and baseline optimizers.",
+        "Explicit tables/state can be exponential in compact program input; no polynomial translation claimed."
       ],
-      "next_check": "Implement an exhaustive legality oracle and compare a planner to standard representation-assignment DP.",
+      "next_check": "Reopen only for a compact construction-specific derivation or matched measured advantage.",
       "origin": "October 13 audit; linked report distinguishes original author passages from new derivations.",
       "origin_kind": "proposed_in_audit",
       "direction_ids": [
         "contract-compiler"
+      ],
+      "assessment_history": [
+        {
+          "as_of": "2026-10-14",
+          "classification": "novelty_candidate",
+          "status": "open",
+          "next_check": "Implement an exhaustive legality oracle and compare a planner to standard representation-assignment DP."
+        }
       ]
     },
     {
@@ -1718,7 +1755,7 @@
     {
       "id": "fixed-subspace-transversal",
       "classification": "prior_art",
-      "statement": "With every obligatory row fiber nonempty, selecting representatives spanning a supplied subspace is exactly the Rado\u2013Perfect partial-transversal / linear-partition matroid-intersection problem.",
+      "statement": "With every obligatory row fiber nonempty, selecting representatives spanning a supplied subspace is exactly the Rado–Perfect partial-transversal / linear-partition matroid-intersection problem.",
       "status": "established_primary_match",
       "novelty": "established_prior_art",
       "track_ids": [
@@ -2867,6 +2904,200 @@
         "Aliases reuse the same measured batches; their failures must not be counted as additional independent runs."
       ],
       "next_check": "Validate feasibility under the actual construction law before transferring a nominal allocation."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October15 first systematic cycle; explicit version attribution in exploration/provenance.md.",
+      "origin_kind": "exploration_derivation_2026_10_15",
+      "id": "prefix-synchronized-branching",
+      "classification": "prior_art",
+      "statement": "Successive uniform linear prefix projections extend by a fair independent bit or the graph of a linear functional, synchronously across all reachable prefixes.",
+      "novelty": "classical_projection_and_trellis_structure",
+      "source_ids": [
+        "prefix:mceliece1996"
+      ],
+      "local_evidence": [
+        "exploration/prefix-prior-art.md"
+      ],
+      "assumptions": [
+        "Uniform law on a binary linear space; fixed coordinate order."
+      ],
+      "next_check": "Credit trellis/projection theory in every reuse."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October15 first systematic cycle; explicit version attribution in exploration/provenance.md.",
+      "origin_kind": "exploration_derivation_2026_10_15",
+      "id": "inverse-canonical-synthesis",
+      "classification": "local_result",
+      "statement": "Composing exact inverse synthesis with decoder-adapted canonicalization constructs a minimum-size canonical generator set in polynomial time from a feasible target law alone.",
+      "novelty": "corollary_of_reviewed_local_theorems_priority_unresolved",
+      "source_ids": [
+        "prefix:mceliece1996",
+        "prefix:forney2011-shortest"
+      ],
+      "local_evidence": [
+        "exploration/prefix-prior-art.md",
+        "papers/canonical-prefix/revision-2026-10-15/paper.tex",
+        "experiments/inverse-prefix/test_inverse.py"
+      ],
+      "assumptions": [
+        "Exact rational target, explicit complete distinct-leaf tree; unrestricted generator labels.",
+        "Zero-dimensional source allowed; output size and padding charged."
+      ],
+      "next_check": "Targeted prior-art equivalence review; no exponential subset scan is required."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October15 first systematic cycle; explicit version attribution in exploration/provenance.md.",
+      "origin_kind": "exploration_derivation_2026_10_15",
+      "id": "graph-prefix-approximation-hardness",
+      "classification": "local_result",
+      "statement": "TV nearest-law decision is NP-complete for sources U_h={(x,h dot x)} and explicit complete trees of maximum depth k+1. A biased trie preserves nearest-codeword Hamming distance by a positive affine objective identity, including repeated and zero columns.",
+      "novelty": "model_specific_reduction_to_known_decoding_hardness_priority_unresolved",
+      "source_ids": [
+        "prefix:berlekamp-mceliece-vantilborg1978",
+        "prefix:xu-hassibi2007"
+      ],
+      "local_evidence": [
+        "exploration/prefix-prior-art.md",
+        "experiments/inverse-prefix/approximate.py",
+        "experiments/inverse-prefix/results.json",
+        "exploration/reviews/mathematical-review.md"
+      ],
+      "assumptions": [
+        "Total rank k, full first-k projection, ambient width k+1.",
+        "Explicit tree, dyadic targets, polynomial rational threshold encoding.",
+        "Worst-case decision, not average-case or approximation-factor hardness."
+      ],
+      "next_check": "Keep same-paper boundary modest; unrestricted optimization remains a separate problem."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October15 first systematic cycle; explicit version attribution in exploration/provenance.md.",
+      "origin_kind": "exploration_derivation_2026_10_15",
+      "id": "unrestricted-approximation-hardness-transfer",
+      "classification": "invalid_or_underspecified",
+      "statement": "The graph-constrained hardness result does not prove hardness over all source ranks: a uniform two-bit law is exact at rank2 while every rank1 graph has TV1/2.",
+      "novelty": "scope_counterexample_no_unrestricted_complexity_verdict",
+      "source_ids": [],
+      "local_evidence": [
+        "experiments/inverse-prefix/test_inverse.py",
+        "exploration/prefix-prior-art.md"
+      ],
+      "assumptions": [
+        "Four distinct depth-two leaves; candidate profile fixed only in the restricted problem."
+      ],
+      "next_check": "A future unrestricted complexity proof needs an independent rank-enforcement argument or different reduction."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October15 first systematic cycle; explicit version attribution in exploration/provenance.md.",
+      "origin_kind": "existing_author_result_version_audited",
+      "id": "entropy-map-prefix-precursor",
+      "classification": "local_result",
+      "statement": "The preserved entropy-map.Rmd already contains multiple prefix codewords per logical output, asymmetric loss and global/bucket seed search; it does not state the current linear-source canonical or inverse theorem.",
+      "novelty": "existing_author_contribution_not_new_extension",
+      "source_ids": [
+        "corpus:entropy-map-2024"
+      ],
+      "local_evidence": [
+        "exploration/provenance.md",
+        "exploration/corpus/catalog.json"
+      ],
+      "assumptions": [
+        "Public-now pinned Git version dated2024-02-19; metadata dates and first public disclosure are distinct.",
+        "Hash-seed training constraints and coarsened outputs differ from free generators and distinct leaves."
+      ],
+      "next_check": "Retain pinned attribution; do not infer first public release from the Git timestamp."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October15 first systematic cycle; explicit version attribution in exploration/provenance.md.",
+      "origin_kind": "author_claim_audited",
+      "id": "finite-prefix-entropy-equality",
+      "classification": "invalid_or_underspecified",
+      "statement": "The older exact expected-code-length equals Shannon entropy assertion is unjustified for general finite prefix codes; it also cannot substitute for fixed linear-source rank k.",
+      "novelty": "correction_of_existing_author_claim",
+      "source_ids": [
+        "corpus:entropy-map-2024",
+        "corpus:bernoulli-entropy_maps",
+        "prefix:saad2020-fldr",
+        "composition:jendal_kuhn_massey1990"
+      ],
+      "local_evidence": [
+        "exploration/provenance.md",
+        "exploration/composition-prior-art.md"
+      ],
+      "assumptions": [
+        "Finite prefix code; a two-symbol ordinary code costs at least one bit, while H(1/3,2/3)<1.",
+        "Exact finite fair-bit decoding cannot realize1/3; infinite variable-length sampling is a different model."
+      ],
+      "next_check": "Correct in any future edited manuscript; preserve historical originals as evidence."
+    },
+    {
+      "status": "proposed_not_activated",
+      "track_ids": [
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October15 first systematic cycle; explicit version attribution in exploration/provenance.md.",
+      "origin_kind": "proposed_followup",
+      "id": "coarsened-prefix-inverse",
+      "classification": "proposed_extension",
+      "statement": "For a fixed tree and fixed grouping of leaves into logical labels, characterize exact realizability and minimum source rank from only the grouped probability law.",
+      "novelty": "open_question_no_novelty_verdict",
+      "source_ids": [
+        "corpus:entropy-map-2024",
+        "prefix:saad2020-fldr",
+        "composition:jendal_kuhn_massey1990"
+      ],
+      "local_evidence": [
+        "exploration/next-goals.md"
+      ],
+      "assumptions": [
+        "Fixed explicit decoder and grouping; uniform linear source; do not choose a new tree.",
+        "Known distinct-leaf theorem supplies only a baseline; grouped mass refinements are unknown."
+      ],
+      "next_check": "Primary homophonic/sampling/coding review, then at most two justified grouping families."
     }
   ],
   "open_literature_gates": [
@@ -2875,7 +3106,9 @@
     "Approximate probabilistic bisimulation, belief-state minimization, symbolic QIF and algebraic leakage analysis for a specific proposed abstraction.",
     "Forward/backward citations for multi-table typed symmetry and representation families.",
     "Full-proof review of OKVS2021 and updatable encryption; broader recent work before submission.",
-    "Deletion-design priority remains unresolved after the fresh matched review: further backward/forward citation tracing for exact affine-choice occupancy optimization and a native-law contribution, including inaccessible original UEP and Wei texts."
+    "Deletion-design priority remains unresolved after the fresh matched review: further backward/forward citation tracing for exact affine-choice occupancy optimization and a native-law contribution, including inaccessible original UEP and Wei texts.",
+    "Exact stopped-tree inverse/canonical equivalence in code-tree/trellis literature; full original BMT and Knuth-Yao sources still incomplete.",
+    "Grouped semantic labels require a separate realizability problem; distinct-leaf synthesis does not choose hidden mass refinements."
   ],
   "publication_gate": [
     "State a precise contribution beyond established foundations.",
@@ -2893,7 +3126,14 @@
       "Sound useful concrete-to-composition contracts beyond generic QIF semantics"
     ],
     "status": "conditional research agenda; novelty and doctoral suitability require substantive results and advisor review",
-    "next_bounded_goal": "Proposed, not active: extract one modest peer-reviewed side-project paper from existing reviewed results; compiler and broad research expansion are deferred."
+    "next_bounded_goal": "Proposed, not active: close the revised prefix paper equivalence/author review; then fixed grouped-label inverse synthesis under a fresh prior-art gate. Generic contract-planning candidate is eliminated in its current form.",
+    "previous_next_bounded_goal": {
+      "as_of": "2026-10-14",
+      "text": "Proposed, not active: extract one modest peer-reviewed side-project paper from existing reviewed results; compiler and broad research expansion are deferred.",
+      "status": "historical_superseded"
+    },
+    "current_prospectus": "doctoral-prospectus.md",
+    "first_cycle_result": "exploration/README.md"
   },
   "novelty_assessment": "novelty-assessment.md",
   "completion_deliverables": [
@@ -2903,7 +3143,12 @@
     "dossiers/observer-design.md",
     "dossiers/contract-compiler.md",
     "doctoral-prospectus.md",
-    "VALIDATION.md and reviews/"
+    "VALIDATION.md and reviews/",
+    "exploration/README.md, problem-map.md, candidates.json and rounds.md",
+    "exploration/provenance.md and corpus/catalog.json",
+    "papers/canonical-prefix/revision-2026-10-15/",
+    "exploration/validation.md, independent reviews and exact inverse study",
+    "exploration/next-goals.md"
   ],
   "classification_definitions": {
     "prior_art": "Established result or principle with primary-source overlap; includes published author precursors.",
@@ -2916,9 +3161,9 @@
     {
       "id": "codec-construction",
       "priority": 1,
-      "status": "reviewed_finite_difference_certificate_no_measured_speedup",
-      "dossier": "dossiers/codec-construction.md",
-      "question": "Which constrained decoder designs or native contracts provide a useful contribution beyond the reviewed finite-family stability result and standard coding/Fourier reductions?",
+      "status": "exact_inverse_and_graph_constrained_approximation_complete",
+      "dossier": "exploration/README.md",
+      "question": "Which fixed-decoder laws can linear sources realize exactly or approximate under explicit rank/label constraints?",
       "tracks": [
         "representation-design",
         "ribbon-law"
@@ -2938,8 +3183,8 @@
     {
       "id": "contract-compiler",
       "priority": 3,
-      "status": "bounded_proposal_with_counterexamples",
-      "dossier": "dossiers/contract-compiler.md",
+      "status": "generic_candidate_eliminated_by_matched_prior_art",
+      "dossier": "exploration/composition-prior-art.md",
       "question": "Can representation, noise and observation contracts certify useful finite cipher-map compilation decisions?",
       "tracks": [
         "composition-errors"
@@ -3039,10 +3284,22 @@
     "date": "2026-10-14",
     "role_of_project": "Peripheral side project, not the user's central research or assumed dissertation topic.",
     "target_outcome": "A peer-reviewed paper",
-    "next_execution": "Bounded extraction of one defensible manuscript from existing evidence; no publishing/submission authorization.",
+    "next_execution": "Bounded paper equivalence and human author review; thereafter separately gate grouped-label inverse synthesis.",
     "record": "publication-triage.md",
-    "next_goal": "next-goal.md",
-    "deferred_research_goal": "contract-compiler-goal.md"
+    "next_goal": "exploration/next-goals.md",
+    "deferred_research_goal": "exploration/next-goals.md",
+    "renewed_research_cycle": {
+      "date": "2026-10-15",
+      "specification": "exploration-program-goal.md",
+      "scope": "Improve one paper and complete a finite broad mapping/two-round exploration cycle; no dissertation commitment or external publication action."
+    },
+    "previous_actionable_fields": {
+      "as_of": "2026-10-14",
+      "next_execution": "Bounded extraction of one defensible manuscript from existing evidence; no publishing/submission authorization.",
+      "next_goal": "next-goal.md",
+      "deferred_research_goal": "contract-compiler-goal.md",
+      "status": "historical_superseded_by_exploration_cycle"
+    }
   },
   "publication_preparation": {
     "date": "2026-10-14",
@@ -3057,7 +3314,7 @@
     "submitted": false,
     "prior_art_review": "reviews/2026-10-14-paper-prior-art.md",
     "venue_review": "reviews/2026-10-14-paper-venues.md",
-    "next_task": "Author scientific review and factual declarations, then finalize the selected journal package; no additional experiment justified.",
+    "next_task": "Targeted equivalence review and human author review of the new six-page research revision; prior frozen packages preserved.",
     "local_venue_package": {
       "date": "2026-10-14",
       "baseline": "3dd4ad3",
@@ -3069,6 +3326,50 @@
       "new_experiments": 0,
       "human_author_approval": false,
       "submitted": false
+    },
+    "research_revision": {
+      "date": "2026-10-15",
+      "path": "papers/canonical-prefix/revision-2026-10-15/README.md",
+      "status": "reviewed_local_research_revision",
+      "new_results": [
+        "inverse-prefix-synthesis",
+        "inverse-canonical-synthesis",
+        "graph-prefix-approximation-hardness"
+      ],
+      "human_author_approval": false,
+      "submitted": false,
+      "historical_priority": "unresolved"
     }
+  },
+  "source_collections": {
+    "prefix": {
+      "path": "exploration/prefix-sources.json",
+      "records_key": "sources"
+    },
+    "composition": {
+      "path": "exploration/composition-sources.json",
+      "records_key": "sources"
+    },
+    "retrieval": {
+      "path": "exploration/retrieval-sources.json",
+      "records_key": "sources"
+    },
+    "corpus": {
+      "path": "exploration/corpus/catalog.json",
+      "records_key": "versions"
+    }
+  },
+  "source_id_policy": "Unqualified source IDs refer to sources.json. namespace:id refers to the named source_collections catalog and its records_key; versioned records may represent the same work and are not independent sources.",
+  "exploration_cycle": {
+    "baseline": "8e5249e",
+    "date": "2026-10-15",
+    "status": "complete_reviewed_and_reproduced",
+    "shortlisted": 3,
+    "deep_investigations": 2,
+    "rounds": 2,
+    "report": "exploration/README.md",
+    "problem_map": "exploration/problem-map.md",
+    "next_goals": "exploration/next-goals.md",
+    "novelty": "priority_unresolved_no_positive_claim_required"
   }
 }

@@ -1,13 +1,22 @@
 # Audited contribution ledger
 
-Review date: 2026-10-14, including construction-aware allocation from `c5de2dc`. [program.json](program.json) is the structured source of truth: each claim records assumptions, evidence, source IDs, origin, novelty status and next check. A local result is not automatically original. Audit derivations are distinct from claims already in Alexander Towell's source material.
+Review date: 2026-10-15, including the first systematic exploration cycle from `8e5249e`. [program.json](program.json) is the structured source of truth: each claim records assumptions, evidence, source IDs, origin, novelty status and next check. A local result is not automatically original. Audit derivations are distinct from claims already in Alexander Towell's source material.
 
-There are **93 tracked claims**: 13 prior-art entries, 47 local results/models, 23 invalid or underspecified claims, 5 unresolved novelty candidates and 5 proposed extensions. Only three research directions are selected. “Invalid” applies to the stated scope or cited evidence, not every restricted version.
+There are **100 tracked claims**: 15 prior-art entries, 51 local results/models, 25 invalid or underspecified claims, 4 unresolved novelty candidates and 5 proposed extensions. Only three research directions are selected. “Invalid” applies to the stated scope or cited evidence, not every restricted version.
 
-The bounded [publication pass](publication-decision.md) packages the existing
+The completed [first exploration cycle](exploration/README.md) adds polynomial
+exact inverse synthesis and a graph-constrained approximation reduction to a
+[new six-page research revision](papers/canonical-prefix/revision-2026-10-15/README.md).
+The generic compiler candidate reduces to existing semantics/assignment.
+[Versioned provenance](exploration/provenance.md), [primary comparisons](exploration/problem-map.md),
+and [independent reviews](exploration/validation.md) retain unresolved priority.
+The original inverse proposal and compiler assessment are preserved in the
+structured claim history.
+
+The earlier bounded [publication pass](publication-decision.md) packages the existing
 `canonical-free-label` and `fixed-label-obstruction` results into one
-[local theorem note](papers/canonical-prefix/README.md). No new scientific claim
-or experimental family is added. Its [claim-to-evidence map](papers/canonical-prefix/claims.json)
+[local theorem note](papers/canonical-prefix/README.md). That earlier pass added no scientific claim
+or experimental family; the separately activated October 15 cycle does. Its [claim-to-evidence map](papers/canonical-prefix/claims.json)
 and [fresh primary comparison](reviews/2026-10-14-paper-prior-art.md) preserve
 unresolved priority. The coupled native Fourier bound is an application of
 published general identities, and its negative cost comparison remains explicit.
@@ -31,6 +40,8 @@ The [source catalog](sources.json) contains 94 records at varying inspection dep
 | `fixed-subspace-transversal` | With every obligatory row fiber nonempty, selecting representatives spanning a supplied subspace is exactly the Rado–Perfect partial-transversal / linear-partition matroid-intersection problem. | [Record](derivations/fixed-label-feasibility.md) |
 | `small-bias-fourier-tv` | Nontrivial output parity biases bound TV from a uniform binary span by one half their Euclidean norm; affine indicator Fourier expansions give decoder-specific refinements. | [Record](reviews/2026-10-13-native-law-prior-art.md) |
 | `reusable-affine-fourier-evaluation` | Bit-sliced parity evaluation, affine-indicator Fourier expansion and signed aggregation provide standard reusable evaluation of finite linear-query laws; coefficient caching or the Fourier inequality alone is not a new contribution. | [Record](reviews/2026-10-13-fixed-geometry-prior-art.md) |
+| `contract-aware-compiler` | For a bounded finite program retaining the full joint build/representation/history state, contract checking is established kernel semantics; optimizing over the same legality and cost tables is ordinary constrained assignment. | [Record](exploration/composition-prior-art.md) |
+| `prefix-synchronized-branching` | Successive uniform linear prefix projections extend by a fair independent bit or the graph of a linear functional, synchronously across all reachable prefixes. | [Record](exploration/prefix-prior-art.md) |
 
 ## Local conditional results and audit lemmas
 
@@ -46,7 +57,6 @@ The [source catalog](sources.json) contains 94 records at varying inspection dep
 | `graded-robustness` | For nested spans and distinct affine decoder cells, TV is baseline mass of newly missed classes. For distinct prefix leaves, the first positive-loss deletion threshold is deepest-hit projected cogirth; positive severity retains affine-region information. | [Record](../papers/codec-controlled-retrieval/paper/codec_retrieval.tex) |
 | `affine-full-support` | A linear subspace hitting every cell of a complete affine-subspace partition realizes each ambient cell share under its uniform law. | [Record](theory-notes.md) |
 | `robust-representative-support` | For a complete prefix codec, full Kraft-law control under every representative choice is equivalent to blocking every nonzero annihilating hyperplane by a stored affine class. | [Record](theory-notes.md) |
-| `canonical-free-label` | Every complete all-valid prefix-decoded uniform-subspace law has a canonical-generator realization; the minimum generator count is minus log2 of its smallest positive mass. | [Record](derivations/canonical-realizability.md) |
 | `fixed-label-obstruction` | Canonicalization can change the law when the stored labels are fixed; two rows and three leaves suffice. | [Record](derivations/canonical-realizability.md) |
 | `bayes-membership-risk` | Optimal decoded-tuple membership accuracy is 1 minus the sum of min(pi*p_y,(1-pi)*product_i alpha_i(y)). | [Record](reviews/2026-10-13-distribution.md) |
 | `private-decoder-identifiability` | Identical public maps and all token histories can correspond to latent MI 0 or 1 under different private decoders. | [Record](reviews/2026-10-13-distribution.md) |
@@ -83,6 +93,11 @@ The [source catalog](sources.json) contains 94 records at varying inspection dep
 | `finite-seed-bank-cost-risk` | Uniform seed-bank sampling with replacement and a cap yields uniform successful seeds conditional on success, exact truncated-geometric work, and a mean fixed-artifact objective computable from all ordered successful seed pairs including equal indices. | [Record](derivations/construction-aware-allocation.md) |
 | `native-allocation-finite-tradeoff` | In the six frozen binary construction/scenario cases, native allocation improves mean fixed-pair Bayes accuracy by at least 1/64 over repaired uniform in three cases under the same actual seed-success floor and 32-byte pair format. | [Record](dossiers/construction-aware-allocation.md) |
 | `native-allocation-competitive-gap` | None of the six frozen native optima improves on the strongest other repaired baseline by the 1/64 effect threshold; small positive gaps occur, but the full query-side oracle has no demonstrated practical efficiency advantage. | [Record](dossiers/construction-aware-allocation.md) |
+| `canonical-free-label` | Every complete all-valid prefix-decoded uniform-subspace law has a canonical-generator realization; the minimum generator count is minus log2 of its smallest positive mass. | [Record](derivations/canonical-realizability.md) |
+| `inverse-prefix-synthesis` | An exact rational law on distinct leaves of an explicit complete binary prefix tree is realizable iff every active level has uniformly fair splits or consistent linear deterministic choices. Gaussian elimination constructs a minimum-rank source without backtracking. | [Record](exploration/prefix-prior-art.md) |
+| `inverse-canonical-synthesis` | Composing exact inverse synthesis with decoder-adapted canonicalization constructs a minimum-size canonical generator set in polynomial time from a feasible target law alone. | [Record](exploration/prefix-prior-art.md) |
+| `graph-prefix-approximation-hardness` | TV nearest-law decision is NP-complete for sources U_h={(x,h dot x)} and explicit complete trees of maximum depth k+1. A biased trie preserves nearest-codeword Hamming distance by a positive affine objective identity, including repeated and zero columns. | [Record](exploration/prefix-prior-art.md) |
+| `entropy-map-prefix-precursor` | The preserved entropy-map.Rmd already contains multiple prefix codewords per logical output, asymmetric loss and global/bucket seed search; it does not state the current linear-source canonical or inverse theorem. | [Record](exploration/provenance.md) |
 
 ## Invalid, underspecified or unsupported claims
 
@@ -111,6 +126,8 @@ The [source catalog](sources.json) contains 94 records at varying inspection dep
 | `fixed-geometry-implies-small-loss` | Fixed geometry, equal output spans and rank-one word differences alone do not ensure small decoded deletion loss: a nested zero-free linear-system deletion has prediction error one. | [Record](reviews/fixed-geometry-independent-math.json) |
 | `independent-builds-native-product` | Independent successful builds do not imply product nonmember outputs on a common query key or justify scoring an averaged channel as fixed-artifact risk; same-key heterogeneity and visible build choice are separate obstructions. | [Record](derivations/construction-aware-allocation.md) |
 | `allocation-transfer-budget` | An ideal or unmodified-mode allocation need not preserve the actual build budget after a biased-output change: transferred cuts 128 and 140 have success 1/64 instead of the required 1/16 and each produce 20 failures in 128 capped builds. | [Record](dossiers/construction-aware-allocation.md) |
+| `unrestricted-approximation-hardness-transfer` | The graph-constrained hardness result does not prove hardness over all source ranks: a uniform two-bit law is exact at rank2 while every rank1 graph has TV1/2. | [Record](experiments/inverse-prefix/test_inverse.py) |
+| `finite-prefix-entropy-equality` | The older exact expected-code-length equals Shannon entropy assertion is unjustified for general finite prefix codes; it also cannot substitute for fixed linear-source rank k. | [Record](exploration/provenance.md) |
 
 ## Unresolved novelty candidates
 
@@ -119,18 +136,17 @@ The [source catalog](sources.json) contains 94 records at varying inspection dep
 | `typed-structure-symmetry` | The appropriate automorphism action may characterize posterior candidates for several typed public operations and query tuples. | [Record](theory-notes.md) |
 | `native-frequency-law` | A prospective construction-specific deletion-uniform certificate may be possible using stable query geometry and reusable bounds on exposed parity masks; the current exhaustive certificate does not establish this. | [Record](dossiers/native-law-deletion.md) |
 | `state-compression` | A state abstraction preserving future observations and decoded correctness could make exact analysis scale for useful construction families. | [Record](experiments/composition-errors/README.md) |
-| `contract-aware-compiler` | Synthesize/check finite cipher-map DAGs with representation, input-law, noise and declared-observation obligations. | [Record](dossiers/contract-compiler.md) |
 | `quantitative-deletion-design` | Find a useful structural or scalable improvement for choice-dependent positive deletion severity beyond the exact finite subspace formulation and capped-multiplicity DP, under a required U and affine representative constraints. | [Record](derivations/fixed-label-feasibility.md) |
 
 ## Proposed extensions
 
 | Claim | Assessment | Evidence |
 | --- | --- | --- |
-| `inverse-prefix-synthesis` | For an arbitrary, unpromised probability vector on distinct prefix leaves, decide whether a linear-subspace realization exists and construct one; distinguish this from the solved conditional fixed-label tests. | [Record](derivations/canonical-realizability.md) |
 | `adaptive-retuning` | Jointly optimize source drift, legacy validity, update cost and retained public histories. | [Record](reviews/2026-10-13-distribution.md) |
 | `distortion-allocation` | Choose acceptance regions to optimize finite bounded-error seed search rather than exact-correctness success. | [Record](reviews/2026-10-13-foundations.md) |
 | `rank-aware-utility` | Measure top-k/rank loss separately from exact-value and membership errors in approximate retrieval. | [Record](reviews/2026-10-13-history.md) |
 | `workload-materialization` | Select heterogeneous materialized subqueries under storage, fallback, rank-loss and declared-observer costs. | [Record](reviews/2026-10-13-history.md) |
+| `coarsened-prefix-inverse` | For a fixed tree and fixed grouping of leaves into logical labels, characterize exact realizability and minimum source rank from only the grouped probability law. | [Record](exploration/next-goals.md) |
 
 ## Priority and novelty discipline
 
@@ -140,6 +156,11 @@ Native rebuilds can have large decoded changes at zero ideal span loss. Fixed192
 
 The allocation follow-up completes the planned construction gate. Exact native arithmetic, measured work and all 41 failures are independently reproduced. Known optimization explains the generic ideal problem; the exact native oracle has smaller positive improvements over the best other baseline, but none reaches the 1/64 margin. It has no demonstrated practical efficiency advantage. The `finite-acceptance-design` classification is narrowed to this known ideal core, with the former broad candidate retained in its structured history; broader native applications are not declared solved.
 
-The next substantive research option is the bounded compiler-contract question, while codec construction remains the corpus anchor. The user now prioritizes [one peer-reviewed side-project paper](publication-triage.md) from existing evidence, so this research option is deferred. Compare transported input-law and inactive-arm obligations with existing representation planners and probabilistic refinement before claiming a contribution. Framework expansion needs a concrete reusable requirement.
+The generic compiler option is now eliminated under the matched finite contract.
+Exact inverse synthesis has a reviewed constructive solution, while constrained
+TV fitting inherits nearest-codeword hardness. These are additions to one paper,
+not evidence of a new general foundation. The [next bounded goals](exploration/next-goals.md)
+prioritize paper equivalence review, then grouped-label synthesis. Framework
+expansion still requires a concrete reusable need.
 
 Broad framework claims remain unsupported: marginal entropy is not secrecy, orbit size is not a general entropy bound, and totality does not guarantee hiding or safe composition. Manuscripts and archives remain preserved; corrections are recorded here rather than silently rewriting them.

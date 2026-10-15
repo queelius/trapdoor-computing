@@ -1,25 +1,27 @@
 # Trapdoor computing research program
 
-The user has requested renewed paper work and broader exploration. The
-[proposed research-cycle goal](exploration-program-goal.md) combines prior-art
-mapping, versioned discovery of earlier public work and at most two new deep
-investigations. It is proposed, not activated; the existing paper and evidence
-remain the starting checkpoint. See the [scope note](reviews/2026-10-15-exploration-scope.md).
+The first [systematic research cycle](exploration/README.md) is complete. The
+current deliverable is the six-page [research revision](papers/canonical-prefix/revision-2026-10-15/README.md),
+*Realizing Prefix-Decoded Laws by Binary Linear Sources*. It adds polynomial
+exact inverse synthesis and a graph-constrained approximation complexity boundary
+to the canonical theorem. The original four-page journal-format package and
+six-page draft remain frozen. This is a reviewed local result, not a submission,
+acceptance or historical-priority certification.
 
-The current deliverable is the [local author-review package](papers/canonical-prefix/submission/README.md)
-for The Computer Journal, Section A. It formats the same
-[*Canonical Realizations of Prefix-Decoded Linear Sources*](papers/canonical-prefix/README.md)
-paper in four journal-template pages and preserves its initial six-page draft.
-The [publication decision](publication-decision.md) explains why the backup theorem
-was selected after reviewing the native study. Exact reproduction, internal
-scientific review and the venue audit are retained. This is a candidate for human
-author review, not a submitted, accepted or historically certified first result.
+Start with the [cycle synthesis](exploration/README.md), [problem map](exploration/problem-map.md),
+[provenance increment](exploration/provenance.md) and [validation](exploration/validation.md).
+The updated [doctoral prospectus](doctoral-prospectus.md), [coverage map](coverage.md),
+and [100-claim ledger](contribution-ledger.md) separate existing author results,
+new derivations, known reductions, invalid claims and proposed work. The cycle
+shortlisted three candidates, deeply investigated two, and eliminated the generic
+compiler candidate through a matched prior-art reduction.
 
-Start with the [doctoral prospectus](doctoral-prospectus.md), then the
-[corpus coverage map](coverage.md) and [audited contribution ledger](contribution-ledger.md).
-The three current candidate dossiers are [codec construction](dossiers/codec-construction.md),
-[observer-aware allocation](dossiers/observer-design.md), and
-[contract-aware compilation](dossiers/contract-compiler.md).
+The [activated specification](exploration-program-goal.md), [starting scope](reviews/2026-10-15-exploration-scope.md),
+[execution plan](exploration/plan.md) and [two rounds](exploration/rounds.md) retain
+its finite stopping criteria. [Next bounded goals](exploration/next-goals.md)
+prioritize paper equivalence/author review, then fixed grouped-label inverse
+synthesis. Those goals are proposals; no background crawl or external action
+has been activated.
 
 The latest [fixed-geometry dossier](dossiers/fixed-geometry.md) gives a useful
 finite-family difference certificate: coupled bounds meet 1/8 for all 256 fixed
@@ -33,9 +35,9 @@ Known optimization explains the generic ideal problem. Its
 [validation](ALLOCATION-VALIDATION.md) records 474 passing tests, independent
 reproduction and all build failures. Following the user's clarification, the
 bounded [publication goal](publication-goal.md) extracted one modest theorem note
-from existing evidence. See [publication triage](publication-triage.md) and the
-[next bounded task](next-goal.md). The compiler study is deferred. Historical
-novelty remains unestablished.
+from existing evidence. The earlier [publication triage](publication-triage.md) and [next-task record](next-goal.md)
+are retained as history. The new cycle supersedes the generic compiler proposal
+with an explicit known-work reduction. Historical novelty remains unestablished.
 
 The preceding [native-law dossier](dossiers/native-law-deletion.md) preserves
 individual-law certificates and logical-rebuild counterexamples on the same finite

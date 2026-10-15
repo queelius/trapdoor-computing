@@ -1,0 +1,922 @@
+[
+  {
+    "block": 1,
+    "tag": "p",
+    "text": "This project is available on GitHub ."
+  },
+  {
+    "block": 2,
+    "tag": "h2",
+    "text": "Boolean Algebra"
+  },
+  {
+    "block": 3,
+    "tag": "p",
+    "text": "A Boolean algebra is a mathematical structure that captures the properties of logical operations and sets. Formally, it is a 6-tuple $(B, \\land, \\lor, \\neg, 0, 1)$, where"
+  },
+  {
+    "block": 4,
+    "tag": "li",
+    "text": "$B$ is a set of elements,"
+  },
+  {
+    "block": 5,
+    "tag": "li",
+    "text": "$\\land$ ($\\rm{and}$) and $\\lor$ ($\\rm{or}$) are binary operations on $B$,"
+  },
+  {
+    "block": 6,
+    "tag": "li",
+    "text": "$\\neg$ ($\\rm{not}$) is a unary operation on $B$,"
+  },
+  {
+    "block": 7,
+    "tag": "li",
+    "text": "$0$ and $1$ are elements of $B$, the minimum and maximum elements."
+  },
+  {
+    "block": 8,
+    "tag": "p",
+    "text": "These must satisfy the usual axioms: closure, commutativity, associativity, distributivity, identity, and complements [1]."
+  },
+  {
+    "block": 9,
+    "tag": "p",
+    "text": "Boolean algebras show up everywhere. They form the foundation of propositional logic and are fundamental to digital circuit design and computer architecture [2]."
+  },
+  {
+    "block": 10,
+    "tag": "p",
+    "text": "In set theory, the standard representation is the power set of a set $X$, denoted $\\mathcal{P}(X)$:"
+  },
+  {
+    "block": 11,
+    "tag": "li",
+    "text": "$B = \\mathcal{P}(X)$,"
+  },
+  {
+    "block": 12,
+    "tag": "li",
+    "text": "$\\land = \\cap$ (set intersection),"
+  },
+  {
+    "block": 13,
+    "tag": "li",
+    "text": "$\\lor = \\cup$ (set union),"
+  },
+  {
+    "block": 14,
+    "tag": "li",
+    "text": "$\\neg = \\complement$ (set complement),"
+  },
+  {
+    "block": 15,
+    "tag": "li",
+    "text": "$0 = \\emptyset$ (empty set),"
+  },
+  {
+    "block": 16,
+    "tag": "li",
+    "text": "$1 = X$ (universal set)."
+  },
+  {
+    "block": 17,
+    "tag": "p",
+    "text": "This set-theoretic Boolean algebra, $(\\mathcal{P}(X), \\cap, \\cup, \\complement, \\emptyset, X)$, is the canonical example and the starting point for what follows: a Boolean algebra over trapdoors [3]. The construction preserves the familiar Boolean algebra properties while introducing cryptographic elements for secure computations."
+  },
+  {
+    "block": 18,
+    "tag": "h2",
+    "text": "Homomorphisms in Boolean Algebra"
+  },
+  {
+    "block": 19,
+    "tag": "p",
+    "text": "A homomorphism is a structure-preserving map between two algebraic structures of the same type. For Boolean algebras, it is a function that preserves the operations and special elements."
+  },
+  {
+    "block": 20,
+    "tag": "p",
+    "text": "Given two Boolean algebras $(A, \\land_A, \\lor_A, \\neg_A, 0_A, 1_A)$ and $(B, \\land_B, \\lor_B, \\neg_B, 0_B, 1_B)$, a function $f: A \\to B$ is a Boolean algebra homomorphism if for all $x, y \\in A$:"
+  },
+  {
+    "block": 21,
+    "tag": "li",
+    "text": "$f(x \\land_A y) = f(x) \\land_B f(y)$"
+  },
+  {
+    "block": 22,
+    "tag": "li",
+    "text": "$f(x \\lor_A y) = f(x) \\lor_B f(y)$"
+  },
+  {
+    "block": 23,
+    "tag": "li",
+    "text": "$f(\\neg_A x) = \\neg_B f(x)$"
+  },
+  {
+    "block": 24,
+    "tag": "li",
+    "text": "$f(0_A) = 0_B$"
+  },
+  {
+    "block": 25,
+    "tag": "li",
+    "text": "$f(1_A) = 1_B$"
+  },
+  {
+    "block": 26,
+    "tag": "p",
+    "text": "A homomorphism preserves structure across the mapping: you can perform operations in one algebra and have them correspond to operations in the other [4]."
+  },
+  {
+    "block": 27,
+    "tag": "p",
+    "text": "This matters because it lets us build a mapping between our original Boolean algebra and a new structure with cryptographic elements while still maintaining the essential properties. Operations in the trapdoor algebra remain logically consistent with standard Boolean operations."
+  },
+  {
+    "block": 28,
+    "tag": "p",
+    "text": "In the following sections, I introduce a specific homomorphism $F$ that maps elements from our original algebra to a Boolean algebra over bit strings, incorporating a cryptographic hash function. This homomorphism is the foundation of the Boolean algebra over trapdoors."
+  },
+  {
+    "block": 29,
+    "tag": "h2",
+    "text": "The Bernoulli Model"
+  },
+  {
+    "block": 30,
+    "tag": "p",
+    "text": "Before introducing the Bernoulli homomorphism, I need to cover the underlying framework: the Bernoulli model."
+  },
+  {
+    "block": 31,
+    "tag": "p",
+    "text": "The Bernoulli model is a probabilistic framework for representing and reasoning about approximations of values. A value can be anything from a set, whether that set is something simple like $\\lbrace\\rm{true}, \\rm{false}\\rbrace$ or the set of functions $X \\to Y$ (I call these Bernoulli maps in the general case)."
+  },
+  {
+    "block": 32,
+    "tag": "p",
+    "text": "It introduces controlled uncertainty into computations, allowing trade-offs between accuracy and other desirable properties like space efficiency or security."
+  },
+  {
+    "block": 33,
+    "tag": "p",
+    "text": "Formally, for any type $\\mathcal{T}$, we define its Bernoulli approximation as"
+  },
+  {
+    "block": 34,
+    "tag": "p",
+    "text": "When we observe a value from the Bernoulli Model process, we write $B_{\\mathcal{T}}(x)$, where $x$ is the latent value of type $\\mathcal{T}$ that we cannot observe directly. The model introduces an error probability $\\epsilon(x)$:"
+  },
+  {
+    "block": 35,
+    "tag": "p",
+    "text": "For a first-order Bernoulli model, $\\epsilon(x) = \\epsilon$ for all $x \\in \\mathcal{T}$, i.e., a constant (and usually known) probability. We say the order is $k=1$. For instance, a noisy binary symmetric channel might have $\\epsilon = 0.1$, meaning every observed value has a 10% chance of being wrong. For higher-order models, $\\epsilon : \\mathcal{T} \\mapsto [0,1]$ represents error probabilities under different conditions."
+  },
+  {
+    "block": 36,
+    "tag": "p",
+    "text": "Key properties:"
+  },
+  {
+    "block": 37,
+    "tag": "li",
+    "text": "Propagation of uncertainty: When operations are performed on Bernoulli approximations, uncertainties combine in well-defined ways."
+  },
+  {
+    "block": 38,
+    "tag": "li",
+    "text": "Trade-off between accuracy and other properties: By adjusting the probabilities, we balance accuracy against other characteristics."
+  },
+  {
+    "block": 39,
+    "tag": "li",
+    "text": "Generalization to complex types: The model applies to simple types like Booleans and to complex types including functions and algebraic structures."
+  },
+  {
+    "block": 40,
+    "tag": "p",
+    "text": "In this work, the Bernoulli Model provides the framework for analyzing the behavior of our cryptographic constructions."
+  },
+  {
+    "block": 41,
+    "tag": "h2",
+    "text": "A Boolean Algebra Over Free Semigroups"
+  },
+  {
+    "block": 42,
+    "tag": "p",
+    "text": "Consider the Boolean algebra"
+  },
+  {
+    "block": 43,
+    "tag": "p",
+    "text": "where $\\mathcal{P}$ is the powerset, $X$ is an alphabet, and $X^{\\ast}$ is the free semigroup on $X$, closed under concatenation:"
+  },
+  {
+    "block": 44,
+    "tag": "p",
+    "text": "For example, if"
+  },
+  {
+    "block": 45,
+    "tag": "p",
+    "text": "then"
+  },
+  {
+    "block": 46,
+    "tag": "p",
+    "text": "and"
+  },
+  {
+    "block": 47,
+    "tag": "p",
+    "text": "where $\\epsilon$ is the empty string."
+  },
+  {
+    "block": 48,
+    "tag": "p",
+    "text": "For Boolean algebras over finite sets, a standard approach is to represent sets as bit strings of length $n$: the mapping $\\mathbb{A} \\mapsto a_1 \\ldots a_n$ where bit $a_j = 1$ if the $j$-th element (under some ordering) is in $\\mathbb{A}$, otherwise $a_j = 0$. With $n$ bits, you can uniquely represent $2^n$ sets."
+  },
+  {
+    "block": 49,
+    "tag": "p",
+    "text": "Our case is harder because we have a Boolean algebra over the infinitely large free semigroup $X^{\\ast}$. The plan is to stick with the finite bit string representation, accepting a controllable error on membership queries: the false positive rate (probability that an element not in the set falsely tests positive), assuming elements are selected randomly from $X^{\\ast}$."
+  },
+  {
+    "block": 50,
+    "tag": "p",
+    "text": "We map elements of $X^{\\ast}$ to bit strings in $\\lbrace0,1\\rbrace^2$ using a cryptographic hash function $h : X^{\\ast} \\mapsto \\lbrace0,1\\rbrace^2$. If we randomly choose two elements of $X^{\\ast}$, the collision probability is $2^{-n}$. Collisions are the fundamental source of error, and this is what makes the approximate Boolean algebra a Bernoulli Model process."
+  },
+  {
+    "block": 51,
+    "tag": "h2",
+    "text": "Approximate Boolean Algebra Over Trapdoors"
+  },
+  {
+    "block": 52,
+    "tag": "p",
+    "text": "Consider the Boolean algebra"
+  },
+  {
+    "block": 53,
+    "tag": "p",
+    "text": "where $&$, $|$, and $\\sim$ are the bitwise $\\operatorname{and}$, $\\operatorname{or}$, and $\\operatorname{not}$. We define a homomorphism $F$:"
+  },
+  {
+    "block": 54,
+    "tag": "p",
+    "text": "where $h : X^{\\ast} \\mapsto \\lbrace0,1\\rbrace^n$ is a cryptographic hash function, $s \\in X^{\\ast}$ is a secret, and $\\lbrace x_{j_1}, \\ldots, x_{j_k}\\rbrace \\subseteq X^{\\ast}$."
+  },
+  {
+    "block": 55,
+    "tag": "p",
+    "text": "Operations in $A$ are set operations; operations in $B$ are bitwise operations. For example, suppose $x,y \\in \\mathcal{P}(X^{\\ast})$ with $y \\subset x$. If $F(x) = 0110$ and $F(y) = 0010$, then $F(x \\land_A y) = F(x) \\land_B F(y) = 0110 | 0010 = 00010 = F(y)$."
+  },
+  {
+    "block": 56,
+    "tag": "p",
+    "text": "We assume $h$ distributes uniformly over $\\lbrace0,1\\rbrace^n$, so the a priori collision probability between two elements is $2^{-n}$."
+  },
+  {
+    "block": 57,
+    "tag": "p",
+    "text": "If we map $A$ to $B$ via homomorphism $F$ and apply the same operations in both, we get a representation of the result in $B$ for the ground truth in $A$. But if we query $A$ and $B$ for membership, we may see discrepancies. The homomorphism $F$ itself is approximate in the negation operation: $F(\\neg_A x) \\neq \\neg_B F(x)$."
+  },
+  {
+    "block": 58,
+    "tag": "p",
+    "text": "These discrepancies come from the finite number ($2^n$) of bit strings used to represent elements of $\\mathcal{P}(X^{\\ast})$. So $B$ is an approximate Boolean algebra when used to model operations in $A$. The approximation error is controllable by changing $n$, and different operations have different error rates."
+  },
+  {
+    "block": 59,
+    "tag": "p",
+    "text": "The cryptographic hash function $h$ is one-way: computationally infeasible (actually impossible, since the mapping is non-injective) to reverse. This is crucial for security, ensuring original elements in $X^{\\ast}$ cannot be reconstructed from their bit string representations. Since $F$ uses $h$, it is an approximate one-way homomorphism mapping Boolean algebra $A$ to Boolean algebra $B$ over trapdoors."
+  },
+  {
+    "block": 60,
+    "tag": "h3",
+    "text": "Homomorphism Properties"
+  },
+  {
+    "block": 61,
+    "tag": "p",
+    "text": "We have Boolean algebras $A$ and $B$ as described. We want to model operations in $A$ using $B$ via $F$. In the proofs below, let $X = \\lbrace a,b\\rbrace$ with $x = \\lbrace a,b,ab\\rbrace$ and $y = \\lbrace b,ab,bb\\rbrace$."
+  },
+  {
+    "block": 62,
+    "tag": "p",
+    "text": "The homomorphism must satisfy:"
+  },
+  {
+    "block": 63,
+    "tag": "li",
+    "text": "$F(x \\land_A y) = F(x) \\land_B F(y)$"
+  },
+  {
+    "block": 64,
+    "tag": "li",
+    "text": "$F(x \\lor_A y) = F(x) \\lor_B F(y)$"
+  },
+  {
+    "block": 65,
+    "tag": "li",
+    "text": "$F(\\neg_A x) = \\neg_B F(x)$"
+  },
+  {
+    "block": 66,
+    "tag": "li",
+    "text": "$F(0_A) = 0_B$"
+  },
+  {
+    "block": 67,
+    "tag": "li",
+    "text": "$F(1_A) = 1_B$"
+  },
+  {
+    "block": 68,
+    "tag": "p",
+    "text": "I show these hold for all properties except the third, which fails due to the approximate nature of the algebra. So $F$ is an approximate Boolean algebra homomorphism."
+  },
+  {
+    "block": 69,
+    "tag": "p",
+    "text": "Proof of First Property: We want $F(x \\land_A y) = F(x) \\land_B F(y)$. From the LHS:"
+  },
+  {
+    "block": 70,
+    "tag": "p",
+    "text": "From the RHS:"
+  },
+  {
+    "block": 71,
+    "tag": "p",
+    "text": "Since $&$ and $|$ are bitwise $\\operatorname{and}$ and $\\operatorname{or}$, only the bits corresponding to hashes appearing in both groups survive the $\\operatorname{and}$. Only $h(b)$ and $h(ab)$ appear in both, so:"
+  },
+  {
+    "block": 72,
+    "tag": "p",
+    "text": "Thus $F(x \\land_A y) = F(x) \\land_B F(y)$, and this generalizes to any two sets in $A$."
+  },
+  {
+    "block": 73,
+    "tag": "p",
+    "text": "Proof of Second Property: We want $F(x \\lor_A y) = F(x) \\lor_B F(y)$. From the LHS:"
+  },
+  {
+    "block": 74,
+    "tag": "p",
+    "text": "From the RHS:"
+  },
+  {
+    "block": 75,
+    "tag": "p",
+    "text": "By commutativity, associativity, and idempotency of bitwise $\\operatorname{or}$:"
+  },
+  {
+    "block": 76,
+    "tag": "p",
+    "text": "So $F(x \\lor_A y) = F(x) \\lor_B F(y)$. This generalizes to any two sets in $A$."
+  },
+  {
+    "block": 77,
+    "tag": "p",
+    "text": "Proof of Fourth Property: $F(0_A) = F(\\emptyset) = 0^n = 0_B$. Trivial by definition."
+  },
+  {
+    "block": 78,
+    "tag": "p",
+    "text": "Proof of Fifth Property: $F(1_A) = F(X^{\\ast}) = 1^n = 1_B$. Also trivial by definition."
+  },
+  {
+    "block": 79,
+    "tag": "p",
+    "text": "We proved properties 1, 2, 4, and 5. Note that we did not show identities like"
+  },
+  {
+    "block": 80,
+    "tag": "p",
+    "text": "since $F$ is one-way and has no inverse. Now I show that property 3 does not hold."
+  },
+  {
+    "block": 81,
+    "tag": "p",
+    "text": "Disproof of Third Property: We want to disprove $F(\\neg_A x) = \\neg_B F(x)$. Starting from the LHS:"
+  },
+  {
+    "block": 82,
+    "tag": "p",
+    "text": "which is an infinite set containing everything in $X^{\\ast}$ except $a$, $b$, and $ab$. It includes $bb$, $aaaaabbabababa$, $\\epsilon$, and so on."
+  },
+  {
+    "block": 83,
+    "tag": "p",
+    "text": "Assuming $h$ distributes these uniformly over bit strings of length $n$, by the pigeonhole principle, every bit string in $\\lbrace0,1\\rbrace^n$ has multiple elements hashing to it. Applying $F$ to the complement:"
+  },
+  {
+    "block": 84,
+    "tag": "p",
+    "text": "the result is all ones:"
+  },
+  {
+    "block": 85,
+    "tag": "p",
+    "text": "From the RHS:"
+  },
+  {
+    "block": 86,
+    "tag": "p",
+    "text": "This is a finite number of elements OR-ed together, then bitwise NOT-ed. Due to the hash function, some bit positions will be 1 and others 0, giving a bit string that is not all ones:"
+  },
+  {
+    "block": 87,
+    "tag": "p",
+    "text": "So $F(\\neg_A x) \\neq \\neg_B F(x)$. As $|x|$ increases, the probability that $F(\\neg_A x) = 0^n$ approaches 1, and asymptotically as $|x| \\to \\infty$ the third property holds. But in general, $F$ is only an approximate Boolean algebra homomorphism."
+  },
+  {
+    "block": 88,
+    "tag": "h2",
+    "text": "Single-Level Hashing Scheme"
+  },
+  {
+    "block": 89,
+    "tag": "p",
+    "text": "In the next section I introduce a two-level hashing scheme that reduces space complexity. First, I derive the space complexity of the single-level scheme for representing free semigroups as “dense” bit strings of size $n$. The punchline: to keep false positive rates on membership ($\\in_B$) and subset ($\\subseteq_B$) constant, the number of bits $n$ must grow exponentially with the number of elements. This limits the scheme to very small sets. The two-level scheme addresses this."
+  },
+  {
+    "block": 90,
+    "tag": "p",
+    "text": "I derive the single-level scheme first because it is theoretically interesting and provides the foundation for the two-level scheme."
+  },
+  {
+    "block": 91,
+    "tag": "h3",
+    "text": "Relational Predicates"
+  },
+  {
+    "block": 92,
+    "tag": "p",
+    "text": "Here I view the Boolean algebra in a set-theoretic context and define the fundamental predicates: membership and subset relations."
+  },
+  {
+    "block": 93,
+    "tag": "h4",
+    "text": "Set Membership"
+  },
+  {
+    "block": 94,
+    "tag": "p",
+    "text": "Set membership $\\in$ tests whether an element is in a set. Boolean algebra $A$ has:"
+  },
+  {
+    "block": 95,
+    "tag": "p",
+    "text": "defined as"
+  },
+  {
+    "block": 96,
+    "tag": "p",
+    "text": "where $1_b$ is the set indicator function."
+  },
+  {
+    "block": 97,
+    "tag": "p",
+    "text": "For approximate Boolean algebra $B$:"
+  },
+  {
+    "block": 98,
+    "tag": "p",
+    "text": "defined as"
+  },
+  {
+    "block": 99,
+    "tag": "p",
+    "text": "This means we test membership by checking that if $h(a)$ has a bit set to 1, that bit must also be set in $h(b)$. This permits false positives: $a \\in_B b$ may test true even if $a \\notin_A b$."
+  },
+  {
+    "block": 100,
+    "tag": "p",
+    "text": "When we take the union of two sets, we take the bitwise $\\operatorname{or}$ of the two bit strings.\nConsider two edge cases. The empty set $0_A = \\emptyset$ has representation $F 0_B = 0^n$, and the singleton $\\lbrace a\\rbrace$ has representation $F \\lbrace a\\rbrace = h(a)$. Their union:"
+  },
+  {
+    "block": 101,
+    "tag": "p",
+    "text": "Similarly, the universal set $X$ with representation $F X = 1^n$ and singleton $\\lbrace a\\rbrace$:"
+  },
+  {
+    "block": 102,
+    "tag": "p",
+    "text": "Now consider the union of two singletons $\\lbrace a\\rbrace$ and $\\lbrace b\\rbrace$:"
+  },
+  {
+    "block": 103,
+    "tag": "p",
+    "text": "Let $Y = h(\\lbrace a\\rbrace)$ and $Z = h(\\lbrace b\\rbrace)$. The probability that the $j$-th bit is 1 in $Y$ is $1/2$, same for $Z$. The probability that the $j$-th bit is 1 in $X = Y \\lor_B Z$:"
+  },
+  {
+    "block": 104,
+    "tag": "p",
+    "text": "By De Morgan’s laws:"
+  },
+  {
+    "block": 105,
+    "tag": "p",
+    "text": "By independence:"
+  },
+  {
+    "block": 106,
+    "tag": "p",
+    "text": "and since $h$ is uniform over $\\lbrace0,1\\rbrace^n$, each bit is 0 with probability $1/2$:"
+  },
+  {
+    "block": 107,
+    "tag": "p",
+    "text": "Generalizing to $k$ unions of unique singletons:"
+  },
+  {
+    "block": 108,
+    "tag": "p",
+    "text": "Using the approximation $(1 - y) \\approx e^{-y}$ for small $y$, with $y = 2^{-k}$:"
+  },
+  {
+    "block": 109,
+    "tag": "p",
+    "text": "The probability that all bits are 1:"
+  },
+  {
+    "block": 110,
+    "tag": "p",
+    "text": "Since $e^{-n/2^k} \\to 1$ as $k \\to \\infty$, the union of $k$ singletons converges in probability to the universal set $1^n$. At that point, further unions change nothing."
+  },
+  {
+    "block": 111,
+    "tag": "p",
+    "text": "Suppose we have a set $W$ and want to test if a randomly chosen $x \\in X$ is a member. Let $h$ be the hash of $x$ with $j$-th bit $h_j$. If $x$ actually is in $W$, all bits set to 1 in $F x$ are also 1 in $F W$ by construction. The false negative rate is $0$."
+  },
+  {
+    "block": 112,
+    "tag": "p",
+    "text": "If $x$ is not in $W$, a false positive may occur. For a false positive, every bit where $h_j = 1$ must also be 1 in $W_j$. This is logical implication:"
+  },
+  {
+    "block": 113,
+    "tag": "p",
+    "text": "Equivalently:"
+  },
+  {
+    "block": 114,
+    "tag": "p",
+    "text": "The probability:"
+  },
+  {
+    "block": 115,
+    "tag": "p",
+    "text": "With $h$ uniform, $\\Pr\\lbrace h_j = 1\\rbrace = 1/2$. After $k$ unions, $\\Pr\\lbrace W_j = 0\\rbrace = 2^{-k}$. Therefore:"
+  },
+  {
+    "block": 116,
+    "tag": "p",
+    "text": "For a false positive, this must hold for all $n$ bit positions:"
+  },
+  {
+    "block": 117,
+    "tag": "p",
+    "text": "Using the approximation $(1 - y) \\approx e^{-y}$ with $y = 2^{-(k+1)}$:"
+  },
+  {
+    "block": 118,
+    "tag": "p",
+    "text": "which holds even for relatively small $k$. In Big-O notation, fixing $n$:"
+  },
+  {
+    "block": 119,
+    "tag": "p",
+    "text": "meaning $\\varepsilon$ approaches 1 exponentially fast as $k$ increases."
+  },
+  {
+    "block": 120,
+    "tag": "p",
+    "text": "Rewriting $n$ as a function of $\\varepsilon$ and $k$:"
+  },
+  {
+    "block": 121,
+    "tag": "p",
+    "text": "For small $x$, $\\log(1 - x) \\approx -x$, so:"
+  },
+  {
+    "block": 122,
+    "tag": "p",
+    "text": "Holding $\\varepsilon$ constant:"
+  },
+  {
+    "block": 123,
+    "tag": "p",
+    "text": "meaning the number of bits must grow exponentially with the set size to maintain a fixed error rate. This limits the scheme to very small sets."
+  },
+  {
+    "block": 124,
+    "tag": "p",
+    "text": "The false positive probability depends on both $k$ (set size) and $n$ (bits in the representation). Unsurprisingly, false positives increase with $k$ and decrease with $n$, but now we have a model that quantifies the relationship."
+  },
+  {
+    "block": 125,
+    "tag": "p",
+    "text": ""
+  },
+  {
+    "block": 126,
+    "tag": "p",
+    "text": "In Figure 1, the false positive rate decreases exponentially as the byte size of the hash increases for smaller sets of elements (k=4 to k=10). In Figure 2, we observe the false positive rate behavior over larger kilobyte sizes for larger sets (k=12 to k=16). The green dashed line represents the 5% false positive rate threshold. As k increases, achieving this threshold requires significantly more space, highlighting the trade-off between set size and hash size."
+  },
+  {
+    "block": 127,
+    "tag": "h4",
+    "text": "Subset Relation"
+  },
+  {
+    "block": 128,
+    "tag": "p",
+    "text": "The subset relation predicate:"
+  },
+  {
+    "block": 129,
+    "tag": "p",
+    "text": "defined as"
+  },
+  {
+    "block": 130,
+    "tag": "p",
+    "text": "In approximate Boolean algebra $B$:"
+  },
+  {
+    "block": 131,
+    "tag": "p",
+    "text": "defined as"
+  },
+  {
+    "block": 132,
+    "tag": "p",
+    "text": "which looks identical to the set-indicator function but has different error probabilities."
+  },
+  {
+    "block": 133,
+    "tag": "p",
+    "text": "Let $W$ and $X$ be bit strings for $F W$ and $F X$. The probability that $W$ is a subset of $X$ requires $W_j = 1 \\implies X_j = 1$ for all $j$. Each is logical implication:"
+  },
+  {
+    "block": 134,
+    "tag": "p",
+    "text": "equivalently"
+  },
+  {
+    "block": 135,
+    "tag": "p",
+    "text": "The probability:"
+  },
+  {
+    "block": 136,
+    "tag": "p",
+    "text": "where $k_1$ and $k_2$ are the sizes of $W$ and $X$."
+  },
+  {
+    "block": 137,
+    "tag": "p",
+    "text": "For a false positive on $W \\subseteq X$, this must hold for all $n$ positions:"
+  },
+  {
+    "block": 138,
+    "tag": "p",
+    "text": "Approximating:"
+  },
+  {
+    "block": 139,
+    "tag": "p",
+    "text": "and applying the approximation again to $1 - 2^{-k_1}$:"
+  },
+  {
+    "block": 140,
+    "tag": "p",
+    "text": "In Big-O with fixed $n$:"
+  },
+  {
+    "block": 141,
+    "tag": "p",
+    "text": "where $m = k_1 + k_2 \\log 2$. So $\\varepsilon_{\\subseteq}$ approaches 1 exponentially fast as $m$ increases. Consistent with the membership relation analysis."
+  },
+  {
+    "block": 142,
+    "tag": "p",
+    "text": "Since equality can be written as $A \\subseteq B \\land B \\subseteq A$, the false positive rate for equality is the product of the false positive rates for both subset directions."
+  },
+  {
+    "block": 143,
+    "tag": "h2",
+    "text": "Two-Level Hashing Scheme"
+  },
+  {
+    "block": 144,
+    "tag": "p",
+    "text": "The single-level scheme requires exponentially growing bit strings. To address this, I introduce a two-level scheme that reduces space complexity for practical use."
+  },
+  {
+    "block": 145,
+    "tag": "p",
+    "text": "The construction:"
+  },
+  {
+    "block": 146,
+    "tag": "li",
+    "text": "A hash function outputs $q$ bits."
+  },
+  {
+    "block": 147,
+    "tag": "li",
+    "text": "The first $w$ bits determine which bin the element goes in ($2^w$ bins total)."
+  },
+  {
+    "block": 148,
+    "tag": "li",
+    "text": "The remaining $q-w$ bits represent the element within the bin."
+  },
+  {
+    "block": 149,
+    "tag": "li",
+    "text": "Total: $n = 2^w(q-w)$ bits."
+  },
+  {
+    "block": 150,
+    "tag": "h3",
+    "text": "False Positive Rate"
+  },
+  {
+    "block": 151,
+    "tag": "h4",
+    "text": "Membership Relation"
+  },
+  {
+    "block": 152,
+    "tag": "p",
+    "text": "Assume $k$ elements are in the set and we test membership of $x$. No false negatives, as before. A false positive occurs when:"
+  },
+  {
+    "block": 153,
+    "tag": "li",
+    "text": "With probability $2^{-w}$, $x$ maps to some particular bin."
+  },
+  {
+    "block": 154,
+    "tag": "li",
+    "text": "That bin, represented by $n-w$ bits, has an expected $k / 2^w$ elements."
+  },
+  {
+    "block": 155,
+    "tag": "li",
+    "text": "Using the earlier derivation for the per-bin false positive rate:"
+  },
+  {
+    "block": 156,
+    "tag": "p",
+    "text": "Fixing $w$ and $q$:"
+  },
+  {
+    "block": 157,
+    "tag": "p",
+    "text": "asymptotically the same as the single-level scheme, but much more practical for reasonably large sets."
+  },
+  {
+    "block": 158,
+    "tag": "p",
+    "text": "Space complexity: $n = 2^w (q-w)$ bits, or $m = 2^w (q-w) / k$ bits per element, for false positive rate $\\varepsilon(k,w,q)$."
+  },
+  {
+    "block": 159,
+    "tag": "p",
+    "text": "In Figure 3, we show the false positive rate for different values of $w$ and $q$."
+  },
+  {
+    "block": 160,
+    "tag": "h2",
+    "text": "C++ Implementation: Single-Level Hashing Scheme"
+  },
+  {
+    "block": 161,
+    "tag": "p",
+    "text": "Here is a C++ implementation modeling the Boolean algebra over trapdoors. I generalize trapdoors to any type $X$, parameterized over hash size $N$."
+  },
+  {
+    "block": 162,
+    "tag": "p",
+    "text": "Each trapdoor<X,N> represents a value of type X as an $N$-byte hash using a cryptographic hash function. It models equality as a Bernoulli Boolean with a false positive rate of $2^{-8N}$ and a false negative rate of $0$. In Bernoulli Model notation:"
+  },
+  {
+    "block": 163,
+    "tag": "p",
+    "text": "where $X’$ is a trapdoor of type $X$ and the latent value is the equality predicate."
+  },
+  {
+    "block": 164,
+    "tag": "p",
+    "text": "The trapdoor_set<X,N> class represents an approximate Boolean algebra over trapdoors. It extends trapdoor<X,N> with these operations:"
+  },
+  {
+    "block": 165,
+    "tag": "li",
+    "text": "empty_trapdoor_set<X,N>() returns the empty set ($0_B$)."
+  },
+  {
+    "block": 166,
+    "tag": "li",
+    "text": "universal_trapdoor_set<X,N>() returns the universal set ($1_B$)."
+  },
+  {
+    "block": 167,
+    "tag": "li",
+    "text": "operator+(trapdoor_set<X,N> const & x, trapdoor_set<X,N> const & y) returns the union ($\\lor_B$)."
+  },
+  {
+    "block": 168,
+    "tag": "li",
+    "text": "operator~(trapdoor_set<X,N> const & x) returns the complement ($\\neg_B$)."
+  },
+  {
+    "block": 169,
+    "tag": "li",
+    "text": "operator*(trapdoor_set<X,N> const & x, trapdoor_set<X,N> const & y) returns the intersection ($\\land_B$)."
+  },
+  {
+    "block": 170,
+    "tag": "li",
+    "text": "empty(trapdoor_set<X,N> const & xs) returns a Bernoulli Boolean for emptiness, with false positive rate $\\varepsilon = 2^{-8N}$."
+  },
+  {
+    "block": 171,
+    "tag": "li",
+    "text": "in(trapdoor<X,N> const & x, trapdoor_set<X,N> const & xs) returns a Bernoulli Boolean for membership. See the Relational Predicates section for details."
+  },
+  {
+    "block": 172,
+    "tag": "p",
+    "text": "For closure, the class has a hash member function returning the stored hash, enabling composition of operations (e.g., creating a powerset of trapdoor_set objects)."
+  },
+  {
+    "block": 173,
+    "tag": "pre",
+    "text": "#include <array> template < typename X , size_t N > struct trapdoor { using value_type = X ; /** * The constructor initializes the value hash to the given value hash. * Since the hash is a cryptographic hash, the hash is one-way and so we * cannot recover the original value from the hash. * * This also models the concept of an Oblivious Type, where the true value * is latent and we permit some subset of operations on it. In this case, * the only operation we permit is the equality and hashing operations. * * @param value_hash The value hash. */ trapdoor ( std :: array < char , N > value_hash ) : value_hash ( value_hash ) {} /** * The default constructor initializes the value hash to zero. This value * often denotes a special value of type X, but not necessarily. */ trapdoor () { value_hash . fill ( 0 ); } std :: array < char , N > value_hash ; }; /** * The hash function for the trapdoor class. It returns the value hash. */ template < typename X , size_t N > auto hash ( trapdoor const & x ) { return x . value_hash ; } /** * Basic equality operator. It returns a Bernoulli Boolean that represents * a Boolean value indicating if the trapdoors are equal with a false positive rate * of 2^{-8 N}. Different specializes of the trapdoor class may have different * false positive rates, but this is a reasonable default value. */ template < typename X , size_t N > auto operator == ( trapdoor const & lhs , trapdoor const & rhs ) const { return bernoulli < bool > { lhs . value_hash == rhs . value_hash , - 8 * N }; } /** * The `or` operation in the Boolean algebra over bit strings. */ template < typename X , size_t N > auto lor ( trapdoor lhs , trapdoor const & rhs ) { for ( size_t i = 0 ; i < N ; ++ i ) lhs . value_hash [ i ] |= rhs . value_hash [ i ]; return lhs ; } /** * The `and` operation in the Boolean algebra over bit strings. */ template < typename X , size_t N > auto land ( trapdoor lhs , trapdoor const & rhs ) { for ( size_t i = 0 ; i < N ; ++ i ) lhs . value_hash [ i ] &= rhs . value_hash [ i ]; return lhs ; } /** * The `not` operation in the Boolean algebra over bit strings. */ template < typename X , size_t N > auto lnot ( trapdoor x ) { for ( size_t i = 0 ; i < N ; ++ i ) lhs . value_hash [ i ] = ~ lhs . value_hash [ i ]; return lhs ; } template < typename T > auto minimum () { return std :: numeric_limits < T >:: min (); } template < typename T > auto maximum () { return std :: numeric_limits < T >:: max (); } /** * The `minimum` operation in the Boolean algebra over trapdoors */ template < typename trapdoor < typename X , size_t N >> auto minimum () { return trapdoor < X , N > (); } /** * The `maximum` operation in the Boolean algebra over trapdoors */ template < typename trapdoor < typename X , size_t N >> auto maximum () { trapdoor < X , N > x ; x . value_hash . fill ( std :: numeric_limits < char >:: min ()) return x ; }"
+  },
+  {
+    "block": 174,
+    "tag": "pre",
+    "text": "/** * The trapdoor_set class models an approximate Boolean algebra over trapdoors. * It is a specialization of the trapdoor class that implements additional operations * that can take place over the domain of trapdoor and trapdoor_set. */ template < typename X , size_t N > struct trapdoor_set : public trapdoor < X , N > { trapdoor_set ( double low_k = 0 , double high_k = std :: numeric_limits < double >:: infinity ()), std :: array < char , N > value_hash ) : trapdoor < trapdoor_set < X , N > , N > ( value_hash ), low_k ( low_k ), high_k ( high_k ) {} trapdoor_set () : trapdoor < trapdoor_set < X , N > , N > (), low_k ( 0 ), high_k ( 0 ) {} trapdoor_set ( trapdoor_set const & ) = default ; trapdoor_set & operator = ( trapdoor_set const & ) = default ; double low_k ; double high_k ; }; /** * The size (cardinality) of the latent set (the set the trapdoor_set represents). * * @param xs The trapdoor_set. * @return The size range of the set. */ template < typename X , size_t N > auto size ( trapdoor_set < X , N > const & xs ) { return std :: make_pair ( xs . low_k , xs . high_k ); } /** The union operation. */ template < typename X , size_t N > auto operator + ( trapdoor_set < X , N > const & xs , trapdoor_set < X , N > const & ys ) { return trapdoor_set < X , N > ( lor ( xs , ys ). value_hash , std :: max ( xs . low_k , ys . low_k ), xs . high_k + ys . high_k ); } template < typename X , size_t N > void insert ( trapdoor < X , N > const & x , trapdoor_set < X , N > & xs ) { for ( size_t i = 0 ; i < N ; ++ i ) xs . value_hash [ i ] |= x . value_hash [ i ]; // since x could already be in xs, we do not increment the low_k // only the high_k xs . high_k += 1 ; } template < typename X , size_t N > auto operator ~ ( trapdoor_set < X , N > x ) { for ( size_t i = 0 ; i < N ; ++ i ) x . value_hash [ i ] = ~ x . value_hash [ i ]; // assume |x| in [a, b] // then |~x| has the following analysis. //   - if |x| = a, then |~x| = |U| - a, where |U| is universal set //   - if |x| = b, then |~x| = |U| - b // so, |~x| in [|U|-b, |U|-a] x . low_k = maximum < X > () - x . high_k ; x . high_k = maximum < X > () - x . low_k ; return x ; } template < typename X , size_t N > auto operator * ( trapdoor_set < X , N > const & x , trapdoor_set < X , N > const & y ) { return trapdoor_set < X > ( x . value_hash & y . value_hash , 0 , // intersection could be empty std :: min ( x . high_k , y . high_k ) // one could be a subset of the other ); } template < typename X , size_t N > bernoulli < bool > in ( trapdoor < X , N > const & x , trapdoor_set < X , N > const & xs { for ( size_t i = 0 ; i < N ; ++ i ) if (( x . value_hash [ i ] & xs . value_hash [ i ]) != x . value_hash [ i ]) return bernoulli < bool > { true , 0 }; // earlier, we showed that the fp rate is (1 - 2^{-k})^n return bernoulli < bool > { false , }; } /** * The subseteq_B predicate, x \\subseteq_B y, is defined as x | y = x. * It has an false positive rate of eps = (1 - 2^{-(k_1 + k_2 log 2)})^n * which we approxiate as eps ~ e^{-n e^{-(k_1 + k_2 log 2)}}. * we store the log(eps) instead: -n e^{-(k_1 + k_2 log 2)} */ template < typename X > bernoulli < bool > operator <= ( trapdoor_set < X > const & x , trapdoor_set < X > const & y ) { for ( size_t i = 0 ; i < N ; ++ i ) if (( x . value_hash [ i ] & y . value_hash [ i ]) != x . value_hash [ i ]) { return bernoulli < bool > ( false , 0 ); // false negative rate is 0 } // earlier, we showed that the fp rate is (1 - 2^{-(k_1 + k_2 log 2)})^n return bernoulli < bool > { true , }; }"
+  },
+  {
+    "block": 175,
+    "tag": "pre",
+    "text": "template < typename X > bernoulli < bool > operator == ( trapdoor_set < X > const & x trapdoor_set < X > const & y ) { for ( size_t i = 0 ; i < N ; ++ i ) if ( x . value_hash [ i ] != y . value_hash [ i ]) return bernoulli < bool > { false , 0.5 }; }"
+  },
+  {
+    "block": 176,
+    "tag": "h2",
+    "text": "Appendix"
+  },
+  {
+    "block": 177,
+    "tag": "h3",
+    "text": "Marginal Uniformity"
+  },
+  {
+    "block": 178,
+    "tag": "p",
+    "text": "Suppose we have a probability distribution over elements (unigrams) in $X^{\\ast}$ such that"
+  },
+  {
+    "block": 179,
+    "tag": "p",
+    "text": "is the probability of $a$ being generated from some data generating process $D$. We can transform homomorphism $F$ to map each $a \\in X$ to multiple hashes inversely proportional to $\\Pr_D(a)$, satisfying"
+  },
+  {
+    "block": 180,
+    "tag": "p",
+    "text": "even if $\\Pr_D\\lbrace a\\rbrace$ and $\\Pr_D\\lbrace b\\rbrace$ are significantly different."
+  },
+  {
+    "block": 181,
+    "tag": "p",
+    "text": "When doing a membership query, we uniformly sample one of these representations so that the unigram distribution of elements in $\\lbrace0,1\\rbrace$ is uniform. This is a kind of marginal uniformity ."
+  },
+  {
+    "block": 182,
+    "tag": "p",
+    "text": "However, this approach has serious shortcomings:"
+  },
+  {
+    "block": 183,
+    "tag": "li",
+    "text": "Only the marginal distribution of unigrams is uniformly distributed. Correlations in the joint distributions of $X^{\\ast}$, such as bigrams, are not accounted for. We can apply the transformation to larger sequences, but space complexity grows exponentially with sequence length for a fixed false positive rate. In practice, even the unigram model may need approximation due to space limits."
+  },
+  {
+    "block": 184,
+    "tag": "li",
+    "text": "When we apply Boolean operations on an untrusted system , it cannot be given distribution information about elements in $X$. This means Boolean operations like $\\land$ and $\\lor$ cannot be performed on the untrusted system, only relational queries like $\\in$ and $\\subseteq$."
+  }
+]

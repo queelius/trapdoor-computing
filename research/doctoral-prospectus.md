@@ -1,20 +1,23 @@
 # Doctoral research prospectus: constrained representations for encoded computation
 
-Alexander Richard Towell — working prospectus, October 14, 2026.
+Alexander Richard Towell — working prospectus, October 15, 2026.
 
 ## Current use of this prospectus
 
-On October 14, the user clarified that this corpus is peripheral to his main
-research and that the practical target is one **peer-reviewed side-project
-paper**. This prospectus remains an optional map of research directions, not his
-chosen dissertation program. The bounded [publication extraction pass](publication-decision.md)
-selected a six-page [canonical-prefix theorem note](papers/canonical-prefix/README.md).
-Its normal-form theorem, sharp dimension bound and witness construction are
-mathematically reviewed; publication significance and historical priority remain
-unresolved. Native stability is supporting context because its certificate uses
-known theory and is slower than exact evaluation. No additional experiment was
-used. The next step is author review and one selected venue's final requirements;
-the compiler study and larger research extensions are deferred.
+The user retains a peer-reviewed side-project paper as a useful outcome and
+explicitly reactivated broader research on October 15. This remains an optional
+research map, not his chosen dissertation topic. The first systematic finite
+cycle is complete: a broad primary/provenance pass, two deep investigations
+with two rounds, and a generic compiler candidate eliminated at its prior-art gate.
+
+The current [six-page revision](papers/canonical-prefix/revision-2026-10-15/README.md),
+*Realizing Prefix-Decoded Laws by Binary Linear Sources*, adds a polynomial
+exact inverse algorithm and a precisely constrained approximation boundary to
+the earlier normal-form paper. The original six- and four-page packages remain
+frozen. Independent proof/code review and reproducible evidence support the
+scoped results; historical originality and publication significance remain open.
+Human scientific approval and author declarations are still pending. No external
+submission or publication action was taken.
 
 ## Assessment
 
@@ -54,11 +57,11 @@ code interfaces and thirteen archive families are represented. Exact-byte
 duplicates are recorded; near-duplicates and PDF/source equivalence remain
 explicit gaps.
 
-The [audited ledger](contribution-ledger.md) tracks 93 claims after the native
-allocation follow-up, separating prior
+The [audited ledger](contribution-ledger.md) tracks 100 claims after the first
+systematic cycle, separating prior
 art, local results, invalid/underspecified claims, unresolved novelty candidates
-and proposed extensions. The [source catalog](sources.json) has 94 records with
-explicit inspection depth and author-publication/provenance boundaries. Searches
+and proposed extensions. The [source catalog](sources.json) retains 94 original records plus versioned
+[supplemental catalogs](exploration/problem-map.md) with explicit inspection depth and author-publication/provenance boundaries. Searches
 include primary work through 2026 but are targeted, not an exhaustive priority
 review. The [validation record](VALIDATION.md) gives exact commands, result hashes,
 test/coverage totals and independent review boundaries. The subsequent
@@ -70,17 +73,19 @@ adds prospective coupled certificates and matched costs. The latest
 [allocation validation](ALLOCATION-VALIDATION.md) records 474 passing integrated
 tests, independent native reproduction, failure accounting and reviewed scope.
 
-## Three selected directions
+## Standing research map after the first cycle
 
 | Priority | Direction | Current evidence | Contribution gate |
 | --- | --- | --- | --- |
-| 1 | [Constrained decoder laws and deletion severity](dossiers/codec-construction.md) | Known coding reductions; native counterexamples; useful fixed-family coupled certificates | A further structural or algorithmic contribution beyond shared exact Fourier evaluation; current fixed-geometry gate is complete |
+| 1 | [Constrained decoder laws](exploration/README.md) | Polynomial exact synthesis; canonical minimum rank; graph-constrained NP-completeness; earlier deletion/native controls | Current paper priority/equivalence review, then separately gate grouped-label synthesis |
 | 2 | [Observer-aware acceptance allocation](dossiers/observer-design.md) | Reviewed native tradeoff and known optimization reduction; no 1/64 gain over the best other baseline | Current construction gate complete; reopening needs an application and contribution beyond the exact oracle |
-| 3 | [Contract-aware compilation](dossiers/contract-compiler.md) | Exact rewrite, transported-error and inactive-noise counterexamples; close compiler comparisons | Optional later research: a bounded sound checker/planner with a useful guarantee or an explicit known-work reduction |
+| 3 | [Contract-aware compilation](exploration/composition-prior-art.md) | Generic semantics/assignment proposal reduces to known work; counterexamples retained | Closed in generic form; reopen only for a compact construction-specific result |
 
-The first two have been investigated with derivations, counterexample search and
-reproducible code. The third is deliberately bounded by the contracts those
-studies expose. These are connected directions, not a commitment to three
+The standing map includes completed older investigations. Within this cycle,
+the three shortlisted candidates were exact inverse synthesis, graph-constrained
+approximation and generic contracts; only the first two received new deep work.
+Their [dossiers and dispositions](exploration/candidates.json) distinguish them
+from deferred application directions. These are connected directions, not a commitment to three
 independent dissertations or publication counts.
 
 Their construction families still need a concrete bridge. The geometry study
@@ -107,8 +112,14 @@ elementary. The proposed free-label canonical feasibility gap is therefore
 discarded. The fixed-label follow-up also characterizes full-tail feasibility
 for a known realizable law using Rado–Perfect selection and one rank inequality
 per stored depth. This conditional decision problem is now solved within the
-model; arbitrary-target inverse realization and restricted representative design
-remain separate questions.
+model. The October 15 cycle also solves arbitrary-target exact realization for
+explicit distinct-leaf trees: synchronized fair/deterministic branching and
+ambient linear consistency are necessary and sufficient. Any consistent
+extension is safe on stopped branches. Minimum rank and canonical generators
+follow constructively. Restricted representatives and grouped semantic labels
+remain separate questions. Graph-constrained TV approximation is NP-complete
+by a biased-trie nearest-codeword reduction; a full-space counterexample blocks
+transferring that conclusion to unrestricted source rank.
 
 **Preserving a law and controlling its loss are different tasks.** Under row
 deletion, exact prefix-law preservation reduces to the deepest-hit projection,
@@ -247,45 +258,34 @@ they are not external peer review or novelty certification.
 
 ## Prioritized bounded next goals
 
-**Immediate user priority: extract one modest paper.** Assess the native
-rebuilding/fixed-geometry result as a concise technical contribution, with the
-prefix-decoder result as a backup. Verify a peer-reviewed venue's fit and prepare
-one local manuscript if a clear external contribution survives. Do not start a
-new research program to force a paper. The [next goal](next-goal.md) is proposed,
-not active; [publication triage](publication-triage.md) records current route
-checks and stop conditions. The research goals below are deferred options.
+1. **Close the coherent paper's equivalence and author review.** Follow a bounded
+   set of code-tree/trellis and exact-sampling references, resolve the named
+   source gaps where openly accessible, and compare the precise inverse input
+   and canonical output requirements. Reframe if equivalent prior work is found.
+   No additional experiment is justified without a concrete review blocker.
+2. **Study fixed grouped-label inverse synthesis.** The author's earlier entropy
+   maps permit several prefixes per semantic output. Compare this input with
+   homophonic coding and exact sampling before testing at most two grouping
+   families. The current distinct-leaf solver supplies a baseline, not a solution
+   for unknown refinements of grouped masses.
+3. **Reopen an application only with a specified history and cost model.** The
+   2015 thesis already proposes hybrid distances, joint rank/index tuning and
+   caches. A new experiment must use actual fixed-artifact query behavior,
+   declared observations, charged fallback/construction cost, and matched
+   leakage-analysis baselines. Generic compiler construction remains closed.
 
-1. **Test a bounded contract-sensitive compiler.** If substantive research is
-   resumed, this is the next research option; codec theory remains the corpus anchor. On at most six
-   finite DAG nodes, test whether transported representation laws and inactive-arm
-   obligations permit sound, cost-reducing rewrites. Compare with full fusion,
-   separate primitives and standard representation-assignment planning under
-   identical costs and admissible contracts. Require an exact small legality
-   oracle and a closest-theorem comparison. A known-work reduction or negative
-   result closes the gate. The [deferred goal](contract-compiler-goal.md) preserves
-   the scope without activating it.
-2. **Gate further native theory on a concrete mechanism.** The fixed-geometry
-   control now succeeds as a finite certificate and fails as a faster evaluator.
-   Pursue a broader structural guarantee only if specified query laws or update
-   geometry can reduce the parity work beyond exact evaluation. Otherwise retain
-   the current result as a construction/difference contract. Do not infer a
-   universal impossibility from this implementation's negative timing result.
-3. **Reopen allocation or constrained synthesis only with a new mechanism.** A
-   larger finite search does not resolve the competitive gap. A concrete
-   application must justify its observer, construction scale and resource budget.
-   Positive-severity design needs a useful gap against matched coding baselines;
-   unpromised inverse realization remains separate. Broad optimizers and shared
-   framework expansion wait for evidence of need.
-
-Each goal is reviewable independently. A later application study can recover the
-historical phrase semantic-error floor or rank-loss objective without diverting
-the core program. Adaptive retuning, forecasting, general closures and large
-workload planners remain a backlog, not additional active directions.
+[Next-goals.md](exploration/next-goals.md) gives finite stop conditions and a
+ready-to-use command for the first priority. These are proposals, not additional
+active goals. Known negative results are retained; no larger exhaustive search
+is required simply because it is available.
 
 ## Remaining gaps and readiness
 
 Novelty for the constrained targets needs focused backward/forward citation
-review and advisor feedback. Native contracts beyond the measured
+review and advisor feedback. The first cycle also recovers pinned public sources and three deposited PDFs;
+[the provenance report](exploration/provenance.md) separates metadata dates,
+private drafts, Git versions and public deposits. Original 2021/2023 snapshots
+and first public availability remain unresolved. Native contracts beyond the measured
 finite families, optimized same-language competitors and large-scale construction costs
 have not yet been established. Many
 notebooks, alternate versions and historical empirical tables remain unread or

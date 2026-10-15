@@ -1,0 +1,367 @@
+{
+  "date": "2026-10-15",
+  "python": "3.10.20",
+  "source_sha256": {
+    "inverse.py": "e2f7026afd54051a397be761b5b6f3158cf3d4e4d694f439e605e00776d573a8",
+    "approximate.py": "4f0ba3e7c38d3f1cea7cdbabf4bb8c4983bff4832f1af6a5ea033c16bb7cdaae",
+    "run_study.py": "1a12f2289c5aa32a4b520dc7d63bec8560d2ccf053808433fe68144ccc07768a",
+    "test_inverse.py": "9e893ae48e1ce9515feb2a36c523df067cbb6e5cae1fe23efd916456de30de32",
+    "config.json": "17a39ae2ba79c8a18887a55fbb82479db368df7f9876a7e5455664177e17936f"
+  },
+  "scientific_checks": "pass",
+  "exact": {
+    "known_laws": [
+      {
+        "width": 0,
+        "trees": 1,
+        "supports": 1,
+        "pairs": 1
+      },
+      {
+        "width": 1,
+        "trees": 2,
+        "supports": 2,
+        "pairs": 4
+      },
+      {
+        "width": 2,
+        "trees": 5,
+        "supports": 5,
+        "pairs": 25
+      },
+      {
+        "width": 3,
+        "trees": 26,
+        "supports": 16,
+        "pairs": 416
+      },
+      {
+        "width": 4,
+        "trees": 677,
+        "supports": 67,
+        "pairs": 45359
+      }
+    ],
+    "target_laws": [
+      {
+        "width": 0,
+        "cases": 3,
+        "accepted": 3,
+        "denominators": [
+          1,
+          3,
+          5
+        ]
+      },
+      {
+        "width": 1,
+        "cases": 16,
+        "accepted": 7,
+        "denominators": [
+          2,
+          3,
+          5
+        ]
+      },
+      {
+        "width": 2,
+        "cases": 221,
+        "accepted": 26,
+        "denominators": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "width": 3,
+        "cases": 30064,
+        "accepted": 258,
+        "denominators": [
+          8
+        ]
+      }
+    ],
+    "obstructions": {
+      "leaf_mass": 23332,
+      "linear_conflict": 582,
+      "mixed_splits": 736,
+      "unbalanced_split": 5360
+    },
+    "examples": {
+      "linear_conflict": {
+        "width": 1,
+        "leaves": [
+          "0",
+          "1"
+        ],
+        "masses": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "obstruction": {
+          "kind": "linear_conflict",
+          "depth": 1,
+          "prefixes": [
+            0
+          ],
+          "equations": [
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      "leaf_mass": {
+        "width": 1,
+        "leaves": [
+          "0",
+          "1"
+        ],
+        "masses": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "obstruction": {
+          "kind": "leaf_mass",
+          "depth": 1,
+          "prefixes": [
+            0
+          ],
+          "equations": []
+        }
+      },
+      "unbalanced_split": {
+        "width": 2,
+        "leaves": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "masses": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "obstruction": {
+          "kind": "unbalanced_split",
+          "depth": 1,
+          "prefixes": [
+            0
+          ],
+          "equations": []
+        }
+      },
+      "mixed_splits": {
+        "width": 2,
+        "leaves": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "masses": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "obstruction": {
+          "kind": "mixed_splits",
+          "depth": 2,
+          "prefixes": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      }
+    }
+  },
+  "approximation": {
+    "exhaustive": [
+      {
+        "width": 0,
+        "instances": 14,
+        "objectives": 14
+      },
+      {
+        "width": 1,
+        "instances": 84,
+        "objectives": 168
+      },
+      {
+        "width": 2,
+        "instances": 584,
+        "objectives": 2336
+      },
+      {
+        "width": 3,
+        "instances": 4368,
+        "objectives": 34944
+      }
+    ],
+    "additional_seeded_instances": 100,
+    "seed": 20261015,
+    "additional_max_rank": 6,
+    "additional_max_columns": 24
+  },
+  "cli_boundary_observations": [
+    {
+      "name": "float_singletons",
+      "request": {
+        "width": 1,
+        "leaves": [
+          "0",
+          "1"
+        ],
+        "masses": [
+          [
+            0.5
+          ],
+          [
+            0.5
+          ]
+        ]
+      },
+      "exit_code": 1,
+      "response": null
+    },
+    {
+      "name": "boolean_numerators",
+      "request": {
+        "width": 1,
+        "leaves": [
+          "0",
+          "1"
+        ],
+        "masses": [
+          [
+            true,
+            2
+          ],
+          [
+            true,
+            2
+          ]
+        ]
+      },
+      "exit_code": 1,
+      "response": null
+    },
+    {
+      "name": "whitespace_leaf",
+      "request": {
+        "width": 2,
+        "leaves": [
+          " 0",
+          "01",
+          "10",
+          "11"
+        ],
+        "masses": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "exit_code": 1,
+      "response": null
+    },
+    {
+      "name": "string_leaf_container",
+      "request": {
+        "width": 1,
+        "leaves": "01",
+        "masses": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "exit_code": 1,
+      "response": null
+    },
+    {
+      "name": "object_leaf_container",
+      "request": {
+        "width": 1,
+        "leaves": {
+          "0": true,
+          "1": true
+        },
+        "masses": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "exit_code": 1,
+      "response": null
+    }
+  ],
+  "elapsed_seconds": 18.74732138599211,
+  "scope": "Finite literal oracle; distinct leaves and uniform linear sources. No general hardness proof or asymptotic timing claim."
+}

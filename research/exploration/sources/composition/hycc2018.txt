@@ -1,0 +1,1177 @@
+Session 5B: SecComp 2                                                                                                CCS’18, October 15-19, 2018, Toronto, ON, Canada
+
+
+
+
+                                HyCC: Compilation of Hybrid Protocols for
+                                     Practical Secure Computation
+                    Niklas Büscher                                                Daniel Demmler                                   Stefan Katzenbeisser
+       Technische Universität Darmstadt                               Technische Universität Darmstadt                        Technische Universität Darmstadt
+      buescher@seceng.informatik.tu-darmstadt.de                          demmler@encrypto.cs.tu-darmstadt.de                          skatzenbeisser@acm.org
+
+
+                                                  David Kretzmer                                             Thomas Schneider
+                                       Technische Universität Darmstadt                               Technische Universität Darmstadt
+                                                      david.k@posteo.de                                schneider@encrypto.cs.tu-darmstadt.de
+
+ABSTRACT                                                                                              1   INTRODUCTION
+While secure multi-party computation (MPC) is a vibrant research                                      First considered a purely theoretic result, secure multi-party com-
+topic and a multitude of practical MPC applications have been                                         putation (MPC) over arithmetic and Boolean circuits became prac-
+presented recently, their development is still a tedious task that                                    tical in the last decade and emerged as a powerful tool to realize
+requires expert knowledge. Previous works have made first steps in                                    privacy-enhancing technologies. Recently, many new protocols
+compiling high-level descriptions from various source descriptions                                    with continuously improved efficiency have been proposed, e.g.,
+into MPC protocols, but only looked at a limited set of protocols.                                    Furukawa et al. [20] showed how billions of gates can be evalu-
+   In this work we present HyCC, a tool-chain for automated com-                                      ated per second, and also “classic” protocols, such as Yao’s garbled
+pilation of ANSI C programs into hybrid protocols that efficiently                                    circuits [51] or GMW [23], have seen significant algorithmic and
+and securely combine multiple MPC protocols with optimizing                                           practical optimizations, e.g., [2, 5, 15, 25, 28, 47, 53]. It has also
+compilation, scheduling, and partitioning. As a result, our compiled                                  been shown that hybrid protocols, i.e., protocols that mix multiple
+protocols are able to achieve performance numbers that are com-                                       different MPC protocols, are desirable because they outperform
+parable to hand-built solutions. For the MiniONN neural network                                       standalone protocols in various settings [18, 24, 32, 38, 43]. For
+(Liu et al., CCS 2017), our compiler improves performance of the                                      example, for an application that consists of numerical computation
+resulting protocol by more than a factor of 3. Thus, for the first                                    and a combinatorial problem, it is beneficial to evaluate the former
+time, highly efficient hybrid MPC becomes accessible for developers                                   part with an arithmetic circuit-based MPC protocol and the latter
+without cryptographic background.                                                                     part with a Boolean circuit-based protocol.
+                                                                                                         The continuous increase in the number of protocols and opti-
+CCS CONCEPTS                                                                                          mizations has led to a significant improvement in the performance
+• Security and privacy → Privacy-preserving protocols; •                                              of MPC, yet also has the drawback that MPC becomes harder and
+Software and its engineering → Compilers;                                                             harder to access for people outside the field. Identifying a (near)
+                                                                                                      optimal choice of MPC protocols for a desired application requires
+KEYWORDS                                                                                              experience with different MPC protocols, their optimizations, their
+secure multi-party computation; MPC; secure computation; com-                                         programming models, and the conversion costs to securely switch
+piler; hybrid protocols; automatization                                                               between protocols when performing a hybrid computation. Fur-
+                                                                                                      thermore, for realizing an actual application not only expert knowl-
+ACM Reference Format:
+                                                                                                      edge in MPC, but also substantial knowledge in hardware design is
+Niklas Büscher, Daniel Demmler, Stefan Katzenbeisser, David Kret-
+                                                                                                      needed to implement the application in an efficient Boolean and/or
+zmer, and Thomas Schneider. 2018. HyCC: Compilation of Hybrid Pro-
+tocols for, Practical Secure Computation. In 2018 ACM SIGSAC Con-                                     arithmetic circuit representation, which are the most common func-
+ference on Computer and Communications Security (CCS ’18), October                                    tion representations in MPC. Consequently, creating efficient ap-
+15–19, 2018, Toronto, ON, Canada. ACM, New York, NY, USA, 15 pages.                                   plications by hand is a tedious and error-prone task and therefore
+https://doi.org/10.1145/3243734.3243786                                                               multiple compilers have been proposed, which share similarities
+Permission to make digital or hard copies of all or part of this work for personal or
+                                                                                                      with high-level synthesis from the area of hardware design.
+classroom use is granted without fee provided that copies are not made or distributed                    Previous MPC compilers either only targeted a single class of
+for profit or commercial advantage and that copies bear this notice and the full citation             protocols, e.g., Yao’s garbled circuits [26, 39, 48], the GMW proto-
+on the first page. Copyrights for components of this work owned by others than the
+author(s) must be honored. Abstracting with credit is permitted. To copy otherwise, or                col [9, 17], or linear secret-sharing-based MPC [7], or the compilers
+republish, to post on servers or to redistribute to lists, requires prior specific permission         required the developer to use specific annotations to mark which
+and/or a fee. Request permissions from permissions@acm.org.                                           protocol is used for each statement, e.g., [18, 24]. The only other
+CCS ’18, October 15–19, 2018, Toronto, ON, Canada
+© 2018 Copyright held by the owner/author(s). Publication rights licensed to ACM.
+                                                                                                      compiler that addresses the compilation of a program using two
+ACM ISBN 978-1-4503-5693-0/18/10. . .$15.00                                                           MPC protocols (Yao’s gabled circuits and arithmetic sharing) is
+https://doi.org/10.1145/3243734.3243786                                                               EzPC [14]. However, EzPC only provides semi-automation for a do-
+                                                                                                      main specific language (DSL), as the input code has to be manually
+                                                                                                      decomposed, array accesses have to be manually resolved into mul-
+                                                                                                      tiplexer structures, and the compiled circuits are left unoptimized.
+
+
+
+
+                                                                                                847
+Session 5B: SecComp 2                                                                             CCS’18, October 15-19, 2018, Toronto, ON, Canada
+
+
+
+
+Moreover, EzPC supports only two MPC protocols, which are se-                      32 × 32 bit signed integer multiplication requires the evaluation
+lected statically and independently of the execution environment,                  of ≈ 1,000 non-linear Boolean gates (when using the best known
+by following a strict set of rules for each expression in the program.             circuit), which results in ≈ 5,000 symmetric encryptions during
+                                                                                   the protocol run. Consequently, the removal of any unnecessary
+   Compilation for hybrid MPC. In this work, we propose a novel
+                                                                                   operation in MPC is more vital than in traditional compilation,
+hybrid circuit compiler, named HyCC, that is capable of compiling
+                                                                                   where only a single CPU cycle is lost during program execution.
+and optimizing applications written in standard ANSI C code into
+                                                                                   We also observe that optimization techniques performed on the
+a combination of MPC protocols. In contrast to previous work, we
+                                                                                   source code level, e.g., constant propagation, are cheaper in com-
+present a fully automated approach that decomposes the source
+                                                                                   putational resources than minimization techniques applied on the
+code, translates the decomposed code into Boolean and arithmetic
+                                                                                   gate level after the compilation to circuits.
+circuits, optimizes these circuits, and finally selects suitable MPC
+                                                                                      These observations are reflected in our compiler architecture:
+protocols for a given deployment scenario, optimizing the selec-
+                                                                                   Before decomposing the input source code into different parts, a rig-
+tion for a given criterion, such as latency (minimal total runtime),
+                                                                                   orous static analysis is performed to realize constant propagation,
+throughput (minimal per-operation runtime), or communication.
+                                                                                   detect parallelism, and determine the granularity of decomposition.
+   Fig. 1 illustrates the two major components of this approach. The
+                                                                                   The optimization then continues on the circuit level, where logic
+first component is the (one-time) compilation of the input source
+                                                                                   optimization techniques are gradually applied. To achieve a scal-
+code into a decomposed program description in form of circuits.
+                                                                                   able and optimizing compilation, we guide the logic optimization
+We refer to the different parts of a decomposed program, i.e., the
+                                                                                   efforts based on the results of static analysis of the source code.
+compact logical building blocks a larger application consists of,
+                                                                                   For example, loop bodies with a large number of iterations will be
+as modules. Each module is compiled into multiple circuit repre-
+                                                                                   optimized with more effort than a piece of code that is only rarely
+sentations. Our implementation compiles arithmetic circuits (A),
+                                                                                   used. Thus, in contrast to classic logic optimization or arithmetic
+depth-optimized circuits for GMW (B), and size-optimized circuits
+                                                                                   expression rewriting, we make use of the structural information
+for Yao’s protocol (Y ). The second component in HyCC is the pro-
+                                                                                   given by the programmer in the high-level code.
+tocol selection step in which the most suitable combination of MPC
+                                                                                      Summarizing the compiler’s functionality, HyCC is capable of
+protocols is selected for a decomposed program depending on the
+                                                                                   compiling optimized Boolean and arithmetic circuits suiting the
+computational environment. We note that this protocol selection
+                                                                                   requirements of most constant- and multi-round MPC protocols.
+can be part of an MPC framework and does not necessarily need to
+                                                                                   Our tool-chain is highly flexible and independent of the underlying
+be performed during compilation.
+                                                                                   MPC protocols, as only the respective cost models for primitive
+ Environment C Program                                                             operations, e.g., addition or Boolean AND, have to be adapted to
+                                           Program Decomposition                   reflect future protocol developments in MPC.
+            Circuit Compiler    Compilation      Compilation   Compilation
+                                                                                      Protocol selection. Protocol selection is the task of mapping each
+                                    A Circuits    B Circuits   Y Circuits          part of a decomposed program to a MPC protocol representation.
+           Protocol Selection
+                                                                                   The circuits created by our compiler for each module and the map-
+      Hybrid Protocol Description                                                  ping of modules into MPC protocols is sufficient to evaluate an
+                                                                                   application in a hybrid MPC framework. Optimal protocol selection
+Figure 1: High-level overview of our compilation architec-                         is an optimization problem, where the best mapping is identified in
+ture. The circuit compiler decomposes an input program                             regard to the cost model that considers the cost to evaluate each
+and compiles each part into multiple circuit representations.                      circuit in the respective MPC protocol as well as the conversion
+The protocol selection recombines the different parts.                             costs between the different representations. The concept of pro-
+                                                                                   tocol selection has previously been studied independently from
+   Optimizing circuit compiler. MPC is still significantly slower and              compilation in [32, 44]. Kerschbaum et al. [32] investigated proto-
+more expensive than generic plaintext computation in terms of both                 col selection for a combination of Yao’s garbled circuits and additive
+computation and communication. Thus, a tool-chain is required                      homomorphic encryption. They conjectured that the optimization
+that optimizes the compilation of a program description into an                    problem is NP-hard and proposed two heuristic approaches. First,
+efficient MPC protocol and its corresponding circuits. Even though                 they presented a transformation of the combinatorial optimization
+the optimization of an input program has limits, i.e., an inefficient              problem into an integer linear programming task by linearization
+algorithmic representation cannot automatically be translated into                 of the cost model. Second, they presented a greedy optimization
+a fast algorithm, a programmer expects the compiler to not only                    algorithm, which is capable of optimizing larger functionalities.
+translate every statement of a high-level description of an appli-                 Pattku et al. [44] used similar heuristics to optimize the protocol
+cation or algorithm for a selected target architecture, but also to                selection for minimal cloud computing costs, i.e., the price to pay a
+optimize the given representation, e.g., by removing unnecessary                   cloud provider to perform a computation, as a cost model.
+computations. This is of special interest for MPC compilers, be-                      We follow an approach that is different in multiple aspects. First,
+cause code optimization techniques that are too expensive to be                    we show that the synthesis of an efficient hybrid MPC protocol is
+applied in traditional compilers become affordable when consid-                    not only a protocol selection problem, but also a scheduling problem.
+ering the trade-off between compile time and evaluation costs of                   Second, in contrast to the work mentioned above, we make use of
+the program on the circuit level. For example, in Yao’s protocol a                 structural information in the source code before its translation into
+
+
+
+
+                                                                             848
+Session 5B: SecComp 2                                                                         CCS’18, October 15-19, 2018, Toronto, ON, Canada
+
+
+
+
+circuits. By grouping expressions that perform similar operations,             (OT) [2, 30, 42]. The evaluator then evaluates the circuit gate by
+e.g., loops, it becomes possible to perform an exhaustive search               gate to compute the encoding of the output, which is finally de-
+over the problem state for many practically relevant applications.             coded. Yao’s protocol has only a constant number of communication
+Applications that cannot be optimized to the full extent with the              rounds and the complexity stems from the total number of AND
+available optimization time are approached by a combination of                 gates in the circuit, as XOR gates can be evaluated for free [33].
+exhaustive search with heuristics.                                             Other state-of-the-art optimizations of garbled circuits that are used
+   Finally, by separating compilation and protocol selection, an               in today’s implementations are point-and-permute [4], fixed-key
+optimized selection can be determined during protocol deployment,              AES garbling [5], and half-gates [53].
+which allows to adapt to the given deployment scenario. For this                  In the GMW protocol [23], XOR-secret-sharing is used to hide
+purpose, we implement a probing technique, which evaluates the                 intermediate values. A Boolean circuit is interactively evaluated
+computational power and network capabilities, for precise cost                 on the secret-shared data. Similar to Yao’s protocol, XOR gates can
+estimation during protocol selection.                                          be evaluated for free. AND gates require one round of communi-
+   Our Contributions. We make the following contributions:                     cation between the parties and multiplication triples [3], that can
+                                                                               be precomputed using OTs [2]. Thus, the complexity results from
+     • We present the first complete tool-chain that automatically
+                                                                               both the total number of AND gates in the circuit as well as the
+        creates partitioned circuits and optimizes their selection for
+                                                                               multiplicative depth of the circuit, i.e., the maximum number of
+        hybrid MPC protocols from standard ANSI C code, which
+                                                                               AND gates on the critical path from any input to any output.
+        makes hybrid MPC accessible to non-domain experts.
+                                                                                  Arithmetic sharing works similar to the GMW protocol and uses
+     • We contribute techniques and heuristics for efficient decom-
+                                                                               modular addition to secret-share arithmetic values in Z2ℓ for a
+        position of the code, scalable compilation, and protocol se-
+                                                                               bit length ℓ. Addition can be done for free, while multiplication
+        lection.
+                                                                               requires one round of interaction and arithmetic multiplication
+     • We propose to separate compilation from protocol selection.
+                                                                               triples, that can be efficiently precomputed using OTs [18, 22].
+        This allows us to introduce a probing technique for MPC
+                                                                                  The aforementioned protocols protect the privacy of the pro-
+        protocol implementations to optimize the protocol selection
+                                                                               cessed data by sharing it between two parties either by using secret-
+        at runtime for the actual deployment scenario.
+                                                                               sharing (GMW and arithmetic sharing) or garbling and evaluating
+     • We report speed-ups for our automatically compiled hybrid
+                                                                               a Boolean circuit (Yao’s garbled circuits). Thus, we also refer to data
+        protocols of more than one order of magnitude over stand-
+                                                                               processed in the respective protocols as sharings.
+        alone protocol compilers, and factor three over previous
+                                                                                  While all three sharings allow private computations, they have
+        handmade protocols for an exemplary machine learning
+                                                                               certain properties that make them preferable in certain scenarios.
+        application [38].
+                                                                               Arithmetic sharing and GMW strongly depend on low-depth cir-
+   Outline. The paper is organized as follows: In §2 we discuss pre-           cuits and a low network latency to perform well. However, they
+liminaries of MPC and related work. Our compilation architecture               do not require symmetric cryptographic operations in the online
+is presented in §3, followed by a discussion of protocol selection             phase, which makes them better-suited for weaker devices than
+and partitioning in §4. An evaluation and comparison of HyCC                   Yao’s protocol. Yao’s protocol on the other hand is beneficial if
+with related work is given in §5. We conclude in §6.                           the latency between the two parties is high, since it only requires
+                                                                               a low constant number of communication rounds. When using
+2     PRELIMINARIES AND RELATED WORK                                           arithmetic sharing, additions and multiplications are very efficient,
+In this section we provide a brief overview of the foundations of              while bit-operations require expensive bit-decomposition and are
+HyCC and related work from the field.                                          thus preferably realized with a Boolean circuit-based protocol.
+                                                                                  Private conversion between these sharings was shown to be
+2.1    MPC Protocols                                                           very efficient and can be implemented using OT [18]. However, the
+For simplicity reasons, in this work, we focus on MPC with two                 conversion time is non-negligible and needs to be considered when
+parties, also known as secure two-party computation, with security             determining the overall protocol cost.
+against semi-honest (passive) adversaries. Yet, we remark that the                Determining an efficient combination of protocols for a given
+ideas and our compiler are a first starting point and can be extended          optimization goal is a challenging task. It depends on the use case
+to computations with more than two parties and stronger adversar-              and its complexity, the available hardware, and network connection
+ial models with some engineering effort. MPC started as a field of             between the parties. We automate this process and describe it in §4.
+research in the 1980s with Yao’s garbled circuits protocol [51] and
+the protocol of Goldreich, Micali, and Wigderson (GMW) [23]. A
+                                                                               2.2    MPC Frameworks
+comparison of both protocols is given in [47].                                 Multiple frameworks provide practical implementations of MPC,
+   In Yao’s garbled circuits [51], two parties interactively evaluate          e.g., Fairplay [39] and FastGC [28, 25] presented the first implemen-
+a garbled version of a Boolean circuit. One party, called garbler,             tations of Yao’s garbled circuits. Sharemind [7], SPDZ [16], and [36]
+creates the garbled circuit and encodes its inputs according to the            are frameworks for secret sharing over arithmetic circuit-based
+garbled circuit. The other party, called evaluator, receives the gar-          MPC protocols. Moreover, frameworks have been proposed for dif-
+bled circuit as well as encodings of its inputs via oblivious transfer         ferent deployment scenarios, e.g., outsourcing [11, 12, 13], mobile
+                                                                               devices [27], or to combine oblivious RAM with MPC [37].
+
+
+
+
+                                                                         849
+Session 5B: SecComp 2                                                                             CCS’18, October 15-19, 2018, Toronto, ON, Canada
+
+
+
+
+   Yet, to the best of our knowledge, only a few support hybrid MPC                 I/O notation. In MPC the only available inputs and outputs of a
+protocols. TASTY [24] combines Yao’s garbled circuits with addi-                 program are the input/output (I/O) wires of the circuit. To realize
+tively homomorphic encryption. The ABY framework [18] is a more                  the I/O mapping between C code and circuits, CBMC-GC uses a
+recent framework that provides state-of-the-art implementations                  special naming convention.
+of Yao’s garbled circuits, the GMW protocol, and arithmetic sharing                 For example, the source code of the millionaires’ problem is
+for arithmetic circuits, as well as efficient conversions between                given in Listing 1. The function shown is a standard C function,
+these three protocols (see §2.1) in the 2-party setting. ABY 3 [40] is           where only the input and output variables are specifically annotated
+a novel framework for hybrid secure 3-party computation with an                  as designated input of party A (Line 2) or party B (Line 3), or as
+honest majority. The circuits generated from HyCC can directly be                common output for both parties (Line 4). We note that outputs can
+used by ABY and ABY 3 .                                                          also be assigned to specific parties only. Aside from this naming
+                                                                                 convention arbitrary computations described in ANSI C are allowed,
+2.3    Compilation for MPC                                                       excluding floating-point operations.
+When presenting Fairplay [39], the authors realized the need for
+compilation for MPC, and thus not only provided a protocol im-                   1   void millionaires_problem ()          {
+plementation but also a circuit compiler for a domain specific lan-              2
+                                                                                 3
+                                                                                       int INPUT_A_income ;
+                                                                                       int INPUT_B_income ;
+                                                                                                               //
+                                                                                                               //
+                                                                                                                           Input of Party A
+                                                                                                                           Input of Party B
+guage (DSL). Subsequently, multiple Boolean circuit compilers have               4     int OUTPUT_result = 0; //           Output to both Parties
+been presented that improved the compilation result by using logic               5
+                                                                                 6       if ( INPUT_A_income > INPUT_B_income ) {
+minimization techniques (e.g., TinyGarble [17, 48]), improved the                7         OUTPUT_result = 1;
+compiler’s scalability (e.g., KSS [35], Obliv-C [52], and Frigate [41]),         8       }
+targeted standard programming languages (e.g., CBMC-GC [26],                     9   }
+and PCF [34]), or provided a formally verified tool-chain (e.g., Circ-           Listing 1: CBMC-GC [26] code example for Yao’s
+Gen [1]). Examples for arithmetic circuit compilers that target linear           Millionaires’ problem.
+secret sharing-based MPC protocols are the Sharemind compiler [7]
+for a DSL and the PICCO compiler [54] for C.
+    TASTY [24] was the first hybrid protocol compiler creating cir-
+cuits for its own framework (cf. §2.2), where the programmer has to              3       THE HYCC MPC COMPILER
+manually select the respective protocol per operation. Very recently,            Here we describe our hybrid compiler1 . After introducing the chal-
+the authors of [14] proposed a solution for hybrid compilation of                lenges, we provide details on every step of the compilation chain.
+MPC protocols called EzPC. However, while their main motivation
+is similar to ours, our results differ in several key points. In EzPC, a         3.1       Hybrid Compilation and its Challenges
+developer needs to invest much more work to manually split the                   We begin with a description of a straight-forward (unoptimized)
+input program into suitable modules and needs to manually re-                    approach to compile hybrid MPC protocols from standard source
+solve private array accesses into multiplexer-like structures, which             code in order to illustrate the challenges of achieving efficient
+hardly goes beyond what’s already possible using the underlying                  hybrid compilation. We will then refine this approach throughout
+ABY framework. Furthermore, EzPC does not apply circuit opti-                    this section and describe a more advanced compilation approach.
+mizations and does not consider depth-optimized Boolean circuits,                   An exemplary illustration of the necessary steps for a straight-
+as required for an efficient execution with the GMW protocol in                  forward compilation is given in Fig. 2. First, the input source code
+low-latency networks.                                                            is decomposed into multiple parts, henceforth referred to as mod-
+                                                                                 ules. Modules are the finest level of granularity used in the later
+2.4    The CBMC-GC Compiler                                                      protocol selection. Thus, all code within a module is guaranteed to
+Our work on hybrid compilation is built on top of the compiler                   be evaluated with the same MPC protocol. We remark that during
+CBMC-GC [26], which provides a tool-chain from a (comparably)                    protocol evaluation this level of granularity is only forming a lower
+high-level language, i.e., ANSI C, to Boolean circuits. CBMC-GC                  bound. In principle, a program can also be evaluated with only a
+has recently been extended to not only optimize circuits for size, de-           single MPC protocol. The decomposition can be made directly on
+scribed in [8], but also for depth [9], which jointly with its powerful          the source code level or on an intermediate representation of the
+symbolic execution, makes it a perfect candidate for hybrid compi-               code, e.g., Single Static Assignment (SSA) form. Given a decom-
+lation. Building on top of CBMC-GC, HyCC considers the complete                  posed application description, each module is compiled into the
+input code as private functionality, i.e., public computations that              circuit representations for the different MPC protocols forming
+are performed locally by each party are not supported. The compi-                the hybrid protocol and then optimized. In this work, we consider
+lation of mixed-mode languages, i.e., languages that combine public              size-optimized Boolean circuits required for Yao sharing (Y ), depth-
+and private computation, is discussed for example in [37, 45]. We                optimized Boolean circuits required for GMW style protocols (B),
+remark that common compilers like LLVM or gcc are not directly                   and arithmetic circuits (A). Finally, the hybrid protocol is synthe-
+suited for MPC compilation, as they target register-based process-               sized during protocol selection and scheduling (cf. §4).
+ing architectures. The creation of circuits requires a bit-precise                  Multiple challenges (besides the complexity of compiling effi-
+transformation of the input source into circuits, which is closer to             cient Boolean or arithmetic circuits itself) arise when following this
+high-level synthesis used in hardware design.                                    1 An open source implementation will be made available at
+                                                                                 https://gitlab.com/securityengineering/HyCC.
+
+
+
+
+                                                                           850
+ Session 5B: SecComp 2                                                                                    CCS’18, October 15-19, 2018, Toronto, ON, Canada
+
+
+
+
+1     long pow ( unsigned b , unsigned exp ) {                                                    calls to a function pow(), which computes the power of two
+2
+3     }
+          /* Computationally expensive code */
+                                                                                                  integers. A function-wise decomposition approach would
+4                                                                                                 separate the two functions to compile them independently.
+5     void main () { /* Some code */                                                              However, a careful study of the source code reveals that the
+6         t1 = pow (x , y);
+7         t2 = pow (2 , y );                                                                      pow() function is called with a constant argument in Line 7,
+8         /* Some code */                                                                         and with the second argument being either one or two in
+9         unsigned c = 1;                                                                         Line 12, which simplifies the computation of the exponentia-
+10        if ( condition )
+11             c += 1;                                                                            tion function on the circuit level significantly. An optimizer
+12        res = pow (x , c);                                                                      with an inter-procedural (context-sensitive) or holistic view
+13
+14    }
+          /* Some code */
+                                                                                                  could detect this fact and optimize the created circuit ac-
+                                                                                                  cordingly. To find a trade-off between modular and holistic
+ Listing 2: Example source code to illustrate the conflict                                        optimization, i.e., compile time and circuit size, we rely on
+ between local and inter-procedural optimization.                                                 static analysis and source code optimization techniques in
+                                                                                                  our compilation framework.
+                Decomposition                                      Translation
+                                                                                                • Loop handling. Loops are an essential part of many programs.
+                                                                                                  To create circuits with low complexity, it is best to first unroll
+                                          Inputs                              A
+                                                               main0(){
+                                                                                                  (inline) all loop iterations, before translating them into a
+                                                                              B
+                                      main0()                  }
+                                                                 ...
+                                                                                                  circuit, as this allows to apply optimizations, such as constant
+                                                                              Y
+     funcA(...){
+                                                                                                  propagation, over all iterations. However, for compilation
+       ...                      funcA()                        funcA(){
+                                                                              A                   efficiency, for the exploitation of parallelism, and for a more
+     }                                                           ...          B                   compact circuit representation, it can be useful to avoid loop
+                                                               }
+                                                                              Y
+     main() {                             Nx
+                                                      loop
+                                                   iteration
+                                                                                                  unrolling. Therefore, instead of choosing either technique
+       funcA(...);
+                                                                              A                   we propose an adaptive approach that distinguishes different
+       for(...) {                                              loop(){
+         ...                          main1()                    ...          B                   loop types and then decides for or against loop unrolling.
+                                                               }
+       }                                                                      Y                 • Efficient logic minimization. Even though we consider com-
+       ...
+       funcA(...)                         funcA()                             A                   pilation to be a one-time task, which in theory allows to use
+     }
+                                                               main1(){
+                                                                 ...          B                   arbitrary resources, in practice compilation efficiency is of
+                                          Outputs
+                                                                                                  relevance. Optimizing circuits on the gate-level is a resource-
+                                                               }
+                                                                              Y
+
+       Source                    DAG & Modules                            Circuits                consuming task that can become practically infeasible when
+                                                                                                  considering circuits with Billions of gates. Therefore, we
+ Figure 2: Naïve compilation of hybrid protocols from input                                       adapt and improve a technique referred to as Source-guided
+ source code to a decomposed circuit description. First, the                                      optimization [10] to optimize circuits under configurable
+ code is decomposed into multiple modules. Then, each mod-                                        time constraints by distributing an optimization budget in a
+ ule is translated into three different circuit formats.                                          controlled manner.
+                                                                                              The sketched solutions can be realized using static source code
+ straight-forward approach. All challenges relate to a trade-off be-                       analysis techniques only. This is sufficient because MPC applica-
+ tween compilation resources, i.e., time and storage, and compilation                      tions have to be bound (finite and deterministic runtime), as they
+ result, i.e., circuit size and depth. We describe identified challenges                   are evaluated independently of the program’s input to avoid any
+ and propose solutions, which motivate our actual compilation ar-                          form of information leakage. Using the side-channel free circuit
+ chitecture:                                                                               computation model, all possible program paths are visited during
+      • Granularity of decomposition. Automatically decomposing                            protocol runtime and thus can already be studied at compile time.
+         input code into multiple modules is a non-trivial task, as a
+         fine-grained decomposition limits the possibility of circuit                      3.2    Architecture
+         level optimizations and increases the complexity of the com-                      We describe our compilation architecture for a resource-constrained
+         putationally expensive protocol selection problem, whereas a                      environment that expects a source code with a pointer to an entry
+         coarse-grained decomposition risks to miss the most efficient                     function f as input, and a compilation and optimization time limit T .
+         selection. We tackle this challenge by the use of heuristics                      The compiler outputs a program description consisting of multiple
+         based on static analysis of the source code.                                      modules, compiled to different circuit representations, and a direct
+      • Local versus inter-procedural optimization. Optimizing an ap-                      acyclic dependency graph that describes the dependencies between
+         plication as a whole or optimizing its modules independently                      the different modules. The combination of dependency graph and
+         can lead to circuits of different sizes. The former allows more                   modules can be used to evaluate the program in a hybrid MPC
+         optimizations, whereas the latter is typically more efficient                     framework.
+         w.r.t. compilation because each module will only be compiled                         The compilation architecture consists of multiple compilation
+         and optimized once.                                                               phases shown in the next paragraph, which themselves can consist
+         We illustrate this conflict with the example in Listing 2. This                   of multiple compilation passes. The phases are:
+         example consists of a function main() that performs multiple
+
+
+
+
+                                                                                     851
+Session 5B: SecComp 2                                                                           CCS’18, October 15-19, 2018, Toronto, ON, Canada
+
+
+
+
+ (1) Automated Parallelization (§3.2.1): Automated identification of             compiler Frigate [41] follows this approach. To achieve the best of
+     code blocks that can be evaluated in parallel using external                both worlds, we propose a time-constrained multi-pass optimiza-
+     tools.                                                                      tion routine, which can be interrupted at any point in time. Given
+ (2) Preprocessing, Lexing and Parsing (§3.2.2): Construction of an              sufficient compile time, the iterative approach converges to the
+     Abstract Syntax Tree (AST) from the input code.                             same result as a holistic optimization.
+ (3) Source Code Optimization and Loop Unrolling (§3.2.3): Source-                  In the first pass, partial evaluation is only performed with a local
+     to-source compilation using static analysis.                                scope, yet not across function or loop boundaries. In the second
+ (4) Code Decomposition (§3.2.4): Decomposition of the input pro-                pass, constants are propagated within every function body and
+     gram into multiple modules.                                                 between multiple functions (inter-procedural constant propagation),
+ (5) Circuit Compilation (§3.2.5): Compilation of each module in the             yet not between multiple loop iterations or in recursive function
+     different circuit representations.                                          calls to avoid loop unrolling. This form of program specialization
+ (6) Inter-Procedural Circuit Optimization (§3.2.6): Optimization of             can lead to an increase in the code size (function cloning), as the
+     Boolean and arithmetic circuits across multiple modules.                    same function may now appear multiple times with different signa-
+ (7) Circuit Export (§3.2.7): Writing the decomposed circuit to a file,          tures. For example, in Listing 2, we observe that the pow() function
+     ready for reconstruction in protocol selection.                             is called with none, either of the two, and both arguments being
+   Note that steps 2, 3, and 5 are also part of CBMC-GC’s original               constant. Hence, in this example, two, namely one with the first
+tool-chain [26], whereas the others have been added for the com-                 argument and one with the second argument being constant, addi-
+pilation of hybrid protocols. We describe the steps in detail in the             tional copies of the function will be introduced, partially evaluated,
+following subsections.                                                           and compiled individually.
+                                                                                    In the third optimization pass, all (possibly nested) loops are
+3.2.1 Automated Parallelization. Parallel code segments allow ef-                visited. We distinguish three types of loops: Parallel, simple, and
+ficient compilation and protocol selection. Moreover, most MPC                   complex loops. Parallel loops have already been identified in the
+protocols profit from parallelized functionalities. Therefore, their             first compilation phase. We refer to a for loop as simple if the
+detection is of relevance in compilation for hybrid MPC. Due to the              loop guard is constant and the iterator variable is incremented
+availability and maturity of automated parallelization tools, e.g., [29,         (or decremented) in a constant interval and not written inside the
+50], we rely on these for the detection of parallel loops, i.e., loops           loop body. Furthermore, simple loops cannot have return or break
+that have independent loop iterations. These tools are able to detect            statements. Hence, the loop range of simple loops can be derived
+parallelism and to annotate parallelism using source-to-source com-              without a complete symbolic execution of the loop itself. Complex
+pilation techniques, independent of the HyCC compilation chain.                  loops are all remaining loops, which require a complete unrolling
+For annotations, HyCC relies on the OpenMP notation, which is                    of all iterations using symbolic execution to determine their termi-
+the de-facto application programming interface for shared mem-                   nation.
+ory multiprocessing programming in C and supported by most                          Simple and parallel loops do not need to be unrolled during
+parallelization tools. Specific preprocessing notations, e.g., #omp              compilation, as it is sufficient to compile a single circuit for all iter-
+parallel for, are added in the code line before each parallel loop.              ations that are instantiated multiple times within an MPC protocol
+The annotations are parsed in the next compilation phase.                        with the loop iterator variable as input. Nevertheless, similar to
+3.2.2 Preprocessing, Lexing and Parsing. The preprocessing, lexing,              function specialization, loop specialization is desirable for an effi-
+and parsing of source code is realized as in CBMC-GC [26]. We re-                cient compilation result. Therefore, in HyCC, loops are optimized
+mark that, as in CBMC-GC and typical for MPC, the given program                  in an iterative approach. First, all constants that are independent
+has to be bound to avoid leaking information through the program                 of the loop iterator variable are propagated in the loop body. This
+runtime. Furthermore, global variables are not supported, which,                 allows an effective optimization of multiple loop iterations at the
+however, is an implementation limitation and not a limitation of                 same time. Afterwards, the first iteration of every loop is partially
+our approach. The only difference between HyCC and CBMC-GC                       evaluated. In contrast to the previous symbolic execution, the loop
+is that the annotated parallelism is parsed.                                     iterator variable is now initialized with a constant and can lead to
+                                                                                 further program specialization. If symbolic execution of the first
+3.2.3 Source Code Optimization and Loop Unrolling. In this compi-                iteration leads to improvements, i.e., an expression can be evalu-
+lation step the intermediate code is analyzed and optimized using                ated or removed, then the loop becomes a candidate for unrolling.
+static analysis. The results are subsequently used as a preparation              By unrolling the first loop iteration, an estimate on the computa-
+step for the later code decomposition and parallelization. In detail, to         tional resources required to unroll all iterations can be made. Given
+overcome the optimization limits of (context-insensitive) modular                sufficient remaining compile-time (and memory), the loop will be
+compilation, rigorous source code optimization in form of a partial              unrolled and optimized.
+evaluation is performed. Thus, all variables known to be constant                   Function and loop specialization may reveal constants relevant
+are propagated, such that every remaining expression (indirectly)                for other code parts. Therefore, given sufficient remaining compile-
+depends on at least one input variable (dynamic variable).                       time, a further round of partial evaluation is initiated until no
+   To achieve an efficient compilation result, partial evaluation re-            further improvements are observed. Finally, a call-graph is exported
+quires a symbolic execution of the complete source code, which                   for usage in the following decomposition. Statements within loops
+limits compilation scalability. A faster compile time can be achieved,           that have been unrolled are enriched with information about their
+under a (often significant) circuit-size trade-off, when not optimiz-
+ing across function or loop boundaries. For example, the circuit
+
+
+
+
+                                                                           852
+Session 5B: SecComp 2                                                                           CCS’18, October 15-19, 2018, Toronto, ON, Canada
+
+
+
+
+1   unsigned scalar = x1 * y1 + x2 * y2 ;                                        the second compilation pass, every module is further decomposed
+2
+3
+    if ( scalar > min ) {
+       count = count + 1;
+                                                                                 according to its loops, such that every loop iteration becomes its
+4   }                                                                            own module, where all variables that are read from an outer scope
+                                                                                 and the iterator variable form the input interface and all variables
+Listing 3: Code excerpt to illustrate code decomposition.                        that are written to, but defined in an outer scope, form the output
+The scalar product of two two-dimensional vectors is                             interface.
+computed and compared to a reference value.                                          Loops might have been unrolled during code optimization
+                                                                                 (cf. §3.2.3). For their re-identification during decomposition, loop it-
+original position in the loop, to re-identify loops and their iterations         erations are marked as such during loop unrolling. Loops that have
+during decomposition.                                                            not been unrolled during code optimization require a dedicated
+                                                                                 handling of array accesses before decomposition, i.e., a pointer
+3.2.4 Code Decomposition. Identifying a suitable decomposition is                analysis. Otherwise, array accesses that depend on the iterator
+the major challenge for efficient protocol partitioning. The task of             variable, which is an input variable after decomposition, would
+automated decomposition is to identify which parts of a code should              compile into private array accesses that are of significant circuit
+jointly be compiled as one module, which forms the finest level of               size [26]. For better efficiency, in HyCC these array accesses are
+granularity of protocol selection. Each module has an input and                  extracted from the loop iteration and placed in the module that
+an output interface, where a module can receive input from one or                encapsulates the iteration. Consequently, these array accesses are
+more modules and provide output to one or more modules. We refer                 evaluated as accesses with publicly known index, and as such
+to the separation points between two modules as interface. Hence,                without any gates.
+a decomposed code forms a directed acyclic graph (DAG) consisting                    Decomposition by loops is especially beneficial for parallel loops,
+of modules with interfaces in-between (similar to a call-graph or                as it allows to derive the placement costs of MPC protocols during
+dependency graph). The first input and last output interface of the              protocol selection from the analysis of only one loop iteration.
+graph are the program input and output variables, respectively.
+    The overall goal of a good decomposition heuristic is to identify               Arithmetic decomposition. In the last decomposition pass, con-
+modules of a program that can be evaluated efficiently in a specific             nected arithmetic expressions are extracted, as they are candidates
+circuit representation. A first example of such a heuristic are ex-              for arithmetic circuits. Therefore, all expressions in each module
+pressions consisting only of arithmetic statements. Naturally, these             are visited to extract expressions that purely consists of arithmetic
+should profit from processing in MPC protocols based on arithmetic               operations (supported by the used MPC protocol). This decomposi-
+circuits. In contrast, control flow operations or comparisons are                tion is realized as follows: For each module, a data flow dependency
+evaluated more efficiently with Boolean circuit-based protocols.                 graph is constructed from the output to the input interface. Each
+Consequently, arithmetic and combinatorial statements should be                  node in the dependency graph is an elementary expression and an
+in different modules. We follow a multi-pass decomposition ap-                   edge represents the data that is computed on. By iterating over all
+proach that starts with the complete source code as a module that                nodes, two sets of sub-graphs are formed. The first contains sub-
+is split into more fine-granular modules in every pass.                          graphs consisting of connected arithmetic expressions, whereas
+                                                                                 the second contains sub-graphs consisting of connected remaining
+    Function decomposition. Functions already give programs a form               expressions. Each sub-graph forms its own module, where edges
+of modularization and hence they can be used as natural boundaries               between the sub-graphs define the respective I/O interfaces. This
+for decomposition. Therefore, in the first compilation pass, each                form of decomposition is illustrated in Fig. 3 for the code excerpt
+function (considering the function specialization described in §3.2.3)           given in Listing 3 that computes a scalar multiplication.
+becomes a module. The input interface to a function module consists                 We remark that during protocol selection, multiple (or even
+of the arguments that are read in the function body and assigned to              all) modules can be merged to larger modules, that are jointly
+other variables. The output interface are all pointers and variables             evaluated with the same MPC protocol. Finally, the created DAG
+passed by reference that are written to in the function body, as well            that represents the modules and their I/O dependencies is exported
+as the return statement. This form of recursive decomposition                    for the next compilation steps.
+leads to three modules per (possibly nested) function call, one
+module for the callee itself, one for the code before and one after              3.2.5 Circuit Compilation. The different modules identified in the
+the function call.                                                               previous step are compiled separately into two or three circuit rep-
+    Technically, this decomposition becomes challenging when                     resentations. Namely, every module is compiled into size-optimized
+pointers or references are passed to a function. Using the results               Boolean circuits using the circuit compiler of CBMC-GC and into
+of the previous (exhaustive) symbolic execution, input and output                depth-optimized Boolean circuits using its ShallowCC extension [9],
+variables can be differentiated, and array sizes can be determined               which uses depth-optimized building blocks (cf. §2.4). Moreover,
+during compile time. We note that dynamic memory management,                     every module that can be represented with the arithmetic opera-
+i.e., memory that is allocated based on (private) input variables, is            tions supported by ABY (cf. §2.2) is also compiled into an arithmetic
+impossible to be realized in the circuit computation model and is                circuit using a straight-forward mapping of arithmetic expressions
+thus outside the scope of circuit compilers.                                     to arithmetic gates. Note that modules representing functions or
+                                                                                 loops that have not been unrolled are only compiled once.
+   Loop decomposition. Loops also give code a structure and are
+therefore a good heuristic for decomposition. Consequently, in
+
+
+
+
+                                                                           853
+Session 5B: SecComp 2                                                                        CCS’18, October 15-19, 2018, Toronto, ON, Canada
+
+
+
+                 x1   y1   x2   y2 min count      1
+                                                                               4     PROTOCOL SELECTION AND SCHEDULING
+                  MUL         MUL              ADD                             In this section, we describe how to determine an optimized sched-
+                        ADD                                                    uling and mapping of the modules that were created during compi-
+                                    GT                                         lation to MPC protocols.
+                                           MUX
+                                          count
+                                                                               4.1    Problem Definition
+Figure 3: Code dependency graph and decomposition for                          We optimize evaluation costs of a hybrid MPC application by choos-
+the code excerpt in Listing 3. Connected statements that                       ing an efficient protocol representation and evaluation order of
+can efficiently be expressed as arithmetic circuits, i.e., ad-                 all modules for a given program description. For this, we present
+dition (ADD) and multiplication (MUL), marked with a red                       heuristics considering a user-specified cost model. A very interest-
+dashed circle, form sub-graphs. Statements that profit from                    ing use case is the optimization of the protocol’s online runtime,
+a Boolean representation, marked with a blue dotted circle,                    yet, various other cost models are also of interest. For example
+i.e., greater-than (GT) and multiplexer (MUX), are grouped.                    optimizing the cloud computing costs, i.e., the price to pay for com-
+                                                                               putational power and traffic to perform a computation using cloud
+                                                                               service providers, has been discussed in [44]. Further examples are
+3.2.6 Inter-Procedural Circuit Optimization. So far, the compiled              the total protocol runtime including or excluding the time spent
+circuits have only be optimized on the source code level, cf. §3.2.3.          on preprocessing depending on the use case of the application, the
+After their creation, all Boolean circuits are optimized on the gate-          pure communication costs when considering a constrained network
+level, e.g., by removing unused bits (gates). Constants are propa-             connection, or the power consumption when considering mobile
+gated between different modules and circuit types, including the               devices. All these minimization problems can also be formulated as
+arithmetic circuits when applicable.                                           constrained problems, e.g., minimizing the communication costs
+    The scalability of logic minimization techniques for Boolean               while keeping the protocol runtime below a user-defined threshold.
+circuits is limited, because these techniques are applied in a gate-              The computation and communication costs of a hybrid MPC pro-
+by-gate manner and some techniques involve computationally ex-                 tocol depend on the combined costs to evaluate each module in the
+pensive operations, such as SAT sweeping to identify unnecessary               selected protocol plus the time to convert between modules, when
+gates [8]. Thus, to distribute the available computational resources           evaluating them with different protocols. However, in contrast to
+onto all modules efficiently, we adapt a technique called source-              previous works, i.e., [32] and [44], we observe that the optimization
+code guided optimization [10]. Here, over multiple time-constrained            problem, i.e., achieving minimal costs for a given decomposition, is
+optimization passes, the available computing time is distributed               not only a protocol selection problem but also a scheduling prob-
+using the structural information present on the source-code level              lem. Namely, the evaluation order of parallel modules, i.e., modules
+and the information about previous optimization passes. Namely,                without sequential dependencies, can significantly influence the
+in each pass, the available budget, which is a fraction of the total           effectiveness of protocol selection, and thus the overall protocol
+upper compile time specified by the user, is distributed according to          runtime. This is because of the non-linearity of computation and
+the unrolled circuit size of each module. Thus, modules originating            communication costs of MPC protocols (e.g., parallel computations
+from loops or function bodies are optimized with an effort that is             in the program can be performed in the same communication round
+proportional to the number of their iterations or calls. Moreover,             or packed in the same cryptographic operation), as well as the
+outputs of modules identified as constant are propagated to sub-               trade-off that has to be taken into account when converting be-
+sequent modules and optimization preference is given to modules                tween different MPC protocols. Fig. 4 illustrates this scheduling
+with many constant input gates.                                                problem for an example program description and naïve cost model.
+    In contrast to [10], which did not target hybrid compilation, we           Namely, Fig. 4a shows an exemplary program DAG resembling a
+optimize all types of circuits independently with a shared opti-               computation from inputs (top) to outputs (bottom) with different
+mization budget. Thus, the different optimizations are performed               modules (nodes) in between. For simplicity, we assume that mod-
+separately. Yet, the information about identified constant output              ules illustrated as squares profit from an evaluation in a sharing
+variables or module outputs is propagated between optimization                 type A (e.g., arithmetic), whereas modules represented by circles
+routines, and will also be used to improve the arithmetic circuits, if         profit from a different sharing type B (e.g., Boolean). Furthermore,
+all bits of an output variable are identified as constant. We remark           for illustration purposes, we assume that a conversion between two
+that this form of cross propagation maintains functional correctness           different sharings is reducing the total evaluation costs if at least
+because all circuits for one module are logically equivalent.                  three modules are evaluated in the same sharing. The result of an
+3.2.7 Circuit Export. Once a user-defined compile time has been                exemplary as-soon-as-possible (ASAP) scheduling followed by a
+reached, the optimization routine is stopped and the DAG, con-                 protocol selection is shown in Fig. 4b. Two groups of nodes (marked
+sisting of modules with optimized circuit representations and I/O              with dashed lines) become a candidate for being evaluated in shar-
+interfaces as well as information about identified parallel loops,             ing type B. However, when considering the assumption above, an
+is exported. Given the circuits, an MPC framework can choose a                 optimal protocol selection algorithm will propose to evaluate all
+protocol selection to perform the computation as described next.               modules with type A, as the conversion is too expensive for only
+                                                                               two modules. An optimal scheduling is shown in Fig. 4c. In this
+                                                                               case, three modules that can jointly be evaluated in sharing type B
+                                                                               can be identified during protocol selection and are consequently
+                                                                               evaluated in sharing type B.
+
+
+
+                                                                         854
+Session 5B: SecComp 2                                                                                CCS’18, October 15-19, 2018, Toronto, ON, Canada
+
+
+
+
+                                                                                      for a given program decomposition. The schedule is then used in a
+                                                                                      second step to optimally solve the protocol selection problem.
+                                                                                          Scheduling. In HyCC, protocol scheduling is performed with
+                                                                                      respect to the parallelism present on the source code level. Conse-
+                                                                                      quently, the identified parallelism, which has been annotated in the
+(a) Example DAG        (b) ASAP scheduling         (c) Optimal schedul-
+                                                                                      program’s DAG during compilation, is used to schedule modules
+with    protocol       and subsequent pro-         ing and subsequent
+preferences            tocol selection             protocol selection
+                                                                                      in parallel. This explicit scheduling of parallel code structures is
+                                                                                      necessary, as the straight forward application of an ASAP or other
+Figure 4: Exemplary DAG with different evaluation sched-                              scheduling algorithm cannot guarantee that parallel code state-
+ules and protocol selections described §4.1.                                          ments will be evaluated in parallel, as shown in Fig. 4. Moreover,
+                                                                                      this approach is beneficial for hybrid MPC, as the MPC protocols,
+   Thus, we remark that optimal runtime can only be achieved when                     conversion protocols, and their implementations benefit from paral-
+optimizing both protocol selection and scheduling of modules. Next,                   lel execution. For example, n sequentially scheduled multiplications
+we present a formalization of the optimization problem, before                        in an arithmetic circuit require n communication rounds, whereas a
+presenting optimization routines in the following subsections.                        parallel alignment allows to perform all multiplications in a single
+    Formalization. We formalize the cost model and optimization                       communication round, which leads to very different runtimes in an
+problem as follows. Given is a program description in the form                        high-latency network. Furthermore, parallelization is beneficial for
+of a DAG G from inputs i ∈ In to outputs o ∈ Out with modules                         the later protocol selections, as multiple modules can be grouped
+m ∈ M in between. Cost minimization for hybrid MPC consists of                        together and thus, optimized more efficiently.
+two interleaving tasks, namely protocol selection and scheduling.                         Besides parallelization, modules are scheduled in an ASAP man-
+Protocol selection is an assignment that maps every module to an                      ner. To combine both strategies in a single algorithm, parallel mod-
+MPC protocol, also referred to as sharing type t : M → {A, B, Y }.                    ules are merged in a single module when creating an ASAP schedule.
+We denote the set of protocols representing each modules in the se-                   Afterwards, the merged modules are restored and placed in the same
+lected sharing with ΠtM . Moreover, we denote the set of conversion                   instruction of the evaluation schedule. We leave more advanced
+protocols required to convert between adjacent modules evaluated                      scheduling algorithms for future work.
+with different MPC protocols with ΠC     t .
+                                                                                          Protocol selection. Even though in the general case protocol se-
+    Scheduling is the task of assigning an evaluation order to all                    lection is conjectured to be NP-hard, given a coarse-grained decom-
+modules for a given protocol selection. Modules and their conver-                     position, such as the one created by HyCC, an optimal protocol
+sions form the set of elementary protocols Πt = ΠtM ∪ ΠC               t that
+                                                                                      selection can be computed under reasonable computational effort
+are the atomic units of scheduling. As it is common in scheduling,                    for many practical applications, as we show in §5.1. This is because
+we use the notion of instructions I , which is the set of protocols                   the complexity of the protocol selection routine is dominated by the
+that are performed in parallel in hybrid MPC. Furthermore, note                       width of the program’s DAG G rather than its size. Consequently,
+that most modules and their conversions have data dependencies                        all applications that only moderately divert in their data and control
+to other modules, i.e., module m 2 is dependent on m 1 , if the result                flow are candidate problems for optimal protocol selection.
+of m 1 is needed to compute m 2 . Therefore, scheduling is the task of                    To identify the optimal protocol selection for a given DAG G,
+creating a sequence of k instructions (I 1 , I 2 , . . . , Ik ) and assigning         we apply a straight-forward combinatorial optimization approach
+protocols to instructions s : Πt → I 1 , . . . , Ik . This assignment must            by enumerating all possible protocol combinations using dynamic
+guarantee that every protocol only appears in one instruction, pro-                   programming. The core concept of the optimization routine is to
+tocols in each instruction are pairwise mutually independent, and                     iteratively optimize the selection of protocols up to a certain module,
+the order of protocols induced through the order of instructions                      following the order of modules generated by the instruction list IL.
+confirms to the dependencies between modules and conversions.                         In every step, one module is added and modules that do not have
+    Given a schedule, i.e., an ordered list of instructions IL, the total             any open outputs, i.e., outputs that are required for subsequent
+evaluation cost is the sum of the evaluation costs of all protocols                   modules, are removed. We refer to the set of modules with open
+representing a module πm    t ∈ Πt and their respective conversions
+                                  M                                                   outputs as the working set W S. For every W S, the best protocol
+πc ∈ ΠC according to IL plus the cost to input, i.e., share, values
+  t      t
+                                                                                      selection for every possible sharing combination is computed and
+into the protocol, plus the costs to reveal all outputs. In §4.3, we                  stored. When going from W S to the next W S ′ , the best protocol
+illustrate the computation of the evaluation cost in more detail by                   selection to represent the new W S ′ in every sharing combination
+performing a runtime prediction for a given evaluation schedule.                      is computed by identifying the least cost to compute W S ′ from
+    In summary, the goal of optimized protocol selection and schedul-                 any configuration of W S. Thus, the complexity of this optimization
+ing is to minimize the total evaluation cost by choosing a schedule s                 approach for a given DAG G with n modules, a maximum width of w,
+and protocol selection t. Next, we present approaches to achieve                      and s different sharing types is in O(ns w ), and thus exponential in
+efficient protocol selection and scheduling.                                          the size of the largest working set, i.e., the width of G. Consequently,
+                                                                                      for a small number of sharing types and for DAGs with moderate
+4.2     Protocol Selection in HyCC                                                    width, the protocol selection problem can be solved optimally in
+Scheduling and protocol selection are tightly coupled problems,                       seconds, as evaluated in §5.1.
+where the latter alone is conjectured to be NP-hard [32, 44]. There-
+fore, in HyCC we first select an evaluation schedule using a heuristic
+
+
+
+                                                                                855
+Session 5B: SecComp 2                                                                                    CCS’18, October 15-19, 2018, Toronto, ON, Canada
+
+
+
+
+   eval_costs(W S,W S ′, c ′, cost_table)                                                 possible sharings of W S ′ are computed, W S is replaced by W S ′
+   1:     min ← ∞                                                                         to add a further module. The algorithm ends, once all modules
+   2:     foreach c ∈ share_combinations(W S )                                            have been visited, and thus an optimal output sharing has been
+   3:       cost ← cost_step(W S, W S ′, c, c ′ )                                         identified.
+   4:       if cost + cost _t abl e[c] < min then                                            Scalable protocol selection. In cases where the DAG exceeds the
+   5:         min ← cost + cost _t abl e[c]                                               computationally manageable width, the optimization algorithm can
+   6:       endif                                                                         compute the optimal protocol selection for all sub-graphs, which
+   7:     return min                                                                      have a width that is solvable. For the remaining sub-graphs, or
+   8:     endfor                                                                          the combination of multiple sub-graphs, heuristics, such as the
+                                                                                          hill-climbing heuristic proposed in [32] could be used to search for
+Algorithm 2: Algorithm to compute the cheapest evaluation
+                                                                                          an optimized selection in the combination of different optimally
+cost to compute the next W S ′ in a specific sharing configura-
+                                                                                          solved sub-graphs.
+tion. The algorithm takes as input the two working sets W S,
+W S ′ , the designated sharing configuration for W S ′ denoted
+                                                                                          4.3    Cost Model and Probing
+with c ′ , as well as a table with the cheapest cost to compute
+all possible sharing configurations c of W S.                                             The most relevant cost factors of MPC are the total protocol run-
+                                                                                          time, the bandwidth requirement and the number of communication
+                                                                                          rounds between the MPC parties. An accurate cost model is required
+   protocol_selection(DAG G, instruction list IL)                                         for an optimized protocol selection. The total communication com-
+   1:     W S ← G .input s                                                                plexity can precisely be predicted by summing the communication
+   2:     foreach c in share_combinations(W S ) do                                        costs of all individual building blocks of a hybrid protocol, whereas
+   3:       cost _t abl e[c] ← cost_input_sharing(c)                                      the runtime prediction is more complex. For large circuits (i.e., sev-
+   4:     endfor                                                                          eral million non-linear gates) a simple approach can give a rough
+   5:     foreach m in G .modul es ordered by I L do                                      estimate, where the circuit depth d is multiplied by the communica-
+   6:       W S ′ ← remove_completed(W S ∪ m)                                             tion latencyTl at and added with the number of non-linear gates G nl
+   7:       foreach c ′ ∈ share_combination(W S ′ ) do                                    divided by the maximum throughput of non-linear gates per sec-
+   8:         cost _t abl e ′ [c ′ ] ← eval_costs(W S, W S ′, c ′, cost _t abl e)         ond T Pnl to get a runtime estimate Testim = d · Tl at + G nl /T Pnl .
+   9:       endfor                                                                        However, this does not work for smaller circuits, as these do not
+   10 :     W S ← W S′                                                                    fully saturate the network connection. We follow a more complex
+   11 :      cost _t abl e ← cost _t abl e ′                                              approach, where the input of the runtime prediction is the compu-
+   12 :   endfor                                                                          tation and communication costs of the individual protocol building
+   13 :   return min(cost _t abl e)                                                       blocks, i.e., input and output sharing, AND and XOR gates, arith-
+                                                                                          metic addition and multiplication gates, share conversions, as well
+                                                                                          as the available computation and communication resources. We au-
+Algorithm 1: Optimal protocol selection algorithm. The al-                                tomatically measure runtime, required communication and circuit
+gorithm takes as input the DAG of the program with the cir-                               depth, i.e., round complexity, of each individual building block for
+cuit descriptions of all modules. It returns the protocol cost                            different input sizes and all available sharing types. Moreover, we
+for the optimal protocol selection.                                                       evaluate them with different degrees of parallelism, to consider the
+                                                                                          efficiency gain of parallelization and also to determine the limits
+    Algorithmic implementation. The protocol selection algorithm is                       of the available resources. To optimize for the best possible per-
+given in Algorithm 1 and described next. The initial W S consists of                      formance, this probing takes place on the systems where the final
+all inputs of the DAG G. Consequently, the cost to represent a W S                        hybrid protocol will be deployed. By doing this, we can provide
+in a specific sharing combination is the cost to share each input                         an estimate for the runtime and bandwidth requirement of the
+with the specified sharing (Line 2). Next, the iterative optimization                     compiled hybrid MPC protocols without actually running them by
+routine is initiated. A module from the ordered G is added to the                         linear inter- and extrapolation of the previously measured smaller
+W S and completed modules are removed to create the next working                          building blocks.
+set W S ′ (Line 6). Then, all possible sharing combinations of the                           Fig. 5 shows a comparison of empirically measured runtimes
+next W S ′ are enumerated. For each of these combinations, the                            (solid lines) and estimated runtimes (dashed lines) for three use
+best protocol selection based on all sharing configurations of the                        cases: Minimum-Euclidean-Distance (described in §5.2.1) and AES
+previous W S is computed (Line 8). This task is realized in function                      evaluated with Yao’s garbled circuits and the GMW protocol, respec-
+eval_costs(), outlined in Algorithm 2, which takes as input the                           tively. We benchmark the building blocks for different input sizes,
+two working sets, as well as the desired sharing configuration                            which are evaluated in parallel. Extrapolating from runtime that
+c ′ of W S ′ and a cost table that stores the costs to compute all                        was measured on small building blocks to a full-sized circuit and the
+possible configurations of W S. The costs to evaluate the newly                           influence of the network connection between the MPC parties leads
+added module, reflecting the sharings in W S and W S ′ is computed                        to imprecision in the runtime prediction. In our measurements we
+in function cost_step(), which models the evaluation costs of MPC                         found that the prediction was always within −50% and +50% of
+protocols. A discussion on cost models is given in §4.3. Once all                         the actual achieved runtime. For better runtime prediction a larger
+
+
+
+
+                                                                                    856
+Session 5B: SecComp 2                                                                                                     CCS’18, October 15-19, 2018, Toronto, ON, Canada
+
+
+
+
+                               Total Runtime and Estimates for LAN connection                  (unoptimized) implementation running on a commodity laptop for
+                                                                                               randomly generated graphs with n = 2 · w modules and increasing
+                   104
+                                                                                               graph width w. We observe the expected exponential growth in
+    Runtime [ms]
+
+
+
+
+                                                                                               runtime when increasing w. Albeit being a limiting factor of our
+                   103                                                                         approach, to the best of our knowledge all applications in privacy
+                                                                                               research studied so far have a very small branching factor in their
+                   102                                                                         functionalities, which leads to very small width w. For example,
+                                                                                               all use cases in this work have a width of at most w = 3, which is
+                         128    256     512     1024    4096    2048    8192     16384
+                                                 Input size
+                                                                                               solved in less than 0.01 seconds and we remark that even larger
+                                                                                               graphs with a width of w = 10 are solved in seconds.
+                               Total Runtime and Estimates for WAN connection
+
+
+                                                                                                                101
+                   105
+
+
+
+
+                                                                                                 Runtime [s]
+    Runtime [ms]
+
+
+
+
+                                                                                                               10−1
+                   104
+                                                                                                               10−3
+                                                                                                                      2       4      6        8           10   12   14
+                         128    256     512     1024    2048    4096    8192     16384                                                    Graph width w
+                                                 Input size
+                                                                                               Figure 6: Runtime of the protocol selection algorithm for
+                                 AES GMW         AES Yao       Min. Euclidean Dist.
+                                                                                               different graph widths w.
+Figure 5: Comparison of measured runtimes (solid lines) and
+corresponding estimates (dashed lines) using a log-log plot.
+                                                                                               5.2              Use Cases
+number of measurements and more data points of the underlying                                  Next, we evaluate the generated circuits and protocol selections
+building blocks are required to limit the influence of noise on a busy                         made by HyCC for different use cases in the ABY framework [18].
+network or on shared hardware. As our results show, the runtime                                The ABY framework provides state-of-the-art implementations for
+estimate that is interpolated from measuring the underlying build-                             Yao’s protocol, GMW, OT-based additive secret sharing protocols,
+ing blocks captures the relative runtime between the protocols well                            and the corresponding conversion protocols, which makes it an
+and allows for identifying the most efficient sharing in the protocol                          ideal backend to evaluate the created circuits. For the evaluation, we
+selection step for a given deployment scenario.                                                use applications that illustrate the versatility of HyCC or that have
+                                                                                               previously been used to benchmark MPC protocols and compilers.
+5            BENCHMARKS                                                                           Experimental setup. All applications are implemented based on
+In this section, we present an experimental evaluation of HyCC.                                textbook algorithms and compiled with HyCC using a total opti-
+We study the efficiency of protocol selection, the circuits created                            mization time of T = 10 minutes. The generated circuits are eval-
+by HyCC, and their performance in hybrid MPC protocols for var-                                uated on two identical machines with an Intel Core i7-4790 CPU
+ious use cases in two different deployment scenarios. The goal                                 and 32 GiB RAM, connected via a 1 Gbps local network, denoted as
+of this evaluation is to illustrate that the circuits that were auto-                          LAN. To simulate an Internet connection between the MPC parties,
+matically created by HyCC from ANSI C code are comparable to                                   denoted as WAN, we use the Linux tool tc to set a latency of 50 ms
+hand-crafted hybrid circuits and significantly more efficient than                             (100 ms RTT) and limit the throughput to 100 Mbps. We set the
+previous single-protocol compilers. As such, we are able to show                               symmetric security parameter to 128 bit. Running times are median
+that HyCC is simplifying the ease-of-use of hybrid MPC, and is                                 numbers from 10 measurements. “—” denotes that no values were
+thus a powerful tool to prototype a solution for a privacy problem,                            given or benchmarked.
+which allows to identify whether generic MPC protocols achieve                                    For all applications the number of non-linear (multiplicative)
+sufficient efficiency or whether dedicated protocols need to be de-                            gates, communication rounds, transferred bytes, and the protocol
+veloped. We remark that the goal of this work is not to outperform                             runtime of the setup phase and of the online phase are measured.
+dedicated secure computation protocols, which are optimized to                                 For comparison purposes we provide these numbers not only for
+achieve maximum efficiency for a specific use case. We begin with                              the best protocol selection but also for different instantiations of the
+an evaluation of the runtime of the protocol selection algorithm                               same functionality, e.g., all modules evaluated in a Boolean circuit-
+presented in §4.2.                                                                             based protocol, or a hybrid of a Boolean circuit and arithmetic
+                                                                                               sharing. As before, we use A for arithmetic sharing, B for Boolean
+5.1                Protocol Selection                                                          sharing using the GMW protocol, and Y for Yao’s garbled circuits.
+To illustrate that an exhaustive search is a sufficient solution for                           We omitted A-only measurements for use cases that include bit-
+the protocol selection problem in most practical cases, we measure                             operations (e.g., minimum, comparison), since these are extremely
+the runtime of the protocol selection algorithm in Fig. 6. Shown are                           costly in A sharing and therefore not implemented in ABY [18].
+the runtimes averaged over k = 10 executions of a straight forward
+
+
+
+
+                                                                                         857
+ Session 5B: SecComp 2                                                                           CCS’18, October 15-19, 2018, Toronto, ON, Canada
+
+
+
+
+1    # define N 128                                                               We remark that the setup phase of the ABY circuit is more effi-
+2
+3
+     # define D 2
+                                                                                  cient, because ABY allows single-instruction-multiple-data (SIMD)
+4    # include < inttypes .h >                                                    preprocessing, which is currently not implemented in HyCC.
+5    typedef int32_t DT ;                                                            To show the efficiency gain of hybrid protocols over standalone
+6
+7    DT match ( DT db1 ,    DT db2 , DT s1 , DT s2 ) {                            protocols, we give experiments using B or Y sharing only. These
+8      DT dist1 = db1       - s1 ;                                                protocols are significantly less efficient and for larger input sizes
+9      DT dist2 = db2       - s2 ;                                                even exceed the memory resources of our benchmark hardware.
+10     return dist1 *       dist1 + dist2 * dist2 ;
+11   }                                                                            5.2.2 Machine Learning. Machine learning (ML) has many appli-
+12
+13   void    mpc_main () {                                                        cations and is a very active field of research. Protecting the privacy
+14     DT    INPUT_A_db [N ][ D ];                                                of training data or ML inputs is also an active research area.
+15     DT    INPUT_B_sample [D ];
+16     DT    matches [ N ];                                                          Supervised machine learning – Neural networks. Deep (Convolu-
+17
+18       DT min = match ( INPUT_A_db [0][0] , \                                   tional) Neural Networks (CNNs) are one of the most powerful ML
+19          INPUT_A_db [0][1] , INPUT_B_sample [0] , \                            techniques. Therefore many dedicated protocols for private data
+20          INPUT_B_sample [1]) ;                                                 classification using CNNs have been proposed recently [21, 38, 46].
+21
+22       for ( int i = 1; i < N; i ++) {                                          We implemented CryptoNets [21] and the very recent MiniONN
+23         DT dist = match ( INPUT_A_db [i ][0] , \                               CNN [38], which both have been proposed to detect characters
+24
+25
+             INPUT_A_db [i ][1] , INPUT_B_sample [0] , \
+             INPUT_B_sample [1]) ;
+                                                                                  from the MNIST handwriting data set. Previously these use cases
+26                                                                                needed to be carefully built by hand, while we achieve even better
+27          if ( dist < min ) {                                                   performance when conveniently compiling easily understandable
+28             min = dist ;
+29          }                                                                     C source code to a hybrid MPC protocol.
+30       }                                                                           Tab. 3 shows machine learning performance results. For Cryp-
+31       DT OUTPUT_res = min ;                                                    tonets, HyCC automatically determined A as the best sharing in
+32   }
+                                                                                  the LAN setting. When changing the activation function (from the
+            Listing 4: Biometric matching code example.                           square function to f (x) = max(0, x), known as RELU function), or
+                                                                                  when changing the number representation (fixed-point instead of
+                                                                                  integer), a hybrid A+Y protocol becomes the fastest option.
+ Table 1: Modules and their circuit sizes when compiling the
+                                                                                     For the MiniONN CNN, HyCC proposes to use A+Y , where Y
+ biometric matching example with HyCC.
+                                                                                  is mainly used to compute the RELU activation function, which
+            Module      non-linear gates        non-lin.         # bits           results in a hybrid protocol that requires only a third of the on-
+                       A        B        Y        depth    Inputs Outputs         line runtime, total runtime, and total communication compared to
+       mpc_main         0         0         0         0    8,256       32         the original MiniONN protocol [38]. When expressing the entire
+     match (×128)       2    1,785     1,536         20      128       32         MiniONN functionality solely as a Boolean circuit, more than 250
+     loop1 (×127)      —        120        64        10       64       32         million non-linear gates are used. Using Yao’s protocol in the LAN
+            total     128   2 · 105   2 · 105       909    8,256       32
+                                                                                  setting, sending the corresponding garbled circuit would take more
+                                                                                  than one minute, assuming perfect bandwidth utilization. Thus, in
+5.2.1 Biometric Matching (Minimum Euclidean Distance). The min-                   comparison to all existing Boolean circuit compilers for MPC, i.e.,
+imum Euclidean distance is the minimum of the distances from a                    single protocol compilers, HyCC achieves a runtime that is more
+single coordinate to a list of coordinates. It is used in biometric               than one order of magnitude faster.
+matching between a sample and a database, and is a well-known                        Unsupervised machine learning – k-means. Clustering is another
+benchmark for MPC, e.g., [9, 18, 24]. For illustration purposes a                 data mining task, frequently used to identify centroids in unstruc-
+code example for the biometric matching functionality is shown in                 tured data. One of the most well known clustering algorithms is k-
+Listing 4 for a database of size n = 128 and dimension d = 2. The                 means, and multiple works proposed dedicated privacy-preserving
+identified modules and their circuit sizes when compiling this code               k-means protocols, e.g., [31, 49]. We evaluate a textbook algorithm
+with HyCC are given in Tab. 1.                                                    that detects c = 4 clusters in 2-dimensional data sets of size n = 500
+   For the experimental evaluation we use databases consisting of                 using i = 8 iterations and show our results in Tab. 3. Also in this
+n ∈ {1,000; 4,096; 16,384} samples with dimension d = 4, where                    use case, a hybrid A+Y protocol achieves the best runtime.
+each coordinate has bit length b = 32 bits. The performance results
+are given in Tab. 2. We compare a hand-built hybrid ABY circuit [18]              5.2.3 Gaussian elimination. Solving linear equations is required in
+with a circuit that is compiled with HyCC. The results show that                  many applications with Gaussian elimination being the most well
+the circuits that we automatically compiled from a standard ANSI C                known solving algorithm. We implement a textbook Gauss solver
+description achieve the same complexity as the circuits that were                 with partial pivoting for n ∈ {10, 16} equations using a fixed-point
+hand-built and manually optimized in ABY. Here, a combination                     number representation and present results in Tab. 4. Fixed-point
+of arithmetic sharing and Yao’s protocol (A+Y ) achieves the best                 numbers can be implemented in software, and thus also in HyCC,
+runtime in all settings. The runtimes in both implementations show                with only a few lines of code, which is illustrated in Appendix A.
+a slight variation that is due to variance of the network connection.             In all scenarios, HyCC identifies A+Y as the most efficient protocol,
+                                                                                  where Y is mainly used to compute the row permutations and
+                                                                                  divisions. Note that due to the significant circuit depth, we did not
+
+
+
+                                                                            858
+Session 5B: SecComp 2                                                                                     CCS’18, October 15-19, 2018, Toronto, ON, Canada
+
+
+
+
+Table 2: Minimum Euclidean distance benchmarks comparing a hand-built circuit (ABY [18]) with a compilation from HyCC
+                                           (best values marked in bold).
+
+                                                                                                       Setup Phase                         Online Phase
+                                     Circuit    Sharing      non-linear     Interaction      LAN          WAN Comm.                LAN        WAN Comm.
+                                                                 Gates          Rounds       [ms]         [ms]     [MiB]           [ms]        [ms]     [KiB]
+            min. Euclid ABY [18] (n = 1,000)          A+Y        98,936                6       167         2,878            8         55          557      1,567
+              min. Euclid HyCC (n = 1,000)            A+Y        98,936               10       175         1,920            8         70          584      1,582
+            min. Euclid ABY [18] (n = 1,000)          A+B       155,879               78       151         2,206            9         73        3,971      1,620
+              min. Euclid HyCC (n = 1,000)            A+B       155,879               80       190         3,622           10        131        4,249      1,643
+              min. Euclid HyCC (n = 1,000)              Y     3,166,936                3     1,498        10,239           99      1,177        1,789      4,016
+              min. Euclid HyCC (n = 1,000)              B     3,497,879               93       550         8,228          107      2,932        7,974      1,725
+            min. Euclid ABY [18] (n = 4,096)          A+Y       405,440                6         420       7,336          34        211         1,234      6,416
+              min. Euclid HyCC (n = 4,096)            A+Y       405,440               10         536       5,162          34        330         1,406      6,480
+            min. Euclid ABY [18] (n = 4,096)          A+B       638,855               92         417       8,016          37        303         5,606      6,629
+              min. Euclid HyCC (n = 4,096)            A+B       635,020               94         555       4,337          41        689         5,802      6,722
+              min. Euclid HyCC (n = 16,384)           A+Y     1,621,952               10     2,239        13,522          112      1,419      4,041      25,920
+              min. Euclid HyCC (n = 16,384)           A+B     2,540,935              108     2,286        15,179          164      3,155     11,024      26,883
+
+
+                   Table 3: Machine learning nenchmarks comparing with MiniONN [38] and CryptoNets [21]
+                                                 (best values marked in bold).
+                                                                                                 Setup Phase                            Online Phase
+                                 Circuit    Sharing    non-linear      Interaction     LAN          WAN Comm.                   LAN         WAN Comm.
+                                                           Gates           Rounds      [ms]         [ms]     [MiB]              [ms]         [ms]    [KiB]
+                 MiniONN MNIST [38]              —             —                —      3,580          —              21         5,740           —       651,877
+                MiniONN MNIST HyCC             A+B      2,275,880               90     1,750      14,469            165         2,689        9,443       35,864
+                MiniONN MNIST HyCC             A+Y      1,838,120               34     1,825      14,041            150         1,621        5,882       35,094
+                 CryptoNets Square [21]          —               —              —            0        —               0    297,500              —       381,133
+               CryptoNets Square HyCC            A          107,570              7         683    10,348            131        134           1,359        2,018
+                CryptoNets RELU HyCC           A+Y          195,455             19         784    11,238            134        163           1,297        3,330
+                CryptoNets RELU HyCC           A+B          195,455             33         735    11,298            134        187           1,917        3,360
+             CryptoNets Fix-Point HyCC         A+B          195,455             33         765    11,416            134        187           1,910        3,694
+             CryptoNets Fix-Point HyCC         A+Y          195,455             19         780    11,264            134        162           1,296        3,330
+               k-means HyCC (n = 500)          A+B      7,894,592            6,578     3,453      21,887            293         5,917      337,083      30,473
+               k-means HyCC (n = 500)          A+Y      4,991,816              125     4,414      21,007            206         3,748       10,503      38,915
+
+
+                               Table 4: Gaussian elimination benchmarks (best values marked in bold).
+                                                                                             Setup Phase                       Online Phase
+                               Circuit     Sharing    non-linear      Interaction    LAN        WAN Comm.                  LAN WAN Comm.
+                                                          Gates           Rounds     [ms]       [ms]     [MiB]             [ms]    [ms]     [KiB]
+                  Gauss 10 × 10 HyCC          A+B        555,611          41,305       340           —             29      5,843           —       2,989
+                  Gauss 10 × 10 HyCC            B      1,158,995          41,829       268           —             23      6,020           —       1,412
+                  Gauss 10 × 10 HyCC          A+Y        494,215             147       348        2,849            17        256        4,235      1,997
+                  Gauss 10 × 10 HyCC            Y      1,030,225               3       561        3,850            31        429          631        101
+                  Gauss 16 × 16 HyCC          A+B      2,516,310          67,920     1,245           —              57    11,182        —         10,031
+                  Gauss 16 × 16 HyCC          A+Y      2,294,615             243     1,515        8,842             79     1,258     8,126         7,740
+                  Gauss 16 × 16 HyCC            Y      4,393,173               3     2,445       13,749            134     1,957     2,190           257
+
+
+measure the runtime for Boolean circuits evaluated with the GMW                      n = n A · n B , and then the mean and variance of one column of the
+protocol in the WAN setting.                                                         combined database are computed. The performance evaluation is
+                                                                                     shown in Tab. 5. We observe that in both use cases, a combination
+5.2.4 Database analytics. Performing data analytics on sensitive
+                                                                                     of A+Y achieves minimal runtime in the LAN setting, with the
+data has numerous applications and therefore many privacy-
+                                                                                     division (and join) being performed in Y . In the WAN setting, Y
+preserving protocols and use cases have been studied, e.g., [6, 19].
+                                                                                     achieves optimal runtime and minimal online communication.
+Using generic MPC techniques is of interest for database analytics,
+as it allows to perform arbitrary analytics, e.g., hypothesis testing,
+or allows to add data perturbation techniques, e.g., differential                    5.2.5 Summary of Experiments. Summarizing the results obtained
+privacy, before releasing the result with minimal effort. We study                   in all use cases, we observe that hybrid protocols consisting of A+Y ,
+exemplary use cases, where each party provides a database (array)                    achieve very efficient runtime in the LAN deployment, whereas Y is
+of size n A and n B that has two columns each, which are concate-                    often the fastest protocol in the WAN deployment. We observe that
+nated (merged), leading to a database of size n = n A + n B , or joined              the GMW protocol (B) has barely been identified to achieve optimal
+(inner join on one attribute) yielding a database of maximum size
+
+
+
+
+                                                                              859
+Session 5B: SecComp 2                                                                                             CCS’18, October 15-19, 2018, Toronto, ON, Canada
+
+
+
+
+                                     Table 5: Database operation benchmarks (best values marked in bold).
+                                                                                                             Setup Phase                     Online Phase
+                                        Circuit    Sharing      non-linear     Interaction           LAN        WAN Comm.            LAN        WAN Comm.
+                                                                    Gates          Rounds            [ms]       [ms]     [MiB]       [ms]        [ms]     [KiB]
+                DB Merge 500 + 500 HyCC                  B       1,441,732             1,237          593      3,776          44     1,310     63,430         733
+                DB Merge 500 + 500 HyCC                A+B           5,395             1,187           29        927           2       144     59,319          56
+                DB Merge 500 + 500 HyCC                  Y         849,711                 3          858      3,619          26       679        886         752
+                DB Merge 500 + 500 HyCC                A+Y           4,990                17           22        815           1         4        606          30
+                      DB Join 50 × 50 HyCC               B       4,429,046               765         1,645    13,312         135     4,219     43,090       2,179
+                      DB Join 50 × 50 HyCC             A+B         529,526               708           451     5,201          26       564     36,652       6,827
+                      DB Join 50 × 50 HyCC               Y       2,550,076                 3         1,725     8,317          78     1,272      1,451         100
+                      DB Join 50 × 50 HyCC             A+Y         443,900                32           472     3,433          23       435      2,395       6,705
+                     DB Join 25 × 200 HyCC               B       8,981,870               767         3,521    26,766         274     9,846     48,937       4,403
+                     DB Join 25 × 200 HyCC             A+B       1,163,575               708           832     7,085          54     1,202     38,155      13,295
+                     DB Join 25 × 200 HyCC               Y       5,158,825                 3         3,212    15,960         158     2,660      2,861         250
+                     DB Join 25 × 200 HyCC             A+Y         937,049                32           927     5,837          47       942      3,603      12,861
+
+
+runtime for any of the benchmark applications. This is because we                              [4]     D. Beaver, S. Micali, and P. Rogaway. The round complexity of secure protocols
+performed all benchmarks in the function dependent preprocess-                                         (extended abstract). In ACM STOC’90, pp. 503–513. ACM Press, 1990.
+                                                                                               [5]     M. Bellare, V. T. Hoang, S. Keelveedhi, and P. Rogaway. Efficient garbling from
+ing model, which is the default setting in ABY, and which allows                                       a fixed-key blockcipher. In IEEE S&P’13, pp. 478–492. IEEE Computer Society
+to garble the circuit in the setup phase. When using a function                                        Press, 2013.
+                                                                                               [6]     D. Bogdanov, M. Jõemets, S. Siim, and M. Vaht. How the estonian tax and
+independent cost model for preprocessing, HyCC identifies A+B                                          customs board evaluated a tax fraud detection system based on secure multi-
+as the fastest protocol combination in the LAN setting for many                                        party computation. In FC’15, pp. 227–234. Springer, 2015.
+applications.                                                                                  [7]     D. Bogdanov, S. Laur, and J. Willemson. Sharemind: a framework for fast
+                                                                                                       privacy-preserving computations. In ESORICS’08, pp. 192–206. Springer, 2008.
+                                                                                               [8]     N. Büscher, M. Franz, A. Holzer, H. Veith, and S. Katzenbeisser. On compiling
+6     CONCLUSIONS AND FUTURE WORK                                                                      boolean circuits optimized for secure multi-party computation. Formal Methods
+                                                                                                       in System Design, 51(2):308–331, 2017.
+In our evaluation we observed that hybrid protocols can signifi-                               [9]     N. Büscher, A. Holzer, A. Weber, and S. Katzenbeisser. Compiling low depth
+cantly outperform standalone protocols. HyCC is capable of auto-                                       circuits for practical secure computation. In ESORICS’16, pp. 80–98. Springer,
+matically synthesizing the required hybrid protocols from a high-                                      2016.
+                                                                                             [10]      N. Büscher, D. Kretzmer, A. Jindal, and S. Katzenbeisser. Scalable secure com-
+level description and selecting them for a given deployment sce-                                       putation from ANSI-C. In IEEE International Workshop on Information Forensics
+nario. As such, HyCC is even capable of outperforming certain                                          and Security (WIFS’16), pp. 1–6. IEEE, 2016.
+                                                                                             [11]      H. Carter, C. Lever, and P. Traynor. Whitewash: outsourcing garbled circuit
+hand-optimized protocols. Moreover, as the manual creation of                                          generation for mobile devices. In ACM ACSAC’14, pp. 266–275. ACM Press,
+circuits and their selection are tedious and error-prone tasks, we                                     2014.
+conclude that HyCC makes hybrid MPC more practical and also                                  [12]      H. Carter, B. Mood, P. Traynor, and K. Butler. Outsourcing secure two-party
+                                                                                                       computation as a black box. In Security and Communication Networks (SCN’16),
+accessible to developers without expert-knowledge in MPC.                                              pp. 2261–2275. Wiley Online Library, 2016.
+   In future work, we will extend HyCC with floating point opera-                            [13]      H. Carter, B. Mood, P. Traynor, and K. Butler. Secure outsourced garbled circuit
+tions and integrate more MPC protocols with different cost models.                                     evaluation for mobile devices. In USENIX Security’13, pp. 289–304. USENIX
+                                                                                                       Association, 2013.
+A natural candidate for extension is homomorphic encryption, simi-                           [14]      N. Chandran, D. Gupta, A. Rastogi, R. Sharma, and S. Tripathi. EzPC: pro-
+lar to TASTY [24]. Another possibility would be integrating trusted                                    grammable, efficient, and scalable secure two-party computation. Cryptology
+                                                                                                       ePrint Archive, Report 2017/1109, 2017. http://eprint.iacr.org/2017/
+hardware environments such as Intel’s SGX.                                                             1109.
+                                                                                             [15]      S. G. Choi, K.-W. Hwang, J. Katz, T. Malkin, and D. Rubenstein. Secure multi-
+                                                                                                       party computation of Boolean circuits with applications to privacy in on-line
+ACKNOWLEDGMENTS                                                                                        marketplaces. In CT-RSA’12, pp. 416–432. Springer, 2012.
+                                                                                             [16]      I. Damgård, V. Pastro, N. P. Smart, and S. Zakarias. Multiparty computation from
+We thank all anonymous reviewers for their helpful and construc-                                       somewhat homomorphic encryption. In CRYPTO’12, pp. 643–662. Springer,
+tive comments. This work has been co-funded by the German                                              2012.
+                                                                                             [17]      D. Demmler, G. Dessouky, F. Koushanfar, A.-R. Sadeghi, T. Schneider, and
+Federal Ministry of Education and Research (BMBF) and the Hes-                                         S. Zeitouni. Automated synthesis of optimized circuits for secure computation.
+sen State Ministry for Higher Education, Research and the Arts                                         In ACM CCS’15, pp. 1504–1517. ACM Press, 2015.
+(HMWK) within CRISP, by the DFG as part of projects E4 and S5                                [18]      D. Demmler, T. Schneider, and M. Zohner. ABY - A framework for efficient
+                                                                                                       mixed-protocol secure two-party computation. In NDSS 2015. The Internet
+within the CRC 1119 CROSSING, and by the DFG as part of project                                        Society, 2015.
+A.1 within the RTG 2050 “Privacy and Trust for Mobile User”.                                 [19]      W. Du, Y. S. Han, and S. Chen. Privacy-preserving multivariate statistical
+                                                                                                       analysis: linear regression and classification. In SIAM International Conference
+                                                                                                       on Data Mining’04, pp. 222–233, 2004.
+REFERENCES                                                                                   [20]      J. Furukawa, Y. Lindell, A. Nof, and O. Weinstein. High-throughput secure
+[1]   J. B. Almeida et al. Jasmin: high-assurance and high-speed cryptography. In                      three-party computation for malicious adversaries and an honest majority. In
+      ACM CCS’17, pp. 1807–1823. ACM Press, 2017.                                                      EUROCRYPT’17, pp. 225–255. Springer, 2017.
+[2]   G. Asharov, Y. Lindell, T. Schneider, and M. Zohner. More efficient oblivious          [21]      R. Gilad-Bachrach, N. Dowlin, K. Laine, K. E. Lauter, M. Naehrig, and J. Werns-
+      transfer and extensions for faster secure computation. In ACM CCS’13, pp. 535–                   ing. Cryptonets: applying neural networks to encrypted data with high through-
+      548. ACM Press, 2013.                                                                            put and accuracy. In International Conference on Machine Learning, ICML’16,
+[3]   D. Beaver. Correlated pseudorandomness and the complexity of private com-                        pp. 201–210, 2016.
+      putations. In ACM STOC’96, pp. 479–488. ACM Press, 1996.                               [22]      N. Gilboa. Two party RSA key generation. In CRYPTO’99, pp. 116–129. Springer,
+                                                                                                       1999.
+
+
+
+
+                                                                                       860
+Session 5B: SecComp 2                                                                                                  CCS’18, October 15-19, 2018, Toronto, ON, Canada
+
+
+
+
+[23]   O. Goldreich, S. Micali, and A. Wigderson. How to play any mental game                        [45]    A. Rastogi, M. A. Hammer, and M. Hicks. Wysteria: A programming language
+       or A completeness theorem for protocols with honest majority. In STOC’87,                             for generic, mixed-mode multiparty computations. In IEEE S&P’14, pp. 655–670.
+       pp. 218–229. ACM Press, 1987.                                                                         IEEE Computer Society Press, 2014.
+[24]   W. Henecka, S. Kögl, A.-R. Sadeghi, T. Schneider, and I. Wehrenberg. TASTY:                   [46]    M. S. Riazi, C. Weinert, O. Tkachenko, E. M. Songhori, T. Schneider, and F.
+       tool for automating secure two-party computations. In ACM CCS’10, pp. 451–                            Koushanfar. Chameleon: a hybrid secure computation framework for machine
+       462. ACM Press, 2010.                                                                                 learning applications. In ACM ASIACCS’18. ACM Press, 2018.
+[25]   W. Henecka and T. Schneider. Faster secure two-party computation with less                    [47]    T. Schneider and M. Zohner. GMW vs. Yao? Efficient secure two-party compu-
+       memory. In ASIACCS’13, pp. 437–446. ACM Press, 2013.                                                  tation with low depth circuits. In FC’13, pp. 275–292. Springer, 2013.
+[26]   A. Holzer, M. Franz, S. Katzenbeisser, and H. Veith. Secure two-party computa-                [48]    E. M. Songhori, S. U. Hussain, A.-R. Sadeghi, T. Schneider, and F. Koushanfar.
+       tions in ANSI C. In ACM CCS’12, pp. 772–783. ACM Press, 2012.                                         TinyGarble: highly compressed and scalable sequential garbled circuits. In IEEE
+[27]   Y. Huang, P. Chapman, and D. Evans. Privacy-preserving applications on                                S&P’15, pp. 411–428. IEEE Computer Society Press, 2015.
+       smartphones. In USENIX Conference on Hot Topics in Security (HotSec’13), pp. 4–               [49]    J. Vaidya and C. Clifton. Privacy-preserving k-means clustering over verti-
+       4. USENIX Association, 2011.                                                                          cally partitioned data. In ACM SIGKDD International Conference on Knowledge
+[28]   Y. Huang, D. Evans, J. Katz, and L. Malka. Faster secure two-party computation                        Discovery and Data Mining’13, pp. 206–215. ACM Press, 2003.
+       using garbled circuits. In USENIX Security’11, pp. 331–335. USENIX Association,               [50]    R. P. Wilson et al. SUIF: an infrastructure for research on parallelizing and
+       2011.                                                                                                 optimizing compilers. ACM SIGPLAN Notices, 29(12):31–37, 1994.
+[29]   F. Irigoin, P. Jouvelot, and R. Triolet. Semantical interprocedural parallelization:          [51]    A. C.-C. Yao. How to generate and exchange secrets (extended abstract). In
+       an overview of the PIPS project. In International Conference on Supercomputing                        IEEE FOCS’86, pp. 162–167. IEEE Computer Society Press, 1986.
+       (ICS’91), pp. 244–251. ACM Press, 1991.                                                       [52]    S. Zahur and D. Evans. Obliv-C: A language for extensible data-oblivious
+[30]   Y. Ishai, J. Kilian, K. Nissim, and E. Petrank. Extending oblivious transfers                         computation. Cryptology ePrint Archive, Report 2015/1153, 2015. http://
+       efficiently. In CRYPTO 2003, pp. 145–161. Springer, 2003.                                             eprint.iacr.org/2015/1153.
+[31]   G. Jagannathan and R. N. Wright. Privacy-preserving distributed k-means                       [53]    S. Zahur, M. Rosulek, and D. Evans. Two halves make a whole - reducing data
+       clustering over arbitrarily partitioned data. In ACM SIGKDD International                             transfer in garbled circuits using half gates. In EUROCRYPT’15, pp. 220–250.
+       Conference on Knowledge Discovery and Data Mining’05, pp. 593–599, 2005.                              Springer, 2015.
+[32]   F. Kerschbaum, T. Schneider, and A. Schröpfer. Automatic protocol selection                   [54]    Y. Zhang, A. Steele, and M. Blanton. PICCO: a general-purpose compiler for
+       in secure two-party computations. In ACNS 14, pp. 566–584. Springer, 2014.                            private distributed computation. In ACM CCS’13, pp. 813–826. ACM Press,
+[33]   V. Kolesnikov and T. Schneider. Improved garbled circuit: free XOR gates and                          2013.
+       applications. In ICALP’08, pp. 486–498. Springer, 2008.
+[34]   B. Kreuter, A. Shelat, B. Mood, and K. R. B. Butler. PCF: A portable circuit format
+       for scalable two-party secure computation. In USENIX Security’13, pp. 321–336.
+                                                                                                     A      FIXED-POINT COMPUTATIONS IN HYCC
+       USENIX Association, 2013.                                                                     In Listing 5 a code example is shown that implements 32 bit fixed-
+[35]   B. Kreuter, A. Shelat, and C. Shen. Billion-gate secure computation with ma-
+       licious adversaries. In USENIX Security’12, pp. 285–300. USENIX Association,
+                                                                                                     point numbers for ANSI C that can be used in any application
+       2012.                                                                                         compiled with HyCC.
+[36]   Y. Lindell and A. Nof. A framework for constructing fast MPC over arithmetic
+       circuits with malicious adversaries and an honest-majority. In ACM CCS’17,
+       pp. 259–276. ACM Press, 2017.                                                                1    # include < inttypes .h >
+[37]   C. Liu, X. S. Wang, K. Nayak, Y. Huang, and E. Shi. ObliVM: A programming                    2
+       framework for secure computation. In IEEE S&P’15, pp. 359–376. IEEE Com-                     3    # define FP_BITS 32
+       puter Society Press, 2015.                                                                   4    # define FP_INTEGER_BITS 24
+[38]   J. Liu, M. Juuti, Y. Lu, and N. Asokan. Oblivious neural network predictions via             5    # define FP_FRACTION_BITS ( FP_BITS - FP_INTEGER_BITS )
+       MiniONN transformations. In ACM CCS’17, pp. 619–631. ACM Press, 2017.                        6
+[39]   D. Malkhi, N. Nisan, B. Pinkas, and Y. Sella. Fairplay – a secure two-party                  7    typedef int32_t fixedpt ;
+       computation system. In USENIX Security’04, pp. 287–302. USENIX Association,                  8    typedef int64_t fixedptd ;
+       2004.                                                                                        9
+[40]   P. Mohassel and P. Rindal. ABY 3 : a mixed protocol framework for machine                    10   fixedpt fixedpt_mul ( fixedpt a , fixedpt b )
+       learning. Cryptology ePrint Archive, Report 2018/403, 2018. http://eprint.                   11   {
+       iacr.org/2018/403.                                                                           12     return (( fixedptd ) a * ( fixedptd ) b ) >>                 \
+[41]   B. Mood, D. Gupta, H. Carter, K. R. B. Butler, and P. Traynor. Frigate: A validated,         13                ( fixedptd ) FP_FRACTION_BITS ) ;
+       extensible, and efficient compiler and interpreter for secure computation. In                14   }
+       IEEE EuroS&P’16, pp. 112–127. IEEE, 2016.                                                    15
+[42]   M. Naor, B. Pinkas, and R. Sumner. Privacy preserving auctions and mechanism                 16   fixedpt fixedpt_div ( fixedpt a , fixedpt b )
+       design. In ACM Conference on Electronic Commerce’99, pp. 129–139. ACM, 1999.                 17   {
+[43]   V. Nikolaenko, U. Weinsberg, S. Ioannidis, M. Joye, D. Boneh, and N. Taft.                   18     return (( fixedptd )a < <( fixedptd ) FP_FRACTION_BITS ) / b ;
+       Privacy-preserving ridge regression on hundreds of millions of records. In IEEE              19   }
+       S&P’13, pp. 334–348. IEEE Computer Society Press, 2013.
+[44]   E. Pattuk, M. Kantarcioglu, H. Ulusoy, and B. Malin. CheapSMC: A framework                    Listing 5: Code to add fixed-point support in ANSI C and
+       to minimize secure multiparty computation cost in the cloud. In DBSec’16,                     thus, also applications compiled with HyCC.
+       pp. 285–294. Springer, 2016.
+
+
+
+
+                                                                                              861
+

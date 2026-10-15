@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-15",
+  "paper": "Realizing Prefix-Decoded Laws by Binary Linear Sources",
+  "status": "reviewed_local_research_revision_not_submitted",
+  "claims": [
+    {
+      "id": "canonical-free-label",
+      "classification": "local_result",
+      "statement": "Every complete all-valid prefix-decoded uniform-subspace law has a canonical-generator realization; the minimum generator count is minus log2 of its smallest positive mass.",
+      "status": "independently_reviewed_proof_and_exhaustive_finite_checks",
+      "novelty": "new_audit_lemma_priority_unresolved",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "source_ids": [
+        "prefix:mceliece1996",
+        "prefix:forney2011-shortest",
+        "partition-enumerators2015"
+      ],
+      "local_evidence": [
+        "derivations/canonical-realizability.md",
+        "experiments/codec-geometry/README.md",
+        "reviews/2026-10-13-canonical-independent.md",
+        "papers/canonical-prefix/README.md",
+        "reviews/2026-10-14-canonical-paper-review.md",
+        "exploration/prefix-prior-art.md",
+        "exploration/reviews/manuscript-review.md"
+      ],
+      "assumptions": [
+        "Uniform binary linear source; fixed complete explicit prefix tree with distinct observed leaves; free generator labels.",
+        "The original transformation takes a witness. The new inverse theorem now constructs one from exact rational leaf masses."
+      ],
+      "next_check": "Targeted historical equivalence and human scientific review; no priority assertion.",
+      "origin": "October 13 audit; linked report distinguishes original author passages from new derivations.",
+      "origin_kind": "audit_derivation_or_experiment",
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "assessment_history": [
+        {
+          "as_of": "2026-10-14",
+          "classification": "local_result",
+          "status": "independently_reviewed_proof_and_reproducible_pilot",
+          "next_check": "Historical priority remains unresolved; use the sharp witness-rank bound with the reviewed fixed-label depth criterion, without claiming arbitrary-target inverse synthesis."
+        }
+      ]
+    },
+    {
+      "id": "fixed-label-obstruction",
+      "classification": "local_result",
+      "statement": "Canonicalization can change the law when the stored labels are fixed; two rows and three leaves suffice.",
+      "status": "proof_and_pilot",
+      "novelty": "new_audit_counterexample",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "source_ids": [],
+      "local_evidence": [
+        "derivations/canonical-realizability.md",
+        "derivations/fixed-label-feasibility.md",
+        "experiments/fixed-label-codecs/README.md",
+        "papers/canonical-prefix/README.md",
+        "reviews/2026-10-14-canonical-paper-review.md"
+      ],
+      "assumptions": [
+        "Label multiset preserved; reject rows cannot silently be added."
+      ],
+      "next_check": "The full-tail promised-law case is now characterized. Investigate quantitative deletion design or stricter representative policies instead of merely repeating the canonical gap.",
+      "origin": "October 13 audit; linked report distinguishes original author passages from new derivations.",
+      "origin_kind": "audit_derivation_or_experiment",
+      "direction_ids": [
+        "codec-construction"
+      ]
+    },
+    {
+      "id": "inverse-prefix-synthesis",
+      "classification": "local_result",
+      "statement": "An exact rational law on distinct leaves of an explicit complete binary prefix tree is realizable iff every active level has uniformly fair splits or consistent linear deterministic choices. Gaussian elimination constructs a minimum-rank source without backtracking.",
+      "status": "independently_reviewed_and_reproduced",
+      "novelty": "problem_specific_derivation_from_classical_projection_structure_priority_unresolved",
+      "track_ids": [
+        "representation-design",
+        "ribbon-law"
+      ],
+      "source_ids": [
+        "prefix:mceliece1996",
+        "prefix:forney2011-shortest",
+        "prefix:saad2020-fldr"
+      ],
+      "local_evidence": [
+        "exploration/prefix-prior-art.md",
+        "experiments/inverse-prefix/results.json",
+        "exploration/reviews/mathematical-review.md",
+        "exploration/reviews/code-review.md"
+      ],
+      "assumptions": [
+        "Exact ordinary binary rational inputs; explicit tree/leaf representation.",
+        "Uniform linear source, distinct leaves and freely chosen generators.",
+        "Any consistent extension is safe only because stopped branches impose no future tree constraints.",
+        "Polynomial cost includes rational bit arithmetic and explicit/implicit zero-tail output."
+      ],
+      "next_check": "Resolve equivalent older formulations; consider coarsened output labels only as a new bounded goal.",
+      "origin": "Proposed during October13 audit; solved by independent derivations and tests in the October15 cycle, not attributed retrospectively to earlier manuscripts.",
+      "origin_kind": "exploration_derivation_2026_10_15",
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "assessment_history": [
+        {
+          "as_of": "2026-10-14",
+          "classification": "proposed_extension",
+          "status": "open",
+          "next_check": "Seek a complexity classification or reduction before building a general solver."
+        }
+      ]
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October15 first systematic cycle; explicit version attribution in exploration/provenance.md.",
+      "origin_kind": "exploration_derivation_2026_10_15",
+      "id": "inverse-canonical-synthesis",
+      "classification": "local_result",
+      "statement": "Composing exact inverse synthesis with decoder-adapted canonicalization constructs a minimum-size canonical generator set in polynomial time from a feasible target law alone.",
+      "novelty": "corollary_of_reviewed_local_theorems_priority_unresolved",
+      "source_ids": [
+        "prefix:mceliece1996",
+        "prefix:forney2011-shortest"
+      ],
+      "local_evidence": [
+        "exploration/prefix-prior-art.md",
+        "papers/canonical-prefix/revision-2026-10-15/paper.tex",
+        "experiments/inverse-prefix/test_inverse.py"
+      ],
+      "assumptions": [
+        "Exact rational target, explicit complete distinct-leaf tree; unrestricted generator labels.",
+        "Zero-dimensional source allowed; output size and padding charged."
+      ],
+      "next_check": "Targeted prior-art equivalence review; no exponential subset scan is required."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October15 first systematic cycle; explicit version attribution in exploration/provenance.md.",
+      "origin_kind": "exploration_derivation_2026_10_15",
+      "id": "graph-prefix-approximation-hardness",
+      "classification": "local_result",
+      "statement": "TV nearest-law decision is NP-complete for sources U_h={(x,h dot x)} and explicit complete trees of maximum depth k+1. A biased trie preserves nearest-codeword Hamming distance by a positive affine objective identity, including repeated and zero columns.",
+      "novelty": "model_specific_reduction_to_known_decoding_hardness_priority_unresolved",
+      "source_ids": [
+        "prefix:berlekamp-mceliece-vantilborg1978",
+        "prefix:xu-hassibi2007"
+      ],
+      "local_evidence": [
+        "exploration/prefix-prior-art.md",
+        "experiments/inverse-prefix/approximate.py",
+        "experiments/inverse-prefix/results.json",
+        "exploration/reviews/mathematical-review.md"
+      ],
+      "assumptions": [
+        "Total rank k, full first-k projection, ambient width k+1.",
+        "Explicit tree, dyadic targets, polynomial rational threshold encoding.",
+        "Worst-case decision, not average-case or approximation-factor hardness."
+      ],
+      "next_check": "Keep same-paper boundary modest; unrestricted optimization remains a separate problem."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October15 first systematic cycle; explicit version attribution in exploration/provenance.md.",
+      "origin_kind": "exploration_derivation_2026_10_15",
+      "id": "unrestricted-approximation-hardness-transfer",
+      "classification": "invalid_or_underspecified",
+      "statement": "The graph-constrained hardness result does not prove hardness over all source ranks: a uniform two-bit law is exact at rank2 while every rank1 graph has TV1/2.",
+      "novelty": "scope_counterexample_no_unrestricted_complexity_verdict",
+      "source_ids": [],
+      "local_evidence": [
+        "experiments/inverse-prefix/test_inverse.py",
+        "exploration/prefix-prior-art.md"
+      ],
+      "assumptions": [
+        "Four distinct depth-two leaves; candidate profile fixed only in the restricted problem."
+      ],
+      "next_check": "A future unrestricted complexity proof needs an independent rank-enforcement argument or different reduction."
+    },
+    {
+      "status": "independently_reviewed_and_reproduced",
+      "track_ids": [
+        "representation-design"
+      ],
+      "direction_ids": [
+        "codec-construction"
+      ],
+      "origin": "October15 first systematic cycle; explicit version attribution in exploration/provenance.md.",
+      "origin_kind": "existing_author_result_version_audited",
+      "id": "entropy-map-prefix-precursor",
+      "classification": "local_result",
+      "statement": "The preserved entropy-map.Rmd already contains multiple prefix codewords per logical output, asymmetric loss and global/bucket seed search; it does not state the current linear-source canonical or inverse theorem.",
+      "novelty": "existing_author_contribution_not_new_extension",
+      "source_ids": [
+        "corpus:entropy-map-2024"
+      ],
+      "local_evidence": [
+        "exploration/provenance.md",
+        "exploration/corpus/catalog.json"
+      ],
+      "assumptions": [
+        "Public-now pinned Git version dated2024-02-19; metadata dates and first public disclosure are distinct.",
+        "Hash-seed training constraints and coarsened outputs differ from free generators and distinct leaves."
+      ],
+      "next_check": "Retain pinned attribution; do not infer first public release from the Git timestamp."
+    }
+  ],
+  "path_base": "research/",
+  "primary_comparison": "exploration/prefix-prior-art.md",
+  "provenance": "exploration/provenance.md",
+  "validation": "exploration/validation.md",
+  "historical_priority": "unresolved",
+  "human_author_approval": false
+}

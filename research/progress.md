@@ -149,3 +149,17 @@ locations. Distinguish a correct specialization of known theory from an original
 theorem; distinguish information retained under a private decoder from recovery
 available to the declared observer. Never substitute a trusted-decoding benchmark
 for an untrusted-inference experiment.
+
+
+## 2026-10-15: first systematic exploration cycle
+
+From `8e5249e`, completed the user-activated broad map and two investigation rounds.
+The [cycle dossier](exploration/README.md) records polynomial exact prefix-law
+synthesis, canonical extraction, constrained nearest-codeword hardness, and the
+generic compiler no-go. Existing sources and frozen results were preserved.
+The [six-page revision](papers/canonical-prefix/revision-2026-10-15/README.md) is
+locally reviewed; historical novelty, human approval and publication remain open.
+The final suite passes 514 tests, with independent scientific reproductions and
+98.47% combined study coverage. Source refresh distinguishes earlier public and
+private work from new derivations. No external action taken. Proposed next steps
+are in [exploration/next-goals.md](exploration/next-goals.md).
