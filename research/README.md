@@ -1,5 +1,11 @@
 # Trapdoor computing research program
 
+The user has requested renewed paper work and broader exploration. The
+[proposed research-cycle goal](exploration-program-goal.md) combines prior-art
+mapping, versioned discovery of earlier public work and at most two new deep
+investigations. It is proposed, not activated; the existing paper and evidence
+remain the starting checkpoint. See the [scope note](reviews/2026-10-15-exploration-scope.md).
+
 The current deliverable is the [local author-review package](papers/canonical-prefix/submission/README.md)
 for The Computer Journal, Section A. It formats the same
 [*Canonical Realizations of Prefix-Decoded Linear Sources*](papers/canonical-prefix/README.md)
