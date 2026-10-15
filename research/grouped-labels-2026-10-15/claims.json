@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "record_type": "append_only_grouped_label_claim_amendments",
+  "date": "2026-10-15",
+  "baseline_commit": "9186ad62a7f867768451c733d980cfb08d6d6623",
+  "base_ledgers": [
+    "../program.json",
+    "../paper-priority-2026-10-15/claim-amendments.json"
+  ],
+  "path_base": "directory containing this file",
+  "source_collections": {
+    "sampling": "literature/sampling-sources.json",
+    "codes": "literature/codes-sources.json",
+    "hardness": "literature/hardness-sources.json"
+  },
+  "validation_status": "Complete finite cycle: independently reviewed mathematics and code, exact reproduction, 573 unit/integration tests and nine independent tests passed; see validation.md for scope and remaining gaps.",
+  "claims": [
+    {
+      "id": "grouped-refinement-prior-art",
+      "classification": "established_prior_art",
+      "statement": "Repeated semantic labels and optimizing reciprocal-power refinements are classical homophonic/DDG constructions. Their free-tree optimization is not our fixed-tree linear synthesis problem.",
+      "novelty": "not_new",
+      "source_ids": [
+        "sampling:jendal-kuhn-massey1990",
+        "sampling:devroye1986",
+        "sampling:saad-freer-rinard-mansinghka2020"
+      ],
+      "evidence": [
+        "literature/sampling.md"
+      ]
+    },
+    {
+      "id": "grouped-verifier-and-refinement",
+      "classification": "local_result",
+      "statement": "Grouped feasibility has a polynomial basis verifier on an explicit prefix tree, and is exactly minimization over refinements accepted by the existing leaf theorem. This reformulation does not select a refinement.",
+      "novelty": "elementary_reformulation_not_independent_novelty",
+      "source_ids": [
+        "codes:gluesing-luerssen2013",
+        "codes:rameshwar-kashyap2023"
+      ],
+      "evidence": [
+        "model.md",
+        "reviews/math-review.md"
+      ]
+    },
+    {
+      "id": "sparse-forbidden-critical-equivalence",
+      "classification": "local_result",
+      "statement": "For f=1 off E union {0}, E explicitly listed nonzero, and p=1-2^(-k), 1<=k<=D, arbitrary-rank feasibility is equivalent to a k-space avoiding E, equivalently critical number at most D-k; feasible minimum rank is k.",
+      "novelty": "exact_reduction_to_established_problem_priority_not_claimed",
+      "specific_step": "A rank-r realization contains 2^(r-k)-1 forbidden nonzero points; a random map to dimension r-k has an avoiding kernel with positive probability.",
+      "source_ids": [
+        "codes:geelen-nelson2015-author"
+      ],
+      "evidence": [
+        "family-a.md",
+        "reviews/math-review.md"
+      ],
+      "not_claimed": [
+        "new critical-number algorithm",
+        "polynomial expected randomized extraction time from the displayed union bound"
+      ]
+    },
+    {
+      "id": "two-label-exact-np-completeness",
+      "classification": "local_result",
+      "statement": "Exact grouped feasibility is NP-complete for explicit complete binary prefix trees with two fixed output labels, even for sparse forbidden-point tries and targets 1-2^(-(D-2)).",
+      "novelty": "model_specific_transfer_of_classical_coloring_hardness_historical_priority_unresolved",
+      "specific_step": "Graphic forbidden points e_i+e_j yield four-colorability; sparse tries and ordinary rational encodings are polynomial. Higher-rank sources are covered by the extraction lemma.",
+      "source_ids": [
+        "codes:geelen-nelson2015-author",
+        "hardness:gjs1976"
+      ],
+      "evidence": [
+        "family-a.md",
+        "literature/hardness.md",
+        "reviews/math-review.md"
+      ],
+      "not_claimed": [
+        "approximation hardness",
+        "hardness for a fixed probability independent of input",
+        "hardness under an all-inputs-feasible promise",
+        "native-query hardness"
+      ]
+    },
+    {
+      "id": "grouped-rank-threshold-hardness",
+      "classification": "local_result",
+      "statement": "The dimension-bounded feasibility decision is NP-complete. Computing minimum dimension with an infeasibility outcome is NP-hard; feasible instances in this reduction have known optimum k.",
+      "novelty": "corollary_not_separate_contribution",
+      "source_ids": [
+        "hardness:gjs1976"
+      ],
+      "evidence": [
+        "family-a.md",
+        "reviews/math-review.md"
+      ]
+    },
+    {
+      "id": "grouped-denominator-equality",
+      "classification": "invalid_claim",
+      "statement": "The reduced semantic-probability denominator exponent always equals minimum source dimension.",
+      "counterexample": "The full-depth four-bit decoder labeled by x1*x2+x3*x4 has p=3/8 and minimum source rank four, not three.",
+      "novelty": "failure_of_proposed_extension_not_failure_of_distinct_leaf_theorem",
+      "source_ids": [
+        "codes:carlet-monograph-preliminary"
+      ],
+      "evidence": [
+        "family-b.md",
+        "reviews/math-review.md"
+      ]
+    },
+    {
+      "id": "hyperbolic-grouped-spectrum",
+      "classification": "local_result",
+      "statement": "For q_m=sum adjacent coordinate products, the exact feasible law/minimum-rank table in family-b.md follows from classical quadratic weights. The target 1/2-2^(-m-1) needs rank 2m although its denominator exponent is m+1.",
+      "novelty": "classical_specialization_and_illustrative_counterexample",
+      "source_ids": [
+        "codes:carlet-monograph-preliminary"
+      ],
+      "evidence": [
+        "family-b.md",
+        "reviews/math-review.md"
+      ],
+      "not_claimed": [
+        "new quadratic weight formula",
+        "general factor-two upper bound",
+        "polynomial-size explicit tree for arbitrary m",
+        "affine sources"
+      ]
+    },
+    {
+      "id": "optimize-homophonic-then-test",
+      "classification": "invalid_claim",
+      "statement": "Choose the unrestricted optimal homophonic refinement, run the fixed-tree leaf checker, and reject the grouped instance if that one refinement fails.",
+      "counterexample": "Full depth two with one-label words 00,01,10 and p=3/4: the full plane is feasible, but the unrestricted 1/2,1/4;1/4 optimum refinement cannot be a uniform linear law on equal-depth leaves.",
+      "source_ids": [
+        "sampling:jendal-kuhn-massey1990"
+      ],
+      "evidence": [
+        "literature/sampling.md"
+      ]
+    },
+    {
+      "id": "enumerator-as-general-design-algorithm",
+      "classification": "underspecified_claim",
+      "statement": "A partition/Fourier evaluation identity by itself supplies a polynomial unknown-subspace synthesis algorithm.",
+      "assessment": "It computes a supplied code or rewrites a dual-subspace search; arbitrary synthesis remains combinatorial. The explicit-tree NP-completeness theorem rules out a general polynomial exact solver unless P=NP.",
+      "source_ids": [
+        "codes:gluesing-luerssen2013",
+        "codes:rameshwar-kashyap2023"
+      ],
+      "evidence": [
+        "literature/codes.md",
+        "family-a.md"
+      ]
+    },
+    {
+      "id": "entropy-map-grouped-precursor",
+      "classification": "existing_local_result",
+      "statement": "The pinned 2024 author source already has multiple acceptance prefixes, summed semantic mass, asymmetric two-label loss and hash-seed search. It does not state the uniform-linear-source synthesis or complexity theorem.",
+      "novelty": "prior_author_motivation_not_backdated_new_theorem",
+      "source_ids": [
+        "sampling:towell-entropy-map2024"
+      ],
+      "evidence": [
+        "provenance.md",
+        "sources/provenance/refresh.json"
+      ]
+    },
+    {
+      "id": "grouped-boundary-historical-priority",
+      "classification": "unresolved_novelty_candidate",
+      "statement": "Whether the exact stopped-tree representation/observation boundary has already been stated elsewhere remains unresolved.",
+      "assessment": "The close critical-number and quadratic equivalences are positive prior-art identifications. Missing exact terminology or search hits do not establish priority.",
+      "source_ids": [
+        "codes:geelen-nelson2015-author",
+        "codes:carlet-monograph-preliminary",
+        "sampling:jendal-kuhn-massey1990"
+      ],
+      "evidence": [
+        "selection.md",
+        "literature/codes.md",
+        "literature/sampling.md"
+      ]
+    },
+    {
+      "id": "bounded-paper-integration",
+      "classification": "proposed_extension",
+      "statement": "Integrate the explicit-tree P-versus-NP observation boundary and one quadratic rank counterexample into one concise revision of the existing technical note, with a focused priority check and review.",
+      "assessment": "A bounded paper-preparation option; no further structural family or experiment is proposed in this completed scientific cycle.",
+      "source_ids": [],
+      "evidence": [
+        "prospectus-addendum.md",
+        "next-goal.md"
+      ]
+    }
+  ]
+}

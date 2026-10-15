@@ -23,21 +23,21 @@ must charge input bit lengths, explicit tree size and witness output size.
 
 - [x] Read current decision, amendments, prospectus and next-goal proposal;
   verify baseline commit and both preservation manifests.
-- [ ] Complete the focused primary-source gate: homophonic/DDG sampling,
+- [x] Complete the focused primary-source gate: homophonic/DDG sampling,
   partition enumerators, constrained code design and subspace containment.
   Record exact versions, passages read and access limitations. Connect the
   author's multiple-prefix precursor with version-specific attribution.
-- [ ] Select at most two justified structural families *after* that gate.
+- [x] Select at most two justified structural families *after* that gate.
   State questions, nearest known formulations, falsifiers and competing
   refinement/direct approaches before experiments.
-- [ ] Investigate each surviving family for at most two substantive rounds.
+- [x] Investigate each surviving family for at most two substantive rounds.
   Each round has a named uncertainty, proof or counterexample attempt,
   recorded outcome and stop/continue decision. No search expansion without
   a discriminating question; no success-dependent fixture tuning.
-- [ ] Independently review consequential mathematics and any added code;
+- [x] Independently review consequential mathematics and any added code;
   reproduce numerical evidence, run unit/integration checks and inspect
   coverage. Record negative results and remaining limits.
-- [ ] Produce reviewed dossiers, claim/provenance amendments, prospectus
+- [x] Produce reviewed dossiers, claim/provenance amendments, prospectus
   recommendation and the next bounded action. Validate preservation, record
   reproducibility instructions and save local commits.
 
@@ -55,3 +55,10 @@ or bounded unresolved outcome is a successful completion. Novelty is never
 inferred from missing search results, terminology, or an unpublished precursor.
 The final recommendation must address whether further paper effort is worth
 the user's peripheral-project investment, separately from correctness.
+
+## Completion
+
+Both selected families stopped after round 2. The final [decision](README.md),
+[validation](validation.md), [claim amendments](claims.json) and
+[prospectus amendment](prospectus-addendum.md) complete this finite cycle.
+The next paper-integration proposal is recorded but is not activated here.

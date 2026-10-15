@@ -1,0 +1,87 @@
+{
+  "assumptions": [
+    "Uniform homogeneous GF(2) subspaces only; zero is always sampled with positive mass.",
+    "Leaf identities remain distinct in frozen geometry; the explicit immutable grouping is the observer.",
+    "The first coordinate is the least significant integer bit.",
+    "Sparse original tries are checked directly; full-depth expansion is validation only, at widths at most three.",
+    "The quadratic grouping uses explicit full-depth trees, not a succinct-input encoding.",
+    "Graphs use ordinary four-color backtracking independently of all linear-algebra checks.",
+    "All graph subspaces at the configured width are counted; original-trie prefix checks use full space and a found witness.",
+    "The larger quadratic case checks explicit witnesses only; no width-six subspace enumeration occurs.",
+    "Finite checks validate the bounded instances only; they establish no novelty, performance, or native-query guarantee."
+  ],
+  "config": {
+    "check_quadratic_rank_three": true,
+    "graph_vertices": 5,
+    "quadratic_ms": [
+      0,
+      1,
+      2
+    ],
+    "schema_version": 1,
+    "sparse_widths": [
+      1,
+      2,
+      3
+    ],
+    "witness_m": 3
+  },
+  "graphs": {
+    "feasible_instances": 1023,
+    "instances": 1024,
+    "prefix_checks": 2047,
+    "space_checks": 382976,
+    "subspaces": 374
+  },
+  "mismatches": 0,
+  "quadratic": {
+    "inverse_witness_checks": 80,
+    "refinement_obstructions": [
+      {
+        "count": 102,
+        "kind": "linear_conflict"
+      },
+      {
+        "count": 438,
+        "kind": "mixed_splits"
+      },
+      {
+        "count": 4500,
+        "kind": "unbalanced_split"
+      }
+    ],
+    "refinements_accepted": 0,
+    "refinements_checked": 5040,
+    "refinements_without_zero": 2520,
+    "subspaces_checked": 73,
+    "witnesses_checked": 7
+  },
+  "schema_version": 1,
+  "source_files": [
+    {
+      "path": "research/experiments/grouped-labels/grouped.py",
+      "sha256": "6cdd44f20ae77dfbfb4a67dfb4ee6d01f951b94a6d509c155cebf9ee4f2c53f5"
+    },
+    {
+      "path": "research/experiments/codec-geometry/run.py",
+      "sha256": "3ff2e7013faa31347a05689311567859013f5dd92b30e499d3612220dcfc22a7"
+    },
+    {
+      "path": "research/experiments/inverse-prefix/inverse.py",
+      "sha256": "e2f7026afd54051a397be761b5b6f3158cf3d4e4d694f439e605e00776d573a8"
+    },
+    {
+      "path": "research/experiments/grouped-labels/run_study.py",
+      "sha256": "3510ab63066998dbd94916dd42927e61dd38f6cda159f7b027a7f98681dbe35b"
+    }
+  ],
+  "sparse": {
+    "feasible_targets": 201,
+    "instances": 138,
+    "prefix_checks": 2092,
+    "refinements_accepted": 575,
+    "refinements_checked": 1023,
+    "space_target_checks": 6228,
+    "targets": 402
+  }
+}
