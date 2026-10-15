@@ -1,0 +1,1524 @@
+                                                 Fourier-Reflexive Partitions and MacWilliams Identities
+                                                                    for Additive Codes
+                                                                            Heide Gluesing-Luerssen∗
+                                                                            University of Kentucky
+                                                                          Department of Mathematics
+arXiv:1304.1207v1 [cs.IT] 3 Apr 2013
+
+
+
+
+                                                                          715 Patterson Office Tower
+                                                                        Lexington, KY 40506-0027, USA
+                                                                               heide.gl@uky.edu
+
+                                                                                 October 9, 2018
+
+
+                                            Abstract: A partition of a finite abelian group gives rise to a dual partition on the character
+                                       group via the Fourier transform. Properties of the dual partitions are investigated and a convenient
+                                       test is given for the case that the bidual partition coincides the primal partition. Such partitions
+                                       permit MacWilliams identities for the partition enumerators of additive codes. It is shown that
+                                       dualization commutes with taking products and symmetrized products of partitions on cartesian
+                                       powers of the given group. After translating the results to Frobenius rings, which are identified
+                                       with their character module, the approach is applied to partitions that arise from poset structures.
+
+
+                                       1       Introduction
+                                       MacWilliams identities relate properties of a code, in form of an enumerator or distribution, to
+                                       properties of the dual code, and this relation is made precise by a concrete transformation. Such
+                                       identities form an inevitable tool for the theory of self-dual codes and also help to derive linear
+                                       programming bounds for codes, see, e.g., [6, 3]. More engineering-oriented interest in MacWilliams
+                                       identities can be found in [9, 25].
+                                            The most famous MacWilliams identity is the one for the Hamming weight enumerator for
+                                       codes over fields derived by MacWilliams in [26]. It has been generalized to other weight functions,
+                                       most notably the symmetrized Lee weight, by MacWilliams and Sloane in the monograph [27].
+                                            Starting in the 80’s, these results have been further generalized to codes over additive groups
+                                       and over finite (commutative and later non-commutative) Frobenius rings by Delsarte [6], Klemm [20,
+                                       21], Nechaev and Kuzmin [28, 29], and Wood [39]. The area of codes over rings gained even more
+                                       attention after discovering the relevance of the Lee weight on Z4 for understanding the formal du-
+                                       ality of the binary non-linear Kerdock and Preparata codes by Hammons et al. [13]. In the realm
+                                       of MacWilliams identities, the Frobenius property of the ring is essential as it guarantees that the
+                                       character-theoretic annihilator of a code can be identified with the standard dual.
+                                            The most general approach has been taken by Delsarte [6] with the aid of association schemes;
+                                       see also Camion [4] and Delsarte and Levenshtein [7]. This approach allows to also deal with
+                                           ∗
+                                           The author was partially supported by the National Science Foundation grants #DMS-0908379 and #DMS-
+                                       1210061.
+
+
+                                                                                         1
+non-linear codes and their distance distributions (again, with respect to various distance func-
+tions). Unfortunately, Delsarte’s results have not gained the attention they deserve, which may
+be due to the extended machinery of association schemes and their related Bose-Mesner algebras.
+Many MacWilliams identities that form just special cases of Delsarte’s approach, have been proven
+independently afterwards.
+      In the middle of the 90’s, Zinoviev and Ericson [40] revived the fundamental ideas of Delsarte
+by studying partitions of the ambient space, thus classifying the words according to a pre-specified
+property (e.g. the Hamming weight). In [40], they focus on additive codes (i.e., codes over additive
+groups) and study the case where the enumerators of the code and its dual with respect to the
+same partition obey a MacWilliams identity. This leads to the notion of an F-partition or Fourier
+partition, reminding of the fact that the space of indicator functions of the partition sets is invariant
+under the Fourier transform. In [41] the same authors extend their ideas to admissible pairs of
+partitions; these are partition pairs (P, Q) for which the Fourier transform induces an isomorphism
+between the two associated spaces of indicator functions. For such pairs the P-enumerator of a
+code and the Q-enumerator of the dual code obey a MacWilliams identity. These pairs are exactly
+those inducing an abelian association scheme on the second cartesian power of the group, thus
+relating this approach to Delsarte’s in [6]. In [10] Forney presents a generalization of this result to
+discrete subgroups of locally compact abelian groups.
+      In [17] Honold and Landjev use a similar approach for linear codes over finite Frobenius rings.
+By not using characters and the Fourier transform but rather a certain map with a particular
+homogeneous property, their partition pairs are characterized in a different way.
+      In this paper we will present an approach to MacWilliams identities solely based on partitions
+of a group and their duals. This will also allow us to survey the vast literature on the subject in
+more detail. We will make a careful distinction between the ambient space of the code and that
+of its dual: the code will be a subgroup of a given finite abelian group, and its dual will reside
+in the character group. This is different from many of the settings above, where the code and its
+dual are contained in the same ambient space, mostly by identifying the group with its character
+group. However, since this identification is not canonical, many partition properties, most notably
+the dual of a partition, depend on the choice of the identification. Fortunately, this undesirable
+behavior does not occur for many standard situations, e.g., the Hamming weight on any group, the
+complete weight, or for any partition on ZN .
+      By not identifying a group with its character group, one is imperatively in the situation that
+the enumerators of a code and its dual refer to different partitions, as considered by Zinoviev and
+Ericson in [41]. Closely related is a notion introduced by Byrne et al. in [3]. In the setting of codes
+over a finite Frobenius ring, identified with its character-module, they introduce the dual of a given
+partition with respect to the Fourier transform. This can be regarded as the one-sided analogue
+of the admissible pairs in [41] as now the two partitions need not be mutually dual. One of their
+motivation for dualizing a given partition appears to be the homogeneous weight. This weight
+function induces in general a partition that is not an F-partition.
+      In this paper we will draw ideas from many of the above mentioned papers and combine them
+to a unified theory of partitions, partition enumerators and MacWilliams identities for additive
+codes. Our starting point will be the dualization of a partition as introduced by Byrne et al. [3].
+We will characterize when the bidual of a partition coincides with the given partition, and will
+call such partitions (Fourier-) reflexive. They correspond to the admissible pairs in [41] and to
+abelian association schemes investigated in [6]. We will derive basic properties of dual partitions
+and present the resulting MacWilliams identity for the associated partition enumerators. Particular
+
+
+                                                   2
+emphasis will be placed on product partitions and symmetrized product partitions of a cartesian
+power of a finite abelian group. We will show that these constructions commute with dualization.
+     We will derive all results directly from our definitions in order to show how they fall naturally
+(and easily) into place. Whenever applicable, we will refer to analogous or closely related results
+in the literature; they are often for a slightly different or restricted setting.
+     Next, we will briefly translate the setting to finite commutative Frobenius rings, in which case
+we will identify the ring with its character module.
+     In Section 6 we will apply our approach to a particular recent area of MacWilliams identities,
+where the weight function is based on poset structures on the underlying index set {1, . . . , n}. This
+has been investigated by Kim and Oh [19] and Pinheiro and Firer [31]. The resulting weight gener-
+alizes the Rosenbloom-Tsfasman weight introduced in [32]. By studying the underlying partitions
+we will generalize the MacWilliams identities to codes over groups. Once the desired partition
+duality is established, the identities are simply examples of the general theory.
+     In a separate paper [11], we use our approach to investigate for which Frobenius rings the
+homogeneous weight induces a reflexive partition.
+
+
+2    Partitions and Duality on Finite Abelian Groups
+In this section we review the basic material on character theory and the Fourier transform. We
+introduce the dual of a partition and present the resulting MacWilliams identity.
+     Throughout, let G be a finite abelian (additive) group. Its character group is defined as
+Ĝ := Hom(G, C∗ ) along with addition (χ1 + χ2 )(g) := χ1 (g)χ2 (g) for all χi ∈ Ĝ. We prefer to
+write the operation additively because if G is the additive group of ring, then the character group
+has a module structure with exactly this addition (see Section 5). Due to the finiteness of G, each
+character value χ(g) is a root of unity in C. As a consequence, the negative of the character χ
+is given by (−χ)(g) := χ(g)−1 = χ(g), where            denotes complex conjugation. The zero element
+of Ĝ is the trivial map χ ≡ 1. It is called the principal character of G and is denoted by ε. It is
+well-known [36], that the groups G and Ĝ are (non-canonically) isomorphic, and thus |G| = |Ĝ|.
+              ˆ
+The groups Ĝ and G are canonically isomorphic by mapping g ∈ G to the character of Ĝ that sends
+χ ∈ Ĝ to χ(g). Thus g(χ) = χ(g). This suggests to write hχ, gi := χ(g), and thus we have the
+identities hχ, gi = hg, χi as well as hχ, g1 + g2 i = hχ, g1 ihχ, g2 i and hχ1 + χ2 , gi = hχ1 , gihχ2 , gi.
+     It is easy to see [36, p. 171] that (G1 × . . . × Gn )b = Ĝ1 × . . . × Gˆn for any groups G1 , . . . , Gn ,
+and where the character maps are given by
+                                                                 n
+                                                                 Y
+                   h(χ1 , . . . , χn ), (g1 , . . . , gn )i :=         hχi , gi i for all χi ∈ Ĝi , gi ∈ Gi .   (2.1)
+                                                                 i=1
+
+     A subgroup of G is called an (additive) code over G. For a code C ≤ G, the dual code C ⊥ ≤ Ĝ
+is defined as
+                             C ⊥ = {χ ∈ Ĝ | hχ, hi = 1 for all h ∈ C}.                      (2.2)
+
+It is straightforward to see that C ⊥ ∼ d and thus |C ⊥ | · |C| = |G|. As a consequence,
+                                      = G/C,
+
+                                            C ⊥⊥ = C for any code C ≤ G.                                         (2.3)
+
+
+
+
+                                                                  3
+     The most important tool for deriving MacWilliams identities are the orthogonality rela-
+tions [24, Lem. (1.1.32)]                  
+                               X              0, if χ 6= ε,
+                                  hχ, gi =                                             (2.4)
+                                             |G|, if χ = ε.
+                                    g∈G
+
+For a code C ≤ G they lead immediately to
+                    X                              X
+                        hχ, hi = 0 if χ 6∈ C ⊥ and   hχ, hi = |C| if χ ∈ C ⊥ .                      (2.5)
+                       h∈C                              h∈C
+
+    A starting point for proving MacWilliams identities is the Poisson summation formula for
+maps on G and their Fourier transforms. Let V be any complex vector space and f : G −→ V be
+any map. The Fourier transform of f is defined as [36, p. 261]
+                                                    X
+                             f + : Ĝ −→ V, χ 7−→       hχ, gif (g).                   (2.6)
+                                                         g∈G
+
+                                                                                     ˆ
+The Fourier transform is invertible, and with the standard identification of G with Ĝ and (2.4) one
+easily verifies
+                                        f ++ (g) = |G|f (−g).                                  (2.7)
+A map f and its Fourier transform satisfy the Poisson summation formula [36, p. 199]
+                                   X                     X
+                                        f + (h) = |C ⊥ |   f (h)                                    (2.8)
+                                      χ∈C ⊥               h∈C
+
+for any code C ≤ G.
+      We now turn to partitions on G and their dual partitions on Ĝ. Let us first fix the following
+notation. A partition P = (Pm )M      m=1 of a set X, i.e., the sets Pm are disjoint and cover X, will
+mostly be written as P = P1 | P2 | . . . | PM . The sets of a given partition are called its blocks. We
+write |P| for the number of blocks in P. Two partitions P and Q of a set X are called identical if
+|P| = |Q| and the blocks coincide after suitable indexing. Moreover, P is called finer than Q (or Q
+is coarser than P), written as P ≤ Q, if for every block P of P there exists a block Q of Q such
+that P ⊆ Q. Note that if P ≤ Q then |P| ≥ |Q|. Denote by ∼P the equivalence relation induced
+by P, thus, v∼P v ′ if v, v ′ are in the same block of P.
+      The following notion of a dual partition will be central to our presentation. It has been
+introduced by Byrne et al. [3, p. 291] and forms an excellent setting to encompass various situations
+discussed in the literature. It goes back to the notion of F-partitions as introduced by Zinoviev and
+Ericson in [40]. The special case of (Fourier-) reflexive partitions, defined below, corresponds to
+abelian association schemes as studied by Delsarte [6], Camion [4], and others; see also [7] and [41].
+If we identify the group G with its character group Ĝ, reflexive partitions turn out to be exactly
+the B-partitions studied by Zinoviev and Ericson [41]. In this case one may also ask whether a
+partition is self-dual, i.e., coincides with its dual. However, the dual partition, and thus self-duality,
+in general depends on the choice of the identifying isomorphism between G and Ĝ. Since we will
+do identify G with Ĝ we will not embark on this direction. Only in Section 5, when considering
+finite commutative Frobenius rings we will touch upon this issue.
+
+
+
+                                                    4
+                                                                                                  b
+Definition 2.1. Let P = P1 | P2 | . . . | PM be a partition of G. The dual partition, denoted by P,
+is the partition of Ĝ defined via the equivalence relation
+                                    X            X
+                     χ∼Pb χ′ :⇐⇒        hχ, gi =      hχ′ , gi for all m = 1, . . . , M.       (2.9)
+                                    g∈Pm           g∈Pm
+
+
+Let Pb = Q1 | . . . | QL . The generalized Krawtchouk coefficients Kℓ,m are defined as
+                                    X
+                            Kℓ,m =       hχ, gi, where χ is any element in Ql .                       (2.10)
+                                   g∈Pm
+
+                                                                          b Finally, the
+The matrix K = (Kℓ,m ) ∈ CL×M is the generalized Krawtchouk matrix of (P, P).
+partition P is called Fourier-reflexive or simply reflexive if Pb = P.
+
+     Note that by definition of the dual partition, the Krawtchouk coefficient Kℓ,m does not depend
+on the choice of χ in Qℓ . The relation to the Fourier transform will be detailed below.
+     The following properties are easy to verify.
+
+Remark 2.2. Let P = P1 | . . . | PM .                                             PM P
+                                             b
+    P singleton {ε} is always a block of P. This follows immediately from m=1 g∈Pm hε, gi =
+(a) The
+       g∈G hε, gi along with the orthogonality relations (2.4). In particular, if P consists of the single
+    block G, then P  b = {ε} | Ĝ\{ε}, which again is a simple consequence of (2.4).
+(b) Pb = −Pb = −P,  d where −P := −P1 | −P2 | . . . | −PM and −P := {−g | g ∈ P } for a
+                                 P                  P                  P                    P
+    set P . This follows from g∈Pm hχ, −gi = g∈Pm h−χ, gi = g∈Pm hχ, gi−1 = g∈Pm hχ, gi
+    (the complex conjugate).
+(c) If P ≤ Q, then Pb ≤ Q. b This is clear with (2.9) and the fact that each block of Q is a union of
+    blocks of P.
+
+Example 2.3. (a) Consider G = ZN for some N > 1. Then the character group is given by
+  {χa | a ∈ ZN }, where hχa , gi = ζ ag with a fixed primitive N -th root of unity ζ ∈ C. In
+  this way, a 7→ χa furnishes an isomorphism of G and Ĝ. Consider now Z6 and identify the
+  group with its character group in the above way. Let P = 0 | 1, 3, 5 | 2, 4 (where we omit the
+  parentheses). PThen one computes P  b = 0 | 1, 2, 4, 5 | 3. To be precise, with a 6-th primitive
+  root of unity g∈P2 hχa , gi = ζ + ζ a·3 + ζ a·5 has value 0 for a = 1, 2, 4, 5 and value −1 for
+                                  a·1
+
+  a = 3 and similarly for the sum over the block {2, 4}. Computing all other sums we obtain the
+  Krawtchouk matrix                                     
+                                           1 3        2
+                                         1 0 −1 ,
+                                           1 −3 2
+
+    where the rows and columns are indexed by the blocks of Pb and P in the given order. In the
+    same way one can compute P    b and obtains Pb = P. Hence P is reflexive.
+(b) For the partition P = 0 | 1, 2 | 3, 4, 5 of Z6 one computes Pb = 0 | 1 | 2, 4 | 3 | 5, while Pb consists
+    of the singletons. Thus, P is not reflexive.
+(c) This example will be needed later in Section 6. Let G = A1 × . . . × An , where Ai is a finite
+    abelian group of order q ≥ 2 for all i. Let P be the partition of G given by the Hamming weight,
+    that is, Pm = {a ∈ G | wt(a) = m} for m = 0, . . . , n, and where wt(a1 , . . . , an ) = |{i | ai 6= 0}|.
+
+
+                                                     5
+   Analogously, let Q be the Hamming partition of Ĝ = Â1 ×. . . × Aˆn , thus Qℓ = {χ ∈ Ĝ | wt(χ) =
+   ℓ}. Note that wt(χ1 , . . . , χn ) = |{i | χi 6= ε}| since ε is the zero element of Ĝ. Then it is well
+                                                                             P                (n,q)
+   known, see for instance [6, Thm. 4.1] or Lemma 2.6.2 in [18], that a∈Pm hχ, ai = Km (ℓ) for
+   each χ ∈ Qℓ , and where
+                                             m
+                                             X                      
+                               (n,q)               j       m−j x   n−x
+                              Km     (x) =     (−1) (q − 1)                                         (2.11)
+                                                               j   m−j
+                                             j=0
+
+   is the Krawtchouk polynomial (the proof of Lemma 2.6.2 in [18], given for Znq , works mutatis
+                                                      (n,q)        (n,q)
+   mutandis for all A1 × . . . × An ). Since K1 (ℓ) 6= K1 (ℓ′ ) whenever ℓ 6= ℓ′ , this shows
+                                                                         (n,q)
+   that Q is, as expected, the dual partition of P, and thus Kℓ,m = Km (ℓ) are the Krawtchouk
+   coefficients of (P, Q). By symmetry, P is reflexive. Identifying the isomorphic groups G and Ĝ
+   we see that we may call P self-dual, i.e., P = Pb (with respect to any isomorphism between G
+   and Ĝ).
+
+     The rest of this section is devoted to a MacWilliams identity for partition enumerators of
+codes in G and their dual codes in Ĝ. The result can also be found in [4, Thm. 4.72, Prop. 5.42] by
+Camion, where it has been derived with the aid of association schemes, and in [10, p. 94] by Forney
+for discrete subgroups of locally compact abelian groups. In [6, p. 88] Delsarte notices already the
+connection between abelian association schemes and MacWilliams identities. In the form of (2.13)
+below and for the special case of self-dual partitions (i. e., P = Pb when identifying G and Ĝ), the
+identity is established by Zinoviev/Ericson [40, Thm. 1]. For the case of submodules of Rn , where R
+is a Frobenius ring identified with R̂, and where the partition Q arises from symmetrization of a
+partition on R, Theorem 2.4 below has been established by Byrne et al. [3, Thm. 2.11].
+     Let P = P1 | . . . | PM and Q = Q1 | . . . | QL be partitions of G and Ĝ, respectively, such that
+P = Q  b (note that Q is the “initial” partition and P its dual). Let K = (Km,ℓ ) ∈ CM ×L be
+the Krawtchouk matrix of (Q, P). For a code C ≤ G and its dual C ⊥ ≤ Ĝ define the partition
+enumerators PEP,C ∈ C[X1 , . . . , XM ] and PEQ,C ⊥ ∈ C[Y1 , . . . , YL ] as
+
+             M
+             X                           L
+                                         X
+   PEP,C =         Am Xm ,   PEQ,C ⊥ =         Bℓ Yℓ , where Am = |C ∩ Pm | and Bℓ = |C ⊥ ∩ Qℓ |.   (2.12)
+             m=1                         ℓ=1
+
+They carry the information about the number of codewords contained in each block of the partitions.
+     The following form of MacWilliams identity provides a transformation M of the enumera-
+tor PEP,C resulting in the enumerator PEQ,C ⊥ . Its well-definedness is guaranteed by the relation
+P = Q.b In general, it is not possible to invert the operator and compute PEP,C from PEQ,C ⊥ . This
+is only guaranteed if Q = P, b i.e., if P and Q are both reflexive and thus mutually dual. Thus, not
+surprisingly, reflexive partitions provide a symmetric situation and form the most appealing case.
+
+Theorem 2.4. Define the MacWilliams transformation
+                                          P        M : C[X1 , . . . , XM ] −→ C[Y1 , . . . , YL ] as
+the algebra homomorphism given by M(Xm ) = Lℓ=1 m,ℓ Yℓ for m = 1, . . . , M . Then
+                                                K
+
+                                                      1
+                                         PEQ,C ⊥ =       M(PEP,C ).                                 (2.13)
+                                                     |C|
+
+
+
+                                                       6
+Proof. Define the maps ψ : G → C[X1 , . . . , XM ], g 7→ Xm(g) , where m(g) is the unique index such
+                 Similarly, let ψ̄ : Ĝ → C[Y1 , .P
+that g ∈ Pm(g) . P                                . . , YL ], χ 7→ Yℓ(χ) , where ℓ(χ) is such that χ ∈ Qℓ(χ) .
+Then PEP,C = g∈C Xm(g) and PEQ,C ⊥ = χ∈C ⊥ Yℓ(χ) . Using the definition of the Krawtchouk
+coefficients we obtain for g ∈ Pm
+                           L
+                           X                    L X
+                                                X                               X
+               M(Xm ) =           Km,ℓ Yℓ =                   hχ, giψ̄(χ) =            hχ, giψ̄(χ) = ψ̄ + (g),
+                            ℓ=1                 ℓ=1 χ∈Qℓ                        χ∈Ĝ
+
+where ψ̄ + is the Fourier transform. The Poisson formula (2.8) applied to the map ψ̄ yields
+                               X                        X                       X
+               M(PEP, C ) =            M(Xm(g) ) =             ψ̄ + (g) = |C|           ψ̄(χ) = |C|PEQ, C ⊥ .
+                               g∈C                      g∈C                     χ∈C ⊥
+
+     One should also observe that (2.13) is simply the linear identity
+                                                               1
+                                       (B1 , . . . , BL ) =       (A1 , . . . , AM )K,                           (2.14)
+                                                              |C|
+where K is the Krawtchouk matrix.
+     It is easy to see that the MacWilliams identity can be generalized straightforwardly to the
+following situation. Suppose P ′ ≤ P and Q′ ≥ Q, i.e., P ′ is finer than P and Q′ is coarser than Q.
+Then one obtains a MacWilliams transformation of PEP ′ ,C resulting in PEQ′ ,C ⊥ . For symmetrized
+partitions on Rn , where R is a Frobenius ring, this has been presented by Byrne et al. [3, Thm. 2.11].
+
+
+3    Reflexive Partitions
+In this section we preset a characterization of reflexivity and discuss some further properties of
+dual partitions with an emphasis on reflexive partitions.
+     We need to describe the dualization of partitions in terms of the Fourier transform. Similar
+considerations can be found in the papers [40, 41] by Zinoviev and Ericson. Let
+                           P = P1 | P2 | . . . | PM and Pb = Q1 | Q2 | . . . | QL
+be partitions of G and Ĝ. Denote by ψm the indicator function of the block Pm , m = 1, . . . , M .
+In the vector space CG of maps from G to C, consider the m-dimensional subspace L(P) =
+hψ1 , . . . , ψM iC generated by the functions ψm . The Fourier transforms of the indicator functions
+                   + (χ) =
+                           P                                            ′            ′
+are given by ψm              g∈Pm hχ, gi, and thus we may write for g, g ∈ G and χ, χ ∈ Ĝ
+
+                          g∼P g′ ⇐⇒ ψm (g) = ψm (g ′ ) for all m = 1, . . . , M,                                  (3.1)
+                                   ′       +        +
+                          χ∼Pb χ       ⇐⇒ ψm (χ) = ψm (χ′ ) for all m = 1, . . . , M.                             (3.2)
+
+The last equivalence shows that the functions ψm                                    ℓ
+                                                                                       b In other
+                                                     + are constant on each block Q of P.
+
+words,
+                       L+ (P) := hψ1+ , . . . , ψM
+                                                 +        b := hξ1 , . . . , ξL i ,
+                                                   iC ⊆ L(P)                                (3.3)
+                                                                                 C
+where ξℓ denotes the indicator function of the dual block Qℓ . Now we are in a position to characterize
+                                                                             b has the same number of
+reflexivity. It leads to the convenient criterion that if the dual partition P
+blocks as P, then P is reflexive; in particular, taking further duals does not increase the number
+of blocks of the partitions. In the language of association schemes, the following criterion for
+reflexivity can also be found in [16, Fact. V.2].
+
+                                                               7
+                            b and Pb ≤ P. Moreover, P is reflexive if and only if |P| = |P|.
+Theorem 3.1. We have |P| ≤ |P|                                                           b
+
+Proof. Injectivity of the Fourier transform and (3.3) yield |P| = M = dim L+ (P) ≤ dim L(P)             b =
+      b This proves the first statement.
+L = |P|.
+Next, the inverse Fourier transform in (2.7), Remark 2.2(b), and (3.3) yield L(−P) = L++ (P) ⊆
+     b = L+ (−P).
+L+ (P)           b This in turn implies L(P) ⊆ L+ (P)          b = hξ + , . . . , ξ + i . In other words, the
+                                                                       0           L C
+indicator functions ψm are linear combinations of ξ0 , . . . , ξL+ . Now (3.2) for the dual partition
+                                                            +
+
+shows that if g∼Pb g′ then ξℓ+ (g) = ξℓ+ (g ′ ) for all ℓ, thus ψm (g) = ψm (g′ ) for all m. With (3.1) we
+conclude g∼P g′ . All of this shows Pb ≤ P.
+It remains to prove the characterization of reflexivity. The only-if part follows from the first part.
+For the converse it remains to show P ≤ P.      b By (3.3) we have L+ (P) = L(P).
+                                                                                b The same reasoning as
+above implies L(P) = L (P)    + b = hξ , . . . , ξ i , and this means that each ξ + is a linear combination
+                                        +         +
+                                        0         L C                            ℓ
+of ψ1 , . . . , ψM . Let now g, g ′ ∈ G be such that g∼P g′ . Then ψm (g) = ψm (g′ ) for all m, and hence
+                                                                        b
+ξℓ+ (g) = ξℓ+ (g′ ) for all ℓ. Thus g∼Pb g′ , and this establishes P ≤ P.
+
+     As already hinted at, reflexive partitions are closely related to abelian association schemes.
+Indeed, with the above result and some straightforward, but lengthy computations one can show
+that the partition P is reflexive if and only the partition R = R1 | R2 | . . . | RM of G × G defined
+via (x, y) ∈ Rm ⇔ x − y ∈ Pm is an abelian association scheme. With the machinery of association
+schemes, this has already been established in [4, Cor. 4.51] as well as [41, Thm. 1] and goes back
+to [6, Sec. 2.6.1].
+     We now return to the general situation of dualizing partitions. It is natural to ask whether
+the operations on the lattice of partitions of G (w.r.t. ≤) are respected by dualization. Let P and
+Q be partitions. Recall that the join P ∨ Q is defined as the finest partition that is coarser than
+both P and Q, and the meet P ∧ Q is defined as coarest partition that is finer than both P and Q.
+The following examples show that in general P   \∨Q=  6 Pb ∨ Qb and P\∧Q=  6 Pb ∧ Q.
+                                                                                  b
+
+Example 3.2. (a) On the group Z8 (identified with its character group Ĝ as in Example 2.3(a))
+    consider P = 0 | 1, 7 | 2, 6 | 3, 5 | 4 and Q = 0 | 1, 3 | 2, 6 | 4 | 5, 7. One easily checks that Pb = P
+    and Q b = Q. However, Pb ∧ Q      b = P ∧ Q = 0 | 1 | 2, 6 | 3 | 4 | 5 | 7, whereas P \∧ Q consists of the
+    singletons in Z8 .
+(b) On G = Z5 (identified with its character group) consider the partitions P = 0 | 1, 2 | 3, 4 and
+    Q = 0 | 1, 2, 3 | 4. Then Pb and Q   b both consist of the singletons in Z5 , and hence so does Pb ∨ Q. b
+    On the other hand, P ∨ Q = 0 | 1, 2, 3, 4 = P    \ ∨ Q.
+
+    However, we have the following result. It has also been derived with the theory of association
+schemes in [4, Sec. 4.13].
+
+Proposition 3.3. Let P and Q be reflexive partitions of G. Then the join P ∨ Q is reflexive and
+\
+P ∨ Q = Pb ∨ Q.
+             b Example 3.2(a) shows that the analogous result for the meet P ∧ Q is in general
+not true.
+
+Proof. We have Pb = P and Q b = Q. Moreover, by definition of the join, P ≤ P ∨ Q, and
+thus P    \
+      b ≤ P                                                                  b∨Q
+            ∨ Q due to Remark 2.2(c). Thus, again by definition of the join, P     \
+                                                                               b ≤ P ∨ Q.
+                           b   \
+Taking duals we obtain P = P ≤ P ∨ Q and thus P ∨ Q ≤ P \ ∨ Q. But then Theorem 3.1 yields
+
+
+                                                      8
+P ∨Q =P  \ ∨ Q, which proves the reflexivity of the join. Applying this line of reasoning to Pb ∨ Q,
+                                                                                                  b
+          b∨Q b =P \b
+                   b        \                                   \
+we obtain P          ∨Q ≥ P   ∨ Q. All of this shows Pb ∨ Qb=P    ∨ Q, as desired.
+
+     The following property of the Krawtchouk matrix is known for reflexive partitions, in which
+case it simply states that the matrix is orthogonal, see [6, p. 12].
+
+Proposition 3.4. Let P = P1 | P2 | . . . | PM , Pb = P1′ | P2′ | . . . | PL′ , and P
+                                                                                   b = P ′′ | P ′′ | . . . | P ′′ .
+                                                                                        1      2              R
+Denote the Krawtchouk matrices of (P, Pb) and (P,      b by K ∈ CL×M and K ′ ∈ CR×L , respectively.
+                                                    b P)
+Then (K ′ K)r,m = |G| if −Pr′′ ⊆ Pm and (K ′ K)r,m = 0 otherwise. In particular, if P is reflexive,
+then (after suitable ordering of the blocks) K ′ K = |G|IM , where IM is the identity matrix of size M .
+                                ˆ
+Proof. Recall that we identify Ĝ with G. Fix g ∈ Pr′′ . Then
+                      L X
+                      X                    X                 L X X
+                                                             X                               X X
+       (K ′ K)r,m =               hg, χi          hχ, hi =                    hg + h, χi =               hg + h, χi.
+                      ℓ=1 χ∈Pℓ′            h∈Pm              ℓ=1 χ∈Pℓ′ h∈Pm                  h∈Pm χ∈Ĝ
+
+
+With the aid of (2.4) we conclude that (K ′ K)r,m = |G| if −g ∈ Pm and (K ′ K)r,m = 0 otherwise.
+
+
+4    Induced Partitions
+In this section we turn to cartesian powers of groups. We present two specific constructions of
+partitions and the resulting MacWilliams identities. They cover many of the known MacWilliams
+in coding theory.
+      In the following we mostly write partitions in the form (Qℓ )ℓ∈L , where L is a suitable index
+set, rather than Q1 | . . . | QL , due to a lack of a natural ordering of the blocks.
+      The two types of induced partitions defined next have been considered before in [41, Sec. 7]
+and [4, Sec. 4.10] for the product partition, and [6, Sec. 2.5] and [4, Sec. 4.11] for the symmetrized
+partition.
+
+Definition 4.1. Let G = G1 × · · · × Gn , where G1 , . . . , Gn are finite abelian groups and let
+Pi = Pi,1 | Pi,2 | . . . | Pi,Mi be partitions of Gi for i = 1, . . . , n. On G we define the product partition
+as P1 × . . . × Pn := (P1,m1 × . . . × Pn,mn )(m1 ,...,mn )∈[M1 ]×···×[Mn ] , where [Mi ] := {1, . . . , Mi }. If
+Gi = G and Pi = P for all i, then P × . . . × P is written as P n and called the product partition
+of Gn induced by P.
+
+Definition 4.2. Let G = Gn and P = P1 | P2 | . . . | PM be a partition of the finite abelian group G.
+For g = (g1 , . . . , gn ) ∈ G define
+
+                          compP (g) = (s1 , . . . , sM ), where sm = |{t | gt ∈ Pm }|.
+
+We call compP (g) the composition vector  PM of g with respect to the partition P. It is containedn in
+the set S := {(s1 , . . . , sM ) ∈ NM0  |    m=1 sm = n}. The induced symmetrized partition of G is
+defined as
+                             n
+                          Psym   = (Qs )s∈S , where Qs = {g ∈ G | compP (g) = s}.               (4.1)
+
+
+
+
+                                                              9
+      Note that each block of the product partition P1 × . . . × Pn consists of all g ∈ G1 × · · · × Gn
+for which each entry gi is contained in a prescribed block of Pi . Obviously, P1 × . . . × Pn has
+M1 · . . . · Mn blocks. In particular, P n has M n blocks. On the other hand, the blocks of the
+symmetrized partition Psym  n   collect all g ∈ Gn that have the same number of entries (disregarding
+position) in a given block of P. The index set S is the set of weak M -partitions of n, and Psym     n
+                         −1 
+consists of |S| = n+M M −1 , see [35, p. 15].
+      As a simple example, if P = {0} G\{0}, then P n partitions the elements (g1 , . . . , gn ) ∈ Gn
+according to their support, whereas Psym   n   classifies them with respect to their Hamming weight.
+      We show next that dualization commutes with the above constructions under the rather weak
+condition that {0} is a block of the given partitions. Let us first consider an (extreme) example
+illustrating the necessity of this condition. Suppose P consists of the single block G. Then both P n
+       n
+and Psym     consist of the single block Gn and P   cn = P  [n            n
+                                                             sym = {ε} Ĝ \{ε}, see Remark 2.2(a). In
+particular, Pb = {ε} Ĝ\{ε}. Therefore, Pb n consists of all n-fold product sets with factors {ε} and
+Ĝ\{ε}, and P  b n is the Hamming partition on Ĝn . All of this shows Pb n P
+                sym
+                                                                                  cn and Pb n
+                                                                                           sym
+                                                                                                 [
+                                                                                                 P n
+                                                                                                   sym .
+      The second statement of the following theorem appears also in [41, Thm. 4] and [4, Thm. 4.86].
+
+Theorem 4.3. Let Pi be a partition of Gi for i = 1, . . . , n such that {0} is a block of Pi for all i.
+                               b = Pb1 × · · · × P
+Let Q = P1 × · · · × Pn . Then Q                 bn . As a consequence, if Pi is reflexive for all i,
+then so is P1 × · · · × Pn .
+
+Proof. Let Pi be as in Definition 4.1 and Pbi = Qi,1 | Qi,2 | . . . | Qi,Li . With the aid of (2.1) we
+compute for all χ ∈ Ĝ
+
+                       X                          X          n
+                                                             Y                     n
+                                                                                   Y X
+                                hχ, gi =                            hχi , gi i =             hχi , gi.   (4.2)
+                g∈P1,m1 ×...×Pn,mn         g∈P1,m1 ×...×Pn,mn i=1                  i=1 g∈Pi,mi
+
+
+This shows immediately that if χ∼Pb1 ×···×Pbn χ′ then χ∼Qb χ′ . Considering (4.2) for all product
+partition blocks where Pi,mi = {0} for all but one i, establishes the converse.
+
+     The analogous result is true for the induced symmetrized partition as well. Again, for reflexive
+partitions the statement appears already in [6, Sec. 2.5] and [4, Thm. 4.97] in the terminology of
+abelian classes of association schemes.
+                                                                           [
+Theorem 4.4. Let P be a partition of G such that {0} is a block of P. Then P n    bn
+                                                                            sym = Psym . As a
+                                          [
+consequence, if P is reflexive then so is P n
+                                           sym .
+
+     We postpone the quite technical proof to Appendix A. It reveals that establishing Pbsym  n ≤P  [ n
+                                                                                                      sym
+is basic and straightforward, and the result for reflexive partitions follows immediately. The general
+                            [
+case, and thus the converse P n     bn
+                              sym ≤ Psym , is significantly more technical. It makes use of the fact that
+the Krawtchouk coefficients appear as evaluations of the elementary multi-symmetric polynomials.
+We are not aware of a simpler, or any, proof in the literature.
+     Now we derive the general MacWilliams identities for the induced partitions of Gn as defined
+in Definitions 4.1 and 4.2. We restrict ourselves to the reflexive case, which simplifies notation
+as it allows us to define the partition enumerators of C ≤ G and C ⊥ ≤ Ĝ in the same polynomial
+ring. The general case can easily be dealt with, but as in Theorem 2.4 it requires the use of two
+distinct polynomial rings and the careful choice of the partition and its dual. For the reflexive
+
+                                                      10
+case, analogous identities in the language of abelian association schemes appear in [4, Thm. 5.46,
+Thm. 5.51].
+     For the first result we assume the situation of Definition 4.1 and fix the following notation.
+Write Q = P1 × . . . × Pn . Let the dual partitions be Pbi = Qi,1 | . . . | Qi,Mi , and thus the blocks of
+Qb are given by Qℓ = Q1,l × . . . × Qn,l for all index combinations ℓ = (l1 , . . . , ln ). For g ∈ Gi we
+                            1             n
+denote by m(g) ∈ {1, . . . , Mi } the index of the block Pi,m(g) containing g, and similarly for χ ∈ Ĝi
+let χ ∈ Qi,m(χ) .
+Theorem 4.5. Let all partitions Pi be reflexive, thus Q is reflexive as well, and let K (i) ∈ CMi ×Mi
+be the Krawtchouk matrix of the pair (Pbi , Pi ). For a code C ≤ G the polynomial
+                                  n
+                                 XY
+                    PEQ, C :=               Xi,m(gi ) ∈ W := C[Xi,m | i = 1, . . . , n, m = 1, . . . , Mi ]
+                                 g∈C i=1
+                                                                     Q
+is called the product partition enumerator of C. The coefficient of ni=1 Xi,mi equals the cardinality
+of C ∩ (P1,m1 × . . . × Pn,mn ). Similarly, the product partition enumerator of C ⊥ ≤ Ĝ with respect
+to Qb is PE b ⊥ := P ⊥ Qn Xi,m(χ ) ∈ W . The enumerators satisfy the MacWilliams identity
+            Q, C        χ∈C     i=1      i
+
+
+                                                                     1
+                                                    b C⊥ =
+                                                  PEQ,                  M′ (PEQ, C ),                                                     (4.3)
+                                                                    |C|
+where the MacWilliams transformation M′ : W −→ W is the algebra homomorphism satisfying
+              P i (i)
+M′ (Xi,m ) = M   ℓ=1 Km,ℓ Xi,ℓ for i = 1, . . . , n and m = 1, . . . , Mi .
+                                                 Qn                                   Q
+           P the maps ψ : G → W, g 7→ i=1P
+Proof. Define                                          Xi,m(gi ) and ψ̄ : Ĝ → W, χ 7→ ni=1 Xi,m(χi ) . Then
+PEQ,C = g∈C ψ(g) and similarly PEQ,C        b ⊥ =       χ∈C ⊥ ψ̄(χ). By the definition of the Krawtchouk
+               (i)    P
+coefficients, Km,l = χ∈Qi,l hχ, gi for any g ∈ Pi,m . Using (2.1) we obtain for g ∈ P1,m1 ×. . .×Pn,mn
+
+                     X                           X          X                n
+                                                                             Y                   X           n
+                                                                                                           X Y
+       ψ̄ + (g) =          hχ, giψ̄(χ) =                            hχ, gi         Xi,ℓi =                              hχi , gi iXi,ℓi
+                    χ∈Ĝ                     ℓ=(ℓ1 ,...,ℓn ) χ∈Qℓ            i=1             ℓ=(ℓ1 ,...,ℓn ) χ∈Qℓ i=1
+
+                    Y Mi
+                    n X         X                           Y Mi
+                                                            n X                                  n
+                                                                                                 Y
+                                                                       (i)                                  
+               =                         hχi , gi iXi,ℓ =             Kmi ,ℓ Xi,ℓ = M′                 Xi,mi .
+                    i=1 ℓ=1 χi ∈Qi,ℓ                        i=1 ℓ=1                              i=1
+
+Wit the aid of the Poisson summation formula (2.8) we derive
+                                           n
+                                          XY
+                ′                    ′
+                                                              X +           X
+            M (PEQ,C ) = M                          Xi,m(gi ) = ψ̄ (g) = |C|   ψ̄(χ) = |C|PEQ,C
+                                                                                            b ⊥.
+                                          g∈C i=1                     g∈C                     χ∈C ⊥
+
+     Notice that we may write the identity (4.3) in the form
+                                                                      1
+                             b C ⊥ (Xi | i = 1, . . . , n) =
+                           PEQ,                                          PEQ, C (K (i) Xi | i = 1, . . . , n),                            (4.4)
+                                                                     |C|
+where Xi = (Xi,1 , . . . , Xi,Mi )T .
+    In the same way we can derive a MacWilliams identity for the induced symmetrized partitions
+of Gn . Again, we restrict ourselves to reflexive partitions. As before, let m(g) be the unique index
+such that g ∈ Pm(g) .
+
+                                                                     11
+Theorem 4.6. Let P = P1 | . . . | PM be a reflexive partition of G, and let K ∈ CM ×M be the
+Krawtchouk matrix of (P,      b P). For a code C ≤ Gn the symmetrized partition enumerator of C with
+                                               P     Qn
+respect to P is defined as PEPsym     n , C :=
+                                                 g∈C  t=1 Ym(gt ) and is contained in the polynomial ring
+V := C[YmQ   | m = 1, . . . , M ]. It is a homogeneous polynomial of degree n, and the coefficients of the
+monomial M          sm
+               m=1 Ym equals the cardinality |{g ∈ C | compP (g) = (s1 , . . . , sM )}|. The enumerator
+satisfies the MacWilliams identity
+                                                            1
+                                        PEPbn , C ⊥ =          M′′ (PEPsym
+                                                                       n , C ),                     (4.5)
+                                                 sym       |C|
+
+where the MacWilliams
+          PM          transformation M′′ : V −→ V is the algebra homomorphism given by
+  ′′
+M (Ym ) = ℓ=1 Km,ℓ Yℓ for m = 1, . . . , M .
+
+Proof. We make use of the MacWilliams identity for the product partition enumerator in The-
+orem 4.5, applied to the product partition P n and its dual. Then the polynomial ring W is
+W = C[Xi,m | i = 1, . . . , n, m = 1, . . . , M ]. Consider the substitution homomorphism ρ : W −→ V ,
+Xt,m 7−→ Ym . Then Theorem 4.5 yields
+
+                                                           1
+                              PEPbn         ⊥                 ρ ◦ M′ (PEP n , C ).
+                                                = ρ(PEPbn ,C ⊥ ) =
+                                  sym , C                 |C|
+                                  P                          P
+Note that ρ ◦ M′ (Xt,m(g) ) = ρ       χ∈Ĝ hχ, giXt,m(χ) =
+                                                                                         ′′
+                                                                 χ∈Ĝ hχ, giYm(χ) = M (Ym(g) ) = M ◦
+                                                                                                       ′′
+
+ρ(Xt,m(g) ). Hence ρ ◦ M′ (PEP n , C ) = M′′ ◦ ρ(PEP n , C ) = M′′ (PEPsym n , C ), and this concludes the
+
+proof.
+
+     As we did for the product partition, we may write the identity (4.5) in the form
+                                                              1                
+                                      PEPbn         ⊥ (Y) =     PEPsym , C
+                                                                     n       KY ,                   (4.6)
+                                            sym , C         |C|
+
+where Y = (Y1 , . . . , YM )T .
+     The last two theorems cover an abundance of MacWilliams identities from the literature: the
+identities for the Hamming weight, the complete weight [27, 21, 4], the exact weight [27, 4], the
+symmetrized Lee weight [13, 20] are all instances of Theorem 4.6 for the symmetrized partition
+enumerator, and so are many other cases. The only work left is the explicit computation of the
+Krawtchouk coefficients in each concrete case. But for the just mentioned examples, this can be
+done straightforwardly; see also [12, Sec. 4], where this has been carried out in detail.
+     While these cases are well known and can be found in the above mentioned literature, we
+wish to touch upon a different class of lesser known identities explicitly. That is those of split
+weight enumerators, where for instance, the Hamming weight is considered separately on various
+components of a given vector, or the Hamming weight is considered on one part and the sym-
+metrized Lee weight on the other one. All these cases are instances of Theorem 4.5. The resulting
+MacWilliams identity for the split Hamming weight enumerator has been derived by MacWilliams
+and Sloane for codes over the binary field in [27, Ch. 5, Eq. (52)] and by Simonis [33, Eq. (3’)]
+for arbitrary fields and where the codewords are divided into t blocks of coordinates. A similar
+identity can be found in [9] by El-Khamy and McEliece. The latter authors also observe that if C
+is a systematic [n, k] code, then the split Hamming weight enumerator is the input-redundancy
+weight enumerator which keeps track of the input weights in combination with the corresponding
+
+                                                            12
+redundancy weight. This allows them to apply their identity to MDS codes in order to derive
+further results on the bit error probability for systematic RS codes. Finally, in [25] this weight enu-
+merator has been used to derive a MacWilliams identity for the input-output weight enumerators
+of direct-product single-parity-check codes.
+     We will apply Theorems 4.5 and 4.6 at the end of Section 6 to the particular partitions discussed
+in that section.
+
+
+5    Duality for Frobenius Rings
+In this section we focus our attention on the case where the group G is the additive group of a finite
+ring. We restrict ourselves to commutative rings in order to keep notation simple and because most
+known and interesting examples are for codes over commutative rings. The results of this section
+are not new, and the goal is rather to carefully reconcile duality in the group setting with that for
+codes over rings. For a Frobenius ring R, the character group R̂ can be turned into a module which
+is isomorphic to the given ring. We will illustrate that when identifying these two modules, as often
+done in the literature of codes over rings, the dual of a partition depends on the identification.
+      Let R be a finite commutative ring with identity. Its group of units is denoted by R∗ . The
+character group of (R, + ) can be endowed with an R-module structure via the scalar multiplication
+rχ(a) := χ(ra), and we call R̂ the character module of R.
+      While the additive groups of R and R̂ are isomorphic, this is not necessarily the case for the
+R-modules R and R̂. The latter are isomorphic if and only if the ring is Frobenius. In ring theory,
+Frobenius rings are commonly defined via their socle, see [22, Def. 16.14]. For finite commutative
+rings, however, it follows from Lamprecht [23] (see also Hirano [14, Thm. 1] and Honold [15, p. 409])
+that this is equivalent to our definition below. Since this character-theoretic property is all we need
+in this paper, we simply use this as our definition.
+
+Definition 5.1. A finite commutative ring R is called Frobenius if there exists a character χ ∈ R̂
+such that α : R −→ R̂, r 7−→ rχ is an R-isomorphism. Any character χ with this property is
+called a generating character of R.
+
+     Obviously, any two generating characters χ, χ′ differ by a unit, i.e., χ′ = uχ for some u ∈ R∗ .
+     Many standard examples of commutative rings are Frobenius. Details can be found in Wood [39,
+Ex. 4.4] and Lam [22, Sec. 16.B].
+
+Example 5.2. (a) The integer residue rings ZN , where N ∈ N, are Frobenius; see Example 2.3(a).
+(b) Every finite field is Frobenius, and every non-principal character of F is a generating character.
+(c) Finite chain rings, finite group rings over a Frobenius ring, direct products of Frobenius rings,
+    and Galois rings are Frobenius.
+(d) The ring R = F2 [x, y]/(x2 , y 2 , xy) is a local, non-Frobenius ring; see [5, Ex. 3.2]. We will also
+    recover this result below in Remark 5.5.
+
+     The following easy-to-verify property has been proved by Claasen and Goldbach [5, Cor. 3.6].
+
+Remark 5.3. Let χ be a character of R. Then χ is a generating character of R if and only if the
+only ideal contained in ker χ := {r ∈ R | χ(r) = 1} is the zero ideal.
+
+   Now we can derive the following familiar identifications. For part (b) see also Wood [39,
+Thm. 7.7]. A (linear) code over R is simply a submodule of Rn .
+
+                                                   13
+Theorem 5.4. Let R be a finite commutative
+                                       Pn            Frobenius ring and χ a generating character of R.
+              n
+For v, a ∈ R denote by v · a :=                                                           n
+                                          i=1 vi ai the dot product. Moreover, for v ∈ R define the
+character χv ∈ Rcn via χv (a) = χ(v · a) = hχ, v · ai for a ∈ Rn . Then we have the following.
+(a) The map α : Rn −→ R      cn , v 7−→ χv is an R-module isomorphism.
+(b) For a code C ⊆ Rn define the dot-product dual as C ⊥⊥ := {v ∈ Rn | v · a = 0 for all a ∈ C}.
+    Then the character-theoretic dual of the additive group (C, + ) and the dot-product dual coincide;
+    precisely α(C ⊥⊥ ) = C ⊥ = {ψ ∈ R cn | hψ, ai = 1 for all a ∈ C}.
+
+Proof. Recall from (2.1) that R̂n and R      cn are isomorphic groups via h(χ1 , . . . , χn ), (a1 , . . . , an )i =
+Q n
+  i=1 hχi , ai i for all χi ∈ R̂. For the Frobenius ring R, all characters are of the form rχ, r ∈ R, and
+thus the last identity reads as
+                                                              n
+                                                              Y                         Pn
+               h(r1 χ, . . . , rn χ), (a1 , . . . , an )i =         hχ, ri ai i = hχ,    i=1 ri ai i = hχ, r · ai.
+                                                              i=1
+
+This proves (a). As for (b), notice first that the dual group C ⊥ is indeed an R-module. Next, the
+containment α(C ⊥⊥ ) ⊆ C ⊥ is evident. For the converse, let v ∈ Rn be such that α(v) ∈ C ⊥ . Thus
+hχv , ai = 1 for all a ∈ C. But then for all r ∈ R and all a ∈ C we have 1 = hχv , rai = hχ, rv · ai.
+This means that the ideal in R generated by v · a is in ker χ, and with the aid of Remark 5.3 we
+conclude v · a = 0. Since a ∈ C is arbitrary this shows that v ∈ C ⊥⊥ .
+
+     We have the following simple, but crucial consequence of (2.3).
+
+Remark 5.5. For any Frobenius ring R and any code C ⊆ Rn , we have C ⊥⊥⊥⊥ = C. As a con-
+sequence, |C||C ⊥⊥ | = |Rn |. If n = 1, thus C ⊆ R is an ideal in R, then the identity C ⊥⊥⊥⊥ = C
+is known as the double annihilator property, see, e.g., [22, Thm. 15.1]. This property is in gen-
+eral not true if R is not a Frobenius ring as can easily be seen using the ideal C = (x) in the
+ring R = F2 [x, y]/(x2 , y 2 , xy). In this case, (x)⊥⊥ = (x, y) and (x)⊥⊥⊥⊥ = (x, y) 6= (x) (thereby
+proving that R is not Frobenius).
+                                                                       cn depends on the choice
+     It is important to keep in mind that the identification of Rn and R
+of the generating character. As a consequence, the dual of a partition of Rn , if considered in Rn
+again, may also depend on the generating character. An example will be given after Definition 5.6.
+For residue rings R = ZN this dependence does not occur. This is due to the fact that all primitive
+N -th roots of unity in C have the same minimal polynomial. To be on the safe side we cast the
+following definition.
+
+Definition 5.6. Let χ be a generating character of the Frobenius ring R and α : Rn → R        cn be the
+                                                                                            n
+isomorphism v 7→ χv from Theorem 5.4(a). For a partition P = P1 | P2 | . . . | PM of R and its dual
+                cn we define the χ-dual partition Pb[χ] of Rn as α−1 (P).
+partition Pb of R                                                        b Thus
+                                X                X
+                v∼Pb[χ] v ′ ⇐⇒      χ(v · w) =         χ(v ′ · w) for all m = 1, . . . , M.
+                                       w∈Pm                     w∈Pm
+
+                                           [χ]
+The partition P is called χ-self-dual if Pb = P.
+
+    Here comes an example illustrating the dependence of the dualization on the choice of the
+generating character.
+
+                                                                    14
+Example 5.7. Consider the field F4 = {0, 1, a, a2 }. The maps χ such that χ(0) = χ(1) =
+1, χ(a) = χ(a2 ) = −1 and χ̃ such that χ̃(0) = χ̃(a) = 1, χ̃(1) = χ̃(a2 ) = −1 are characters of F4 .
+                                                  [χ]
+The partition P = 0 | 1 | a, a2 of F4 satisfies Pb = P, whereas P    b[χ̃] = 0 | 1, a2 | a. Hence P is
+χ-self-dual but not χ̃-self-dual.
+
+Remark 5.8. It is easy to verify that the bidual partition does not depend on the generating charac-
+                         [χ]
+                   d
+                   b                                                                                        [χ]
+                             = Pb for any generating character χ. To see this, let Q = Q1 | . . . | QL = Pb
+                     [χ]
+ter χ. Precisely, P
+and let R = Q b[χ] . Then by definition v∼R v ′ ⇔ α(v)∼ b α(v ′ ) for any v, v ′ ∈ Rn . The computa-
+                                                                Q
+tion       X                      X               X               X                  X
+                hα(v), wi =            hχv , wi =     χ(v · w) =      hα(w), vi =         hχ̃, vi
+           w∈Qℓ               w∈Qℓ             w∈Qℓ              w∈Qℓ                χ̃∈α(Qℓ )
+
+along with α(Q) = Pb shows that R = P.
+                                    b
+
+     We close this section with a brief digression and comment on a different approach to duality and
+MacWilliams identities taken by Honold and Landjev. In [17] they study codes C in Rn , where R is
+a (not necessarily commutative) Frobenius ring. The dual is defined as the dot product dual C ⊥⊥ .
+Instead of using characters, the authors make use of a (unique) map ω : R → Q with certain
+“homogeneous” properties. The existence of such a map is guaranteed for Frobenius rings. The
+authors define two particular classes of pairs of partitions of Rn : regular pairs and W-admissible
+pairs. It is easy to see that if a pair of partitions (P, Q) of Rn is regular, then Pb = Q and Q
+                                                                                               b=P
+                       n        cn
+(where we identify R with R as in Theorem 5.4(a)). But W-admissible pairs are unrelated to
+our notion of reflexivity: one can construct W-admissible partitions that are not reflexive and vice
+versa. In [17, Thm. 21] the authors show that W-admissible pairs allow a MacWilliams identity
+analogous to the one in Theorem 2.4 of this paper. Both reflexivity and W-admissibility have
+their advantages as either property carries over to certain derived partitions (e.g., the product
+partition and symmetrized product partition for reflexitivity), and just like the approach with
+reflexive partitions the one taken in [17] leads to plenty of interesting applications.
+
+
+6    Poset Structures on G1 × . . . × Gn
+Let Gi be non-trivial finite abelian groups for i = 1, . . . , n. In this section we consider a weight for
+codes in G := G1 × . . . × Gn that derives from a prescribed poset structure on the coordinate set
+[n] := {1, . . . , n}. This has been introduced by Brualdi et al. in [2] for codes over fields (i.e., codes
+in Fn ), where it generalizes the Hamming weight as well as the Rosenbloom-Tsfasman weight. The
+latter has been introduced by Rosenbloom and Tsfasman in [32] and plays a specific role for matrix
+codes; see [34] for the relevance of the Rosenbloom-Tsfasman weight for detecting matrix codes
+with large Hamming distance.
+     In [8] Dougherty and Skriganov establish a MacWilliams identity for the Rosenbloom-Tsfasman
+weight and a suitably defined dual weight for codes over fields. This has been generalized by Kim
+and Oh [19] to general poset structures, and they also characterize the poset structures that allow
+such a MacWilliams identity. Pinheiro and Firer [31] generalize this even further to block poset
+structures. In all these cases the dual weight is induced by the dual poset.
+     In this section, we will recover these MacWilliams identities and generalize them to codes over
+groups. We will do so by establishing that the partitions induced by a poset weight and the dual
+
+
+                                                      15
+poset weight are mutually dual in the sense of Definition 2.1. Then the MacWilliams identity is
+simply an instance of Theorem 2.4.
+     Let ≤ be a partial order on [n], thus P := ([n], ≤) is a poset. We denote by max(P) (resp.
+min(P)) the set of all maximal (resp. minimal) elements of P. A subset S ⊆ [n] is called an
+ideal if i ∈ S and j ≤ i implies j ∈ S. Denote by hS] the smallest ideal generated by the set S.
+Let j ∈ max(P) and consider the subposet P′ = ([n]\{j}, ≤). Then evidently,
+
+                                hS]P = hS]P′ for any subset S ⊆ [n]\{j}.                                   (6.1)
+
+     A poset P = ([n], ≤) induces the poset weight on G given by
+
+                                            wtP (g) = hsupp(g)] ,                                          (6.2)
+
+where, as usual, supp(g) := {i | gi 6= 0} denotes the support of g = (g1 , . . . , gn ) ∈ G. The
+weight induces a metric on G (see [2, Lem. 1.1] for Fn ). More interesting to us, it gives rise to a
+partition PP = P0 | . . . | Pn of G via
+
+                              Pm = {g ∈ G | wtP (g) = m} for m = 0, . . . , n.
+
+The blocks Pm are nonempty for each m and thus |PP | = n + 1. Indeed, Pn 6= ∅ is obvious and
+for Pn−1 pick an element in G whose support is given by [n]\{j} for some j ∈ max(P). Now the
+rest follows inductively using (6.1).
+     A particular role is played by hierarchical posets. For the terminology we follow Kim and
+Oh [19].
+
+Definition 6.1. S Let P = ([n], ≤) be a poset. Then P is called a hierarchical poset if there exists
+a partition [n] = · ti=1 Γi such that for all l, m ∈ [n] we have l < m if and only if l ∈ Γi1 , m ∈ Γi2
+for some i1 < i2 (where i1 < i1 refers to the natural order in N). In other words, for all i1 < i2
+every element in Γi1 is less than every element in Γi2 , and no other two distinct elements in [n] are
+comparable. We call Γi the i-th level of P. The hierarchical poset is completely determined (up to
+order-isomorphism) by the data (n1 , . . . , nt ), where ni = |Γi |, and it is denoted by H(n; n1 , . . . , nt ).
+
+Example 6.2. (a) An anti-chain on [n] is a poset in which any two distinct elements in [n] are
+    incomparable. Thus, P is an anti-chain if and only if P is the hierarchical poset H(n; n). In
+    this case, hsupp(v)] = supp(v) for all g ∈ G, and wtP is simply the Hamming weight on G.
+(b) A poset P = ([n], ≤) is a chain if ≤ is a total order. Thus, P is a chain if and only if P is the
+    hierarchical poset H(n; 1, . . . , 1). Assuming without loss of generality that 1 < 2 < . . . < n, we
+    observe that wtP (g) = max{i | gi 6= 0}, which on Fn is known as the Rosenbloom-Tsfasman
+    weight.
+
+     The dual of the poset P is defined as the poset P̄ = ([n], ≥) where x ≥ y :⇐⇒ y ≤ x. The
+following is immediate.
+
+Remark 6.3. Let P be a hierarchical poset with t levels. Then the dual P̄ is a hierarchical poset
+with t levels. Its ℓ-th level is the (t + 1 − ℓ)-th level of P.
+
+    For an inductive argument later on it is convenient to consider a particular situation before-
+hand.
+
+
+
+                                                       16
+Remark 6.4. Let P = ([n], ≤) a poset with dual poset P̄. Let max(P) = {l +1, . . . , n}, which then
+is also min(P̄). Suppose that for all i ∈ max(P) and all j ∈ [n]\ max(P) we have j < i. Denote
+by Q = ([l], ≤) the restriction of the partial order ≤ on [l]. Then for any g = (g1 , . . . , gn ) ∈ G and
+χ = (χ1 , . . . , χn ) ∈ Ĝ
+                                     
+                                          wtQ (g1 , . . . , gl ),     if (gl+1 , . . . , gn ) = 0,
+                          wtP (g) =
+                                       l + wtH (gl+1 , . . . , gn ), otherwise,
+                                     
+                                       n − l + wtQ̄ (χ1 , . . . , χl ), if (χ1 , . . . , χl ) 6= ε,
+                          wtP̄ (χ) =
+                                          wtH (χl+1 , . . . , χn ),       otherwise,
+
+where wtH is the Hamming weight. (Recall from Example 2.3(c) that for characters in Ĝ the
+Hamming weight wtH is the number of entries not equal to the principal character ε.) Hence
+restricting the elements of the blocks Pm , P̄m of the partitions PP , PP̄ to the index set [l] leads to
+the following relation with the blocks Qm , Q̄m of PQ , PQ̄ :
+
+                       (Pm )         = Qm and (P̄m+n−l )            = Q̄m for all m = 0, . . . , l.
+                               [l]                            [l]
+
+     In the following remark we fix convenient index notation for hierarchical posets and for the
+factors of the group G. It leads to a simple formula for the poset weight.
+                                                                                   P
+Remark 6.5. Let P be the hierarchical poset H(n; n1 , . . . , nt ). Note that ti=1 ni = n. We write
+the underlying set [n] as
+                              N := {(i, j) | i = 1, . . . , t, j = 1, . . . , ni }
+such that the partial order simply reads as (i, j) < (i′ , j ′ ) ⇐⇒ i < j (where i < j refers to the
+natural order on N). Consequently, for any set S = {(i1 , j1 ), . . . , (ir , jr )} ⊆ N , where i1 ≤ . . . ≤
+is−1 < is = is+1 = . . . = ir , the ideal generated by S is
+
+                     hS] = {(i, j) ∈ N | i < ir } ∪ {(is , js ), (is+1 , js+1 ), . . . , (ir , jr )}.
+
+Accordingly, we index the factors of the group G as Gi,j , i = 1, . . . , t, j = 1, . . . , ni . Thus,
+                                                t
+                                                Y                         ni
+                                                                          Y
+                                         G=           Gi , where Gi =           Gi,j ,                      (6.3)
+                                                i=1                       j=1
+
+and g ∈ G has the form g = (g1 , . . . , gt ), where gi = (gi,1 , . . . , gi,ni ) ∈ Gi . Now the definition of the
+poset weight yields
+                                        s−1
+                                        X
+                         wtP (g) =            ni + wtH (gs ), where s = max{i | gi 6= 0}.                   (6.4)
+                                        i=1
+
+Here wtH stands for the Hamming weight on each of the groups Gi . Similarly, the dual poset weight
+on the character group Ĝ = Gˆ1 × . . . × Ĝt is given by
+                                        t
+                                        X
+                       wtP̄ (χ) =              ni + wtH (χs ), where s = min{i | χi 6= ε}.                  (6.5)
+                                       i=s+1
+
+
+
+                                                            17
+     For codes in Fn (thus Gi = (F, +) for all i), Kim and Oh [19] studied the question which
+posets give rise to a MacWilliams identity for the induced wtP -enumerator of a code and the wtP̄ -
+enumerator of its dual. They proved that this is the case if and only if the poset is hierarchical.
+Pinheiro and Firer [31] generalized this result to block poset structures. We will recover both these
+results and generalize them to codes over groups. This will be accomplished by relating the induced
+poset weight partitions to reflexivity in the sense of Definition 2.1. Here is the first part of our
+result.
+
+Theorem 6.6. Fix a poset P = ([n], ≤). Let PP and PP̄ be the induced partitions on G =
+G1 × . . . × Gn and Ĝ = Ĝ1 × . . . × Gˆn , respectively. Suppose P   cP = P . Then P is a hierarchical
+                                                                                   P̄
+poset, and if P = H(n; n1 , . . . , nt ) and G is as in (6.3), then |Gi,1 | = . . . = |Gi,ni | for all i = 1, . . . , t.
+
+     Note that the assumption P  cP = P along with |PP | = |P | = n+1 implies that PP is reflexive;
+                                         P̄                   P̄
+see Theorem 3.1. But one should be aware that Theorem 6.6 does not state that reflexivity of the
+poset partition PP implies that P is a hierarchical poset. We strongly believe that this is true as
+well, but unfortunately do not have a proof. To be more specific, supported by many examples we
+believe that PcP ≤ P for any poset P. This would imply the above conjecture.
+                      P̄
+     One may notice that by Theorem 2.4 the assumption P        cP = P yields the existence of a
+                                                                      P̄
+MacWilliams identity between the corresponding weight enumerators. As a consequence, if G = Fn
+or G = Fk1 × . . . × Fkn , the above statement follows from Kim and Oh [19, Thm. 2.5] or Pinheiro
+and Firer [31, Thm. 1]; see also the discussion after Corollary 6.8. Their proofs for linear codes
+over fields, however, do not carry over to additive codes.
+
+Proof of Theorem 6.6. Let PP = P0 | P1 | . . . | Pn and PP̄ = P̄0 | P̄1 | . . . | P̄n , where P0 = {0} and
+P̄0 = {ε}. Suppose first that P is not hierarchical. Then P̄ is not hierarchical either. We use <P̄
+and h ]P̄ for the dual partial order and the ideals in the dual poset. Without loss of generality let
+min(P̄) = {1, . . . , l} for some l ∈ {1, . . . , n}. We may assume that there exists j in [n]\ min(P̄)
+and i ∈ min(P̄) such that i 6<P̄ j. (Otherwise we may disregard min(P̄) and proceed with the non-
+hierarchical poset on {l + 1, . . . , n} since by Remark 6.4 the resulting partition sets are restrictions
+of blocks of PP and PP̄ .) We may choose j to be a minimal element in P̄ with the above specified
+property. Then hj]P̄ ⊆ min(P̄) ∪ {j}\{i}, and thus |hj]P̄ | =: m ≤ l. Choose χ′ ∈ Ĝ such that
+supp(χ′ ) ⊆ min(P̄) and |supp(χ′ )| = m. Moreover, let χ′′ = (ε, . . . , ε, χ′′j , ε, . . . , ε) ∈ Ĝ be such that
+its j-th entry χ′′j is not the principal character of Gj . Then χ′ , χ′′ ∈ P̄m . We show that χ′∼          6 Pc χ′′
+                                                                                                              P
+and thus P cP 6= P . The block Pn of PP is evidently of the form (see also [19, Lem. 2.1])
+                         P̄
+
+
+ Pn = {g ∈ G | max(P) ⊆ supp(g)} = {g ∈ G | min(P̄) ⊆ supp(g)} = {(g1 , . . . , gn ) | gi 6= 0 for i ≤ l}.
+                                                Q
+Let |Gi | = qi . Recall from (2.1) that hχ, gi = ni=1 hχi , gi i for all (χ, g) ∈ Ĝ × G. Using the specific
+form of χ and χ′′ and the orthogonality relations (2.4) we compute
+
+    X                    l
+                         Y          n
+                                    Y    X                       X                  n
+                                                                                    Y            l
+                                                                                                 Y      X                     
+           hχ′′ , gi =     (qi − 1)   qi   hχ′′j , gj i and            hχ′ , gi =           qi                     hχ′i , gi i .
+    g∈Pn                 i=1       i=l+1   gj ∈Gj               g∈Pn                i=l+1        i=1 gi ∈Gi \{0}
+                                    i6=j
+
+
+Again by (2.4) the first sum is zero, whereas the second one is not. This shows that χ′ ∼
+                                                                                        6 Pc χ′′ ,
+                                                                                           P
+
+contradicting the assumption PcP = P . Hence P is hierarchical.
+                                                P̄
+
+
+                                                          18
+     Let now P = H(n; n1 , . . . , nt ) be as in Remark 6.5 and let G = G1 × . . . × Gt be as in (6.3). As-
+                                                                                 (a)
+             6 |Gs,2 | for some s. For a = 1, 2 put χa := (ε, . . . , ε, χs , ε, . . . , ε) ∈ Gˆ1 × . . . × Ĝt , where
+sume |Gs,1 | =
+ (1)                          (2)
+χs := (χs,1 , ε, . . . , ε), χs := (ε, χs,2 , ε, . . . , ε) ∈ Gˆs and χs,1 , χs,2 are non-principal characters.
+Due to (6.5) the Pscharacters χ1 , χ2 have the same dual poset weight, and thus χ1 ∼PP̄ χ2 .
+     Put
+     Qs−1m    =    i=1 ni . Then Pm = {(g1 , . . . , gs , 0, . . . , 0) | gi ∈ Gi , wtH (gs ) = ns }, see (6.4). Using
+S := i=1    |Gi | and (2.4) we compute
+      X                    X                         ns
+                                                     Y                    X                                 ns
+                                                                                                            Y
+                                     (1)
+            hχ1 , gi = S           hχs , gs i = S         (|Gs,j | − 1)           hχs,1 , gs,1 i = −S            (|Gs,j | − 1).
+     g∈Pm                gs ∈Gs                      j=2             gs,j ∈Gs,j \{0}                        j=2
+                       wtH (gs )=ns
+                            P                                      Q ns
+In the same way
+            P we obtain g∈P       P m hχ2 , gi = −S(|Gs,1 | − 1) j=3 (|Gs,j | − 1). Now |Gs,1 | =  6 |Gs,2 |
+implies that g∈Pm hχ1 , gi =6       g∈Pm hχ  2 , gi, and thus χ 1 6∼  c
+                                                                      P
+                                                                          χ 2 . Again, this contradicts our
+                                                                        P
+assumption. Thus, |Gs,1 | = . . . = |Gs,ns | for all s, and this concludes the proof.
+     The converse of the previous result is true as well.
+Theorem 6.7. Let P = H(n; n1 , . . . , nt ) and G be as in (6.3), where |Gi,1 | = . . . = |Gi,ni | for all i =
+                   cP = P for the induced partitions PP and P on G and Ĝ. As a consequence, PP
+1, . . . , t. Then P     P̄                                      P̄
+is reflexive.
+Proof. First of all, the last statement follows from |PP̄ | = |PP | = n + 1 with Theorem 3.1.
+Let PP = P0 = {0} | P1 | . . . | Pn and PP̄ = P̄0 = {ε} | P̄1 | . . . | P̄n . Define n0 := 0 and
+                                           s−1
+                                           X
+                                   Ns :=         ni for s = 1, . . . , t + 1 and N0 := 0.
+                                           i=0
+
+For each ℓ, m = 1, . . . , n there exists unique indices sm ∈ {1, . . . , t} and rℓ ∈ {0, . . . , t − 1} such
+that
+   m = Nsm + µm , where 1 ≤ µm ≤ nsm and ℓ = n − Nt−rℓ +1 + λℓ , where 1 ≤ λℓ ≤ nt−rℓ .                                       (6.6)
+Set s0 = µ0 = 0 and r0 = λ0 = 0. Then (6.4) and (6.5) show that
+   Pm = {(g1 , . . . , gsm −1 , gsm , 0, . . . , 0) ∈ G | gi ∈ Gi for i ≤ sm and wtH (gsm ) = µm },                           (6.7)
+
+   P̄ℓ = {(ε, . . . , ε, χt−rℓ , χt−rℓ +1 , . . . , χt ) ∈ Ĝ | χi ∈ Ĝi for i ≥ t − rℓ and wtH (χt−rℓ ) = λℓ }. (6.8)
+                                                                                P
+Let χ ∈ Ĝ, say χ ∈ P̄ℓ . We show that for each m, the sum g∈Pm hχ, gi does not depend on the
+choice of χ, but just on the index ℓ. It suffices to consider m > 0 and ℓ > 0. For ease of notation
+write s := sm , µ := µm , r := rℓ , and λ := λℓ . Furthermore, put |Gi,j | = qi for all j = 1, . . . , ni .
+Hence |Gi | = qini .
+                              P                                 Qs−1 ni                
+1) Let s < t − r. Then g∈Pm hχ, gi = |Pm | = i=1                       qi (qs − 1)µ nµs .
+                                       P                        Qs−1 ni P                          Qs−1 ni (ns ,qs )
+2) For s = t − r we compute g∈Pm hχ, gi = i=1                          qi       gs ∈Gs hχs , gs i = i=1  qi Kµ       (λ),
+                                                                             wtH (gs )=µ
+where the latter is the classical Krawtchouk
+                                    P        coefficient
+                                                      P from (2.11).     P
+3) Finally, let s > t − r. Then       g∈Pm hχ, gi =      (g1 ,...,gs−1 )   gs ∈Gs                        hχ, gi, where the first
+                                                                                           wtH (gs )=µ
+summation is over all (g1 , . . . , gs−1 ) ∈ G1 × . . . × Gs−1 . This equals
+                X                                                         X                         
+                              h(χ1 , . . . , χs−1 ), (g1 , . . . , gs−1 )i                   hχs , gs i = 0,
+                     (g1 ,...,gs−1 )                                             gs ∈Gs
+                                                                               wtH (gs )=µ
+
+
+
+                                                               19
+where the last identityP  follows because the first factor is zero due to (2.4) and χt−r 6= ε.
+     In all three cases g∈Pm hχ, gi depends only on the index ℓ of the block P̄ℓ containing χ. As a
+consequence, PP̄ ≤ P  cP , and hence |P | ≥ |PcP | ≥ |PP | = |P |. Thus P = P    cP , and this concludes
+                                        P̄                       P̄         P̄
+the proof.
+
+     In the proof we also computed the Krawtchouk coefficients.
+
+Corollary 6.8. Let P = H(n; n1 , . . . , nt ) and G be as in (6.3). Assume |Gi,j | = qi for all i, j. With
+the notation as in (6.6) – (6.8), the Kratwchouk matrix of (PP , PP̄ ) is K ∈ C(n+1)×(n+1) , where
+                              Q                              
+                                   sm −1 ni            µ   ns
+                             
+                              i=1 qi (qsm − 1) m µmm , if sm < t − rℓ ,
+                    Kℓ,m =                      0,                 if sm > t − rℓ ,
+                             
+                              Qsm −1 q ni K (nsm ,qsm ) (λ ),
+                                    i=1      i   µm         ℓ      if sm = t − rℓ .
+
+Thus by (2.14), any code C ≤ G satisfies
+                                                          1
+                                  (B0 , . . . , Bn ) =       (A0 , . . . , An )K,                   (6.9)
+                                                         |C|
+
+where Am = |C ∩ Pm | and Bm = |C ⊥ ∩ P̄m | for all m.
+
+     In the case where G = Gn , i.e., Gi,j = G for all i, j, then, using |G| = q, the above results in
+                                                         
+                                    m−µm (q − 1)µm nsm ,      if sm < t − rℓ ,
+                                q                    µm
+                       Kℓ,m =                 0,               if rℓ > t − sm ,                 (6.10)
+                               
+                                q m−µm K (nsm ,q) (λ ),
+                                              µm        ℓ      if sm = t − rℓ .
+
+     These results cover several cases in the literature. Let G = Fn , which we identify with its
+character module with the aid of a generating character χ as in Theorem 5.4. Thus, the dual
+code C ⊥ of C ⊆ Fn is simply the orthogonal space C ⊥⊥ ⊆ Fn as in that theorem, and we will simply
+write C ⊥ . As we have discussed in Definition 5.6 and Example 5.7, the dual P   b[χ] of a partition P
+does in general depend on χ. It is easy to see, however, that this dependence does not materialize
+for partitions PP induced by a poset P. This is due to the fact that the poset weight is based on
+the Hamming weight so that all computations simply reduce to the orthogonality relations (2.4);
+see the previous proofs. For hierarchical posets, the dual partition is induced by the dual poset,
+and thus obviously independent from the choice of χ. All of this ensures that our setting applies
+to the situations discussed in the literature, and which we will address next.
+     If G = Fn (thus Gi = F for all i), the identity (6.9) with the Krawtchouk coefficients in (6.10)
+corresponds to the identity presented by Kim and Oh [19, Thm. 4.4]. Specializing even further to
+the hierarchical poset P = H(n; n) we simply obtain the classical Krawtchouk coefficients and the
+MacWilliams identity for the Hamming weight distribution. On the other hand, specializing to the
+poset P = H(n; 1, . . . , 1) and using 1 < . . . < n, see Example 6.2(b), we obtain the MacWilliams
+identity for the Rosenbloom-Tsfasman weight. The Krawtchouk coefficients are
+                                  
+                                  
+                                         1,         if m = 0,
+                                   m−1
+                                     q   (q − 1), if ℓ < n + 1 − m 6= n + 1,
+                          Kℓ,m =                                                                 (6.11)
+                                  
+                                      −q m−1 ,      if ℓ = n + 1 − m,
+                                  
+                                          0,         if ℓ > n + 1 − m,
+
+                                                         20
+which coincides with [8, Thm. 3.1] by Dougherty and Skriganov. Pinheiro and Firer [31] generalized
+the results of [19] to poset block structures. In our terminology this is the case where Gi = Fki for
+all i, thus G = Fk1 × . . . × Fkn , and our results agree with those in [31, Thm. 1, Thm. 2].
+     We close this section by extending the above result to matrix codes over finite commutative
+Frobenius rings endowed with a poset metric. This will come as an immediate consequence of
+the MacWilliams identity for the induced product partition and the induced symmetrized partition
+derived in Section 4. Again, if P is a chain, we obtain the MacWilliams identity for the Rosenbloom-
+Tsfasman metric for matrix codes over Frobenius rings and thus recover a result obtained by
+Dougherty and Skriganov [8] for the special case of matrix codes over fields.
+     Let R be a finite commutative Frobenius ring of order q. The free module Rs×n of all (s × n)-
+matrices over R may be identified with the product Rsn = Rn × . . . × Rn by mapping M ∈ Rs×n
+to the vector (M1 , . . . , Ms ) ∈ Rsn , where Mi is the i-th row of M . The standard bilinear form
+(v, w) 7→ v · w on Rsn thus reads as (M, N ) 7→ Tr(M NT ) on Rs×n , where Tr denotes the trace.
+As in Section 5 we identify R with R̂ via a fixed generating character χ. Then the identification
+of Rsn with R dsn as in Theorem 5.4(a) is given by the isomorphism M 7→ χ , where χ (N ) =
+                                                                                M            M
+χ(Tr(M NT )).
+     Let P = ([n], ≤) be a hierarchical poset on [n]. The product partition enumerator of a
+code C ⊆ Rs×n is given by
+                                    s
+                                   XY
+                  PE(PP )n ,C =               Xi,wtP (Mi ) ∈ C[Xi,j | i = 1, . . . , s, j = 0, . . . , n].
+                                   M ∈C i=1
+                             Q
+The coefficient of a monomial si=1 Xi,mi is thus the cardinality of all matrices in C whose i-th row
+                                       \
+has poset weight mi . By Theorem 4.3, (P    n    cn          n
+                                         P ) = PP = (PP̄ ) . Hence Theorem 4.5 and (4.4) yield
+
+                                                                 1
+                     PE(PP̄ )n ,C ⊥ (Xi , i = 1, . . . , s) =      PE    n (KXi , i = 1, . . . , s),           (6.12)
+                                                                |C| (PP ) ,C
+
+where Xi = (Xi,0 , . . . , Xi,n )T and K is the Krawtchouk matrix of (PP̄ , PP ).
+     If P is the chain 1 < . . . < n and R = Fq is a field, the weight wtP is the Rosenbloom-Tsfasman
+weight on Fnq , and the enumerator PE(PP )n ,C has been coined the T-enumerator by Dougherty and
+Skriganov [8, Sec. 3]. The MacWilliams identity in (6.12) with the Krawtchouk coefficients in (6.11)
+appears in [8, Thm. 3.1], where it has been derived by direct technical computations tailored to
+the specific situation of this weight and without the aid of character theory.
+     In the same way, Theorem 4.6 yields a MacWilliams identity for the symmetrized partition
+(PP )ssym on Rs×n and its dual partition. Again, for fields this has been derived in [8, Thm. 3.2],
+where the enumerator is called the H-enumerator. Another direct computational proof has been
+presented by Trinker [37], where the composition vector and symmetrized partition enumerator
+of the Rosenbloom-Tsfasman weight are called the type distribution and the type polynomial,
+respectively.1
+     We conclude
+              P      by mentioning that the cumulative Rosenbloom-Tsfasman weight, defined as
+wtP (M ) := si=1 wtP (Mi ) and introduced in [32], does not satisfy a MacWilliams identity. In [8],
+the authors present a pair of codes C1 , C2 with the same cumulative Rosenbloom-Tsfasman weight
+enumerator, but where the dual codes C1⊥ , C1⊥ have different enumerators.
+   1
+    In [8] and [37], the authors use a reversed inner dot product. This results in the partition PP being self-dual, in
+our terminology, and no dual poset is needed.
+
+
+                                                                21
+A        Proof of Theorem 4.4
+Let P = P1 | . . . | PM +1 , where PM +1 = {0}.
+    Note that by definition of the induced symmetrized partition we have for any g, g′ ∈ Gn
+
+                                         g′ ∼Psym                   ′
+                                              n g ⇐⇒ ∃ τ ∈ Sn : τ (g )∼P n g,                                                   (A.1)
+
+where τ (g1′ , . . . , gn′ ) = (gτ′ (1) , . . . , gτ′ (n) ) and Sn is the symmetric group on n symbols.
+    We show first Pbsym       n     ≤P   [  n                   ′     n                    ′
+                                            sym . Let χ, χ ∈ Ĝ such that χ∼ b n χ . By (A.1) there exists a
+                                                                                               Psym
+permutation τ ∈ Sn such that τ (χ′ )∼Pbn χ. Let Q be a block of Psym         n . Then, by definition of the
+
+symmetrized partition, there exists (m1 , . . . , mn ) ∈ {1, . . . , M + 1} and a subset S ′ ⊆ Sn such that
+                                                                           n
+    S
+Q = · σ∈S ′ Pmσ(1) × . . . × Pmσ(n) . Using Pbn = Pcn from Theorem 4.3 we have
+                                         X                                             X
+                                                         hτ (χ′ ), gi =                               hχ, gi
+                                 g∈Pmσ(1) ×...×Pmσ(n)                      g∈Pmσ(1) ×...×Pmσ(n)
+
+                          P                  P
+for all σ ∈ S ′ , and thus g∈Q hτ (χ′ ), gi = g∈Q hχ, gi. But, τ −1 (Q) = Q, and thus the first sum
+   P
+is g∈Q hχ′ , gi. This shows χ∼P   \
+                                          ′         bn      [n
+                                    n χ and hence Psym ≤ Psym .
+                                                                   2
+                                                   sym
+                                     ′
+        For the converse, let χ∼P
+                                \ n χ . By the above it suffices to show that there exists some τ ∈ Sn
+                                             sym
+such that τ (χ′ )∼Pbn χ. Put
+                  X                       X
+          Ai,j =      hχi , gi and Bi,j =   hχ′i , gi for all i = 1, . . . , n, j = 1, . . . , M + 1.
+                       g∈Pj                              g∈Pj
+
+We will show that there exists a permutation τ ∈ Sn such that
+
+                                                     Ai,j = Bτ (i),j for all i, j,                                              (A.2)
+
+because this implies χ′τ (i) ∼Pb χi for all i, thus τ (χ′ )∼Pbn χ and consequently χ′ ∼Pb n χ.
+                                                                                              sym
+    Note that Ai,M +1 = Bi,M +1 = 1. Furthermore, for all (j1 , . . . , jn ) ∈ {1, . . . , M + 1}n
+                        X                                X         n
+                                                                   Y                   n X
+                                                                                       Y                        n
+                                                                                                                Y
+                                    hχ, gi =                            hχi , gi i =               hχi , gi =         Ai,ji .
+                  g∈Pj1 ×...×Pjn               g∈Pj1 ×...×Pjn i=1                      i=1 g∈Pji                i=1
+
+Making use of PM +1 = {0}, the blocks of Psym     n    can be described as follows, see (4.1). Define the
+                                                          P
+set S := {(s1 , . . . , sM ) ∈ N0 | |s| ≤ n}, where |s| := M
+                                M
+                                                             m=1 sm . For each s ∈ S, let
+
+        t := t(s) := (1, . . . , 1, 2, . . . , 2, . . . , M, . . . , M , M + 1, . . . , M + 1) ∈ {1, . . . , M + 1}n .          (A.3)
+                      | {z } | {z }                       | {z } |               {z         }
+                            s1          s2                   sM                 n−|s|
+
+      n
+Then Psym = (Qs )s∈S , where
+                                                          [
+                                               Qs :=              Ptσ(1) × . . . × Ptσ(n) .
+                                                         σ∈Sn
+
+    2                                                                                         b and thus |Psym
+    From this one can easily conclude equality if P is reflexive. Indeed, in that case |P| = |P|           n        bsym
+                                                                                                               | = |P n
+                                                                                                                         |.
+By Remark 2.2(c) P  bsym ≤ P
+                      n      [ n   implies P n
+                                                 = Pb  n
+                                                           ≤  [
+                                                              b
+                                                              P  n
+                                                                    ≤ [
+                                                                      P n    ≤ P  n
+                                                                                     , and thus  we have equality at  each
+                               sym           sym      sym       sym     sym      sym
+                           [
+step, which in turn yields P n      bn
+                             sym = Psym .
+
+
+
+                                                                     22
+Note that this union is in general not disjoint. But every subset Ptσ(1) × . . . × Ptσ(n) in this union
+appears with the same multiplicity. It is given by the cardinality of the stabilizer subgroup of t = t(s)
+in Sn and denoted by fs . Thus we have
+                     X                          n
+                                              X Y X                                         n
+                                                                                          X Y
+                           hχ, gi = fs−1                            hχi , gi = fs−1                  Aσ(i),ti .
+                    g∈Qs                     σ∈Sn i=1 g∈Ptσ(i)                            σ∈Sn i=1
+
+Now our assumption χ∼P    ′
+                     \ n χ along with Ai,M +1 = Bi,M +1 = 1 for all i implies
+                                sym
+
+                |s|                      |s|
+              X Y                      X Y
+                         Aσ(i),ti =              Bσ(i),ti for all s ∈ S and where t is as in (A.3).                 (A.4)
+              σ∈Sn i=1                σ∈Sn i=1
+
+Note that ti ≤ M for all ti appearing in (A.4).
+     The crucial step in order to establish (A.2) is the fact that the expressions in these identities
+are evaluations of the elementary multi-symmetric polynomials. In order to make this precise,
+we consider the polynomial ring R := Q[Xi,j | i = 1, . . . , n, j = 1, . . . , M ] in nM independent
+indeterminates. The symmetric group Sn acts on R via σ(Xi,j ) = Xσ(i),j for all i, j. It is a classical
+result, see [30] or [1, Thm. 1], that the invariant ring RSn under this group action is generated by
+the elementary multi-symmetric polynomials, that is, RSn := Q[es | s ∈ S], where
+                                          |s|
+                                        X Y
+                               es =                  Xσ(i),ti , where t is as in (A.3).
+                                       σ∈Sn i=1
+
+More important for our purposes, however, is the fact that, similar to the elementary symmet-
+ric polynomials, the elementary multi-symmetric polynomials appear as coefficients of a certain
+polynomial, see for instance [38, (1.1)]. Namely, in the polynomial ring R[T1 , . . . , TM ] with M
+independent indeterminates we have
+                                        X            n 
+                                                     Y     M
+                                                           X        
+                                                 s
+                                              T es =    1+   Tj Xi,j ,
+                                        s∈S              i=1          j=1
+                             sM
+where T s := T1s1 · . . . · TM  . Now (A.4) yields
+                         n 
+                         Y            M
+                                      X                 n 
+                                                         Y            M
+                                                                      X               
+                  f :=         1+           Tj Ai,j =          1+           Tj Bi,j       in C[T1 , . . . , TM ].
+                         i=1          j=1                i=1          j=1
+
+In other words, we have two factorizations of the polynomial f ∈ C[T1 , . . . , TM ] into linear, thus
+prime, factors. Since all factors are normalized with constant term equal to 1, they must coincide
+up to ordering. All of this shows that there exists a permutation τ ∈ Sn satisfying (A.2), and this
+concludes the proof.                                                                                ✷
+
+Acknowledgment
+I would like to thank Marcus Greferath and Navin Kashyap for very inspiring suggestions concerning
+this research project. A major part of the final write-up took place during a research stay at the
+University of Zürich, and I am grateful to Joachim Rosenthal and his research group for the generous
+hospitality.
+
+                                                               23
+References
+ [1] E. Briand. When is the algebra of multisymmetric polynomials generated by the elementary
+     multisymmetric polynomials? Beiträge Algebra Geom., 45:353–368, 2004.
+
+ [2] R. A. Brualdi, J. Graves, and K. M. Lawrence. Codes with a poset metric. Discr. Math.,
+     147:57–72, 1995.
+
+ [3] E. Byrne, M. Greferath, and M. E. O’Sullivan. The linear programming bound for codes over
+     finite Frobenius rings. Des. Codes Cryptography, 42:289–301, 2007.
+
+ [4] P. Camion. Codes and association schemes. In V. S. Pless and W. C. Huffman, editors,
+     Handbook of Coding Theory, Vol. II, pages 1441–1566. Elsevier, Amsterdam, 1998.
+
+ [5] H. L. Claasen and R. W. Goldbach. A field-like property of finite rings. Indag. Math., 3:11–26,
+     1992.
+
+ [6] P. Delsarte. An algebraic approach to the association schemes of coding theory. Philips Res.
+     Repts. Suppl., 10, 1973.
+
+ [7] P. Delsarte and V. Levenshtein. Association schemes and coding theory. IEEE Trans. Inform.
+     Theory, 44:2477–2504, 1998.
+
+ [8] S. Dougherty and M. Skriganov. MacWilliams duality and the Rosenbloom-Tsfasman metric.
+     Moscow Mathematical Journal, 2(1):81–97, 2002.
+
+ [9] M. El-Khamy and R. J. McEliece. The partition weight enumerator of MDS codes and its
+     applications. In Proceedings of the IEEE International Symposium on Information Theory
+     ISIT 2005 (Adelaide, Australia), pages 926–930, 2005.
+
+[10] G. D. Forney, Jr. Transforms and groups. In A. Vardy, editor, Codes, Curves and Signals:
+     Common Threads in Communications, pages 79–97. Boston, MA: Kluwer, 1998.
+
+[11] H. Gluesing-Luerssen. Partitions of Frobenius rings induced by the homogeneous weight. In
+     Preparation. 2013.
+
+[12] H. Gluesing-Luerssen. On MacWilliams identities for codes over rings. In K. Hüper and
+     J. Trumpf, editors, Mathematical System Theory – Festschrift in Honor of Uwe Helmke on the
+     Occasion of his Sixtieth Birthday, pages 167–182. CreateSpace, 2013.
+
+[13] A. R. Hammons, P. V. Kumar, A. R. Calderbank, N. J. A. Sloane, and P. Solé. The ̥4 -
+     linearity of Kerdock, Preparata, Goethals, and related codes. IEEE Trans. Inform. Theory,
+     IT-40:301–319, 1994.
+
+[14] Y. Hirano. On admissible rings. Indag. Math., 8:55–59, 1997.
+
+[15] T. Honold. Characterization of finite Frobenius rings. Arch. Math., 76:406–415, 2001.
+
+[16] T. Honold. Two-Intersection sets in projective Hjelmslev spaces. In Proceedings of the 19th
+     International Symposium on the Mathematical Theory of Networks and Systems, pages 1807–
+     1813, Budapest, Hungary, 2010.
+
+
+                                                24
+[17] T. Honold and I. Landjev. MacWilliams identities for linear codes over finite Frobenius rings.
+     In D. Jungnickel and H. Niederreiter, editors, Proceedings of The Fifth International Confer-
+     ence on Finite Fields and Applications Fq5 (Augsburg, 1999), pages 276–292. Springer, Berlin
+     Heidelberg New York, 2001.
+
+[18] W. C. Huffman and V. Pless. Fundamentals of Error-Correcting Codes. Cambridge University
+     Press, Cambridge, 2003.
+
+[19] H. Kim and D. Oh. A classification of posets admitting the MacWilliams identity. IEEE
+     Trans. Inform. Theory, IT-51:1424–1431, 2005.
+
+[20] M. Klemm. Über die Identität von MacWilliams für die Gewichtsfunktion von Codes. Arch.
+     Math (Basel), 49:400–406, 1987.
+
+[21] M. Klemm. Selbstduale Codes über dem Ring der ganzen Zahlen modulo 4. Arch. Math
+     (Basel), 53:201–207, 1989.
+
+[22] T. Y. Lam. Lectures on Modules and Rings. Graduate Text in Mathematics, Vol. 189. Springer,
+     1999.
+
+[23] E. Lamprecht. Über I-reguläre Ringe, reguläre Ideale and Erklärungsmoduln. I. Math. Nachr.,
+     10:353–382, 1953.
+
+[24] J. H. v. Lint. Introduction to Coding Theory. Springer, 3. edition, 1999.
+
+[25] H. Lu, P. V. Kumar, and E. Yang. On the input-output weight enumerators of product
+     accumulate codes. IEEE Comm. Letters, 8:520–522, 2004.
+
+[26] F. J. MacWilliams. Combinatorial problems of elementary abelian groups. PhD thesis, Harvard
+     University, 1962.
+
+[27] F. J. MacWilliams and N. J. A. Sloane. The Theory of Error-Correcting Codes. North-Holland,
+     1977.
+
+[28] A. A. Nechaev. Linear codes over modules and over spaces: MacWilliams identities. In
+     Proceedings of the 1996 IEEE Int. Symp. on Inf. Theory and Appl. (Victoria, BC, Canada),
+     pages 35–38, 1999.
+
+[29] A. A. Nechaev and A. S. Kuzmin. Formal duality of linearly presentable codes over a Galois
+     field. In Applied Algebra, Algebraic Algorithms and Error-Correcting Codes, Lecture Notes in
+     Comput. Sci, vol. 1255 (T. Mora and H. Mattson, eds.), pages 263–276. Springer, Berlin, 1997.
+
+[30] E. Noether. Der Endlichkeitssatz der Invarianten endlicher Gruppen. Math. Ann., 77:89–92,
+     1915.
+
+[31] J. Pinheiro and M. Firer. Classification of poset-block spaces admitting MacWilliams type
+     identity. IEEE Trans. Inform. Theory, 58:7246–7252, 2012.
+
+[32] M. Rosenbloom and M. Tsfasman. Codes for the m-metric. Problemy Peredachi Informatsii,
+     33(1):55–63, 1997.
+
+
+
+                                                25
+[33] J. Simonis. MacWilliams identities and coordinate positions. Lin. Algebra Appl., 216:81–91,
+     1995.
+
+[34] M. Skriganov. On linear codes with large weights simultaneously for the Rosenbloom-Tsfasman
+     and Hamming metrics. J. Complexity, 23:926–936, 2007.
+
+[35] R. P. Stanley. Enumerative Combinatorics, Vol. I. Cambridge University Press, 1997.
+
+[36] A. Terras. Fourier Analysis on finite groups and applications. London Mathematical Society
+     Student Texts 43. Cambridge University Press, 1999.
+
+[37] H. Trinker. A simple derivation of the MacWilliams identity for linear ordered codes and
+     orthogonal arrays. Des. Codes Cryptogr., 50:229–234, 2009.
+
+[38] F. Vaccarino. The ring of multisymmetric functions. Ann. Inst. Fourier (Grenoble), 55:717–
+     731, 2005.
+
+[39] J. A. Wood. Duality for modules over finite rings and applications to coding theory. Americ.
+     J. of Math., 121:555–575, 1999.
+
+[40] V. A. Zinoviev and T. Ericson. On Fourier invariant partitions of finite abelian groups and
+     the MacWilliams identity for group codes. Problems Inform. Transmission, 32:117–122, 1996.
+
+[41] V. A. Zinoviev and T. Ericson. Fourier invariant pairs of partitions of finite abelian groups
+     and association schemes. Problems Inform. Transmission, 45:221–231, 2009.
+
+
+
+
+                                               26
+
