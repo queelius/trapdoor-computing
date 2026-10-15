@@ -1,0 +1,578 @@
+{
+  "schema_version": 1,
+  "record_type": "bounded_primary_source_equivalence_audit",
+  "research_date": "2026-10-15",
+  "baseline_commit": "300ebe6",
+  "branch": "codex/finite-trapdoor-framework",
+  "report": "trellis.md",
+  "scope": {
+    "input": "Explicit complete stopped binary prefix tree; distinct leaf identities; exact ordinary-binary rational masses",
+    "unknown": "Uniform binary linear subspace; minimum realizing dimension; optional pointwise linear canonical image",
+    "bounds": "Four additional main primary-source targets. Existing McEliece/Forney/Duursma evidence reused. Discovery-only candidates are distinguished below. Stop after exact mathematical reduction and explicit source gaps.",
+    "excluded": [
+      "Experiments without a concrete blocker",
+      "Unrestricted approximation priority",
+      "Fixed generator labels",
+      "Coarsened/repeated output labels",
+      "Succinct inputs",
+      "Native retrieval/security claims",
+      "Posting/submission/push/contact/spending"
+    ]
+  },
+  "judgment": {
+    "equivalence": "Exact inverse feasibility equals consistency of triangular parity-check completion at deterministic levels, plus synchronized fair branching; an elementary no-reentry invariant proves sufficiency for stopped observation.",
+    "standard_ingredients": [
+      "Uniform fibers of linear projections",
+      "Projection rank increments zero or one",
+      "Linear-functional extension",
+      "Causal/systematic parameterization of a linear code",
+      "Triangular row independence and Gaussian elimination",
+      "Greedy basis selection from nested spanning families"
+    ],
+    "necessary_problem_specific_steps": [
+      "Derive fair/deterministic layer constraints from target subtree masses",
+      "No extension of a stopped leaf can re-enter the observed prefix tree",
+      "Select actual vectors by decoded length before canonical replacement; then prove coordinate agreement"
+    ],
+    "priority": "Unresolved. Original Kschischang-Sorokine1995 and full code-tree construction in Sorokine-Kschischang-Durand1994 Section2 were not obtained. Different input and negative search do not establish novelty.",
+    "correctness_scope": "Mathematical reduction and canonical interpolation explained analytically. No new experiments or independent hardness-proof audit.",
+    "standalone_value": "Conditional modest value as a compact fixed-decoder compatibility/synthesis note with canonical representation and constrained approximation. Exact synthesis alone is close to elementary standard code completion; without clear problem motivation it is a thin standalone contribution. This is separate from priority and venue acceptance."
+  },
+  "local_inputs_read": [
+    {
+      "repository_path": "CLAUDE.md",
+      "baseline_commit": "300ebe6",
+      "baseline_sha256": "a929743b3fae3438d7e83025793613a573c6a7238c2bf13120ae441cc956c0d3"
+    },
+    {
+      "repository_path": "research/papers/canonical-prefix/revision-2026-10-15/paper.tex",
+      "baseline_commit": "300ebe6",
+      "baseline_sha256": "3525845efac03c89e2d7b81651b443362966bc24248386492b1ff92578d9e7ce"
+    },
+    {
+      "repository_path": "research/exploration/prefix-prior-art.md",
+      "baseline_commit": "300ebe6",
+      "baseline_sha256": "1b15a3d85ed27e3443298aa5f99272de5055d97b21b27b62904ce8daa395d927"
+    },
+    {
+      "repository_path": "research/exploration/prefix-sources.json",
+      "baseline_commit": "300ebe6",
+      "baseline_sha256": "aae6368cfe3a060109c6e409ea0aebeeead43b889179f088b86d21bc4dd250fc"
+    },
+    {
+      "absolute_path": "/home/spinoza/github/trapdoor-computing-oai/AGENTS.md",
+      "reason": "No AGENTS.md file exists in the audited worktree; existing original-checkout instructions read without editing."
+    }
+  ],
+  "sources": [
+    {
+      "id": "kschischang-sorokine1995",
+      "title": "On the trellis structure of block codes",
+      "authors": [
+        "Frank R. Kschischang",
+        "Vladislav Sorokine"
+      ],
+      "year": 1995,
+      "role": "Additional main target 1 of 4; backward source from existing trellis dossier",
+      "doi": "10.1109/18.476317",
+      "journal": "IEEE Transactions on Information Theory",
+      "volume": 41,
+      "issue": 6,
+      "pages": "1924-1937",
+      "primary_urls": [
+        "https://www.comm.utoronto.ca/~frank/PUBtrellis.html",
+        "https://doi.org/10.1109/18.476317"
+      ],
+      "other_access_attempts": [
+        "https://citeseerx.ist.psu.edu/document?doi=23a24ba9f37a491a238697e55e7560e7aea341da&repid=rep1&type=pdf",
+        "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=476317"
+      ],
+      "version": "1995 journal paper identified by primary-author bibliography; no full text obtained",
+      "reading_depth": "metadata_only; indexed abstract inspected for target identification, not theorem-content attribution",
+      "inspected_locations": [
+        "Author bibliography journal entry J99",
+        "Publisher DOI landing record"
+      ],
+      "unread": [
+        "All full-text definitions, theorem statements and proofs"
+      ],
+      "comparison": "Retains an explicit original-source gap. Prior inspected McEliece rederivations cannot certify that this original source lacks an equivalent stopped-code result.",
+      "no_transfer": "No theorem-content exclusion or novelty inference from inaccessible original text.",
+      "access_failures": [
+        {
+          "url": "https://citeseerx.ist.psu.edu/document?doi=23a24ba9f37a491a238697e55e7560e7aea341da&repid=rep1&type=pdf",
+          "mechanism": "web.open",
+          "result": "HTTP 403"
+        },
+        {
+          "url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=476317",
+          "mechanism": "ordinary requests.get",
+          "result": "HTTP 418; HTML response, not saved as PDF"
+        }
+      ],
+      "local_copy": null
+    },
+    {
+      "id": "sorokine-kschischang-durand1994",
+      "title": "Trellis-based decoding of binary linear block codes",
+      "authors": [
+        "Vladislav Sorokine",
+        "Frank R. Kschischang",
+        "Véronique Durand"
+      ],
+      "year": 1994,
+      "role": "Additional main target 2 of 4; closest explicit code-tree construction source",
+      "doi": "10.1007/3-540-57936-2_44",
+      "venue": "Information Theory and Applications, ITA 1993, Lecture Notes in Computer Science 793",
+      "pages": "270-286",
+      "primary_urls": [
+        "https://link.springer.com/chapter/10.1007/3-540-57936-2_44",
+        "https://page-one.springer.com/pdf/preview/10.1007/3-540-57936-2_44"
+      ],
+      "version": "Publisher public two-page preview of 1994 chapter",
+      "date_note": "Publisher citation and copyright say 1994; ITA event 1993; online publication metadata 2005 is not the original year.",
+      "reading_depth": "preview_only; complete public pp.270-271 read, plus publisher abstract, references and bibliographic metadata",
+      "inspected_locations": [
+        "Preview p.270 abstract and introduction defining full binary code tree with 2^k leaves at depth n",
+        "Preview p.271 supplied-code successor construction objective and start of Section 2.1",
+        "Publisher reference 3: Kschischang-Sorokine manuscript submitted August1993"
+      ],
+      "unread": [
+        "Section 2 construction beyond its opening paragraph",
+        "All subsequent algorithms, proofs and experiments"
+      ],
+      "comparison": "Directly documents construction of the trellis and full code tree from supplied atomic generators. Full Section2 remains needed for a proof-level priority exclusion.",
+      "no_transfer": "The preview is insufficient to assert that no stopped-tree completion lemma appears in the full chapter.",
+      "local_copy": {
+        "path": "sources/trellis/sorokine-kschischang-durand-1994-preview.pdf",
+        "bytes": 166933,
+        "sha256": "a67e41c8d8e70e656fd8e55e7f94918146fab24ba143af47996a88d97c52799c"
+      }
+    },
+    {
+      "id": "forney-gluesing-luerssen2012v2",
+      "title": "Codes on Graphs: Observability, Controllability and Local Reducibility",
+      "authors": [
+        "G. David Forney Jr.",
+        "Heide Gluesing-Luerssen"
+      ],
+      "year": 2012,
+      "role": "Additional main target 3 of 4; direct forward citation of Forney2011",
+      "primary_urls": [
+        "https://arxiv.org/abs/1203.3115",
+        "https://arxiv.org/pdf/1203.3115v2"
+      ],
+      "version": "arXiv:1203.3115v2, 2012-08-30",
+      "first_submission": "2012-03-14",
+      "date_note": "This audit cites the dated arXiv version. Its record says to appear in IEEE Transactions on Information Theory; no newly retrieved journal PDF is claimed.",
+      "reading_depth": "selected definitions and main-text theorem proofs read; not a full-paper audit",
+      "inspected_locations": [
+        "Introduction pp.1-2",
+        "Sections II-A-B p.2 and II-C p.3: full behavior, observable realization, minimality and local reducibility",
+        "Sections III-A-B pp.5-6: trim/proper definitions, Theorems1-2 and proofs",
+        "Section III-C pp.6-8: Theorem3 and complete proof; State Space Theorem and finite reduction consequences",
+        "p.8 explicit relation to shortest-basis approach",
+        "p.16 bibliography references6,13,19,25"
+      ],
+      "visual_inspection": [
+        "Rendered complete PDF pp.6-7: Theorem3 and proof; state-space quotient, past/future decomposition and code preservation checked"
+      ],
+      "unread": [
+        "Most SectionIV observability/controllability results",
+        "AppendicesA-B"
+      ],
+      "comparison": "Minimality and local reducibility explicitly keep the external code fixed. Theorem3 minimizes internal state representations on a finite cycle-free graph. These statements do not supply a nonlinear stopped-leaf observer or an unknown-code completion.",
+      "no_transfer": "Does not imply the stopped inverse theorem is historically new; linear extension plus the explicit stopping lemma derives it independently of state minimization.",
+      "local_copy": {
+        "path": "sources/trellis/forney-gluesing-luerssen-2012v2.pdf",
+        "bytes": 300332,
+        "sha256": "1591b0b06d3d1e0b21ad7334268aedc67c7dc41270cd4003df5b8178713a1426"
+      }
+    },
+    {
+      "id": "kashyap2007v1-tree",
+      "title": "On Minimal Tree Realizations of Linear Codes",
+      "authors": [
+        "Navin Kashyap"
+      ],
+      "year": 2007,
+      "role": "Additional main target 4 of 4; backward citation from Forney-Gluesing-Luerssen, extending the minimal-tree comparison",
+      "primary_urls": [
+        "https://arxiv.org/abs/0711.1383",
+        "https://arxiv.org/pdf/0711.1383v1",
+        "https://ece.iisc.ac.in/~nkashyap/pubs.html"
+      ],
+      "download_url": "https://arxiv.org/pdf/0711.1383",
+      "version": "arXiv:0711.1383v1, 2007-11-09; this is the sole version listed by arXiv",
+      "related_publication": {
+        "year": 2009,
+        "doi": "10.1109/TIT.2009.2023718",
+        "journal": "IEEE Transactions on Information Theory",
+        "volume": 55,
+        "issue": 8,
+        "pages": "3501-3519",
+        "metadata_source": "Author bibliography and arXiv related DOI"
+      },
+      "date_note": "Rendered PDF prints Date: October27,2018, while its arXiv margin and version history identify v1 on 2007-11-09. The rendering date is not treated as publication date.",
+      "reading_depth": "selected definitions and main-text proof read; deferred supporting proofs explicitly not audited",
+      "inspected_locations": [
+        "Abstract/introduction pp.1-2",
+        "Section2 pp.3-7, especially2.3-2.4 and equations(1)-(6)",
+        "Section3 pp.8-10, Theorem3.4 complete main-text proof, Lemmas3.1/3.3 statements and Corollary3.5",
+        "p.29 references"
+      ],
+      "visual_inspection": [
+        "Rendered complete PDF p.6: fixed-code minimality definition and canonical state-space quotient equations(1)-(5)"
+      ],
+      "unread": [
+        "Appendix proofs of Lemmas2.1,2.2,3.1,3.3",
+        "Code decomposition and treewidth sections4-6"
+      ],
+      "comparison": "A tree realization assigns fixed coordinates to graph vertices; minimal realization preserves C and reduces state/constraint dimensions. The map in Section3 preserves the external symbols exactly.",
+      "no_transfer": "Not a direct citation of McEliece1996. No assertion that it solves a value-dependent stopped-prefix observation problem.",
+      "local_copy": {
+        "path": "sources/trellis/kashyap-tree-realizations.pdf",
+        "bytes": 376316,
+        "sha256": "3bd157d011afbb63807a80576584c172eede6758584500c12602b04b8ad68add"
+      }
+    },
+    {
+      "id": "mceliece1996-inherited",
+      "title": "On the BCJR trellis for linear block codes",
+      "authors": [
+        "Robert J. McEliece"
+      ],
+      "year": 1996,
+      "role": "Inherited seed and standard linear-code evidence",
+      "primary_urls": [
+        "https://authors.library.caltech.edu/records/rr13a-7te87",
+        "https://doi.org/10.1109/18.508834"
+      ],
+      "version": "Existing institutional copy of 1996 journal publication",
+      "reading_depth": "Uses earlier selected-section audit; in this pass reread introduction, supplied-code problem and selected projection formulas/proofs",
+      "inspected_locations_this_pass": [
+        "Introduction p.1072",
+        "p.1077 supplied-code trellis optimization and parity-check representation",
+        "p.1078 Theorem3.3 proof",
+        "pp.1079-1080 projection/subcode definitions; equations(4.11),(4.16), Theorem4.6 and(4.24)"
+      ],
+      "prior_audit": "research/exploration/prefix-sources.json entry mceliece1996",
+      "comparison": "Projection rank and uniform common branching are classical; trellis state dimension and source dimension are different objectives.",
+      "local_copy": {
+        "repository_path": "research/exploration/sources/prefix/mceliece-bcjr-1996.pdf",
+        "bytes": 2085688,
+        "sha256": "e2836bb780542e5804d611de0d4965ef930eece6887e616d1fa779a6222b614a",
+        "status": "Existing artifact read without editing; not a new download in this audit."
+      }
+    },
+    {
+      "id": "forney2011-inherited",
+      "title": "Minimal Realizations of Linear Systems: The Shortest Basis Approach",
+      "authors": [
+        "G. David Forney Jr."
+      ],
+      "year": 2011,
+      "role": "Inherited shortest-basis seed",
+      "primary_urls": [
+        "https://arxiv.org/abs/0910.4336",
+        "https://arxiv.org/pdf/0910.4336",
+        "https://doi.org/10.1109/TIT.2010.2094811"
+      ],
+      "version": "arXiv:0910.4336v3, 2010-08-24; journal2011",
+      "reading_depth": "Prior dossier proof-level reading reused, not represented as a fresh full-paper reading",
+      "prior_audit": "research/exploration/prefix-sources.json entry forney2011-shortest",
+      "comparison": "Coordinate-support shortest-span bases do not automatically consist of the required actual decoder-length representatives; general greedy adapted-basis machinery is standard.",
+      "local_copy": {
+        "repository_path": "research/exploration/sources/prefix/forney-shortest-basis-2010.pdf",
+        "bytes": 254336,
+        "sha256": "60f9514f840065e7ebe04447fc59a50e1bf2c2b755b0a4e1b064291f1a7f3fc7",
+        "status": "Existing artifact read without editing; not a new download in this audit."
+      }
+    },
+    {
+      "id": "duursma2015-inherited",
+      "title": "Matrix Theory for Minimal Trellises",
+      "authors": [
+        "Iwan Duursma"
+      ],
+      "year": 2015,
+      "role": "Inherited direct forward citation of both McEliece1996 and Forney2011",
+      "primary_urls": [
+        "https://arxiv.org/abs/1509.08376",
+        "https://arxiv.org/pdf/1509.08376"
+      ],
+      "version": "Existing downloaded arXiv preprint, inherited dossier hash retained",
+      "reading_depth": "Introduction and reference occurrences inspected this pass; prior sections2-3 proof reading reused",
+      "inspected_locations_this_pass": [
+        "Introduction: encoder row space and reduced minimal-span form",
+        "Bibliography pp.28-29, especially references9,15,16"
+      ],
+      "prior_audit": "research/exploration/prefix-sources.json entry duursma2015",
+      "comparison": "Reduced minimal-span forms preserve the supplied row space. This is a bounded forward-citation sample, not a census.",
+      "local_copy": {
+        "repository_path": "research/exploration/sources/prefix/duursma-matrix-trellises-2015.pdf",
+        "bytes": 316724,
+        "sha256": "19a39877d65699783f1ef09e80c83b39ca55a204acb28915a2a5f1c37110148c",
+        "status": "Existing artifact read without editing; not a new download in this audit."
+      }
+    }
+  ],
+  "citation_following": [
+    {
+      "from": "mceliece1996-inherited",
+      "to": "kschischang-sorokine1995",
+      "direction": "backward",
+      "outcome": "Metadata verified; full text unavailable; no proof-content exclusion."
+    },
+    {
+      "from": "kschischang-sorokine1995",
+      "to": "sorokine-kschischang-durand1994",
+      "direction": "same-author close code-tree work",
+      "outcome": "Preview pp270-271 and publisher references read; reference3 identifies the1993 Kschischang-Sorokine submission."
+    },
+    {
+      "from": "forney2011-inherited",
+      "to": "forney-gluesing-luerssen2012v2",
+      "direction": "forward",
+      "outcome": "Direct reference6 and text on shortest-basis approach confirmed; minimality definitions and selected proofs read."
+    },
+    {
+      "from": "forney-gluesing-luerssen2012v2",
+      "to": "kashyap2007v1-tree",
+      "direction": "backward",
+      "outcome": "Reference13 and state-merging discussion lead to definitions and Theorem3.4. Not counted as a direct forward citation of McEliece1996."
+    },
+    {
+      "from": "mceliece1996-inherited",
+      "to": "duursma2015-inherited",
+      "direction": "forward",
+      "outcome": "Direct reference16 confirmed; existing prior proof comparison retained."
+    },
+    {
+      "from": "forney2011-inherited",
+      "to": "duursma2015-inherited",
+      "direction": "forward",
+      "outcome": "Direct reference9 confirmed; existing prior proof comparison retained."
+    }
+  ],
+  "discovery_only_candidates": [
+    {
+      "title": "On viewing block codes as finite automata",
+      "authors": [
+        "Priti Shankar",
+        "Amitava Dasgupta",
+        "Kaustubh Deshmukh",
+        "B. Sundar Rajan"
+      ],
+      "year": 2003,
+      "primary_urls": [
+        "https://www.sciencedirect.com/science/article/pii/S030439750200083X",
+        "https://www.csa.iisc.ac.in/TR/list.html"
+      ],
+      "doi": "10.1016/S0304-3975(02)00083-X",
+      "reading_depth": "Publisher abstract/search metadata and institutional report-list entry1999-7; no full text",
+      "outcome": "Full publisher page and institutional report link failed. Remains a named gap; no theorem-content attribution."
+    },
+    {
+      "title": "Codes on Graphs: Fundamentals",
+      "primary_urls": [
+        "https://arxiv.org/abs/1306.6264"
+      ],
+      "reading_depth": "Search abstract only",
+      "outcome": "Not selected: later Forney-Gluesing-Luerssen source gave the relevant fixed-code minimality boundary directly."
+    },
+    {
+      "title": "Observability, Controllability and Local Reducibility of Linear Codes on Graphs",
+      "primary_urls": [
+        "https://arxiv.org/abs/1202.0534"
+      ],
+      "reading_depth": "Search abstract only",
+      "outcome": "Conference precursor not counted as separate proof evidence; selected expanded1203.3115v2."
+    },
+    {
+      "title": "Enumeration, construction and random generation of block codes",
+      "primary_urls": [
+        "https://imsc.uni-graz.at/fripertinger/papers/block.pdf"
+      ],
+      "reading_depth": "Indexed title/abstract only",
+      "outcome": "Isometry-class enumeration did not target stopped-tree compatibility; not pursued and no theorem-content use."
+    }
+  ],
+  "search_log": [
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"On the trellis structure of block codes\" Kschischang Sorokine pdf"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"linear code\" \"code tree\" \"branching\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"Minimal realizations of linear systems\" \"shortest basis\" citations code tree"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"On the BCJR trellis for linear block codes\" \"code tree\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"Kschischang\" \"Sorokine\" \"1924\" pdf -site:researchgate.net -site:scribd.com -site:portal.mardi4nfdi.de"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"trellis structure of block codes\" filetype:pdf -site:citeseerx.ist.psu.edu"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"trellis-based decoding\" \"Sorokine\" pdf"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"linear code\" \"code tree\" \"linear\" \"complete\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"kschischang\" \"sorokine\" \"pdf\" \"trellis\" -site:researchgate.net -site:portal.mardi4nfdi.de -site:scribd.com -site:scispace.com"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"On viewing block codes as finite automata\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"Enumeration, construction and random generation of block codes\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"shortest basis\" \"Forney\" \"2011\" \"2015\" \"2018\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"476317\" pdf"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"Kschischang\" \"Sorokine\" \"trellis\" \"1995\" \"download\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"Trellis-based decoding of binary linear block codes\" pdf -site:researchgate.net"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"Forney\" \"shortest basis\" \"controllability\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"Observability, Controllability and Local Reducibility\" arxiv"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"Codes on graphs: fundamentals\" Forney 2014"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"On viewing block codes as finite automata\" pdf -site:researchgate.net"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"On the trellis structure of block codes\" \"atomic\" \"pdf\" -site:citeseerx.ist.psu.edu"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"On the BCJR trellis\" \"prefix\" \"2008\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "Kashyap \"On minimal tree realizations of linear codes\" arxiv"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"On the BCJR trellis\" \"tree realizations\""
+    }
+  ],
+  "metadata_api_queries": [
+    {
+      "url": "https://api.openalex.org/works/https://doi.org/10.1109/18.476317",
+      "result": "HTTP200; no open-access location; discovery only"
+    },
+    {
+      "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/18.476317?fields=title,authors,year,openAccessPdf",
+      "result": "HTTP404; no source obtained"
+    },
+    {
+      "url": "https://api.openalex.org/works/https://doi.org/10.1007/3-540-57936-2_44",
+      "result": "HTTP200; no open-access location; discovery only"
+    }
+  ],
+  "mathematical_provenance": [
+    {
+      "claim": "Triangular parity-check equivalence",
+      "origin": "Explicit reduction written in this audit from the existing inverse theorem, standard triangular linear-code parameterization, and the existing stopping invariant. Not attributed as a previously located theorem or asserted new discovery.",
+      "rows": "v_j=e_j+sum_{i<j}h_(j,i)e_i for deterministic j; fair rows absent; rightmost pivots j; independent rows"
+    },
+    {
+      "claim": "Canonical filtered interpolation formulation",
+      "origin": "Existing canonical proof recast as generic greedy selection from nested spanning families, to isolate the extra step from ordinary support-span bases.",
+      "warning": "A basis adapted only to span(S_j) is insufficient without actual selected vectors in S_j."
+    },
+    {
+      "claim": "Nonlinear leaf partition is not an ordinary state quotient",
+      "origin": "Analytic three-bit observation, no experiment: under leaves{0,10,110,111},000~001 but110 is not equivalent to111."
+    }
+  ],
+  "coverage_limits": [
+    "No exhaustive literature or citation-census claim",
+    "No full Kschischang-Sorokine1995 proof reading",
+    "Only the first two pages of Sorokine-Kschischang-Durand1994 read; remainder of Section2 remains material",
+    "Kashyap deferred appendix lemmas not audited",
+    "Shankar et al.2003 remains abstract-only gap",
+    "No inference of priority from absent terminology or access failure",
+    "No new code, tests, experiments, manuscript changes, posting, push, contact or spending"
+  ],
+  "validation": {
+    "kind": "Document and provenance checks only; no mathematical experiments",
+    "status": "passed",
+    "checks": [
+      "JSON parsed successfully",
+      "All six saved or inherited PDF byte sizes and SHA256 values verified",
+      "Four additional main targets recorded",
+      "Three downloaded PDFs present under the owned source directory",
+      "Report includes triangular completion, rightmost pivots, no-reentry, separate priority and value judgments",
+      "Transient rendered pages inspected and removed after source verification"
+    ],
+    "verified_source_ids": [
+      "sorokine-kschischang-durand1994",
+      "forney-gluesing-luerssen2012v2",
+      "kashyap2007v1-tree",
+      "mceliece1996-inherited",
+      "forney2011-inherited",
+      "duursma2015-inherited"
+    ],
+    "report_sha256": "f1b116e071dcbda61896497c14f78041176f5c71ba9f1b3514850251d43e202d"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "record_type": "append_only_claim_assessment_amendments",
+  "date": "2026-10-15",
+  "baseline_commit": "300ebe676e5fb00dab7a392c02401dfdeae5a3f6",
+  "base_ledger": "../program.json",
+  "base_paper_claims": "../papers/canonical-prefix/revision-2026-10-15/claims.json",
+  "path_base": "directory containing this file",
+  "source_collections": {
+    "sampling": "sampling-sources.json",
+    "trellis": "trellis-sources.json",
+    "hardness": "hardness-sources.json"
+  },
+  "amendments": [
+    {
+      "id": "inverse-prefix-synthesis",
+      "classification": "local_result",
+      "correctness": "independently_reviewed",
+      "novelty_assessment": "elementary_specialization_priority_unresolved",
+      "statement": "Exact fixed-decoder realization is equivalent to triangular parity-check completion with synchronized branching. The extra stopped-path invariant proves arbitrary consistent extensions safe.",
+      "standard_ingredients": [
+        "uniform projection fibers",
+        "triangular parity checks",
+        "linear extension"
+      ],
+      "specific_step": "No continuation of a stopped leaf can later become an internal decoder node.",
+      "source_ids": [
+        "trellis:mceliece1996-inherited",
+        "trellis:forney2011-inherited",
+        "sampling:chan-et-al2019-v1"
+      ],
+      "evidence": [
+        "trellis.md",
+        "sampling.md",
+        "reviews/significance-review.md"
+      ],
+      "change_from_baseline": "Explicit equivalence replaces reliance on different input as a significance argument."
+    },
+    {
+      "id": "canonical-free-label",
+      "classification": "local_result",
+      "correctness": "independently_reviewed",
+      "novelty_assessment": "nested_family_interpolation_specialization_priority_unresolved",
+      "statement": "Greedy selection of actual source points by decoded depth gives a linear canonical image preserving the leaf pointwise.",
+      "standard_ingredients": [
+        "weighted basis exchange",
+        "nested spanning families",
+        "equal linear image fibers"
+      ],
+      "specific_step": "Use decoded length, actual representatives, and coordinate agreement through each stopping depth.",
+      "source_ids": [
+        "trellis:forney2011-inherited"
+      ],
+      "evidence": [
+        "trellis.md",
+        "reviews/significance-review.md"
+      ],
+      "change_from_baseline": "Explains the generic interpolation mechanism; arbitrary minimum-span generators still fail."
+    },
+    {
+      "id": "canonical-image-already-minimum",
+      "classification": "local_result",
+      "correctness": "independently_reviewed_derivation",
+      "novelty_assessment": "proof_simplification_not_separate_novelty_claim",
+      "statement": "Every canonical image from the pointwise theorem already has minimum dimension k. Its generators vanish after the deepest supported leaf, whose mass is 2^(-dim image). No preliminary projection is needed.",
+      "standard_ingredients": [
+        "uniform fiber size",
+        "ordinary denominator lower bound"
+      ],
+      "specific_step": "Zero tails of supported canonical generators make projection to deepest supported depth injective.",
+      "source_ids": [
+        "sampling:devroye1986-ch15"
+      ],
+      "evidence": [
+        "reviews/significance-review.md"
+      ],
+      "change_from_baseline": "Simplifies manuscript corollary and algorithm description; frozen implementation remains correct and unchanged.",
+      "origin": "Priority-review derivation on 2026-10-15, suggested by independent reviewer; not attributed to earlier author work."
+    },
+    {
+      "id": "inverse-canonical-synthesis",
+      "classification": "local_result",
+      "correctness": "independently_reviewed",
+      "novelty_assessment": "corollary_of_two_elementary_specializations_priority_unresolved",
+      "statement": "Exact inverse construction followed by direct canonicalization yields minimum-size canonical generators in polynomial time for the explicit distinct-leaf input.",
+      "source_ids": [
+        "trellis:mceliece1996-inherited",
+        "trellis:forney2011-inherited"
+      ],
+      "evidence": [
+        "reviews/significance-review.md"
+      ],
+      "change_from_baseline": "Retains result; reduces significance assigned to rank formula and absence of subset search."
+    },
+    {
+      "id": "ddg-contraction",
+      "classification": "local_result",
+      "correctness": "independently_reviewed_derivation",
+      "novelty_assessment": "explicit_connection_to_established_sampling_not_new_efficiency",
+      "statement": "Prune zero-mass branches and suppress deterministic transitions to obtain a finite full DDG tree with one leaf per positive original leaf, maximum depth k and expected fair-bit cost H(q). Physical decoder reads may be larger.",
+      "source_ids": [
+        "sampling:devroye1986-ch15",
+        "sampling:saad2020-fldr-publisher",
+        "sampling:draper-saad2026-author"
+      ],
+      "evidence": [
+        "sampling.md",
+        "reviews/significance-review.md"
+      ],
+      "change_from_baseline": "New comparison derivation separating ordinary sampling optimality from fixed-prefix linear compatibility.",
+      "origin": "Priority-review derivation on 2026-10-15; standard DDG optimality credited to inspected expositions, original Knuth-Yao not read."
+    },
+    {
+      "id": "graph-prefix-approximation-hardness",
+      "classification": "local_result",
+      "correctness": "independently_reviewed",
+      "novelty_assessment": "model_specific_transfer_of_known_decoding_hardness_priority_unresolved",
+      "statement": "The biased trie preserves nearest-codeword Hamming distance by a positive affine TV identity for the prescribed graph-rank profile.",
+      "source_ids": [
+        "hardness:bmt1978-original"
+      ],
+      "evidence": [
+        "hardness.md",
+        "reviews/significance-review.md"
+      ],
+      "change_from_baseline": "Original BMT full-text gap closed; III.A and IV.2 directly support hardness and representation conversion. No unrestricted or approximation-factor transfer."
+    },
+    {
+      "id": "entropy-map-prefix-precursor",
+      "classification": "local_result",
+      "correctness": "unchanged_version_audited_author_result",
+      "novelty_assessment": "earlier_author_work_not_backdated_current_theorem",
+      "statement": "The pinned 2024 entropy-map manuscript already includes multiple prefix words per semantic output. That motivates grouped-label work; it does not state the current uniform-linear-source theorem.",
+      "source_ids": [],
+      "evidence": [
+        "../exploration/provenance.md"
+      ],
+      "change_from_baseline": "Unchanged; no new corpus availability or first-disclosure assertion."
+    }
+  ],
+  "unchanged_boundaries": [
+    "fixed-label-obstruction",
+    "unrestricted-approximation-hardness-transfer"
+  ],
+  "publication_decision": {
+    "status": "no_go_for_immediate_full_paper_campaign",
+    "reason": "Correct but elementary residual bridges, unresolved priority, and no demonstrated application satisfying the model do not currently support prioritizing a quick peripheral publication.",
+    "not_claimed": [
+      "established prior publication of the exact theorem",
+      "unpublishability at every venue",
+      "mathematical failure",
+      "human scientific approval"
+    ]
+  },
+  "priority_gaps": [
+    {
+      "source_id": "sampling:knuth-yao1976-original",
+      "status": "original_full_text_not_obtained"
+    },
+    {
+      "source_id": "trellis:kschischang-sorokine1995",
+      "status": "original_full_text_not_obtained"
+    },
+    {
+      "source_id": "trellis:sorokine-kschischang-durand1994",
+      "status": "only_preview_pp270_271_read"
+    }
+  ],
+  "next_proposal": "next-goal.md",
+  "next_proposal_activated": false
+}
