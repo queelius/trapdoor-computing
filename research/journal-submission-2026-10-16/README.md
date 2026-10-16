@@ -1,6 +1,7 @@
 # Computer Journal submission preparation
 
-Status: **files prepared; journal metadata draft saved; not submitted**.
+Status: **PDF uploaded and verified; draft saved; author acknowledgements pending;
+not submitted**.
 No manuscript number or submission receipt exists yet.
 
 The user authorized one appropriate peer-reviewed journal submission and
@@ -57,15 +58,32 @@ uploaded to the account profile's attachment area.
 The saved journal draft contains the Original Article type, title, exact
 187-word abstract, five keywords, two CCS categories, three-sentence cover
 statement with AI disclosure, no funding, no conflicts, and no special issue.
-The user has been asked to confirm the remaining personal attestations.
-They remain unchecked; no previous-publication or author-review declaration
-was invented. Optional CRediT roles were not assigned without evidence.
+The account-details confirmation was completed from the supplied identity and
+live author record. The no-prior-submission and no-prior-publication answers
+refer to this exact manuscript's recorded local development; historical public
+precursors remain cited. No concurrent submission was explicitly confirmed
+by the user. Optional CRediT roles were not assigned without evidence.
 
-Upload failed because the Chrome extension needs Allow access to file URLs.
-Browser security review blocked opening Chrome's internal extension settings;
-the user was asked to enable the setting or upload manually. No workaround
-was attempted. The tab is marked for handoff at the required declarations.
-`portal-checkpoint.json` records exact next actions. Resume the existing draft,
-upload only the verified final PDF when permitted, complete declarations from
-the user's answers, inspect the generated proof, and verify the final receipt.
-No fees, copyright assignment or publication licence have been accepted.
+The user enabled Chrome's file-URL permission. After reconnecting the same
+Chrome profile, the visible file-selection button worked; its oversized DOM
+input had initially missed the button. Exactly one `paper.pdf` was uploaded
+as **PDF version**. A fresh copy downloaded from the saved draft is
+byte-identical to the verified six-page manuscript; see
+`validation/upload-verification.json`. Both ZIP archives remain local.
+
+Step 6 lists four remaining mandatory acknowledgements: manuscript/policy
+agreement, reading the copyright form, corresponding-author email retention
+and account-update commitment, and reading the data requirements. These
+remain unchecked. The three sanctions/export-control No values were portal
+defaults, not independently verified declarations; author confirmation was
+requested. The current source lookup did not complete sanctions-list name
+screening, and no negative finding is inferred from search results.
+
+The journal will generate its proof only after all steps are complete.
+The uploaded PDF itself has been verified, but the generated proof has not
+yet been available. The draft and copyright-form tabs are retained for
+handoff. `portal-checkpoint.json` records the exact next actions. Resume this
+draft without uploading a duplicate, complete acknowledgements from the
+author's answers, inspect the generated proof, submit once, and verify the
+receipt. No fees, copyright assignment or publication licence have been
+accepted.
