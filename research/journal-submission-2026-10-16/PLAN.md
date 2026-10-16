@@ -10,10 +10,12 @@ No paid option, preprint release or unrelated communication is authorized.
 - [x] Record the user's funding, interests and concurrent-submission declarations.
 - [x] Build, inspect and validate the exact submission files.
 - [x] Upload the verified PDF and check a fresh server download byte-for-byte.
-- [ ] Complete the four author acknowledgements and confirm sanctions/export
-  declarations, inspect the gated proof, submit once, and retain the receipt.
-- [x] Preserve prior evidence and save the verified preparation locally with
-  remaining author attestations, generated proof and final submission pending.
+- [x] Save the four author-selected acknowledgements and inspect every page
+  of the generated proof.
+- [x] Confirm the sanctions/export declarations, submit once, and retain the
+  journal receipt and manuscript number.
+- [x] Preserve prior evidence and save the verified submission and receipt
+  locally as COMPJ-2026-10-1485.
 
 Selected route: The Computer Journal, Section A, ordinary research article.
 Its algorithms, theory and discrete-mathematics scope fits the integrated
@@ -31,9 +33,10 @@ the submission package are adapted to the live portal requirements.
 The user completed the account and ORCID association and enabled the upload
 setting. The PDF and metadata draft are saved. Funding, interests and
 concurrent-submission facts were supplied; manuscript-history and contact
-answers are supported by the local workflow and live author record. Four
-personal/policy acknowledgements remain unchecked. The portal's default No
-sanctions/export answers still need confirmation. Source archives are held
-locally because the portal requests PDF only at initial submission. The
-server-generated proof is gated on completing the acknowledgements. No final
-submission has been made.
+answers are supported by the local workflow and live author record. The four
+personal/policy acknowledgements were checked by the user and saved by the
+agent. The user explicitly confirmed the three No sanctions/export answers.
+Source archives are held locally because the portal requests PDF only at
+initial submission. All seven pages of the server-generated proof were
+visually inspected. Final submission was confirmed by ScholarOne on
+16 October 2026 with manuscript ID COMPJ-2026-10-1485.

@@ -1,8 +1,9 @@
 # Computer Journal submission preparation
 
-Status: **PDF uploaded and verified; draft saved; author acknowledgements pending;
-not submitted**.
-No manuscript number or submission receipt exists yet.
+Status: **submitted to The Computer Journal on 16 October 2026**.
+Manuscript ID: **COMPJ-2026-10-1485**. The portal's submission confirmation
+was verified and saved in `submission-receipt.json` and
+`screenshots/submission-confirmation.jpg`. Submission is not acceptance.
 
 The user authorized one appropriate peer-reviewed journal submission and
 confirmed no funding, no competing interests and no concurrent submission.
@@ -71,19 +72,24 @@ as **PDF version**. A fresh copy downloaded from the saved draft is
 byte-identical to the verified six-page manuscript; see
 `validation/upload-verification.json`. Both ZIP archives remain local.
 
-Step 6 lists four remaining mandatory acknowledgements: manuscript/policy
+The user checked the four mandatory acknowledgements: manuscript/policy
 agreement, reading the copyright form, corresponding-author email retention
-and account-update commitment, and reading the data requirements. These
-remain unchecked. The three sanctions/export-control No values were portal
-defaults, not independently verified declarations; author confirmation was
-requested. The current source lookup did not complete sanctions-list name
-screening, and no negative finding is inferred from search results.
+and account-update commitment, and reading the data requirements. The agent
+observed their checked state before acting and saved them. Step 5 is complete.
+The three sanctions/export-control No values originated as portal defaults;
+the user then explicitly affirmed that all three No answers were correct
+before final submission. The source lookup did not complete sanctions-list
+name screening, and no negative finding is inferred from search results.
 
-The journal will generate its proof only after all steps are complete.
-The uploaded PDF itself has been verified, but the generated proof has not
-yet been available. The draft and copyright-form tabs are retained for
-handoff. `portal-checkpoint.json` records the exact next actions. Resume this
-draft without uploading a duplicate, complete acknowledgements from the
-author's answers, inspect the generated proof, submit once, and verify the
-receipt. No fees, copyright assignment or publication licence have been
-accepted.
+The generated proof is now available and all seven pages were visually
+reviewed: one ScholarOne cover sheet and six manuscript pages, with journal
+line numbers and a review watermark. No clipping or overlap was observed.
+The portal marks the PDF proof as viewed. Screenshots and the download
+limitations are recorded in `validation/generated-proof-review.json`.
+After receiving the final factual confirmation, the agent submitted the
+manuscript once and verified its receipt. The receipt tab remains open;
+`portal-checkpoint.json` records the final state. The uploaded manuscript
+hash remains `9690e6d8d203a61033e19a0d384e08098e454e37787d9ee85662fe0172f79dfc`.
+Both source archives remain local. No fees, copyright assignment or
+publication licence have been accepted. Await editorial communication;
+do not create a duplicate submission.
