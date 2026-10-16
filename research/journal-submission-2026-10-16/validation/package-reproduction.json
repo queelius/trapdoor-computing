@@ -1,0 +1,153 @@
+{
+  "archive_sha256": "3164b7498ce1c65502be230e3989a41494f9908d820fde6698fc8993ae130672",
+  "extracted_to": "/tmp/comjnl-supplement-4cnf_qk6",
+  "python": "3.10.20 (main, Mar  3 2026, 14:59:16) [Clang 21.1.4 ]",
+  "commands": [
+    {
+      "name": "hashes",
+      "argv": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.007232136995298788
+    },
+    {
+      "name": "pytest",
+      "argv": [
+        "/home/spinoza/.codex/worktrees/9c46/trapdoor-computing-oai/framework/.venv/bin/python",
+        "-m",
+        "pytest",
+        "research/experiments/codec-geometry",
+        "research/experiments/inverse-prefix",
+        "research/experiments/grouped-labels",
+        "-q"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 35.88007661799202
+    },
+    {
+      "name": "independent-tests",
+      "argv": [
+        "/home/spinoza/venv/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research/grouped-labels-2026-10-15/reviews/reproduction",
+        "-p",
+        "test_reproduce.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.846350395004265
+    },
+    {
+      "name": "inverse-replay",
+      "argv": [
+        "/home/spinoza/venv/bin/python3",
+        "research/experiments/inverse-prefix/run_study.py",
+        "--output",
+        "output/inverse.json"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 14.315655879996484
+    },
+    {
+      "name": "grouped-replay",
+      "argv": [
+        "/home/spinoza/venv/bin/python3",
+        "research/experiments/grouped-labels/run_study.py",
+        "--output-dir",
+        "output/grouped"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.878047946986044
+    },
+    {
+      "name": "independent-replay",
+      "argv": [
+        "/home/spinoza/venv/bin/python3",
+        "research/grouped-labels-2026-10-15/reviews/reproduction/reproduce.py",
+        "--output",
+        "output/independent"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.6730043239949737
+    }
+  ],
+  "comparisons": [
+    {
+      "path": "research/experiments/grouped-labels/results.json",
+      "comparison": "byte-identical",
+      "sha256": "3fdf30d10105cfb816ffc38a806e9a4fbb060bc3005af11dbc68edc7864f6bce"
+    },
+    {
+      "path": "research/experiments/grouped-labels/raw-results.json",
+      "comparison": "byte-identical",
+      "sha256": "bd0bbe7c76cf27da84393ca80204c025d47672dd156decfb779ccebb8589ec6a"
+    },
+    {
+      "path": "research/grouped-labels-2026-10-15/reviews/reproduction/results/graphs.jsonl",
+      "comparison": "byte-identical",
+      "sha256": "ccc90d6f62ea700db919546ce2044801cebdf78ee32aba935a20e42cc9e58a0e"
+    },
+    {
+      "path": "research/grouped-labels-2026-10-15/reviews/reproduction/results/quadratic-refinements.jsonl",
+      "comparison": "byte-identical",
+      "sha256": "4a2df68d9a76fef06f60471054dbce6ea74673da71f6c976a47c1b575febf8c8"
+    },
+    {
+      "path": "research/grouped-labels-2026-10-15/reviews/reproduction/results/quadratic.jsonl",
+      "comparison": "byte-identical",
+      "sha256": "1ba318928af7766c4cf7ea3ea419fa7de6749a42ee541e63a9f5a7c24bf65ae1"
+    },
+    {
+      "path": "research/grouped-labels-2026-10-15/reviews/reproduction/results/selected-m3.jsonl",
+      "comparison": "byte-identical",
+      "sha256": "b9b7f1f052855221842e7ef07c307e700ea463aac4524c4e3cafd665e15cda3b"
+    },
+    {
+      "path": "research/grouped-labels-2026-10-15/reviews/reproduction/results/sparse.jsonl",
+      "comparison": "byte-identical",
+      "sha256": "c3848715e52f9c4bbb521609ace07a0e25e6b8f2f2ef4368e9a91980aba71420"
+    },
+    {
+      "path": "research/grouped-labels-2026-10-15/reviews/reproduction/results/subspaces.jsonl",
+      "comparison": "byte-identical",
+      "sha256": "2a1789bef02d24d5784229bdc31c9f9b246df56af91ae1ff1ad05f1c96527639"
+    },
+    {
+      "path": "research/grouped-labels-2026-10-15/reviews/reproduction/results/summary.json",
+      "comparison": "byte-identical",
+      "sha256": "010c530114eb662538ded28b9bebe740d619c0da7d76af943b742d1e5abbfd83"
+    },
+    {
+      "path": "inverse-prefix/results.json",
+      "field": "config",
+      "comparison": "structurally equal"
+    },
+    {
+      "path": "inverse-prefix/results.json",
+      "field": "known_laws",
+      "comparison": "structurally equal"
+    },
+    {
+      "path": "inverse-prefix/results.json",
+      "field": "target_membership",
+      "comparison": "structurally equal"
+    },
+    {
+      "path": "inverse-prefix/results.json",
+      "field": "nearest_codeword",
+      "comparison": "structurally equal"
+    },
+    {
+      "path": "inverse-prefix/results.json",
+      "field": "large_comb: width/leaves/rank",
+      "comparison": "structurally equal"
+    }
+  ],
+  "success": true
+}
