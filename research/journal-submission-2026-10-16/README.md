@@ -1,13 +1,16 @@
-# Computer Journal submission preparation
+# Computer Journal submission record
 
-Status checked 20 October 2026: **administratively unsubmitted; institutional
-email required**. The editorial office's 16 October notice says the paper
-cannot proceed until an institutional email is added to the corresponding
-author's ScholarOne account. Use the supplied SIUE address,
-`atowell@siue.edu`, then resubmit the existing manuscript
-**COMPJ-2026-10-1485**. The portal currently requires a fresh login.
-See `editorial-status-2026-10-20.json` for the notice and search scope.
-This notice is not a scientific rejection or evidence of external review.
+Status: **resubmitted on 20 October 2026**, under the existing manuscript ID
+**COMPJ-2026-10-1485**. The user updated the account email; the agent verified
+`atowell@siue.edu` on the corresponding-author record and final summary,
+reviewed the retained submission, and confirmed the portal receipt.
+See `resubmission-receipt-2026-10-20.json` and
+`screenshots/resubmission-confirmation-2026-10-20.jpg`.
+
+The editorial office's 16 October administrative return required an
+institutional email. That notice and the earlier status check remain in
+`editorial-status-2026-10-20.json`. Resubmission is confirmed; editorial
+clearance, external review, and acceptance have not been established.
 
 The original submission confirmation remains preserved in
 `submission-receipt.json` and `screenshots/submission-confirmation.jpg`.
@@ -57,8 +60,9 @@ new measurements of the recipient's installation.
 ## Portal checkpoint
 
 ScholarOne: <https://mc.manuscriptcentral.com/compj>. The user completed account
-creation and ORCID validation. The completed account shows
-`lex@metafunctor.com`; the manuscript now matches that address. Institution,
+creation and ORCID validation. At initial submission, the account showed
+`lex@metafunctor.com`; the retained manuscript uses that address. The account
+and submission author record now show `atowell@siue.edu`. Institution,
 public department address, expertise, keywords and signature are filled.
 Optional telephone, fax and demographics remain blank. No manuscript was
 uploaded to the account profile's attachment area.
@@ -100,5 +104,13 @@ the latest known state, including the subsequent administrative return.
 The uploaded manuscript
 hash remains `9690e6d8d203a61033e19a0d384e08098e454e37787d9ee85662fe0172f79dfc`.
 Both source archives remain local. No fees, copyright assignment or
-publication licence have been accepted. Add the required institutional
-email and resubmit the existing record; do not create a duplicate submission.
+publication licence have been accepted.
+
+On 20 October, a fresh download of the retained PDF matched the recorded
+SHA-256 exactly. The regenerated proof had seven pages; its cover, first
+manuscript page, and final manuscript page were visually checked, and the
+portal marked the proof as viewed. The original complete visual review
+remains preserved. No manuscript replacement or scientific changes were
+needed for this account correction. The existing record was resubmitted
+once, and its dated receipt was saved. Await editorial communication;
+do not create a duplicate submission.
