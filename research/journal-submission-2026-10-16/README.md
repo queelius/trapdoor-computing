@@ -1,9 +1,16 @@
 # Computer Journal submission preparation
 
-Status: **submitted to The Computer Journal on 16 October 2026**.
-Manuscript ID: **COMPJ-2026-10-1485**. The portal's submission confirmation
-was verified and saved in `submission-receipt.json` and
-`screenshots/submission-confirmation.jpg`. Submission is not acceptance.
+Status checked 20 October 2026: **administratively unsubmitted; institutional
+email required**. The editorial office's 16 October notice says the paper
+cannot proceed until an institutional email is added to the corresponding
+author's ScholarOne account. Use the supplied SIUE address,
+`atowell@siue.edu`, then resubmit the existing manuscript
+**COMPJ-2026-10-1485**. The portal currently requires a fresh login.
+See `editorial-status-2026-10-20.json` for the notice and search scope.
+This notice is not a scientific rejection or evidence of external review.
+
+The original submission confirmation remains preserved in
+`submission-receipt.json` and `screenshots/submission-confirmation.jpg`.
 
 The user authorized one appropriate peer-reviewed journal submission and
 confirmed no funding, no competing interests and no concurrent submission.
@@ -87,9 +94,11 @@ line numbers and a review watermark. No clipping or overlap was observed.
 The portal marks the PDF proof as viewed. Screenshots and the download
 limitations are recorded in `validation/generated-proof-review.json`.
 After receiving the final factual confirmation, the agent submitted the
-manuscript once and verified its receipt. The receipt tab remains open;
-`portal-checkpoint.json` records the final state. The uploaded manuscript
+manuscript once and verified its receipt. The receipt tab was retained at
+that checkpoint but is no longer available. `portal-checkpoint.json` records
+the latest known state, including the subsequent administrative return.
+The uploaded manuscript
 hash remains `9690e6d8d203a61033e19a0d384e08098e454e37787d9ee85662fe0172f79dfc`.
 Both source archives remain local. No fees, copyright assignment or
-publication licence have been accepted. Await editorial communication;
-do not create a duplicate submission.
+publication licence have been accepted. Add the required institutional
+email and resubmit the existing record; do not create a duplicate submission.
