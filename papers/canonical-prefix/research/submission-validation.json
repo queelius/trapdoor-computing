@@ -1,0 +1,97 @@
+{
+  "date": "2026-10-14",
+  "baseline": "3dd4ad3",
+  "archive": {
+    "file": "papers/canonical-prefix/submission/canonical-prefix-review.zip",
+    "members": 21,
+    "bytes": 703949,
+    "sha256": "cc31039f8d7775755906b711752562f4d83a6c4ea5dcaf886b0917c18a00efb7",
+    "member_bytes_match_worktree": true,
+    "crc_check_passed": true
+  },
+  "preservation": {
+    "corpus_files": 1344,
+    "changed": [],
+    "missing": [],
+    "original_agents_unchanged": true,
+    "original_git_status_unchanged": true,
+    "original_status_entries": 118,
+    "initial_paper_sources_pdf_and_evidence_unchanged": true,
+    "five_scientific_snapshot_hashes_match": true,
+    "claim_ledger_unchanged": true
+  },
+  "outcome": "Four-page local author-review package for The Computer Journal Section A; human approval and declarations pending.",
+  "goal_status": "Previous publication-preparation goal remains complete; no new goal activated.",
+  "package_readme": "papers/canonical-prefix/submission/README.md",
+  "plan": "submission-plan.md",
+  "review": "reviews/2026-10-14-submission-package-review.md",
+  "review_external_peer_review": false,
+  "independent_review_findings": {
+    "critical": 0,
+    "important": 0,
+    "minor": 0,
+    "scope_exclusions_resolved_in_review_record": true
+  },
+  "pdf": {
+    "pages": 4,
+    "sha256": "66b072c34c1c8def68eb18eddeaf12906260ebad171ba2f63a5eb2d9d499cf27",
+    "all_pages_rendered_and_visually_inspected": true,
+    "render": "pdftoppm -r 110 -png paper.pdf build/page",
+    "overfull_or_undefined_warnings": false,
+    "remaining_warning": "Upstream OUP class 1.5 reports unused global options after its secondary option processing; selected Contemporary Large layout is active and visually checked. Underfull boxes were inspected without clipping or collisions.",
+    "portable_rebuild_text_identical": true,
+    "build": "make paper with bundled unmodified OUP 1.5 archive"
+  },
+  "verification": {
+    "unit_and_cli_integration_passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "pytest_elapsed_seconds": 26.44,
+    "command": "python -m pytest -q reproduction/test_codec_geometry.py --junitxml=<temporary-report.xml>",
+    "cwd": "Fresh extraction outside the repository",
+    "code_in_final_archive_identical_to_tested_code": true,
+    "archive_crc_and_all_manifest_hashes_passed": true,
+    "final_archive_build_passed": true,
+    "network_needed_for_build_or_checks": false,
+    "environment": "Existing TeX Live packages and Python 3.11.15 with pytest 9.1.1; no clean OS provisioning claimed",
+    "initial_command_correction": "An initial test invocation used a nonexistent research/framework environment path and exited 127; rerun used the existing root framework/.venv environment and passed.",
+    "scientific_code_changed": false,
+    "new_experiments": 0,
+    "coverage": {
+      "source": "papers/canonical-prefix/validation.json",
+      "inspected_existing_byte_identical_code": true,
+      "instrumentation_repeated": false,
+      "statements": "461/478",
+      "branches": "160/178",
+      "combined_percent": 94.66463414634147,
+      "limits": "Defensive invariant failures, valid-input-unreachable branches, and CLI entry/file-output lines in subprocesses not collected. No fabricated invalid internals to increase coverage."
+    }
+  },
+  "remaining_author_items": [
+    "Scientific verification and approval",
+    "Funding and competing-interest facts",
+    "Publication, concurrent-submission and prior-rejection history",
+    "Complete correspondence address and applicable contact details",
+    "Final AI disclosure and research-artifact release/licensing decisions"
+  ],
+  "remaining_venue_gaps": [
+    "Actual submission-form fields not exercised",
+    "Optional OA price and funding/institutional mandates unconfirmed",
+    "Historical priority and editorial significance unresolved; no acceptance or review-time estimate"
+  ],
+  "local_only": {
+    "submitted": false,
+    "published": false,
+    "pushed": false,
+    "contacted_others": false,
+    "spent_money": false
+  },
+  "next_task": "Author review and factual declarations; finish only warranted venue details after those decisions.",
+  "file_checks": {
+    "changed_or_new_json_files_parsed": 10,
+    "local_markdown_links_checked": 71,
+    "broken_links": [],
+    "all_changed_paths_under_research": true,
+    "git_diff_whitespace_check": "passed before commit"
+  }
+}

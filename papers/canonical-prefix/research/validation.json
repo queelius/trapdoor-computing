@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-13",
+  "status": "validated_prospectus_checkpoint",
+  "scope": "Research prospectus and four exact finite studies; no historical novelty or native-law conclusion.",
+  "framework_base": "079a6a5",
+  "prior_research_checkpoint": "ee60b6a",
+  "environment": {
+    "python": "3.11.15",
+    "phobic": "0.4.1",
+    "pytest": "9.1.1",
+    "coverage": "7.16.2",
+    "native_helper_path": "framework/build/native/ribbon_bridge",
+    "native_helper_sha256": "21eb6d5dc588f4581df6454ac31ac1c0e912961a06e4b69dbefa32f765a40d98"
+  },
+  "tests": {
+    "passed": 357,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 151.91,
+    "command": "TRAPDOOR_RIBBON_BRIDGE=\"$PWD/framework/build/native/ribbon_bridge\" framework/.venv/bin/python -m coverage run --rcfile=research/coverage.ini -m pytest framework/tests research/experiments -q",
+    "native_bridge_enabled": true
+  },
+  "studies": {
+    "artifact-observation": {
+      "result_path": "experiments/artifact-observation/results.json",
+      "result_schema_version": 1,
+      "result_bytes": 831968,
+      "result_sha256": "e2ad3c7a916951bdb44b83ad1dc71f36b13d9ebec6339ba4ba460ca38cc2db0d",
+      "run_sha256": "f31d141c9d4df2066c03955152b8e5504a112a4a0b6abceb6c890b7c840c7ef9",
+      "test_sources": {
+        "test_artifact_observation.py": "633ed78daf7ef2f6af1379e34a27b3df8f060347d8ef59aca41d8b600f17e3ec"
+      },
+      "fresh_cli_byte_identical": true,
+      "coverage": {
+        "covered_lines": 178,
+        "num_statements": 178,
+        "missing_lines": 0,
+        "covered_branches": 38,
+        "num_branches": 38,
+        "missing_branches": 0
+      }
+    },
+    "history-refresh": {
+      "result_path": "experiments/history-refresh/results.json",
+      "result_schema_version": 1,
+      "result_bytes": 158291,
+      "result_sha256": "27018f1363ada32de2526832ae49509db7ecd65194aecc2db37281af9e6478a8",
+      "run_sha256": "c96369da5f3e5ca09228a16f867ff49503e9c5a7d9095f8d3a21aa15370bf8b6",
+      "test_sources": {
+        "test_history_refresh.py": "7bbb606bf71efc01f6caae50a0787c0c93150057087e6f78ddb97545cea6f33b"
+      },
+      "fresh_cli_byte_identical": true,
+      "coverage": {
+        "covered_lines": 83,
+        "num_statements": 83,
+        "missing_lines": 0,
+        "covered_branches": 18,
+        "num_branches": 18,
+        "missing_branches": 0
+      }
+    },
+    "codec-geometry": {
+      "result_path": "experiments/codec-geometry/results.json",
+      "result_schema_version": 1,
+      "result_bytes": 17646,
+      "result_sha256": "779eb461d9a433b276065e0058fac434282d5e5b8740698480f9707e032db0ad",
+      "run_sha256": "3ff2e7013faa31347a05689311567859013f5dd92b30e499d3612220dcfc22a7",
+      "test_sources": {
+        "test_codec_geometry.py": "ec6bad5622093089716220561ba99b41afa021e2df95ae0aa0fb30d38e9ed6df"
+      },
+      "fresh_cli_byte_identical": true,
+      "coverage": {
+        "covered_lines": 462,
+        "num_statements": 478,
+        "missing_lines": 16,
+        "covered_branches": 161,
+        "num_branches": 178,
+        "missing_branches": 17
+      }
+    },
+    "observer-design": {
+      "result_path": "experiments/observer-design/results.json",
+      "result_schema_version": 2,
+      "result_bytes": 183254,
+      "result_sha256": "bc25da0a163c542d41ac0fea55e936ea0deb69342e51a16702ce2d61a7e96028",
+      "run_sha256": "7c7c9c2de8336dc3c69d79a03e257546b3e45614376c04863dda884c7de59d52",
+      "test_sources": {
+        "test_observer_design.py": "fb23ea082d95430b8d2f25d3f28c1da45cfced23039f694fe92b3a6d02119f24"
+      },
+      "fresh_cli_byte_identical": true,
+      "coverage": {
+        "covered_lines": 314,
+        "num_statements": 314,
+        "missing_lines": 0,
+        "covered_branches": 78,
+        "num_branches": 78,
+        "missing_branches": 0
+      }
+    }
+  },
+  "coverage": {
+    "framework_python": {
+      "covered_lines": 877,
+      "num_statements": 904,
+      "missing_lines": 27,
+      "covered_branches": 259,
+      "num_branches": 280,
+      "missing_branches": 21
+    },
+    "research_python": {
+      "covered_lines": 1037,
+      "num_statements": 1053,
+      "missing_lines": 16,
+      "covered_branches": 295,
+      "num_branches": 312,
+      "missing_branches": 17
+    },
+    "native_cpp": "not measured",
+    "measurement": "Integrated tests followed by all four covered CLI runs; subprocess coverage is not collected."
+  },
+  "records": {
+    "inventory_files": 1344,
+    "byte_distinct_contents": 1186,
+    "families": 48,
+    "family_reading_records": 48,
+    "claims": 56,
+    "classifications": {
+      "prior_art": 9,
+      "local_result": 18,
+      "novelty_candidate": 5,
+      "invalid_or_underspecified": 19,
+      "proposed_extension": 5
+    },
+    "sources": 62
+  },
+  "preservation": "preservation.json",
+  "reviews": {
+    "canonical_mathematics": "reviews/2026-10-13-canonical-independent.md",
+    "study_code": "reviews/2026-10-13-code.md",
+    "scientific_prospectus": "reviews/2026-10-13-scientific.md"
+  },
+  "limits": [
+    "Representative family coverage is not full file-level reading.",
+    "Exact finite models do not establish native query laws or cryptographic security.",
+    "Build probabilities are idealized surrogates, not measured construction costs.",
+    "Internal independent review is not external peer review or novelty clearance."
+  ]
+}

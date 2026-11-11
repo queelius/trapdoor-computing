@@ -1,0 +1,850 @@
+                                          Linear Runlength-Limited Subcodes of Reed-Muller
+                                           Codes and Coding Schemes for Input-Constrained
+                                                           BMS Channels
+                                                                                      V. Arvind Rameshwar and Navin Kashyap
+
+                                           Abstract—In this work, we address the question of the largest
+                                        rate of linear subcodes of Reed-Muller (RM) codes, all of whose                           0             0                 0          0
+                                                                                                                          0              1               ...           𝑑−1           𝑑          0
+                                        codewords respect a runlength-limited (RLL) constraint. Our in-
+                                        terest is in the (𝑑, ∞)-RLL constraint, which mandates that every
+                                        pair of successive 1s be separated by at least 𝑑 0s. Consider any                     1                                                     1
+arXiv:2205.04153v2 [cs.IT] 4 Aug 2022
+
+
+
+
+                                        sequence {C𝑚 } 𝑚≥1 of RM codes with increasing blocklength, whose
+                                        rates approach 𝑅, in the limit as the blocklength goes to infinity.
+                                        We show that for any linear (𝑑, ∞)-RLL subcode, Ĉ𝑚 , of the code                                                ...
+                                                                                        𝑅 , in the limit as
+                                        C𝑚 , it holds that the rate of Ĉ𝑚 is at most 𝑑+1
+                                        the blocklength goes to infinity. We also consider scenarios where
+                                        the coordinates of the RM codes are not ordered according to                  Fig. 1: The state transition graph for the (𝑑, ∞)-RLL constraint.
+                                        the standard lexicographic ordering, and derive rate upper bounds
+                                        for linear (𝑑, ∞)-RLL subcodes, in those cases as well. Next, for                     
+                                        the setting of a (𝑑, ∞)-RLL input-constrained binary memoryless                 𝑚 ∈ 2𝑛𝑅 Constrained         𝑥𝑛         BMS      𝑦𝑛                 𝑚ˆ
+                                        symmetric (BMS) channel, we devise a new coding scheme, based                                                                         Decoder
+                                                                                                                                 Encoder
+                                        on cosets of RM codes. Again, in the limit of blocklength going to                                                     𝑃𝑌 |𝑋
+                                        infinity, this code outperforms any linear subcode of an RM code,
+                                        in terms of rate, for low noise regimes of the channel.                       Fig. 2: System model of an input-constrained binary memoryless
+                                                                  I. I NTRODUCTION                                    symmetric (BMS) channel without feedback.
+                                           The physical limitations of hardware used in most data
+                                        recording and communication systems cause some sequences                      derived in works such as [3]–[7], the problem of designing cod-
+                                        to be more prone to error than others. Constrained coding is                  ing schemes for input-constrained DMCs has not received much
+                                        a method of alleviating this problem, by encoding arbitrary                   attention in the literature. Moreover, unlike the case of the un-
+                                        user data sequences into sequences that respect a constraint                  constrained DMC, whose capacity is characterized by Shannon’s
+                                        (see, for example, [1] or [2]). In this work, we investigate the              single-letter, computable formula, 𝐶DMC = sup 𝑃 ( 𝑥) 𝐼 (𝑋; 𝑌 ), the
+                                        sizes of linear subcodes of well-known families of codes, all of              explicit computation of the capacity of an FSC is a much more
+                                        whose codewords obey a certain hard constraint. In particular,                difficult problem to tackle.
+                                        we work with the binary Reed-Muller (RM) family of codes and                     With the recent result of Reeves and Pfister [8] that Reed-
+                                        obtain upper bounds on the sizes of linear subcodes that obey a               Muller (RM) codes achieve the capacity of the unconstrained
+                                        runlength-limited (RLL) constraint.                                           BMS channel under bit-MAP decoding, there opens the pos-
+                                           The specific hard constraint of interest to us is the (𝑑, ∞)-RLL           sibility of using such algebraic codes over input-constrained
+                                        constraint, which admits only binary sequences with at least 𝑑                BMS channels as well. Suppose that 𝐶 is the capacity of the
+                                        0s between every pair of successive 1s. Figure 2 shows a state                unconstrained channel. The authors in [9] showed a simple
+                                        transition graph that represents the constraint. This constraint              linear coding scheme, using subcodes of RM codes, with rates
+                                        is a special case of the (𝑑, 𝑘)-RLL constraint, which admits                  of 𝐶 · 2− dlog2 (𝑑+1) e , being achievable over (𝑑, ∞)-RLL input-
+                                        only binary sequences with at least 𝑑 and at most 𝑘 0s between                constrained BMS channels. In this paper, we prove that any
+                                        successive 1s.                                                                linear RM subcode that respects the (𝑑, ∞)-RLL constraint, must
+                                           One of the motivations for studying this problem is the design             have a rate of at most 𝑑+1    𝐶
+                                                                                                                                                         , in the limit as the blocklength goes
+                                        of explicit coding schemes that achieve good rates over input-                to infinity. In doing so, we show that one cannot do better,
+                                        constrained discrete memoryless channels (DMCs). Figure 2                     asymptotically, than the simple coding scheme in [9], if one
+                                        shows a generic binary memoryless symmetric (BMS) channel                     requires that the subcodes be linear. We also consider the rates
+                                        with input constraints. Input-constrained DMCs in general fall                achieved using linear (𝑑, ∞)-RLL subcodes of permuted RM
+                                        under the broad class of discrete finite-state channels (DFSCs,               codes, and show that for codes of large enough blocklength,
+                                        or FSCs).                                                                     almost all permutations must respect an upper bound of 𝑑+1         𝐶
+                                                                                                                                                                                            + 𝛿,
+                                           While explicit codes achieving the capacities or whose rates               for 𝛿 being as small as is required.
+                                        are very close to the capacities of unconstrained DMCs have been                 As an improvement over the rates achievable using linear
+                                          The authors are with the Department of Electrical Communication Engineer-   (𝑑, ∞)-RLL subcodes of RM codes, we propose a new coding
+                                        ing, Indian Institute of Science, Bengaluru 560012. Email: {vrameshwar,       scheme that uses cosets of RM codes. The rate achieved by
+                                        nkashyap}@iisc.ac.in                                                                                     2 ·2− dlog2 (𝑑+1) e
+                                          The work of V. A. Rameshwar was supported by a Prime Minister’s Research    this scheme is 2𝐶0−·𝐶                          , where 𝐶0 is the noiseless
+                                                                                                                                        𝐶 ·2 dlog2 (𝑑+1) e +1−𝐶+𝜖
+                                        Fellowship, from the Ministry of Education, Govt. of India.                   capacity of the input constraint, and 𝜖 > 0 can be taken to be
+                                                                                                                                                       Î
+as small as is required. For example, when 𝑑 = 1, the rates                     𝑓 ∈ F2 [𝑥1 , 𝑥2 , . . . , 𝑥 𝑚 ], only monomials of the form 𝑗 ∈𝑆 𝑥 𝑗 ,
+achieved using this cosets-based scheme are better than those                  for some 𝑆 ⊆ [𝑚], need to be considered, since 𝑥 2 = 𝑥 over
+achieved by any scheme that uses linear (1, ∞)-RLL subcodes                    the field F2 , for an indeterminate 𝑥. For a polynomial 𝑓 ∈
+of RM codes, when 𝐶 ' 0.7613. Moreover, as the capacity of                     F2 [𝑥1 , 𝑥2 , . . . , 𝑥 𝑚 ] and a binary vector z = (𝑧1 , . . . , 𝑧 𝑚 ) ∈ F2𝑚 ,
+the channel approaches 1, i.e., as the channel noise approaches                let Evalz ( 𝑓 ) := 𝑓 (𝑧1 , . . . , 𝑧 𝑚 ). We let the evaluation points be
+0, the rate achieved by our cosets-based scheme approaches a                   ordered according to the standard lexicographic order on strings
+value arbitrarily close to 𝐶0 , which is the largest rate achievable,          in F2𝑚 , i.e., if z = (𝑧1 , . . . , 𝑧 𝑚 ) and z0 = (𝑧 10 , . . . , 𝑧 𝑚
+                                                                                                                                                    0 ) are two
+
+at zero noise, given the constraint.                                                                                                       0
+                                                                               distinct evaluation points, then, z occurs before z in our ordering
+   Our results supplement the analysis in [10], on rates achievable            if and only if, for some 𝑖 ≥ 1, it holds that 𝑧 𝑗 = 𝑧 0𝑗 for all
+                                                                               𝑗 < 𝑖, and 𝑧𝑖 < 𝑧𝑖0 . Now, let Eval( 𝑓 ) := Evalz ( 𝑓 ) : z ∈ F2𝑚 be
+                                                                                                                                                            
+by (𝑑, 𝑘)-RLL subcodes of cosets of a linear block code.
+Specifically, Corollary 1 of [10] provides an existence result                 the evaluation vector of 𝑓 , where the coordinates z are ordered
+on cosets of capacity-achieving (over the unconstrained BMS                    according to the standard lexicographic order.
+channel) codes, whose constrained subcodes have rate at least
+𝐶0 + 𝐶 − 1. The coding scheme in this paper achieves rates                     Definition II.1 (see [11], Chap. 13, or [12]). The 𝑟 th order
+close to the lower bound in [10], for values of 𝐶 close to 1.                  binary Reed-Muller code RM(𝑚, 𝑟) is defined as the set of binary
+We note that using linear (𝑑, ∞)-RLL subcodes of RM codes                      vectors:
+as in [9], we can achieve larger rates as compared to the rate
+                                                                                             
+                                                                                RM(𝑚, 𝑟) := Eval( 𝑓 ) : 𝑓 ∈ F2 [𝑥1 , 𝑥2 , . . . , 𝑥 𝑚 ], deg( 𝑓 ) ≤ 𝑟 ,
+lower bound in [10], when the capacity 𝐶 is low, i.e., when
+                                    −1                                         where deg( 𝑓 ) is the degree of the largest monomial in 𝑓 , and
+𝐶 < (1 − 𝐶0 ) · 1 − 2− dlog2 (𝑑+1) e .                                                                    Î
+                                                                               the degree of a monomial 𝑗 ∈𝑆 𝑥 𝑗 is simply |𝑆|.
+   The remainder of the paper is organized as follows: Section
+                                                                                                                                         𝑚
+II introduces the notation and provides the necessary back-                      It is well-known that RM(𝑚, 𝑟) has dimension ≤𝑟               and
+ground. Section III states our main results. Section IV discusses              minimum Hamming distance 2𝑚−𝑟 . The weight of a codeword
+upper bounds on the rate achievable over the BMS channel,                      c = Eval( 𝑓 ) is the number of 1s in its evaluation vector, i.e,
+using linear (𝑑, ∞)-RLL subcodes. In Section V, the question
+                                                                                               wt (Eval( 𝑓 )) := |{z ∈ F2𝑚 : 𝑓 (z) = 1}|.
+of upper bounds on rates achievable using linear (𝑑, ∞)-RLL
+subcodes, under coordinate orderings different from the standard               In what follows, we let 𝐺 Lex (𝑚, 𝑟) be the generator matrix of
+lexicographic ordering, is taken up. Section VI then discusses                 RM(𝑚, 𝑟) consisting of rows that are the evaluations, in the
+a construction that uses cosets of RM codes to achieve good                    lexicographic order, of monomials of degree less than or equal
+rates. Finally, Section VII contains concluding remarks and a                  to 𝑟. The columns of 𝐺 Lex (𝑚, 𝑟) will be indexed by 𝑚-tuples
+discussion on possible future work.                                            b = (𝑏 1 , . . . , 𝑏 𝑚 ) in the lexicographic order.
+
+               II. N OTATION AND P RELIMINARIES                                C. Codes for BMS Channels
+A. Notation                                                                      The communication setting of an input-constrained binary
+                                                                               memoryless symmetric (BMS) channel without feedback is
+   Random variables will be denoted by capital letters, and their
+                                                                               shown in Figure 2. A message 𝑀 is drawn uniformly from
+realizations by lower-case letters, e.g., 𝑋 and 𝑥, respectively. Cal-
+                                                                               the set {1, 2, . . . , 2𝑛𝑅 }, and is made available to the constrained
+ligraphic letters, e.g., 𝒳, denote sets. The notation [𝑛] denotes
+                                                                               encoder. The encoder produces a binary input sequence 𝑥 𝑛 ∈
+the set, {1, 2, . . . , 𝑛}, of integers, and the notation [𝑎 : 𝑏], for
+                                                                               {0, 1} 𝑛 = 𝒳 𝑛 , which is constrained to obey the (𝑑, ∞)-RLL
+𝑎 < 𝑏, denotes the set of integers {𝑎, 𝑎 + 1, . . . , 𝑏}. Moreover,
+                                                                               input constraint, a state transition graph for which is shown in
+for a real number 𝑥, we use b𝑥c to denote the largest integer
+                                                                               Figure 2. Note that 𝑑 = 0 corresponds to the absence of any
+smaller than or equal to 𝑥. For vectors w and v of length
+                                                                               constraint.
+𝑛 and 𝑚, respectively, we denote their concatenation by the
+                                                                                 The channel output alphabet is the extended real line, i.e., 𝒴 =
+(𝑚 + 𝑛)-length vector, wv. The notation 𝑥 𝑁 denotes the vector
+                                                                               R. The channel is memoryless in the sense that 𝑃(𝑦 𝑖 |𝑥 𝑖 , 𝑦 𝑖−1 ) =
+(𝑥 1 , . . . , 𝑥 𝑁 ). We also use the notation e𝑖(𝑛) to denote the standard
+                                                                               𝑃(𝑦 𝑖 |𝑥𝑖 ), for all 𝑖. Further, the channel is symmetric, in that
+basis vector of length 𝑛, with a 1 at position 𝑖, and 0s elsewhere,
+                                             (𝑛)                               𝑃(𝑦|1) = 𝑃(−𝑦|0), for all 𝑦 ∈ 𝒴. Common examples of
+for 𝑖 ∈ [𝑛]. Further, we denote by 𝑆 (𝑑,∞)         , the set of all 𝑛-length
+                                                                               BMS channels include the binary erasure channel (BEC(𝜖)), the
+binary words that respect the (𝑑, ∞)-RLL constraint, and we set
+               Ð        (𝑛)                                                    binary symmetric channel (BSC), and the binary additive white
+𝑆 (𝑑,∞) = 𝑛 ≥1 𝑆 (𝑑,∞)       .                                                 Gaussian noise (BI-AWGN) channel. Figures 3a and 3b depict
+   All logarithms are to the base 2. Throughout, we use the                    the BEC and BSC, pictorially.
+                                                                 𝑟
+                               𝑚                               Í   𝑚
+convenient notation ≤𝑟            to denote the summation            𝑖 , and
+                                                              𝑖=0              Definition II.2. An (𝑛, 2𝑛𝑅 , (𝑑, ∞)) code for an input-
+                              𝑚
+the notation    𝑚            Í  𝑚                                            constrained channel without feedback is defined by the encoding
+                ≥𝑟 to denote     𝑖 .
+                             𝑖=𝑟                                               function:
+B. Reed-Muller Codes                                                                          𝑓 : {1, . . . , 2𝑛𝑅 } → 𝒳 𝑛 , 𝑖 ∈ [𝑛],       (1)
+   We recall the definition of the binary Reed-Muller (RM)                     such that (𝑥𝑖+1 , . . . , 𝑥 min{𝑖+𝑑,𝑛} ) = (0, . . . , 0), if 𝑥𝑖 = 1.
+family of codes. Codewords of binary RM codes consist of the                      Given an output sequence 𝑦 𝑛 , the bit-MAP decoder Ψ : 𝒴 𝑛 →
+evaluation vectors of multivariate polynomials over the binary                 𝒳 outputs x̂ := ( 𝑥ˆ1 , . . . , 𝑥ˆ 𝑛 ), where, for each 𝑖 ∈ [𝑛], the
+                                                                                 𝑛
+
+field F2 . Consider the polynomial ring F2 [𝑥1 , 𝑥2 , . . . , 𝑥 𝑚 ] in         estimate
+𝑚 variables. Note that in the specification of a polynomial                                     𝑥ˆ𝑖 := argmax 𝑥 ∈ {0,1} 𝑃(𝑋𝑖 = 𝑥|𝑦 𝑛 ).
+                                                                     a (𝑑, ∞)-RLL input-constrained BMS channel. Fix any sequence
+             1− 𝜖                                     1− 𝑝           of codes {C𝑚 (𝑅) = RM(𝑚, 𝑟 𝑚 )} 𝑚≥1 , which achieves a rate 𝑅
+    0                        1              0                1                                                 (𝑚)
+                                                        𝑝            over the unconstrained BMS channel. Let C 𝑑 denote the largest
+             𝜖
+                             0                                       linear subcode of C𝑚 (𝑅), all of whose codewords respect the
+             𝜖                                          𝑝
+                                            1                −1      (𝑑, ∞)-RLL constraint. We then define
+    1                         −1
+             1− 𝜖                                     1− 𝑝                                                             (𝑚)
+                 (a)                                   (b)
+                                                                                                              log2 C 𝑑
+                                                                                     R (𝑑,∞)
+                                                                                       C,Lin
+                                                                                             (𝑅) := lim sup                  ,         (2)
+Fig. 3: (a) The binary erasure channel (BEC(𝜖)) with erasure                                          𝑚→∞         2𝑚
+probability 𝜖 and output alphabet 𝒴 = {−1, 0, 1}, with the output    to be the largest rate achieved by linear (𝑑, ∞)-RLL subcodes of
+symbol 0 denoting an erasure. (b) The binary symmetric channel       {𝐶𝑚 (𝑅)}, assuming that the ordering of the coordinates of the
+(BSC( 𝑝)) with crossover probability 𝑝 and output alphabet 𝒴 =       code is according to the lexicographic ordering. Then,
+{−1, 1}.
+                                                                     Theorem III.2. For any sequence of codes {C𝑚 (𝑅)                    =
+                                                                                                           𝑚→∞
+                                                                     RM(𝑚, 𝑟 𝑚 )} 𝑚≥1 , with rate(C𝑚 (𝑅)) −−−−−→ 𝑅, it holds that
+Likewise, the block-MAP decoder Φ : 𝒴 𝑛 → 𝒳 𝑛 outputs as                                                  𝑅
+estimate                                                                                     R (𝑑,∞)
+                                                                                               C,Lin (𝑅) ≤   .
+                                                                                                         𝑑+1
+             𝑥ˆ 𝑛 := argmax 𝑥 𝑛 ∈ {0,1}𝑛 𝑃(𝑋 𝑛 = 𝑥 𝑛 |𝑦 𝑛 ).            Hence, from Theorem III.1, the largest rate achievable over
+The error under bit-MAP decoding is defined as                       a (𝑑, ∞)-RLL input-constrained BMS channel, under bit-MAP
+                       𝑛
+                                                                     decoding, using linear (𝑑, ∞)-RLL subcodes of RM codes,
+                   1 ∑︁                                              is bounded above by 𝑑+1    𝐶
+                                                                                                  , where 𝐶 is the capacity of the
+    𝑃𝑏(𝑛) := 1 −         E[max{𝑃(𝑋𝑖 = 0|𝑌 𝑛 ), 𝑃(𝑋𝑖 = 1|𝑌 𝑛 )}],
+                   𝑛 𝑖=1                                             unconstrained BMS channel. Theorem III.2 is proved in Sec-
+                                                                     tion IV. Now, consider the sequence of RM codes { Ĉ𝑚 (𝑅) =
+and the error under block-MAP decoding is defined as
+                                                                     RM(𝑚, 𝑣 𝑚 )} 𝑚≥1 , with
+                       𝑃 𝐵(𝑛) := 𝑃(Φ(𝑌 𝑛 ) ≠ 𝑋 𝑛 ).                                               √             
+                                                                                                𝑚     𝑚 −1
+                                                                                 𝑣 𝑚 = max        +    𝑄 (1 − 𝑅) , 0 ,          (3)
+A rate 𝑅 is said to be (𝑑, ∞)-achievable under bit-MAP de-                                      2    2
+coding, if there exists a sequence of (𝑛, 2𝑛𝑅𝑛 , (𝑑, ∞)) codes,      where 𝑄(·) is the complementary cumulative distribution func-
+{C (𝑛) (𝑅)} 𝑛 ≥1 , such that lim𝑛→∞ 𝑃𝑏(𝑛) = 0 and lim𝑛→∞ 𝑅𝑛 = 𝑅.     tion (c.c.d.f.) of the standard normaldistribution.
+We then say that the sequence of codes {C (𝑛) (𝑅)} 𝑛 ≥1 achieves        Now, for a fixed 𝑑 ≥ 1, let 𝑧 := log2 (𝑑 + 1) . Consider the
+a rate 𝑅 over the (𝑑, ∞)-RLL input-constrained channel. The          subcode C𝑚(𝑑,∞) (𝑅), of the code C𝑚 (𝑅), defined as:
+capacity, 𝐶 (𝑑,∞) , is defined to be the supremum over the                             (               Ö 𝑚       
+respective (𝑑, ∞)-achievable rates, and is a function of the             (𝑑,∞)
+                                                                        C𝑚     (𝑅) := Eval( 𝑓 ) : 𝑓 =          𝑥𝑖 · 𝑔(𝑥1 , . . . , 𝑥 𝑚−𝑧 ),
+parameters of the noise process. Finally, a family of sequences
+of codes {{ Ĉp(𝑛) } 𝑛 ≥1 }, indexed by the noise parameters p, is
+                                                                                                        𝑖=𝑚−𝑧+1
+                                                                                                                                 )
+said to be capacity-achieving (or (𝑑, ∞)-capacity-achieving),                                           where deg(𝑔) ≤ 𝑟 𝑚 − 𝑧 .       (4)
+under bit-MAP decoding, if for all p, { Ĉp(𝑛) } 𝑛 ≥1 achieves any
+rate 𝑅 ∈ (0, 𝐶 (𝑑,∞) (p)) over the (𝑑, ∞)-RLL input-constrained
+channel. Similar definitions hold under block-MAP decoding, as       Note that C𝑚(𝑑,∞) (𝑅) is a linear subcode of C𝑚 (𝑅). The following
+well. Note that the definitions also hold when 𝑑 = 0, which          theorem from [9] then holds:
+represents the unconstrained channel.                                Theorem III.3 (Theorem III.2 in [9]). For any 𝑅 ∈ (0, 𝐶), the
+                           III. M AIN R ESULTS                       sequence of linear codes {C𝑚(𝑑,∞) (𝑅)} 𝑚≥1 , where C𝑚(𝑑,∞) (𝑅) ⊂
+                                                                     C𝑚 (𝑅), achieves a rate of dlog2𝑅(𝑑+1) e , over a (𝑑, ∞)-RLL input-
+   Before we state our upper bound on the rates of linear RLL                                   2
+                                                                     constrained BMS channel, under bit-MAP decoding.
+subcodes of RM codes, we recall the result of Reeves and Pfister
+in [8], which provides context to our using RM codes over input-        Thus, Theorem III.2 shows that the sequence of linear sub-
+constrained BMS channels. For a given 𝑅 ∈ (0, 1), consider any       codes {C𝑚(𝑑,∞) (𝑅)} 𝑚≥1 , in equation (4), is rate-optimal whenever
+sequence of RM codes {C𝑚 (𝑅) = RM(𝑚, 𝑟 𝑚 )} 𝑚≥1 , under the          𝑑 + 1 is a power of 2, in that it achieves the rate upper bound of
+lexicographic ordering of coordinates, with 𝑅𝑚 being the rate of     𝑅/(𝑑 + 1). We remark here that the problem of identifying linear
+C𝑚 (𝑅), such that 𝑅𝑚 → 𝑅 as 𝑚 → ∞. The following theorem             codes that are subsets of the set of (𝑑, ∞)-RLL sequences of a
+then holds true:                                                     fixed length, has been studied [13]. The results therein show that
+                                                                                                       (𝑚)                            1
+                                                                     the largest linear code within 𝑆 (𝑑,∞)  has rate no larger than 𝑑+1 ,
+Theorem III.1 (Theorem 1 of [8]). Consider an unconstrained
+                                                                     as 𝑚 → ∞. However, such a result offers no insight into rates
+BMS channel with capacity 𝐶 ∈ (0, 1). Then, any rate 𝑅 ∈ [0, 𝐶)
+                                                                     achievable over BMS channels.
+is achieved by the sequence of codes {C𝑚 (𝑅)} 𝑚≥1 , under bit-
+                                                                        We then consider situations where the coordinates of the RM
+MAP decoding.
+                                                                     codes follow orderings different from the standard lexicographic
+   Hence, the families of codes described above are (0, ∞)-          ordering. First, we study upper bounds on the rates of linear
+capacity-achieving, under bit-MAP decoding.                          (𝑑, ∞)-RLL subcodes of RM codes, ordered according to a Gray
+   We now discuss a theorem that provides upper bounds on the        ordering (see Section V for a description of a Gray ordering).
+largest rate achievable, using linear subcodes of RM codes, over     For a fixed 𝑅 ∈ (0, 𝐶), let {C𝑚 G (𝑅)}
+                                                                                                            𝑚≥1 be any sequence of RM
+                                                 G (𝑅)) −             𝑚→∞
+codes under a Gray ordering, such that rate(C𝑚          −−−−→ 𝑅.                       for 𝑑 = 1 and 𝑑 = 2, respectively. While [10] provides existence
+                            (𝑚)
+Further, for every 𝑚, let C 𝑑,G be the largest linear subcode of                       results on rates achieved using cosets of RM codes, with the
+C𝑚G (𝑅). We also define                                                                rates calculated therein being better than those in Theorem III.6
+                                                         (𝑚)
+                                                                                       in the low noise regimes of the BMS channel, our construction
+                                               log2 C 𝑑,G                              is more explicit. A discussion on the construction leading to
+                R (𝑑,∞)
+                  C G ,Lin
+                           (𝑅) := lim sup                                        (5)   Theorem III.6 is taken up in Section VI.
+                                    𝑚→∞             2𝑚
+                                                                                          We end this section with a remark. Note that the all-ones
+to be the largest rate achieved by linear (𝑑, ∞)-RLL subcodes                          codeword 1 belongs to any RM code. Since any codeword c that
+of {C𝑚G (𝑅)}
+             𝑚≥1 . We obtain the following result:                                     respects the (0, 1)-RLL constraint can be written as c = 1 + ĉ,
+Theorem III.4. For any sequence of RM codes under a Gray                               where ĉ respects the (1, ∞)-RLL constraint, the lower bound of
+            G (𝑅)}
+ordering, {C𝑚                       G      𝑚→∞                                         Theorem III.3 and the upper bound of Theorem III.2 hold for
+                   𝑚≥1 , with rate(C𝑚 (𝑅)) −
+                                           −−−−→ 𝑅, it holds that
+                                                                                       the rates of (0, 1)-RLL subcodes as well.
+                                                𝑅
+                        R (𝑑,∞)
+                          C G ,Lin
+                                   (𝑅) ≤             .
+                                              𝑑+1                                                 IV. U PPER B OUNDS FOR L INEAR S UBCODES
+  The proof of Theorem III.4 is provided in Section V.                                    In this section, we derive upper bounds on the rates achieved
+  Now, we consider arbitrary orderings of coordinates, defined                         by linear (𝑑, ∞)-RLL subcodes of any sequence of RM codes
+by the sequence of permutations (𝜋 𝑚 ) 𝑚≥1 , with 𝜋 𝑚 : [0 : 2𝑚 −                      of rate 𝑅. We fix a sequence of codes {C𝑚 (𝑅) = RM(𝑚, 𝑟 𝑚 )}
+1] → [0 : 2𝑚 − 1]. As with the Gray ordering, we define the                            that achieves a rate 𝑅 over the unconstrained BMS channel.
+sequence of 𝜋-ordered RM codes {C𝑚𝜋 (𝑅)} 𝑚≥1 , with                                       We first state and prove a fairly general proposition on the
+                                                                                       rates of linear (𝑑, ∞)-RLL subcodes of linear codes. Recall that
+             
+   C𝑚𝜋 (𝑅) := (𝑐 𝜋𝑚 (0) , 𝑐 𝜋𝑚 (2) , . . . , 𝑐 𝜋𝑚 ( 𝑁𝑚 −1) ) :
+                                                                                       for a linear code C over F2 , of blocklength 𝑁 and dimension 𝐾,
+                                     (𝑐 0 , 𝑐 1 , . . . , 𝑐 𝑁𝑚 −1 ) ∈ C𝑚 (𝑅) .
+                                                                                       an information set is a collection of 𝐾 coordinates in which all
+                  (𝑚)                                                                  possible 𝐾-tuples over F2 can appear. Equivalently, if 𝐺 is any
+We also define C 𝑑, 𝜋 be the largest linear (𝑑, ∞)-RLL subcode
+of C𝑚𝜋 (𝑅). The theorem below is then shown to hold:                                   generator matrix for C, an information set is a set of 𝐾 column
+                                                                                       indices such that 𝐺 restricted to those columns is a full-rank
+Theorem III.5. For large 𝑚 and for all but a vanishing fraction                        matrix.
+of coordinate permutations, 𝜋 𝑚 : [0 : 2𝑚 − 1] → [0 : 2𝑚 − 1],
+the following rate upper bound holds:                                                  Proposition IV.1. Let C be an [𝑁, 𝐾] binary linear code. If I is
+                                                                                       an information set of C that contains 𝑡 disjoint (𝑑 + 1)-tuples of
+                               (𝑚)
+                      log2 C 𝑑, 𝜋          𝑅                                           consecutive coordinates (𝑖1 , 𝑖1 + 1, . . . , 𝑖 1 + 𝑑), (𝑖 2 , 𝑖2 + 1, . . . , 𝑖 2 +
+                                      ≤       + 𝛿𝑚 ,                                   𝑑), ..., (𝑖 𝑡 , 𝑖 𝑡 + 1, . . . , 𝑖 𝑡 + 𝑑), with 𝑖1 ≥ 1, 𝑖 𝑗 > 𝑖 𝑗−1 + 𝑑, for all
+                          2𝑚              𝑑+1
+                                                                                       𝑗 ∈ [2 : 𝑡], and 𝑖 𝑡 ≤ 𝑛 − 𝑑, then the dimension of any linear
+           𝑚→∞
+where 𝛿 𝑚 −−−−−→ 0.                                                                    (𝑑, ∞)-RLL subcode of C is at most 𝐾 − 𝑑𝑡.
+  Section V contains the proof of Theorem III.5.                                       Proof. Suppose that the information set I contains exactly 𝑡
+  Next, we turn our attention to the design of non-linear (𝑑, ∞)-                      disjoint (𝑑 + 1)-tuples of consecutive coordinates as in the
+RLL codes, whose rates improve on those in Theorem III.3.                              statement of the proposition. By definition, all possible 𝐾-
+Our next theorem, stated below informally, uses cosets of RM                           tuples appear in the coordinates in I. Now, consider any linear
+codes, for this purpose. We denote by 𝐶0(𝑑) , the noiseless capacity                   (𝑑, ∞)-RLL subcode of C, and any (𝑑 + 1)-tuple of consecutive
+of the (𝑑, ∞)-RLL constraint, and by 𝐶, the capacity of the                            coordinates {𝑖 𝑗 , 𝑖 𝑗 + 1, . . . , 𝑖 𝑗 + 𝑑} ∈ I, for 𝑗 ∈ [𝑡]. Since the
+unconstrained BMS channel.                                                             (𝑑, ∞)-RLL constraint requires that successive 1s be separated
+                                                                                       by at least 𝑑 0s (and by linearity of the subcode), the only
+Theorem III.6 (Informal). For any BMS channel of capacity
+                                                                                       possible tuples of 𝑑 + 1 consecutive symbols, in any codeword in
+𝐶, there exists a sequence of (𝑑, ∞)-RLL constrained codes
+  cos }                                                                                the subcode, are (0, 0, . . . , 0) and one of e𝑖(𝑑+1) , for 𝑖 ∈ [𝑑 + 1].
+{C𝑚     𝑚≥1 , using cosets of RM codes, such that
+                                                                                       This is because, if e𝑖(𝑑+1) and e (𝑑+1)  𝑗   both occur in a collection of
+                    cos
+                                    𝐶0(𝑑) · 𝐶 2 · 2− dlog2 (𝑑+1) e                     𝑑 + 1 consecutive positions, then, by linearity of the subcode C,
+      lim inf rate(C𝑚   )≥                                          ,
+       𝑚→∞                     𝐶 2 · 2− dlog2 (𝑑+1) e + 1 − 𝐶 + 2−𝜏                    it holds that e𝑖(𝑑+1) + e (𝑑+1)
+                                                                                                                   𝑗         (where the addition is over vectors
+with the above bound being achievable over any (𝑑, ∞)-RLL                              in F2𝑑+1 ) must occur in some codeword of the subcode, thereby
+input-constrained BMS channel. Here, 𝜏 is an arbitrarily large,                        making the codeword not (𝑑, ∞)-RLL. Hence, for every (𝑑 + 1)-
+but fixed, positive integer.                                                           tuple of consecutive coordinates, only a 2−𝑑 fraction of the
+                                                                                       2𝑑+1 possible tuples are allowed. Thus, overall, the number of
+   It can be checked that the rates achieved using Theorem III.6                       codewords in the linear (𝑑, ∞)-RLL subcode is at most 22𝑑𝑡 . The
+                                                                                                                                                          𝐾
+
+are better than those achieved using Theorem III.3 (and in fact,                       result then follows straightforwardly.
+better than those achieved using any sequence of linear (𝑑, ∞)-                                                                                                
+RLL subcodes of RM codes), for low noise regimes of the BMS
+channel. For example, when 𝑑 = 1, the rates achieved using the                           In order to obtain an upper bound, as in Theorem III.2, on
+codes in Theorem III.6 are better than those achieved using linear                     the rate of linear (𝑑, ∞)-RLL subcodes of the sequence of codes
+subcodes, for certain values of 𝐶 ' 0.7613. Figures 4 and 5 show                       {C𝑚 (𝑅)} 𝑚≥1 , we shall first identify an information set I𝑚,𝑟𝑚 of
+comparisons between the lower bounds (achievable rates) in                             C𝑚 (𝑅) = RM(𝑚, 𝑟 𝑚 ). We then compute the number of disjoint
+Theorems III.3 and III.6, with the coset-averaging bound of [10],                      (𝑑 + 1)-tuples of consecutive coordinates in I𝑚,𝑟𝑚 , and apply
+Fig. 4: Plot comparing, for 𝑑 = 1, the rate lower bound of 𝐶/2 achieved using subcodes, from Theorem III.3, the rate lower bound
+achieved using Theorem III.6, with 𝜏 = 50, and the coset-averaging lower bound of max(0, 𝐶0(1) +𝐶 − 1), of [10]. Here, the noiseless
+capacity, 𝐶0(1) ≈ 0.6942.
+
+
+Proposition IV.1 to get an upper bound on the dimension of the         span(B𝑚,𝑟 ) = C̃(𝑚, 𝑟). The result follows by noting that {eb :
+linear constrained subcodes.                                           wt(b) ≥ 𝑟 + 1} is a collection of linearly independent
+                                                                                                                              vectors, of
+    We introduce some notation for ease of reading: given a matrix     size ≥𝑟𝑚+1 , which, in turn, equals dim C̃(𝑚, 𝑟) .               
+𝑀 𝑝×𝑞 , we use the notation 𝑀 [U, V] to denote the submatrix of
+𝑀 consisting of the rows in the set U ⊆ [ 𝑝] and the columns in        Lemma IV.2. An information set of RM(𝑚, 𝑟) is the set of
+the set V ⊆ [𝑞]. We also recall the definition of the generator        coordinates I𝑚,𝑟 := {b = (𝑏 1 , . . . , 𝑏 𝑚 ) ∈ F2𝑚 : wt(b) ≤ 𝑟}.
+matrix 𝐺 Lex (𝑚, 𝑟), of RM(𝑚, 𝑟), and the indexing of columns of       Proof. In order to prove that I𝑚,𝑟 is an information set of
+the matrix, from Section II-B. We also interchangeably index the       RM(𝑚, 𝑟), it is sufficient to show that 𝐺 Lex (𝑚, 𝑟) restricted to
+coordinates of a codeword of RM(𝑚, 𝑟) by integers 𝑖 ∈ [0, 2𝑚 −         the columns in I𝑚,𝑟 is of full rank.
+1],𝑚and by 𝑚-tuples of binary symbols. Further, the notation             Now, consider the generator matrix 𝐺˜ (𝑚, 𝑟), of C̃(𝑚, 𝑟),
+eb(2 ) denotes the standard basis vector with a 1 in the coordinate    consisting of rows that are vectors in B𝑚,𝑟 . We build the 2𝑚 ×2𝑚
+indexed by b = (𝑏 1 , . . . , 𝑏 𝑚 ), in the lexicographic order. The   matrix
+superscript ‘(2𝑚 )’ will be dropped when clear from the context.                                    𝐺˜ (𝑚, 𝑟) 
+                                                                                                                 
+    Now, given the code RM(𝑚, 𝑟), consider the binary linear code                           H :=                ,
+                   𝑚
+(a subspace of F22 ), C̃(𝑚, 𝑟), spanned by the codewords in the
+                                                                                                                  
+                                                                                                    𝐺 Lex (𝑚, 𝑟) 
+                                                                                                                 
+set
+                                                                       with H being full rank. Note that, from Lemma IV.1, any standard
+               (               !                           )           basis vector eb , with b ∈ I𝑚,𝑟 𝑐 , belongs to rowspace( 𝐺   ˜ (𝑚, 𝑟)).
+                                                                       By Gaussian     elimination, it is then possible to replace the first
+                       Ö
+      B𝑚,𝑟 := Eval            𝑥 𝑖 : 𝑆 ⊆ [𝑚] with |𝑆| ≥ 𝑟 + 1 .   (6)      𝑚                                                         ˜
+                       𝑖 ∈𝑆                                             ≥𝑟 +1 rows of H, corresponding to the submatrix 𝐺 (𝑚, 𝑟),
+                                                                       with the standard basis vectors eb , with b ∈ I𝑚,𝑟 . Clearly,
+                                                                                                                                𝑐
+   It can be checked that the vectors in B𝑚,𝑟 are also linearly
+independent, and, hence, B𝑚,𝑟 forms a basis for C̃(𝑚, 𝑟), with
+                                                                       from
+                                                                            the
+                                                                               𝑚 
+                                                                                    fact that H is  full rank, this then means that
+                                                                      H      ≥𝑟 +1 + 1 : 2 𝑚 ,I
+                                                                                                𝑚,𝑟 is full rank, or, 𝐺 Lex (𝑚, 𝑟), restricted
+dim C̃(𝑚, 𝑟) = ≥𝑟𝑚+1 . Moreover, the codewords in C̃(𝑚, 𝑟) are         to columns in I𝑚,𝑟 , is full rank.                                    
+linearly independent from codewords in RM(𝑚, 𝑟), by definition.
+   The following lemma identifies an alternative basis for                Now that we have identified an information set I𝑚,𝑟𝑚 of
+C̃(𝑚, 𝑟), which will prove useful in our analysis, later on.           C𝑚 (𝑅) = RM(𝑚, 𝑟 𝑚 ), we need only calculate the number of
+                                                                      disjoint (𝑑 + 1)-tuples of consecutive coordinates in I𝑚,𝑟𝑚 .
+Lemma IV.1. Consider the code C̃(𝑚, 𝑟) = span B𝑚,𝑟 ,
+                                                                       We introduce the notation B(𝑖) to denote the length-𝑚 binary
+where B𝑚,𝑟 is as in (6). It holds that C̃(𝑚, 𝑟) =
+                                                                       representation of 𝑖, for 0 ≤ 𝑖 ≤ 2𝑚 − 1. We also define a
+span ({eb : wt(b) ≥ 𝑟 + 1}).
+                                                                       “run” of coordinates belonging to a set A ∈ {0, 1} 𝑚 , to be
+Proof. Note that any standard basis vector eb , with wt(b) ≥ 𝑟 +1,     a contiguous collection of coordinates, (𝑖, 𝑖 + 1, . . . , 𝑖 + ℓ), such
+can be written as Eval( 𝑓 ), where                                     that B( 𝑗) ∈ A, for all 𝑖 ≤ 𝑗 ≤ 𝑖 +ℓ, and B(𝑖 −1), B(𝑖 +ℓ +1) ∉ A,
+                                 Ö       Ö                             where 𝑖 ∈ [0 : 2𝑚 − 1 − ℓ]. Further, the length of such a run of
+         𝑓 (𝑥1 , . . . , 𝑥 𝑚 ) =   𝑥𝑖 ·         (1 + 𝑥 𝑗 ).            coordinates is exactly ℓ.
+                              𝑖 ∈supp(b)   𝑖∉supp(b)
+                                                                          We shall first compute the number of runs of consecutive
+From the fact that wt(b) ≥ 𝑟 + 1, it holds that the degree of          coordinates, in the lexicographic ordering, which belong to the
+any monomial in 𝑓 is at least 𝑟 + 1, and hence, Eval( 𝑓 ) = eb ∈       information set I𝑚,𝑟𝑚 . Formally, if we define
+Fig. 5: Plot comparing, for 𝑑 = 2, the rate lower bound of 𝐶/4 achieved using subcodes, from Theorem III.3, the rate lower bound
+achieved using Theorem III.6, with 𝜏 = 50, and the coset-averaging lower bound of max(0, 𝐶0(2) +𝐶 − 1), of [10]. Here, the noiseless
+capacity, 𝐶0(2) ≈ 0.5515.
+
+                                                                                                                                         
+                                                                                      ℓj𝑖 ), of
+                                                                                              k length ℓ𝑖 , with 𝑠𝑖 ∈ Γ𝑚,𝑟𝑚 and 𝑖 ∈ Γ𝑚,𝑟𝑚 , contributes
+                                                                                           ℓ𝑖
+Γ𝑚,𝑟𝑚 := {𝑠 : B(𝑠 + 1) ∉ I𝑚,𝑟𝑚 , and B(𝑠 − 𝑝), . . . , B(𝑠) ∈ I𝑚,𝑟𝑚 ,                    𝑑+1 disjoint (𝑑 + 1)-tuples of consecutive coordinates in I𝑚,𝑟 .
+                                                                                      It then holds that the overall number of disjoint (𝑑 + 1)-tuples
+                                          for some 𝑝 ≥ 0},                     (7)
+                                                                                      of consecutive coordinates in I𝑚,𝑟 is 𝑡 𝑚 , where
+to be the set of right end-point coordinates of runs that belong
+                                                                                                          | Γ∑︁
+                                                                                                             𝑚,𝑟𝑚 |          
+to I𝑚,𝑟𝑚 , then the required number of runs is Γ𝑚,𝑟𝑚 .                                                                   ℓ𝑖
+                                                                                                  𝑡𝑚 =
+Lemma IV.3. Under the lexicographic ordering, it holds that                                                𝑖=1
+                                                                                                                        𝑑+1
+Γ𝑚,𝑟 = 𝑚−1
+        𝑟 , for 0 ≤ 𝑟 ≤ 𝑚 − 1.                                                                            | Γ∑︁
+                                                                                                             𝑚,𝑟𝑚 |              
+                                                                                                                         ℓ𝑖
+Proof. Let 𝑟 ∈ [0 : 𝑚 − 1]. Note that every right end-point of a                                      ≥                     −1
+                                                                                                         𝑖=1
+                                                                                                                        𝑑+1
+run, 𝑠 ∈ Γ𝑚,𝑟 , with 𝑠 ∈ [0 : 2𝑚 − 2], is such that wt(B(𝑠)) ≤ 𝑟,                                                                 
+but wt(B(𝑠 + 1)) ≥ 𝑟 + 1. We now claim that an integer 𝑠 ∈ Γ𝑚,𝑟                                         𝐾𝑚             𝐾𝑚      𝑚−1
+                                                                                                      =      − Γ𝑚,𝑟𝑚 =     −         ,
+iff B(𝑠) = (𝑏 1 , . . . , 𝑏 𝑚−1 , 0), for 𝑏 1 , . . . , 𝑏 𝑚−1 ∈ {0, 1}, with                            𝑑+1            𝑑+1      𝑟𝑚
+wt((𝑏 1 , . . . , 𝑏 𝑚−1 , 0)) = 𝑟.                                                    where the last equality follows from Lemma IV.3.
+   To see this, note that if B(𝑠) = (𝑏 1 , . . . , 𝑏 𝑚−1 , 0), then B(𝑠 +                Using Proposition IV.1, it follows that the dimension of any
+1) = (𝑏 1 , . . . , 𝑏 𝑚−1 , 1). Hence, if wt((𝑏 1 , . . . , 𝑏 𝑚−1 )) = 𝑟, then        linear (𝑑, ∞)-RLL subcode of C𝑚 (𝑅) is at most 𝐾𝑚 − 𝑑𝑡 𝑚 . It
+𝑠 ∈ Γ𝑚,𝑟 . Conversely, if 𝑠 ∈ Γ𝑚,𝑟 , then B(𝑠) cannot end in a 1.                     then holds that
+Indeed, if this were the case, then we would have B(𝑠) being                                                                          (𝑚)
+of the form (𝑏 1 , . . . , 𝑏 ℓ , 0, 1, . . . , 1), with 𝑏 1 , . . . , 𝑏 ℓ ∈ {0, 1},                                           log2 C 𝑑
+so that B(𝑠 + 1) would be (𝑏 1 , . . . , 𝑏 ℓ , 1, 0, . . . , 0), the weight                      R (𝑑,∞)
+                                                                                                   C,Lin
+                                                                                                         (𝑅) = lim sup
+                                                                                                                 𝑚→∞       2𝑚
+of which does not exceed that of B(𝑠). So, B(𝑠) must be of                                                              𝐾𝑚 − 𝑑𝑡 𝑚
+the form (𝑏 1 , . . . , 𝑏 𝑚−1 , 0), and so, B(𝑠 + 1) = (𝑏 1 , . . . , 𝑏 𝑚−1 , 1).                            ≤ lim sup
+                                                                                                                 𝑚→∞       2𝑚
+From wt(B(𝑠)) ≤ 𝑟 and wt(B(𝑠 + 1)) ≥ 𝑟 + 1, we obtain that                                                                               𝑚−1
+wt(𝑏 1 . . . 𝑏 𝑚−1 ) = 𝑟.                                                                                               𝐾𝑚 − 𝑑𝐾𝑑+1 + 𝑑 · 𝑟𝑚
+                                                                                                                                 𝑚
+
+                                                                                                             ≤ lim sup
+   This then implies that the number of runs, which is equal                  to                                𝑚→∞              2𝑚
+the number of right end-points of runs, exactly equals 𝑚−1                 𝑟 . 
+                                                                                                                      𝐾𝑚         𝑚−1 
+                                                                                                                      𝑑+1 + 𝑑 · b 𝑚−1
+                                                                                                                                   2 c
+  With the ingredients in place, we are now in a position to                                                 ≤ lim
+                                                                                                               𝑚→∞           2𝑚
+prove Theorem III.2.                                                                                             𝑅
+                                                                                                             =       ,
+Proof of Theorem III.2. Fix a sequence of codes {C𝑚 (𝑅) =                                                      𝑑+1
+                                                                                                                                                        𝑚
+                                                                                                                                                ∼ 𝑐· √2
+                                                                                                                                              
+RM(𝑚, 𝑟 𝑚 )} 𝑚≥1 that achieves a rate 𝑅 ∈ (0, 1) over the un-                         where the last equality holds from the fact that b𝑚−1
+                                                                                                                                          2 c
+                                                                                                                                         𝑚−1
+                                                                                                                                                      𝑚−1
+constrained BMS channel,  with 𝑟 𝑚 ≤ 𝑚 − 1, for all 𝑚. We use                        (see. for example, equation (5.28) in [14], where ‘∼’ is used to
+the notation 𝐾𝑚 := ≤𝑟𝑚𝑚 to denote the dimension of C𝑚 (𝑅).                            mean “grows as"), and lim𝑚→∞ 𝐾2𝑚𝑚 = 𝑅.                              
+   Now, for a given 𝑚, consider the information set I𝑚,𝑟𝑚 as in
+Lemma IV.2. We know from Lemma IV.3 that the number of runs                                    V. A LTERNATIVE C OORDINATE O RDERINGS
+under the lexicographic ordering, Γ𝑚,𝑟𝑚 , of coordinates that lie                       Throughout the previous sections, we have assumed that the
+                                               th
+                          
+in I𝑚,𝑟𝑚 , is exactly 𝑚−1
+                      𝑟𝑚 . Now, note that the 𝑖 run (𝑠𝑖 , . . . , 𝑠𝑖 +                coordinates of the Reed-Muller code are ordered according
+to the standard lexicographic ordering. Since permutations of                         With Lemma V.1 established, we now embark on a proof of
+coordinates have the potential to convert a binary word that does                   Theorem III.4.
+not respect the (𝑑, ∞)-RLL constraint to one that does, we ask
+                                                                                    Proof of Theorem III.4. Similar to the proof of Theorem III.2,
+the question if under alternative coordinate orderings, we can                                                               G , of disjoint (𝑑+1)-tuples
+                                                                                    the calculation of the overall number, 𝑡 𝑚
+obtain linear (𝑑, ∞)-RLL subcodes of RM codes, of rate larger
+                                                                                    of consecutive coordinates in I𝑚,𝑟𝑚 , results in
+than the upper bound in Theorem III.2.                                                                                           
+   First, we consider a Gray ordering of coordinates of the                                                G     𝐾𝑚         𝑚
+                                                                                                          𝑡𝑚 ≥        −             .
+code RM(𝑚, 𝑟). In such an ordering, consecutive coordinates                                                     𝑑+1       𝑟𝑚 + 1
+b = (𝑏 1 , . . . , 𝑏 𝑚 ) and b0 = (𝑏 10 , . . . , 𝑏 𝑚
+                                                    0 ) are such that for some
+                                                                                    Again, using Proposition IV.1, it follows that the dimension of
+                                0
+bit index 𝑖 ∈ [𝑚], 𝑏 𝑖 ≠ 𝑏 𝑖 , but 𝑏 𝑗 = 𝑏 0𝑗 , for all 𝑗 ≠ 𝑖. In words,            any linear (𝑑, ∞)-RLL subcode of C𝑚   G (𝑅) is at most 𝐾 − 𝑑𝑡 G .
+                                                                                                                                              𝑚     𝑚
+consecutive coordinates in a Gray ordering, when represented                                                           (𝑑,∞)
+                                                                                    Now, we recall the definition of R C G ,Lin (𝑅), from equation (5).
+as 𝑚-tuples, differ in exactly one bit index. Note that multiple
+orderings are possible, which satisfy this property. We remark                      It then holds that R (𝑑,∞)
+                                                                                                         C G ,Lin
+                                                                                                                  (𝑅) obeys:
+that any fixed Gray ordering can also be seen as a Hamiltonian                                                                   G
+                                                                                                                         𝐾𝑚 − 𝑑𝑡 𝑚
+path (see, for example, [15], Chap. 10) on the 𝑚-dimensional                                  R (𝑑,∞)
+                                                                                                C G ,Lin
+                                                                                                         (𝑅) ≤ lim sup
+                                                                                                               𝑚→∞         2 𝑚
+unit hypercube.
+                                                                                                                                          𝑚 
+   In what follows, we work with a fixed sequence of Gray                                                                𝐾𝑚 − 𝑑𝐾
+                                                                                                                               𝑑+1 + 𝑑 · 𝑟𝑚 +1
+                                                                                                                                 𝑚
+
+                                                    G)                                                     ≤ lim sup
+orderings defined as follows: let (𝜋 𝑚                  𝑚≥1 be a sequence of                                   𝑚→∞                 2𝑚
+                            G
+permutations, with 𝜋 𝑚 : [0 : 2 − 1] → [0 : 2𝑚 − 1], for
+                                             𝑚                                                                      𝐾𝑚           𝑚     
+                                                             G ( 𝑗)) differs from                                   𝑑+1 + 𝑑 ·   b 𝑚2 c
+any 𝑚 ≥ 1, having the property that B(𝜋 𝑚                                                                  ≤ lim
+     G
+B(𝜋 𝑚 ( 𝑗 − 1)) in exactly one bit index, for any 𝑗 ∈ [0 : 2𝑚 − 1].                                           𝑚→∞       2𝑚
+Here, again, B(𝑧) is the 𝑚-length binary representation of 𝑧, for                                             𝑅
+                                                                                                          =      ,
+𝑧 ∈ [0 : 2𝑚 − 1].                                                                                           𝑑+1
+   Now, fix a sequence of codes {C𝑚 (𝑅) = RM(𝑚, 𝑟 𝑚 )} 𝑚≥1 that                     where the last equality holds for reasons similar to those in the
+achieves a rate 𝑅 ∈ (0, 1) over the unconstrained BMS channel,                     proof of Theorem III.2.                                         
+with 𝑟 𝑚 ≤ 𝑚−1, for all 𝑚. We again use the notation 𝐾𝑚 := ≤𝑟𝑚𝑚                       Now, we shift our attention to permuted RM codes
+to denote the dimension of C𝑚 (𝑅). We then define the sequence                      {C𝑚𝜋 (𝑅)} 𝑚≥1 , defined by the sequence of permutations (𝜋 𝑚 ) 𝑚≥1 ,
+of Gray-ordered RM codes {C𝑚            G (𝑅)}
+                                                   𝑚≥1 , with                       with 𝜋 𝑚 : [0 : 2𝑚 − 1] → [0 : 2𝑚 − 1] (see the discussion
+     C𝑚G
+                    
+         (𝑅) := (𝑐 𝜋𝑚G (0) , 𝑐 𝜋𝑚G (1) , . . . , 𝑐 𝜋𝑚G (2𝑚 −1) ) :                  preceding Theorem III.5 in Section III). Also recall the definition
+                                                                                         (𝑚)
+                                                                                    of C 𝑑, 𝜋 be the largest linear (𝑑, ∞)-RLL subcode of C𝑚𝜋 (𝑅).
+                                      (𝑐 0 , 𝑐 1 , . . . , 𝑐 2𝑚 −1 ) ∈ C𝑚 (𝑅) .
+                                                                                      We shall now prove Theorem III.5.
+Clearly, the sequence of codes {C𝑚 G (𝑅)}
+                                          𝑚≥1 also achieves a rate                  Proof of Theorem III.5. We wish to prove that for “most” order-
+𝑅 ∈ (0, 1) over the unconstrained BMS channel. In order to                                                                                (𝑚)
+                                                                                    ings, and for large 𝑚, it holds that the rate of C 𝑑, 𝜋 is bounded
+obtain an upper bound on the rate of the largest linear (𝑑, ∞)-                                 𝑅                       𝑚→∞
+RLL subcode of the code C𝑚     G (𝑅), as in Section IV, we shall                    above by 𝑑+1     + 𝛿 𝑚 , where 𝛿 𝑚 −−−−−→ 0.
+work with the same information set I𝑚,𝑟𝑚 as in Lemma IV.2.                             To this end, we first make the observation that the sequence
+Note that the coordinates of the Gray-ordered RM code are now                       of RM codes {C𝑚 (𝑅) = RM(𝑚, 𝑟 𝑚 )} achieves a rate 𝑅 over the
+represented by 𝑚-tuples, in which the 𝑗 th coordinate from the                      BEC, under block-MAP decoding too (see [4] and [16]). Hence,
+beginning is B(𝜋 𝑚G ( 𝑗 − 1)).                                                      for large enough 𝑚, the (linear) RM code C𝑚 (𝑅) can correct
+                                                                                    erasures that are caused by a BEC(1 − 𝑅 − 𝛾𝑚 ), with 𝛾𝑚 > 0,
+  Again, we define the set                                                                    𝑚→∞
+                                                                                    and 𝛾𝑚 −−−−−→ 0. This then√︁means that for large 𝑚, C𝑚 (𝑅) can
+ ΓG          G           G                        G
+  𝑚,𝑟𝑚 := {𝜋 𝑚 (𝑠) : B(𝜋 𝑚 (𝑠 + 1)) ∉ I𝑚,𝑟𝑚 , B(𝜋 𝑚 (𝑠 − 𝑝)), . . . ,               correct 2𝑚 (1 − 𝑅 − 𝛾𝑚 ) − 𝛿 · 2𝑚 (1 − 𝑅 − 𝛾𝑚 ) erasures, with high
+                             G
+                         B(𝜋 𝑚 (𝑠)) ∈ I𝑚,𝑟𝑚 , for some 𝑝 ≥ 0},                      probability (see Lemma 15 of [17]). Finally, from Corollary 18
+                                                                                    of [17], it then holds that for large enough 𝑚, any collection
+to be set of right end-point coordinates of runs that belong to                     of 2𝑚 𝑅(1 + 𝛼𝑚 ) columns of 𝐺 Lex (𝑚, 𝑟 𝑚 ), chosen uniformly at
+I𝑚,𝑟𝑚 , with the number of such runs being ΓG 𝑚,𝑟𝑚 .                                random, must have full row rank, 𝐾𝑚 , with probabilty 1 − 𝛿 𝑚 ,
+                                                                                                                      𝑚→∞
+   We now state and prove a lemma analogous to Lemma IV.3:                          with 𝛼𝑚 , 𝛿 𝑚 > 0 and 𝛼𝑚 , 𝛿 𝑚 −−−−−→ 0.
+                                                        G , it                         In other words, the discussion above implies that for large
+Lemma V.1. Under a fixed     Gray ordering defined by 𝜋 𝑚
+            G       𝑚                                                              enough 𝑚, a collection of 𝐾𝑚 (1 + 𝛼𝑚 ) coordinates, chosen
+holds that Γ𝑚,𝑟𝑚 ≤ 𝑟𝑚 +1 , for 0 ≤ 𝑟 𝑚 ≤ 𝑚 − 1.
+                                                                                    uniformly at random, contains an information set, with probabilty
+Proof. As before, every run of coordinates that belong to I𝑚,𝑟𝑚                     1 − 𝛿 𝑚 . Viewing the above statement differently, it can be
+                                             G (𝑠) ∈ [0 : 2𝑚 − 2],
+has a right end point, which is an integer 𝜋 𝑚                                      argued that for large enough 𝑚, for a 1 − 𝛿 𝑚 fraction of the
+                   G
+such that wt(B(𝜋 𝑚 (𝑠))) ≤ 𝑟 𝑚 , but wt(B(𝜋 𝑚 (𝑠 + 1))) ≥ 𝑟 𝑚 +                     possible permutations 𝜋 𝑚 : [0 : 2𝑚 − 1] → [0 : 2𝑚 − 1],
+1. Now, under the Gray ordering, since consecutive coordinates                      the first block of 𝐾𝑚 (1 + 𝛼𝑚 ) coordinates of the code C𝑚𝜋 (𝑅),
+differ in exactly one bit index, it can be seen that an integer                     contains an information set, J𝑚,𝑟𝑚 . Now, within these “good”
+ G (𝑠) ∈ ΓG                      G                                                  permutations, since |J𝑚,𝑟𝑚 | = 𝐾𝑚 , it follows that the number of
+𝜋𝑚         𝑚,𝑟𝑚 , only if wt(B(𝜋 𝑚 (𝑠 + 1)))
+                                            = 𝑟 𝑚 + 1. Thus, the
+number of runs is bounded above by 𝑟𝑚𝑚+1 , which is the number                               𝜋
+                                                                                    runs, Γ𝑚,𝑟  𝑚
+                                                                                                   , of consecutive coordinates that belong to J𝑚,𝑟𝑚 ,
+of appearances of coordinates whose binary representation has                       obeys Γ𝑚,𝑟𝜋
+                                                                                                 𝑚
+                                                                                                     ≤ 𝐾𝑚 𝛼𝑚 , with Γ𝑚,𝑟 𝜋
+                                                                                                                            𝑚
+                                                                                                                              defined similar to equation
+weight exactly 𝑟 𝑚 + 1.                                                            (7). This is because, the number of runs, Γ𝑚,𝑟      𝜋
+                                                                                                                                           𝑚
+                                                                                                                                             , equals the
+number of coordinates 𝑠, such that B(𝜋 𝑚 (𝑠)) ∉ J𝑚,𝑟𝑚 , but                            Thus, C𝑚𝜋 (𝑅) is the code obtained by permuting the coordi-
+B(𝜋 𝑚 (𝑠 − 1)) ∈ J𝑚,𝑟𝑚 , and the number of such 𝑠 is at most                        nates of codewords in C𝑚 (𝑅), such that the coordinates in the
+𝐾𝑚 (1 + 𝛼𝑚 ) − 𝐾𝑚 , which equals 𝐾𝑚 𝛼𝑚 .                                            information set I𝑚,𝑟𝑚 occur in the first block of 𝐾𝑚 positions.
+   Hence, the overall number, 𝑡 𝑚  𝜋 , of disjoint (𝑑 + 1)-tuples                   Note that the permuted code C𝑚𝜋 (𝑅) is systematic, in that all
+of consecutive coordinates in J𝑚,𝑟 , satisfies (see the proof of                    possible 𝐾𝑚 -tuples of binary symbols can occur in its first 𝐾𝑚
+Theorem III.2)                                                                      coordinates, and in particular, all 𝐾𝑚 -tuples that respect that
+                        𝜋     𝐾𝑚                                                    (𝑑, ∞)-RLL constraint, occur in these coordinates. We let 𝐺 𝑚 𝜋
+                       𝑡𝑚 ≥        − 𝐾 𝑚 𝛼𝑚 ,
+                             𝑑+1                                                    be a systematic generator matrix for C𝑚 (𝑅). For the lemma that
+                                                                                                                           𝜋
+
+for a 1− 𝛿 𝑚 fraction of permutations 𝜋 𝑚 . Again, applying Propo-                  follows, we shall use the notation
+sition IV.1, it holds that for a 1 − 𝛿 𝑚 fraction of permutations,
+           𝑚→∞
+with 𝛿 𝑚 −−−−−→ 0, the rate of the largest (𝑑, ∞)-RLL subcode                                      
+                                                                                            C̃𝑚𝜋 := ( 𝑐˜ 𝜋𝑚 (0) ,𝑐˜ 𝜋𝑚 (1) , . . . , 𝑐˜ 𝜋𝑚 ( 𝑁𝑚 −1) :
+obeys
+                        (𝑚)
+                                                                                                            ( 𝑐˜0 , 𝑐˜1 , . . . , 𝑐˜ 𝑁𝑚 −1 ) ∈ C̃(𝑚, 𝑟 𝑚 ) ,
+               log2 C 𝑑,G               G
+                                𝐾𝑚 − 𝑑𝑡 𝑚                                                                                
+                              ≤                                                     where C̃(𝑚, 𝑟 𝑚 ) = span B𝑚,𝑟𝑚 (see equation (6) in Section IV).
+                   2𝑚             2𝑚
+                                𝐾𝑚 − 𝑑𝐾                                             Lemma VI.1. For every codeword w ∈ C𝑚𝜋 (𝑅), there exists a
+                                      𝑑+1 + 𝑑𝐾 𝑚 𝛼𝑚
+                                        𝑚
+
+                              ≤                                                     vector v ∈ C̃𝑚𝜋 , such that w+v (over F2 ) equals the concatenation
+                                         2𝑚
+                            𝑅                                                       𝑤 1𝐾𝑚 0.
+                              = + 𝑜(1),
+                          𝑑+1                                                       Proof. The proof is a simple consequence of Lemma IV.1.
+thereby showing what we set out to prove.                                          Indeed, since the last 𝑁 𝑚 − 𝐾𝑚 coordinates in the permuted
+                                                                                    code C𝑚𝜋 (𝑅) are exactly those coordinates b ∈ {0, 1} 𝑚 such
+  VI. ACHIEVABLE R ATES U SING C OSETS O F RM C ODES                                that b ∉ I𝑚,𝑟𝑚 , i.e., with wt(b) ≥ 𝑟 𝑚 + 1, we have that any
+   The results summarized in the previous sections provide lower                    standard basis vector with a 1 in these coordinates belongs to
+and upper bounds on achievable rates by using subcodes of RM                        C̃𝑚𝜋 . By taking suitable linear combinations of these standard
+codes. In particular, Theorem III.3 (Theorem III.2 of [9]) shows                    basis vectors, it is possible to obtain a word v ∈ C̃𝑚𝜋 such
+that, using subcodes of RM codes, rates of up to 2− dlog2 (𝑑+1) e · 𝐶
+                                                                                            𝑁𝑚        𝑁𝑚
+                                                                                    that 𝑤 𝐾 𝑚 +1
+                                                                                                   = 𝑣𝐾 𝑚 +1
+                                                                                                             , with 𝑣 1𝐾𝑚 = 0. Hence, it holds that
+are achievable over (𝑑, ∞)-RLL input-constrained BMS chan-                                     𝐾𝑚
+                                                                                    w + v = 𝑤 1 0, over F2 .                                      
+nels. In this section, we provide another construction, which uses
+cosets of RM codes. The rates achieved by this construction,                        Remark. Note that words v ∈ C̃𝑚𝜋 , which are of the form v =
+                                                                                           𝑁𝑚
+under bit-MAP decoding, are better than those in Theorem III.3,                     0 𝐾𝑚 𝑣 𝐾 𝑚 +1
+                                                                                                  , for some 𝑣 𝐾𝑚 +1 , . . . , 𝑣 𝑁𝑚 ∈ {0, 1}, are in one-to-
+for low noise regimes of the BMS channel. For example, for the                      one correspondence with the cosets of C𝑚𝜋 (𝑅). In other words,
+case where 𝑑 = 1, the new coding scheme offers better rates for                     each word in C̃𝑚𝜋 uniquely identifies a coset of C𝑚𝜋 (𝑅). In what
+erasure probabilities 𝜖 / 0.2837, for the BEC, and for crossover                    follows, we consider C̃𝑚𝜋 to be the collection of coset leaders for
+probabilities 𝑝 ∈ (0, 0.0392) ∪ (0.9608, 1), for the BSC). In what                  the code C𝑚𝜋 (𝑅).
+follows, we set 𝑁 𝑚 := 2𝑚 .                                                            We now describe a simple encoding strategy to transmit
+   Fix a rate 𝑅 ∈ (0, 𝐶) and any sequence {C𝑚 (𝑅) =                                 (𝑑, ∞)-RLL input-constrained words over the BMS channel:
+RM(𝑚, 𝑟 𝑚 )} 𝑚≥1 that achieves a rate 𝑅 over the unconstrained                        1) Pick a (𝑑, ∞)-RLL constrained 𝐾𝑚 -tuple, 𝑤 1𝐾𝑚 . Encode
+BMS channel, under bit-MAP decoding. We interchangeably                                   𝑤 1𝐾𝑚 into a codeword c ∈ C𝑚𝜋 (𝑅), using the systematic gen-
+index the coordinates of any codeword in C𝑚 (𝑅) by 𝑚-tuples in                                              𝜋 , with c = 𝑤 𝐾𝑚 𝐺 𝜋 . Note that 𝑐 𝐾𝑚 = 𝑤 𝐾𝑚 .
+                                                                                          erator matrix 𝐺 𝑚                1                    1      1
+the lexicographic order, and by integers in [0 : 2𝑚 − 1]. Recall,                                                               𝑚
+                                                                                      2) Choose a coset leader v ∈ C̃𝑚𝜋 such that the word, c + v =
+from Lemma IV.2, that the set I𝑚,𝑟𝑚 := {b = (𝑏 1 , . . . , 𝑏 𝑚 ) ∈
+                                                                                          𝑤 1𝐾𝑚 0, is also (𝑑, ∞)-RLL constrained.
+F2𝑚 : wt(b) ≤ 𝑟 𝑚 } is an information set of C𝑚 (𝑅). For the
+remainder of this section, we let 𝑚 be                                                3) Transmit the first 𝐾𝑚 bits, 𝑤 1𝐾𝑚 , of c + v.
+                                       a large positive integer.                     4) Transmit the identity of the coset leader.
+   We set 𝐾𝑚 = dim(C𝑚 (𝑅)) = ≤𝑟𝑚𝑚 . For large 𝑚, it holds that
+                                                                                    Choosing an RLL constrained word in Step 1 above can be
+         𝐾𝑚 ∈ [(1 − 𝛼𝑚 )𝑁 𝑚 𝑅, (1 + 𝛼𝑚 )𝑁 𝑚 𝑅], and                                 accomplished using well-known constrained encoders (see, for
+   𝑁 𝑚 − 𝐾𝑚 ∈ [(1 − 𝛽𝑚 )𝑁 𝑚 (1 − 𝑅), (1 + 𝛽𝑚 )𝑁 𝑚 (1 − 𝑅)],                   (8)   example, [18] and Chapters 4 and 5 of [1]), of rates arbitrarily
+                                  𝑚→∞
+                                                                                    close to the noiseless capacity, 𝐶0(𝑑) , of the (𝑑, ∞)-RLL con-
+for 𝛼𝑚 , 𝛽𝑚 > 0, with 𝛼𝑚 , 𝛽𝑚 −−−−−→ 0.                                             straint. Further, Lemma VI.1 shows that Step 2 can also be
+   For the purposes of our coding scheme, we shall work with                        achieved. Step 4 will be explained further below. At the decoder
+specific permutations of the codes {C𝑚 (𝑅)} 𝑚≥1 . Consider any                      end, the coset leader v is recovered first, and this information is
+permutation 𝜋 𝑚 : [0 : 𝑁 𝑚 − 1] → [0 : 𝑁 𝑚 − 1] with the property                   used to decode the original codeword, c ∈ C𝑚𝜋 (𝑅).
+that 𝜋 𝑚 ( [0 : 𝐾𝑚 − 1]) = I𝑚,𝑣𝑚 , where, for a permutation 𝜎, and                     We now elaborate on Step 4, in more detail. Our objective is
+a set A ⊆ [0 : 𝑁 𝑚 − 1], we define the notation 𝜎(A) := {𝜎(𝑖) :                     to use extra channel uses that encode the last 𝑁 𝑚 − 𝐾𝑚 bits of
+𝑖 ∈ A}. As in Section III, we define the permuted code C𝑚𝜋 (𝑅)                      v, which uniquely identify the coset leader, into a (𝑑, ∞)-RLL
+as                                                                                  input-constrained word, and transmit this input-constrained word
+                                                                                                                                            𝑁𝑚       𝑁𝑚
+                                                                                   to the decoder. Observe, from Lemma VI.1, that 𝑣 𝐾            = 𝑐𝐾      .
+    C𝑚𝜋 (𝑅) = (𝑐 𝜋𝑚 (0) , 𝑐 𝜋𝑚 (1) , . . . , 𝑐 𝜋𝑚 ( 𝑁𝑚 −1) ) :                                                                               𝑚 +1      𝑚 +1
+                                                                                       Now, by Theorem III.3, we can identify (𝑑, ∞)-RLL subcodes
+                                  (𝑐 0 , 𝑐 1 , . . . , 𝑐 𝑁𝑚 −1 ) ∈ C𝑚 (𝑅) .         of RM codes of rate 𝑅, which achieve rates of up to 2− dlog2 (𝑑+1) e ·
+                                                                                                                                       cos
+                                                                              Algorithm 1 Construction of (𝑑, ∞)-RLL constrained code C𝑚
+𝑅. We shall use these subcodes to encode the last 𝑁 𝑚 − 𝐾𝑚 bits
+of v. We mention that since 𝑚 is large, the rate of the subcode                1: procedure C ODING -S CHEME (𝐺 𝑚
+                                                                                                                𝜋, 𝐺                   (𝑑)
+                                                                                                                     𝑛 )
+C𝑚(𝑑,∞) (𝑅) (see Theorem III.3), which we write as 𝑅𝑚         (𝑑,∞)
+                                                                    , obeys    2:    Pick a (𝑑, ∞)-RLL constrained 𝐾𝑚 -tuple 𝑤 1𝐾𝑚 .
+           h                                                            i
+         ∈ 2− dlog2 (𝑑+1) e · 𝑅(1 − 𝛾𝑚 ), 2− dlog2 (𝑑+1) e · 𝑅(1 + 𝛾𝑚 ) ,             Obtain c ∈ C𝑚𝜋 (𝑅) as c = 𝑤 1𝐾𝑚 𝐺 𝑚
+   (𝑑,∞)                                                                       3:                                        𝜋 , with 𝑐 𝐾𝑚 = 𝑤 𝐾𝑚 .
+ 𝑅𝑚                                                                                                                                     1    1
+                                                                                                   𝐾𝑚
+                                                                        (9)    4:     Set x1 := 𝑤 1 .
+                                                                                               𝑁𝑚
+                                                                               5:     Divide 𝑐 𝐾 𝑚 +1
+                                                                                                      into 𝐿 equal parts, c1 , . . . , c 𝐿 .
+                         𝑚→∞
+for 𝛾𝑚 > 0, with 𝛾𝑚 −−−−−→ 0.                                                  6:     for 𝑖 = 1 : 𝐿 do
+   Since our objective is to encode the 𝑁 𝑚 − 𝐾𝑚 bits identifying              7:         Set x2,𝑖 = c𝑖 𝐺 𝑛(𝑑) .
+the coset leader using subcodes of RM codes, we require that the               8:     Set x2 = x2,1 . . . x2,𝐿 .
+blocklength after encoding is a power of 2. To facilitate this, we             9:     Transmit x = x1 x2 .
+first divide the 𝑁 𝑚 − 𝐾𝑚 bits to be encoded into smaller parts,
+each of which will be separately encoded into a (𝑑, ∞)-RLL
+constrained codeword of an RM code.                                           where 𝐶0(𝑑) is the noiseless capacity of the (𝑑, ∞)-RLL input
+   In particular, having chosen a large 𝑚, we identify a large,
+                                                                              constraint, and 𝜏 is an arbitrarily large, fixed, positive integer.
+fixed, positive integer 𝜏, and a positive integer 𝐿, such that
+    
+      (1 − 𝑅) (1 − 𝛽𝑚 ) (1 − 𝑅) (1 + 𝛽𝑚 )
+                                           
+                                               𝐿−1 𝐿
+                                                                             Proof. Recall that the noiseless capacity, 𝐶0(𝑑) , of the (𝑑, ∞)-
+                       ,                   ⊆         ,     . (10)             RLL constraint, is given by (see, for example, [1])
+         𝑅(1 + 𝛾𝑚 )        𝑅(1 − 𝛾𝑚 )           2𝜏 2𝜏
+                                                                                                                                 (𝑛)
+   We chop up the last 𝑁 𝑚 − 𝐾𝑚 bits of v into 𝐿 equal parts,                                                            log2 |𝑆 (𝑑,∞) |
+with each part having 𝑁𝑚 𝐿−𝐾𝑚 bits (see the remark below). We                                       𝐶0(𝑑) = lim
+                                                                                                            𝑛→∞                𝑛
+shall use (𝑑, ∞)-RLL subcodes of RM codes to now encode                                                                        (𝑛)
+                                                                                                                       log2 |𝑆 (𝑑,∞) |
+each of these 𝐿 parts. We then have that the number of channel                                            = inf                          ,                      (12)
+uses, 𝑁exact , needed to transmit each part using a (𝑑, ∞)-RLL                                                     𝑛         𝑛
+                        (𝑑,∞)
+RM subcode of rate 𝑅𝑚         , is 𝑁𝑚 −𝐾
+                                       (𝑑,∞) , which from equations
+                                          𝑚
+                                                                              where the last equality follows from the subadditivity of the
+                                   𝐿 ·𝑅𝑚
+(8)–(10), satisfies                                                                                (𝑛)
+                                                                              sequence log2 |𝑆 (𝑑,∞)   |      .
+                                                                                                         𝑛 ≥1
+                       𝑁exact ≤ 2𝑚−𝜏+ dlog2 (𝑑+1) e                              By picking 𝑚 large enough (and hence 𝐾𝑚 large enough),
+                              =: 𝑁part ,                              (11)    we note that for step 2 of Algorithm 1, there exist constrained
+                                                                              coding schemes (see [18] and Chapters 4 and 5 of [1]) of rate
+                                                                              𝐶0(𝑑) − 𝜖 𝑚 , for 𝜖 𝑚 > 0, with 𝜖 𝑚 −−−−−→ 0. Hence, we see that
+                                                                                                                   𝑚→∞
+where we have used the fact that 𝑁 𝑚 = 2𝑚 . Since we need
+the blocklength to be a power of 2, we use 𝑁part channel uses                 for large 𝑚, the number of possible 𝐾𝑚 -tuples, 𝑤 1𝐾𝑚 , that can
+to transmit each of the 𝐿 parts into which the 𝑁 𝑚 − 𝐾𝑚 bits                                              (𝑑)
+                                                                              be picked, equals 2𝐾𝑚 (𝐶0 −𝜖𝑚 ) . Since the codeword c and the
+have been divided. The total number of channel uses needed to
+                                                                              words x1 and x2 are determined by w, it holds that for large 𝑚,
+convey the identity    of the coset leader is thus 𝑁part · 𝐿. We set                                cos obeys
+                                                                             the rate of the code C𝑚
+𝑛 := 𝑚 − 𝜏 + log2 (𝑑 + 1) , with 𝑁part = 2𝑛 . Thus, step 4 of the
+encoding strategy can be replaced by the following two steps:
+                                                                                                                      (𝑑)
+                                                                                                                              
+                𝑁𝑚                                                                                         log2 2𝐾𝑚 (𝐶0 −𝜖𝑚 )
+ 4a) Divide 𝑐 𝐾  𝑚 +1
+                      into 𝐿 equal parts, c1 , . . . , c 𝐿 .                                        cos
+                                                                                              rate(C𝑚   )≥                      ,
+ 4b) Encode each part c𝑖 , for 𝑖 ∈ [𝐿], into a codeword of the code                                           𝐾𝑚 + 𝑁part · 𝐿
+      C𝑛(𝑑,∞) (𝑅) (see equation (4)), of blocklength 2𝑛 = 𝑁part .             where the denominator, 𝐾𝑚 + 𝑁part · 𝐿, is the total number of
+Remark. For ease of reading, we assume that 𝑚 is such that 𝐿                  channel uses. The following statements then hold true:
+divides 𝑁 𝑚 − 𝐾𝑚 . However, the general case can be handled by                                                    
+                                                                                                           (𝑑)
+appending at most 𝐿 − 1 0s at the end of the 𝑁 𝑚 − 𝐾𝑚 bits, so                                  log2 2𝐾𝑚 (𝐶0 −𝜖𝑚 )
+                                                                                         cos
+that the overall length is divisible by 𝐿, thereby giving rise to                 rate(C𝑚    )≥
+                                                                                                   𝐾𝑚 + 𝑁part · 𝐿
+the same lower bound in Lemma VI.2                                                                                       
+                                                                                                                (𝑑)
+                                       cos is given in Algorithm 1,                                           𝐶0       −𝜖𝑚 ·𝐾𝑚
+   The construction of our code C𝑚
+                                                                                              (𝑎)              𝑁𝑚
+with the assumption that 𝐿 divides 𝑁 𝑚 − 𝐾𝑚 . We let a generator                              =     𝐾𝑚        −𝜏+ dlog2 (𝑑+1) e
+matrix of the linear code C𝑚(𝑑,∞) (𝑅) in Theorem III.3 be denoted                                   𝑁𝑚 + 𝐿 · 2
+      (𝑑)                                                                                                                  
+by 𝐺 𝑚    .                                                                                                          (𝑑)
+                                                                                                                    𝐶0 −𝜖𝑚 ·𝐾𝑚
+   We note from the construction of C𝑚(𝑑,∞) (𝑅) in (4) that the                               (𝑏)                                𝑁𝑚
+                                                                                              ≥                                                            ,
+first 𝑑 symbols in x2,𝑖 are 0s, for all 𝑖 ∈ [𝐿]. Hence, the
+                                                                                                                                 
+                                                                                                    𝐾𝑚     dlog2 (𝑑+1) e ·           (1−𝑅) (1−𝛽𝑚 )
+                                                                                                                                                   + 2−𝜏
+(𝑑, ∞)-RLL input constraint is satisfied at the boundaries of the                                   𝑁𝑚 + 2                             𝑅 (1+𝛾𝑚 )
+
+concatenations in steps 8 and 9, too.                                         where (a) follows from equation  (11) and (b) holds      due to
+   The rate of the coding scheme in Algorithm 1 is summarized
+                                                                                                                                  
+                                                                              equation (10), with 𝐿 · 2−𝜏 ≤ (1−𝑅)    (1−𝛽𝑚 )
+                                                                                                                 𝑅 (1+𝛾𝑚 )   + 2−𝜏 . Hence, by
+in the lemma below.
+                                                                              taking lim inf 𝑚→∞ on both sides of the inequality (b) above, we
+Lemma VI.2. The rate of the coding scheme in Algorithm 1                      get
+satisfies
+                                                                                                                           𝐶0(𝑑) · 𝑅
+                    cos
+                               𝐶0(𝑑) · 𝑅 2 · 2− dlog2 (𝑑+1) e                                 cos
+                                                                                lim inf rate(C𝑚   )≥                              
+      lim inf rate(C𝑚 ) ≥                                      ,                 𝑚→∞
+                                                                                                       𝑅 + 2 dlog2 (𝑑+1) e · 1−𝑅     + 2 dlog2 (𝑑+1) e −𝜏
+       𝑚→∞                𝑅 2 · 2− dlog2 (𝑑+1) e + 1 − 𝑅 + 2−𝜏                                                                 𝑅
+                                  𝐶0(𝑑) · 𝑅 2 · 2− dlog2 (𝑑+1) e                      [9] V. A. Rameshwar and N. Kashyap, “On the performance of Reed-Muller
+                         =                                        ,                       codes over (𝑑, ∞)-RLL input-constrained BMS channels,” arXiv e-prints,
+                             𝑅 2 · 2− dlog2 (𝑑+1) e + 1 − 𝑅 + 2−𝜏                         p. arXiv:2201.02035, Jan. 2022.
+                                                    𝐾𝑚      𝑚→∞                      [10] A. Patapoutian and P. Kumar, “The (𝑑, 𝑘) subcode of a linear block code,”
+where the inequality holds since                    𝑁𝑚      −−−−−→      𝑅 and             IEEE Transactions on Information Theory, vol. 38, no. 4, pp. 1375–1382,
+               𝑚→∞                                                                        1992.
+𝜖 𝑚 , 𝛽𝑚 , 𝛾𝑚 −−−−−→ 0.                                                              [11] F. MacWilliams and N. Sloane, The Theory of Error-Correcting Codes,
+                                                                                         2nd ed. North-holland Publishing Company, 1978.
+                                                                                     [12] E. Abbe, A. Shpilka, and M. Ye, “Reed–Muller codes: Theory and
+   The proof of Theorem III.6 follows by noting that any rate                             algorithms,” IEEE Transactions on Information Theory, vol. 67, no. 6, pp.
+𝑅 ∈ (0, 𝐶) is achievable by RM codes over an unconstrained                                3251–3277, 2021.
+                                                                                     [13] G. Lechner, I. Land, and A. Grant, “Linear and non-linear run length limited
+BMS channel, under bit-MAP decoding, and by substituting 𝐶                                codes,” IEEE Communications Letters, vol. 19, no. 7, pp. 1085–1088, Jul.
+instead of 𝑅 in Lemma VI.2.                                                               2015.
+                                                                                     [14] J. Spencer, Asymptopia. American Mathematical Society, 2014.
+                             VII. C ONCLUSION                                        [15] R. Diestel, Graph Theory, 5th ed.          Springer Publishing Company,
+                                                                                          Incorporated, 2017.
+   In this paper, we derived upper bounds on the rates of                            [16] S. Kudekar, S. Kumar, M. Mondelli, H. D. Pfister, and R. Urbanke,
+linear (𝑑, ∞)-RLL subcodes of Reed-Muller (RM) codes. Our                                 “Comparing the bit-MAP and block-MAP decoding thresholds of Reed-
+work, therefore, provides upper bounds on achievable rates                                Muller codes on BMS channels,” in 2016 IEEE International Symposium
+                                                                                          on Information Theory (ISIT), 2016, pp. 1755–1759.
+using linear subcodes of RM codes, over binary memoryless                            [17] E. Abbe, A. Shpilka, and A. Wigderson, “Reed–muller codes for random
+symmetric (BMS) channels with (𝑑, ∞)-RLL constrained inputs.                              erasures and errors,” IEEE Transactions on Information Theory, vol. 61,
+We showed that if 𝐶 is the capacity of an unconstrained BMS                               no. 10, pp. 5229–5252, 2015.
+                                                                                     [18] R. Adler, D. Coppersmith, and M. Hassner, “Algorithms for sliding block
+channel, then the rate of any linear (𝑑, ∞)-RLL subcode of                                codes - an application of symbolic dynamics to information theory,” IEEE
+                                         𝐶
+an RM code, is bounded above by 𝑑+1        , in the limit as the                          Transactions on Information Theory, vol. 29, no. 1, pp. 5–22, 1983.
+blocklength of the code goes to infinity. A discussion about                         [19] J. Honda and H. Yamamoto, “Polar coding without alphabet extension for
+                                                                                          asymmetric models,” IEEE Transactions on Information Theory, vol. 59,
+RM codes under coordinate orderings different from the lexi-                              no. 12, pp. 7829–7838, 2013.
+cographic ordering was also taken up. In particular, we showed
+that for linear (𝑑, ∞)-RLL subcodes of RM codes under a Gray
+ordering, the same upper bound holds, and that for large enough
+blocklength, for nearly all coordinate orderings, a rate upper
+            𝐶
+bound of 𝑑+1   + 𝛿 holds, where 𝛿 can be taken to be as small as
+required. Further, we devised a constrained coding scheme based
+on cosets of RM codes that, for low noise regimes, outperforms
+any linear coding scheme, in terms of rate. For values of 𝐶 close
+to 1, the rate of our coding scheme is also close to the coset-
+averaging bound of [10].
+   For future work, as regards the cosets-based coding scheme
+proposed in this paper, other sequential decoding algorithms
+(such as those in [19]), adapted to RM codes, can be explored
+to check if the need for extra channel uses, for exchanging coset
+information, can be eliminated altogether.
+                     VIII. ACKNOWLEDGEMENTS
+   The authors would like to thank Prof. Henry Pfister for
+stimulating discussions.
+                                R EFERENCES
+ [1] B. H. Marcus, R. M. Roth, and P. H. Siegel, “An introduction to coding
+     for constrained systems,” Lecture notes, 2001.
+ [2] K. A. S. Immink, P. H. Siegel, and J. K. Wolf, “Codes for digital recorders,”
+     IEEE Transactions on Information Theory, vol. 44, no. 6, pp. 2260–2299,
+     Oct. 1998.
+ [3] E. Arikan, “Channel polarization: A method for constructing capacity-
+     achieving codes for symmetric binary-input memoryless channels,” IEEE
+     Transactions on Information Theory, vol. 55, no. 7, pp. 3051–3073, 2009.
+ [4] S. Kudekar, S. Kumar, M. Mondelli, H. D. Pfister, E. Şaşoǧlu, and R. L.
+     Urbanke, “Reed–Muller codes achieve capacity on erasure channels,” IEEE
+     Transactions on Information Theory, vol. 63, no. 7, pp. 4298–4316, 2017.
+ [5] M. Luby, M. Mitzenmacher, M. Shokrollahi, and D. Spielman, “Efficient
+     erasure correcting codes,” IEEE Transactions on Information Theory,
+     vol. 47, no. 2, pp. 569–584, 2001.
+ [6] T. Richardson, M. Shokrollahi, and R. Urbanke, “Design of capacity-
+     approaching irregular low-density parity-check codes,” IEEE Transactions
+     on Information Theory, vol. 47, no. 2, pp. 619–637, 2001.
+ [7] S. Kudekar, T. Richardson, and R. L. Urbanke, “Spatially coupled en-
+     sembles universally achieve capacity under belief propagation,” IEEE
+     Transactions on Information Theory, vol. 59, no. 12, pp. 7761–7813, 2013.
+ [8] G. Reeves and H. D. Pfister, “Reed-Muller codes achieve capacity on BMS
+     channels,” arXiv e-prints, p. arXiv:2110.14631, Oct. 2021.
+

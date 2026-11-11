@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "width": 8,
+  "E": 256,
+  "pi": [
+    1,
+    2
+  ],
+  "replicas": 2,
+  "seed_bank_size": 256,
+  "query_start": 1024,
+  "query_count": 4096,
+  "pairs": 64,
+  "cap": 128,
+  "bank_floor": [
+    1,
+    16
+  ],
+  "rng_seed": 20261014,
+  "useful_effect": [
+    1,
+    64
+  ],
+  "scenarios": [
+    {
+      "id": "balanced",
+      "p": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "n": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "skew-query",
+      "p": [
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "n": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "reversed-training",
+      "p": [
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "n": [
+        1,
+        3
+      ]
+    }
+  ],
+  "hash_modes": [
+    {
+      "id": "unbiased",
+      "code": 0
+    },
+    {
+      "id": "biased",
+      "code": 1
+    }
+  ],
+  "sources": [
+    {
+      "file": "snapshots/hash_map.hpp",
+      "sha256": "dca73889f2ffeb56a75b1850b3b5d963e8c1c64c5e6e2e8c51c74b30b10329e1"
+    },
+    {
+      "file": "snapshots/hash.hpp",
+      "sha256": "e85b4a9a3cadcbb19ab32ef1efa352cbcf4960765d4717bfdee9a77678d10981"
+    }
+  ]
+}

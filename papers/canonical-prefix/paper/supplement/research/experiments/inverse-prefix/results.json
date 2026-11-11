@@ -1,0 +1,143 @@
+{
+  "config": {
+    "schema_version": 1,
+    "frozen_date": "2026-10-15",
+    "known_law_max_width": 4,
+    "target_max_width": 3,
+    "nearest_codeword_max_input_rank": 3,
+    "nearest_codeword_max_columns": 3,
+    "large_comb_widths": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "questions": [
+      "Does levelwise inverse synthesis match independent subspace-law membership, including impossible targets?",
+      "Can synthesis handle high-rank explicit trees without enumerating source support?",
+      "Does the constrained approximate reduction preserve every Hamming objective including duplicate and zero columns?"
+    ],
+    "scope": "Exact finite validation and implementation timings; no general native retrieval law or unconstrained approximation hardness."
+  },
+  "known_laws": [
+    {
+      "width": 0,
+      "pairs": 1
+    },
+    {
+      "width": 1,
+      "pairs": 4
+    },
+    {
+      "width": 2,
+      "pairs": 25
+    },
+    {
+      "width": 3,
+      "pairs": 416
+    },
+    {
+      "width": 4,
+      "pairs": 45359
+    }
+  ],
+  "target_membership": [
+    {
+      "width": 0,
+      "targets": 1,
+      "accepted": 1,
+      "obstructions": {}
+    },
+    {
+      "width": 1,
+      "targets": 4,
+      "accepted": 3,
+      "obstructions": {
+        "linear_conflict": 1
+      }
+    },
+    {
+      "width": 2,
+      "targets": 41,
+      "accepted": 16,
+      "obstructions": {
+        "linear_conflict": 13,
+        "mixed_splits": 4,
+        "unbalanced_split": 8
+      }
+    },
+    {
+      "width": 3,
+      "targets": 6892,
+      "accepted": 258,
+      "obstructions": {
+        "linear_conflict": 550,
+        "mixed_splits": 732,
+        "unbalanced_split": 5352
+      }
+    }
+  ],
+  "nearest_codeword": [
+    {
+      "input_rank": 0,
+      "instances": 14,
+      "objectives": 14
+    },
+    {
+      "input_rank": 1,
+      "instances": 84,
+      "objectives": 168
+    },
+    {
+      "input_rank": 2,
+      "instances": 584,
+      "objectives": 2336
+    },
+    {
+      "input_rank": 3,
+      "instances": 4368,
+      "objectives": 34944
+    }
+  ],
+  "large_comb": [
+    {
+      "width": 8,
+      "leaves": 9,
+      "rank": 8,
+      "setup_seconds": 4.489399725571275e-05,
+      "synthesis_seconds": 0.00017948501044884324,
+      "rank_check_seconds": 0.00017070899775717407
+    },
+    {
+      "width": 16,
+      "leaves": 17,
+      "rank": 16,
+      "setup_seconds": 8.2483995356597e-05,
+      "synthesis_seconds": 0.000416306997067295,
+      "rank_check_seconds": 0.0005692120030289516
+    },
+    {
+      "width": 32,
+      "leaves": 33,
+      "rank": 32,
+      "setup_seconds": 0.00021056299738120288,
+      "synthesis_seconds": 0.0011198700085515156,
+      "rank_check_seconds": 0.0030085639882599935
+    },
+    {
+      "width": 64,
+      "leaves": 65,
+      "rank": 64,
+      "setup_seconds": 0.0006203969969647005,
+      "synthesis_seconds": 0.004006504997960292,
+      "rank_check_seconds": 0.022232464005355723
+    }
+  ],
+  "timing": {
+    "inverse_and_oracle_seconds": 8.581409024001914,
+    "approximate_and_oracle_seconds": 2.3050554760120576
+  },
+  "python": "3.11.15",
+  "status": "pass",
+  "timing_scope": "One process; parsing/imports excluded. Large-comb setup and rank verification separate. No optimized external baseline or speed claim."
+}

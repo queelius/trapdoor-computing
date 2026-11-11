@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-14",
+  "status": "complete_independently_reviewed_and_reproduced",
+  "baseline_commit": "c5de2dc279465314b45cbe7853cf7adb112f7561",
+  "predeclaration_commit": "22ff160",
+  "frozen_inputs_commit": "41498cc",
+  "implementation_commit": "0292b53",
+  "evidence_commit": "780ab34",
+  "environment": {
+    "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+    "python_suite": "3.11.15",
+    "python_independent": "3.10.20",
+    "compiler": "GNU C++ 13.3.0",
+    "pytest": "9.1.1",
+    "coverage": "7.16.2",
+    "cmake": "4.4.4"
+  },
+  "tests": {
+    "integrated_passed": 474,
+    "integrated_seconds": 240.17,
+    "focused_passed": 22,
+    "native_coverage_passed": 8,
+    "command": "TRAPDOOR_RIBBON_BRIDGE=$PWD/research/experiments/fixed-geometry/build/framework_native/ribbon_bridge framework/.venv/bin/python -m coverage run --rcfile=research/allocation-coverage.ini -m pytest framework/tests research/experiments -q",
+    "native_bridge": "existing pinned unchanged Ribbon bridge; source preservation verified"
+  },
+  "parent_reproduction": {
+    "command": "framework/.venv/bin/python -m coverage run --append --rcfile=research/allocation-coverage.ini research/experiments/construction-aware-allocation/run.py --output framework/build/research-allocation-20261014/reproduction",
+    "record": "allocation-parent-reproduction.json",
+    "scientific_files": 66,
+    "excluded_timing_files": 21,
+    "discrepancies": 0
+  },
+  "coverage": {
+    "record": "allocation-python-coverage.json",
+    "config": "allocation-coverage.ini",
+    "groups": {
+      "framework": {
+        "covered_lines": 877,
+        "num_statements": 904,
+        "covered_branches": 259,
+        "num_branches": 280,
+        "line_percent": 97.01327433628319,
+        "combined_percent": 95.94594594594595
+      },
+      "allocation": {
+        "covered_lines": 373,
+        "num_statements": 377,
+        "covered_branches": 110,
+        "num_branches": 114,
+        "line_percent": 98.93899204244032,
+        "combined_percent": 98.37067209775968
+      },
+      "all_production": {
+        "covered_lines": 3820,
+        "num_statements": 3978,
+        "covered_branches": 1209,
+        "num_branches": 1344,
+        "line_percent": 96.02815485168426,
+        "combined_percent": 94.4945509207065
+      }
+    },
+    "new_native": "experiments/construction-aware-allocation/native-coverage.json",
+    "new_native_lines": [
+      232,
+      235
+    ],
+    "scope": "Full framework and nine research study suites plus new allocation CLI; unchanged historical study CLIs were not repeated just to inflate coverage."
+  },
+  "independent_review": {
+    "math": "reviews/2026-10-14-allocation-math-review.md",
+    "code": "reviews/2026-10-14-allocation-code-review.md",
+    "native_reproduction": "reviews/2026-10-14-allocation-reproduction.md",
+    "native_data": "reviews/allocation-native-reproduction.json",
+    "theory_checks": "reviews/allocation-theory-checks.json",
+    "second_math_checks": "reviews/allocation-independent-check-results.json",
+    "native_math_spots": "reviews/allocation-native-math-checks.json",
+    "code_findings": "Three P2 findings closed at0292b53; no consequential unresolved issue; minor scope limits retained.",
+    "review_boundary": "Internal independent agent reviews and separately written code, not external peer review or novelty certification; timings were not independently reproduced."
+  },
+  "experiment": {
+    "frozen_scenario_modes": 6,
+    "all_allocations": 1530,
+    "stored_bank_raw_words": 4197376,
+    "stored_ordered_pair_diagonals": 950107,
+    "scored_scenario_ordered_pairs": 1790419,
+    "builds": 2560,
+    "successful_artifacts": 2519,
+    "failed_builds": 41,
+    "attempts_including_failures": 42568,
+    "complete_measured_pairs": 1241,
+    "gains_at_least_one_over_64_vs_uniform": 3,
+    "gains_at_least_one_over_64_vs_best_other": 0,
+    "result_directory": "experiments/construction-aware-allocation/results-reviewed",
+    "initial_results_preserved": "experiments/construction-aware-allocation/results",
+    "review_rerun_comparison": "experiments/construction-aware-allocation/production-comparison.json"
+  },
+  "source_manifest_checks": [
+    {
+      "file": "CMakeLists.txt",
+      "sha256": "b39360b70ea4806a2cb3da81864c8036fb52a1c4cd433a94024119c0f5fc2238",
+      "matches": true
+    },
+    {
+      "file": "allocation_runner.py",
+      "sha256": "06e6375eac3d010b0839797bada64d7fdd775d193ba1b7ca39441223659eada7",
+      "matches": true
+    },
+    {
+      "file": "allocation_study.py",
+      "sha256": "3e5f564c26204250907d81743ac5a3f4f124da8b448d674aaea4b2ae55db1027",
+      "matches": true
+    },
+    {
+      "file": "config.json",
+      "sha256": "8c15c325bec04f9c4584e5ffdad7d1ed8f9f48b6dd4ca1ef6294ff0d90cac029",
+      "matches": true
+    },
+    {
+      "file": "native/allocation_native.cpp",
+      "sha256": "d935c11626ccad1a1c4e93fff2476cbbd040e7f6c86bc7bc6ede86522be6d664",
+      "matches": true
+    },
+    {
+      "file": "run.py",
+      "sha256": "f4c8f117e3c719c54316b60aacfa9b426fe50547f51cb9ed1469df3a8301c9ab",
+      "matches": true
+    },
+    {
+      "file": "snapshots/hash.hpp",
+      "sha256": "e85b4a9a3cadcbb19ab32ef1efa352cbcf4960765d4717bfdee9a77678d10981",
+      "matches": true
+    },
+    {
+      "file": "snapshots/hash_map.hpp",
+      "sha256": "dca73889f2ffeb56a75b1850b3b5d963e8c1c64c5e6e2e8c51c74b30b10329e1",
+      "matches": true
+    },
+    {
+      "file": "streams.json",
+      "sha256": "d77e2f125a5cd7479d68c27dc1031e539a8ef55d1577e104d0db12f2188ad5ec",
+      "matches": true
+    }
+  ],
+  "preservation": {
+    "checked_files": 1344,
+    "changed_files": [],
+    "missing_files": [],
+    "agents_sha256": "4086ba1cf4376a0e835c280aeebd88aad52b2c0b245084d0a924e20faac03b9a",
+    "original_git_status_sha256": "c82fae1eb0d0e993c41ea1163a8530bc5c3a967f8e008e0787785d8a594908d8",
+    "original_git_status_entries": 118,
+    "agents_unchanged": true,
+    "original_git_status_unchanged": true
+  },
+  "research_index": {
+    "claims": 93,
+    "classifications": {
+      "prior_art": 13,
+      "local_result": 47,
+      "novelty_candidate": 5,
+      "invalid_or_underspecified": 23,
+      "proposed_extension": 5
+    },
+    "sources": 94,
+    "reading_records": 50,
+    "missing_claim_sources_or_evidence": []
+  },
+  "limitations": [
+    "Finite known nonmember population; two/four training keys and noncryptographic seed family.",
+    "Calibrated decoded-tuple observer excludes raw artifacts, queried key, adaptive history and build transcript.",
+    "No held-out guarantee, cryptographic claim, positive historical novelty claim, or practical native optimizer speed advantage.",
+    "The full pipeline includes native oracle preparation for all methods; standalone cheaper baseline-only pipelines were not timed.",
+    "New study helpers are frozen research interfaces; broader invalid inputs and empty all-infeasible studies need additional contracts."
+  ],
+  "record_audit": {
+    "changed_markdown_files": 27,
+    "local_links_checked": 329,
+    "broken_links": [],
+    "writes_outside_research": [],
+    "source_hashes_still_match": true,
+    "native_mathematical_spots_match_experiment_totals": true
+  },
+  "user_steering": {
+    "target": "One peer-reviewed side-project paper from existing results",
+    "publication_status": "No manuscript submission/publication; next extraction goal proposed only",
+    "triage": "publication-triage.md",
+    "deferred_compiler_goal": "contract-compiler-goal.md"
+  }
+}

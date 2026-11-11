@@ -1,0 +1,83 @@
+{
+  "guaranteed_feasible": {
+    "bounds": {
+      "affine_direction_inclusion_probability": [
+        8,
+        10
+      ],
+      "budget": "0..slot_count",
+      "extra_slots_max": 2,
+      "prefix_refinements_max": 6,
+      "required_rank_max": 3,
+      "slots_max": 5,
+      "widths": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "checks": {
+      "budgets": 262,
+      "feasible_tuples": 1188,
+      "instances": 75,
+      "legal_tuples": 1424,
+      "witnesses": 786
+    },
+    "seed": 918110
+  },
+  "oracle": "runner raw-XOR/prefix-counting/indexed-deletion baseline; independent of geometry/DP",
+  "passed": true,
+  "source_hashes": {
+    "design": "73817998d3e2ee93a9ab83ad2ce89dfaa45d206999c8e3a54e0789d50400303a",
+    "geometry": "3ff2e7013faa31347a05689311567859013f5dd92b30e499d3612220dcfc22a7",
+    "runner": "062c3fb035219ba4e068e260cb7436416ef139c31dca18b1253b136ac8cfe2fa"
+  },
+  "unrestricted": {
+    "bounds": {
+      "affine_generators_max": 4,
+      "extra_budget_above_slots": 2,
+      "forbidden_leaf_probability": [
+        15,
+        100
+      ],
+      "prefix_refinements_max": 7,
+      "required_rank_max": 3,
+      "slots_max": 4,
+      "thresholds": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "widths": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "checks": {
+      "budgets": 707,
+      "feasible_tuples": 56,
+      "instances": 150,
+      "legal_tuples": 89,
+      "thresholds": 992,
+      "witnesses": 744
+    },
+    "seed": 7313026
+  }
+}

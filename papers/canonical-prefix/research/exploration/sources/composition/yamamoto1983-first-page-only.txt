@@ -1,0 +1,355 @@
+914                                                                      IEEE TRANSACTIONS   ON INFORMATION   THEORY,   VOL.   IT - 29, NO.   6, NOVEMBER   1983
+
+
+                           ACKNOWLEDGMENT                                            The main idea behind the latter criterion is very “appealing”
+  The authors wish to acknowledge the advice and criticism of                     for designing efficient communication protocols. In the case of
+Prof. Toby Berger of Cornell University, Ithaca, NY.                              the data link protocol, for example, a source node is transmitting
+                                                                                  packets to an adjacent receiving node [9]. The flow control
+                               REFERENCES                                         function of this protocol consists in dropping a packet if the
+111 S. S. Lam, “Satellite packet communication-Multiple access protocols          receiving node is not ready [8]. Up to L packets (L is called the
+    and performance,” IEEE Truns. Comm., vol. COM-27, pp. 1456-1466,              window size) may be transmitted without waiting for an acknowl-
+      Oct. 1979.                                                                  edgment. After a certain timeout, unacknowledged packets are
+121 F. Tobagi, “Multiaccess protocols in packet communication systems,”           retransmitted. Therefore, in order to design an efficient protocol
+    IEEE Trans. Comm., vol. COM-28, pp. 468-488, April 1980.
+[31 J. I. Capetanakis, “Tree algorithms for packet broadcast channels,” IEEE      it is imperative to have knowledge of the maximum time delay a
+    Trans. Inform. Theory, vol. IT-25, pp. 505-515, Sept. 1979.                   packet requires to be transmitted and acknowledged under nor-
+[41 J. L. Massey, “Collision resolution algorithms and random-access com-         mal conditions.
+    munications,” Tech. Rep., UCLA-ENG-8016, Apr. 1980.                              In this correspondence an optimality criterion is introduced
+151 R. G. Gallager, “Conflict resolution in random access broadcast net-          that takes into account these design constraints. The criterion
+    works,” in Proc. of the AFOSR Workshop in Communications Theory and
+    Applications, Provincetown, MA, pp. 74-76, Sept. 17-20, 1978.                 displays the direct dependence between the throughput and the
+161 B. S. Tsybakov and V. A. Mikhailov, “Slotted multiaccess packet-broad-        average time delay: the resulting optimal control maximizes the
+    casting feedback channel,” Prohl. Peredach. Inform.,   vol. 14, no. 4, pp.
+                                                                                  throughput under the condition that the average time delay does
+    32-59, Oct.-Dec., 1978.
+[71 G. Ruget, “Some channel-sharing algorithms,” Lecture notes, Udine,
+                                                                                  not exceed a preassigned value T. In addition, the offered load (or
+    Italy, 1979.                                                                  equivalently the maximum capacity in packets/s) in this optimi-
+PI T. Berger, “The Poisson multiple-access conflict resolution problems,” in     zation criterion is set to be a fixed parameter. Our investigations
+    Multi-User Communications, G. Longo, Ed., CISM Courses and Lecture           have shown that the optimal control of an M/M/l            system is a
+    Series, no. 265. New York: Springer Verlag, 1981.
+[91 J. C. Huang, “Pretested random tree protocols for packet communication
+                                                                                  “window” flow control type mechanism. The window size L can
+    systems,” MS. thesis, South China Institute of Technology, Guangzhou,        be easily derived from the maximum tolerated average time delay
+    China, Aug., 1981.                                                            T and offered load c.
+                                                                                     The results obtained in the M/M/l         case suggest that our
+                                                                                 present views on the congestion control of computer communica-
+                                                                                  tion networks need additional clarifications. It is a widely accepted
+                                                                                 in the computer communication networks literature that the total
+                                                                                  throughput of a network increases with the offered load from
+                                                                                 zero to a peak value and then decreasessharply to a low value
+             The Throughput Time Delay Function of an                            (see, for example, [4] and the references therein). This rather
+                        M/M/l     Queue                                          qualitative assessmentimplies the necessity of flow control algo-
+                     AUREL A. LAZAR, MEMBER,          IEEE
+                                                                                 rithms in computer networks. In finding the maximum attainable
+                                                                                 throughput by employing a flow control mechanism, however,
+                                                                                 not only the offered load but also the maximum time delay has to
+   A/uslruct-A study of the design requirements of the data link control
+                                                                                 be taken into consideration. The main contribution of this corre-
+protocol leads us to consider a throughput time delay criterion as a
+                                                                                 spondence is to show for the simple case of a M/M/l          system in
+performance measure for optimal flow control of computer communication
+                                                                                 what way the maximum obtainable throughput depends on the
+networks. A closed network model consisting of a ./ M / 1 queuing system
+                                                                                 offered load and the average time delay.
+(the receiver node) controlled by an exponential queuing system with
+                                                                                     This correspondence is organized as follows. In Section II the
+variable rate (the source node) is considered. The flow control maximizing
+                                                                                 optimization criterion is defined. It is shown that maximizing the
+the throughput of the M / M / 1 queuing system in equilibrium under a
+                                                                                 throughput under a maximum time delay criterion is equivalent
+bounded average time delay criterion is shown to be a window flow control
+                                                                                 in the M/M/l       case with minimizing the probability that the
+mechanism. The window size L can be easily derived from the maximum
+                                                                                 system is empty. In Section III the maximum time delay that can
+tolerated average time delay T and the maximum offered load c. The
+                                                                                 be achieved with L packets (maximum buffer size) in the M/M/l
+dependence of the maximum throughput on the average time delay is also
+                                                                                 system is found. It is shown that the maximum achievable time
+analyzed.
+                                                                                 delay is strictly increasing with the number of packets. The
+                         I. INTRODUCTION                                         optimum control that maximizes the throughput with respect to a
+                                                                                 bounded average time delay criterion is given in Theorem 1. The
+   The throughput time delay trade-off as a performance criterion                maximum obtainable throughput is also specified as a function of
+for optimal control of simple queuing systems (that are used as                  the existing time delay in the system. It is further shown that the
+network models) has been recently studied. In investigating this                 so called throughput time delay function is continuously mono-
+trade-off Kleinrock [3], Bharath-Kumar [l], and Schwartz [7]                     tonically increasing and piecewise convex.
+have considered the “power” as an optimality criterion. This
+criterion, however, does not display the direct dependence be-                                  II. THE OPTIMIZATION CRITERION
+tween the maximum throughput and the average time delay.                            Let us consider the queuing system depicted in Fig. 1 in
+Schwartz mentions in [7] the problem of finding a state depen-                   equilibrium. From a total of N packets of the closed system, k are
+dent control to a queuing system with an exponential server. The                 assumed to be in the upper queue. The upper queue which has an
+realizable control should maximize the throughput under a maxi-                  exponential server p has to be controlled according to a suitable
+mum constraint on the average time delay. This optimization                      optimal&y criterion. The lower or feedback queue has an ex-
+criterion has, however, for the simple case of an M/M/l queuing                  ponential server (A,), 1 < k < N. Since there are a maximum of
+system a trivial solution (see Section II).                                      N packets in the above system, the upper queue can be seen to be
+                                                                                 an M/M/l     queuing system with a finite buffer size N. Without
+  Manuscript received October 6, 1981; revised September 10, 1982. This work     any loss of generality, therefore, the feedback queue models the
+was supported by the National ScienceFoundation under Grants ECS-81-06476        input stream to a M/M/l      system with a finite buffer size. The
+and ECS-81-08776.
+  The author is with the Department of Electrical Engineering, Columbia          above setting represents a simple model for the data link flow
+University, New York, NY 10027.                                                  control between two adjacent nodes in a computer network were
+
+                                                  00189448,‘83,‘1100-0914$01.00 01983 IEEE
+IEEE TRANSACTIONS      ON INFORMATION              THEORY,      VOL.   IT - 29, NO. 6, NOVEMBER   1983                                                                         915
+
+                                                                                                    Let xk denote the expression
+
+                    F-ml                                                                          for all k, 1 B k 6 N. Thus
+                                   N-PACKETS
+
+
+
+
+                                                                                                  and
+                    Fig. 1. Model for data link flow control.                                                                PO =              ‘,
+each packet is acknowledgedupon its arrival [9]. The upper queue                                                                         1+     CXk
+                                                                                                                                               k=l
+models the receiving node and the lower queue the source node.
+The time delay incurred on the acknowledgmentsis assumedto                                           Intuitively, maximizing the throughput by using a bounded
+be negligible. For modeling purposes it is also assumedthat the                                   time delay criterion is the same as minimizing the probability that
+sourcenode has an infinitely large pool of packets.                                               the system is empty. This assertion is proven in the following
+  The average throughput and the average time delay of the                                        lemma.
+M/M/l    system (upper queue) are given by [2], [6]:                                                 Lemma I: X = (A,), 1 < k < N, is optimum in the class of
+                                                      N                                           admissible controls for a given T, T E R,, if it achieves the
+                                 EYN      =    P    c      Pk
+                                                                                                  maximum
+                                                   k=l
+and
+                                                N
+                                               c kP,
+                                 E7N+$.-,
+                                                                                                  where 0 < xk < (c//J)~ = pk, for all k, 1 < k B N.
+                                              P c         Pk                                             Proof: Since the condition ErN Q T is equivalent with
+                                                k=l
+                                                                                                                            N
+respectively,where                                                                                                         c (k - @)X, d 0
+                                                                                                                            k=l
+                                         k-1 A,-,
+                              Pk    =    ,FO       TPO                                            and
+                                                                                                                       N
+and
+                                                    1                                                    EY,v=Po.      &X,=c1                                    =/Jo   -Po)
+                          PO =                                                                                        k=l
+
+                                                                                                                                                           k=l
+                                                                                                  the optimum control x = (hk), 1 < k < N, SatiSfieS (1).                  Q.E.D.
+denote the probabilities that the upper queue contains k packets,
+l<k<N.
+                                                                                                     Definition     4: The mapping F : R + -+ R, given by
+  Definition I: X = (hk), 1 < k < N, will hereafter denote the                                                           F(T) = Ey~TE~~
+control.                                                                                                                            N.
+  Following [5] we formally introduce now the class of admissi-                                   is called the throughput time delay function.
+ble controls.
+   Definition 2: The class of controls X = (hk), 1 d k < N,                                           III. OPTIMAL F L O W CONTROL OF THE M / M / 1 QUEUE
+satisfying the peak constraint                                                                      In order to simplify the proof of the main theorem, a seriesof
+                                    0 < A, d c,                                                   necessaryresults will be first presented. In Lemma 2 we derive
+                                                                                                  the expression for the maximum time delay and an achievable
+for all k, 1 Q k < N, where c, c E R,, is a constant is called                                    upper bound to it. In Lemma 3 it is shown that the maximum
+admissible.                                                                                       achievabletime delay in an M/M/l systemis increasing with the
+   Remark: The following analysis shows the need for introduc-
+                                                                                                  number of packets.
+ing the classof admissiblecontrols. Let us assumethat the rate of                                   Lemma 2: The maximum average time delay Tiz achieved
+the lower queuing system in Fig. 1 is infinitely large. Since the                                 with L packets in the systemis
+lower queue is a “short circuit” in this case,packets leaving the                                                                   r
+upper queuing system rejoin instantaneously its queue. W ith N
+packets in the closed system the time delay amounts to N//J and
+the throughput is equal with the maximum achievablevalue p. By                                                                                                                 (2)
+using only one packet in the system the time delay can be
+reduced to its minimum value l/p and the value of the through-                                                                                k=l
+put remains the same.
+   Definition 3: The control X = (A,), 1 Q k < N, is said to be
+                                                                                                          Proof   Let us first show that
+optimum over the class of admissible controls for a given T, T E
+R,, if the maximum                                                                                                                5     kx,           5    kpk
+                                                                                                                              k=l                    k=l
+                                        ma          EY,                                                                      -<---
+                                        ErN< T
+                                                                                                                                  i     xk
+is achieved.                                                                                                                      k=l
+916                                                                        IEEE TRANSACTIONS     ON INFORMATION                  THEORY,       VOL.   IT       29, NO.    6, NOVEMBER   1983
+
+or                                                                                 where 2 < L < N. The condition
+                                                                                                                            N
+
+                                                                                                                         c (k - I.LT)x, G 0,
+                                                                                                                        k=l
+
+Due to the symmetry in k and 1 and the fact that                                   can be written as
+                                     -xk < pk-‘,
+                                     x/                                                                   (L - pT)x,                  < -      f      (k - /JT)+
+                                                                                                                                               k=l
+for all k > I, the expression on the left-hand side is negative.                                                                               k#L
+Note also that                                                                     or since L - pT > 0
+                                     T’L’ < -L
+                                      max                                                                        L                        ; (k - jiT)x,.
+                                             P
+                                                                                                          xL ’ - L--                  pT k=l
+since                                                                                                                                       kZL
+                                                                                   Thus
+
+
+                                                                         Q.E.D.
+  Remark: The right-hand side of inequality (2) can be achieved
+whenp + 00. This corresponds to the situation when the served
+packets rejoin instantaneously the queue. L/p is then exactly the
+average time delay of a M/M/l’ queue having constantly L
+packets in the system. A simple equivalent expression for TAz is                                                      a&TL~l(L-k)pk.
+derived in the corollary to the Theorem I.                                                                                               k-l
+
+  Lemma 3: The maximum average time delay in the M/M/l                              Equality can be achieved if and only if
+system is strictly increasing with the number of packets L, i.e.,
+                                                                                                            (0,                 LSl<k<N;
+
+for all L, L < N.                                                                                Xk= &yLglh‘-                                         l)p’,              k = L;
+                                                                                                    i                             I-1
+
+       Proof: We have to show that                                                                          IPkj                 l<k<L-1.
+
+                              5      kpk       Lilkpk                               It remains only to show that
+                             k=l           <   k=l
+                                                                                                                                 0 < XL < PL,
+                                                L+l      ’
+                               It    Pk          c Pl‘                              or
+                              k=l               k=l                                                             L-l
+
+or                                                                                                    0 < c              (pT-           k)pk c (L - pT)pL,
+                                                                                                                k=l
+                         L
+                        c          (L + 1 - k)p” > 0.                               which is equivalent to
+                       k=l                                                                                            L-l
+The latter inequality is true since k < L + 1.                           Q.E.D.                                   c             kpk                        i      kpk
+                                                                                                           1 k=l
+                                                                                                           -.-<,++,
+     We can now give the following theorem.
+                                                                                                            ’          ‘clpk
+      Theorem I: Given that TCL,-”                                    the                                                                                   c Pk
+                             max <T<Th&),                      2<L<N,
+                                                                                                                       k=l                                 k=l
+optimum control of a M/M/l                     queue with a maximum of N
+packets in the system is given by                                                   or
+                    N-L+2<k<N;                                                                                              T’
+                                                                                                                             I.-1’ < T< TcL)
+                                                                                                                             max         maxi
+                        c          (pT - l)p’+lmL,           k=N-L-tl;                                                                                                                Q.E.D.
+                                                                                      Remark: Since the lower queue will contain at all times at least
+                    l<k<N-L.                                                        N - L packets, the optimum control can also be achieved by a
+Finally, the maximum throughput amounts to                                          control scheme using a total of N = L packets. We require that
+
+
+                                                                                               x, =        L,plp T 1;; (PT - l)d+‘-L>                                        k = 1.
+                                                                                                      i
+                                                                                    Therefore the optimal control is a window type mechanism. The
+        Proof: Let us assume that                                                   window size L, the maximum number of unacknowledged packets,
+                                                                                    can be easily derived from the maximum time delay of the
+                                                                                    system. Naturally the number of packets will depend on the
+ IEEE TRANSACTIONS         ON INFORMATION         THEORY,     VOL.   IT - 29, NO. 6, NOVEMBER    1983                                                        917
+
+
+
+
+                                                                                                 Time         delay
+                                                              Fig. 2. Throughput time delay function (p = 10, c = 7)
+
+
+maximum offered load (or line capacity into the system). The                                    and
+result obtained is known to be commonly implemented in prac-
+tice [9].
+   Corollary: If T = Thz then                                                                                                                  P<   1;
+
+                             F(T’z)=c.              l-pL                                                                                       p > 1.
+                                                   1 - pL+’
+and                                                                                               Lemma 4: The throughput time delay function is continuous
+                                                                                                nondecreasingon R +. Furthermore, for all T, T$&;‘) < T $ Tiz,
+                                                                                                L < N, F is convex.
+                                                                                                      Proof     The proof can be easily supplied,        Q.E.D.
+       Proof: From T = TAz we have                                                                 For p = 10 and c = 7 the throughput time delay function is
+                     L-l                                                                        depicted in Fig. 2. Fig. 3 depicts the parametrized throughput
+                                                                                                time delay function for various values of c. The proof of the
+                     ,sl     bT   - k)pk          = (L - /JT)P~
+                                                                                                “overall concave”behavior of the throughput time delay function
+                                                                                                is left to the reader as a straightforward exercise.
+and therefore
+                                            L-l                                                                         IV. CONCLUSION
+              A,   =L                 l-LkFl       (pT - k)pk = c.                                 In this correspondencewe have shown that the control which
+                           L - ,uTp
+                                                                                                maximizes the throughput of a M/M/l     queuing system under a
+The corresponding throughput amounts to                                                         bounded time delay and maximum-offered load criterion is state
+                                                                                                dependent. The number of packets that when optimally con-
+                                                                                                trolled lead to the maximum throughput has been shown to be
+                                                                      ,                         easily derivable from the preassignedupper bound on the average
+                                                                                                time delay T and the maximum admissible load c. The depen-
+                                                                                                dence of the maximum throughput on the averagetime delay and
+                                                        k=l
+                                                                                                the load c has also beeen investigated. The analysis of the
+or                                                                                              M/M/l      system has shown that it is appropriate to discuss
+                                                                                                congestion problems in terms of maximum throughput under a
+                            F(TA’)cc.              1-pL                                         bounded average time delay criterion. The offered load then
+                                                  1 - pL+‘.                                     appears only as a parameter. The results obtained for the data
+                                                                                                link control model adopted here are currently implemented in
+The computation of the time delay can be similarly done. Q.E.D.                                 practice.
+     Remark: One can easily see that
+                                                                                                                           ACKNOWLEDGMENT
+                                                              P < 1;                              The author would like to thank Prof. Mischa Schwartz for
+                     lim F(T,$z)         =        I’,
+                   L-00                                       pa     1;                         helpful discussionson this and related topics.
+918                                                                   IEEE TRANSACTIONS   ON INFORMATION      THEORY,   VOL.   IT - 29, NO. 6, NOVEMBER   1983
+
+
+
+
+                                                                                 Time     delay
+                                       Fig. 3. Dependence of throughput time delay function           on parameter
+                                                                   c (p = 10).
+
+                                REFERENCES                                     hand, the other source output, i.e., { Y }, has to be kept as secret as possible
+111 K.  Bharath-Kumar,     “Optimum   end-to-end flow control in networks,”    from the receiver or wiretappers. For this case the equivocation-distortion
+    Con/. Rec. lilt. Conf. Commun.. pp. 23.3.1-32.3.6, June 1980.              function r*(d) and the rate-distortion-equivocation function R * ( d, e) are
+PI L. Kleinrock, Queueing Systems, Volume I: Theory. New York: John            defined and evaluated. The former is the maximum achievable equivocation
+    Wiley, 1975, pp. 147-160.
+                                                                               of { Y } under the distortion tolerance d for {X}, and the latter is the
+[31 -,    “Power and deterministic rules of thumb for probabilistic problems
+    in computer communications,” Conf. Rec. Int. Conf. Commun., pp.            minimum rate necessary to attain both the equivocation tolerance e for
+    43.1.1-43.1.10, June 1979.                                                 { Y } and the distortion tolerance d for { X}. Some examples are included.
+141 S. S. Lam and M. Reiser, “Congestion control of store-and-fonvard
+    networks by input buffer limits-An analysis,” IEEE Trms. Commun.,                                      I. INTRODUCTION
+    vol. COM-27. no. 1, Jan. 1979.
+PI A. A. Lazar, Optimal information processing using counting point process       Let us consider a new kind of source coding problem. The
+    observations,” Ph.D. dissertation, Dept. of Electrical Engineering and     system we treat is the usual one-way communication system with
+    Computer Science, Princeton University, Princeton, NJ, Oct. 1980.
+                                                                               correlated source outputs { XY} as in Fig. 1. Now let us assume
+PI M. Schwartz, Computer Communicution Networks Design and Analysis.           that the proprietor of the system is an information service com-
+    Englewood Cliffs, NJ: Prentice Hall, 1976, pp. 242-258.
+[71 -3    “Routing and flow control in data networks,” IBM Res. Rep. RC        pany and a customer wants to obtain information about {X}.
+    8353 (X36319), IBM T. J. Watson Research Center, Yorktown Heights,         When the customer pays the charge for {X}, the company has to
+    NY, 1980.                                                                  supply the sequence {X} for him within a prescribed distortion
+F31 M. Gerla, “Routing and flow control, ” in Protocols and Techniquesfor
+    Dota Communication Networks, F. F. Kuo, Ed. Englewood Cliffs, NJ:          tolerance. This situation corresponds to ordinary source coding.
+    Prentice Hall, 1981, pp. 122-174.                                          However, since { X} -and { Y } are correlated, the customer can
+[91 A. S. Tanenbaum, Computer Networks. Englewood Cliffs, NJ: Prentice         estimate {Y} from {X} with some accuracy. Hence the company
+    Hall, 1981. pp. 137-164.                                                   needs to keep the information about {Y } as secret as possible
+                                                                               from the customer, as well as from wiretappers, because the
+                                                                               charge has been paid only for {X}. In this case, the code used in
+                                                                               the system should keep { Y } secret from one receiving the repro-
+                                                                               duction sequence {X} in addition to satisfying the distortion
+      A Source Coding Problem for Sources with Additional                      tolerance. The capability of keeping ( Y } secret may be evaluated
+                Outputs to Keep Secret from the                                by the equivocation function H(Y]W), where W = FE(XY) is
+                    Receiver or Wiretappers                                    the encoder output for X = (Xi, X,, . . ., X,,) and Y =
+                HIROSUKE      YAMAMOTO,       MEMBER,   IEEE
+                                                                               (y,, r,,. . ., Y,). It is this situation that is studied in this paper.
+                                                                               That is, we investigate the maximum achievable equivocation and
+                                                                               the minimum rate necessary to attain the prescribed distortion
+  Ahstrirct-A    new source coding problem is considered for a one-way         and equivocation tolerances.
+communication system with correlated source outputs { XY }. One of the            Since the equivocation can be regarded as a kind of distortion
+source outputs, i.e., (X}, must be transmitted to the receiver within a        measure, the above problem may be considered as a source
+prescribed distortion tolerance as in ordinary source coding. On the other     coding problem with multiple constraints [l], [2]. However, since
+                                                                               the equivocation is neither a per-letter distortion measure nor a
+  Manuscript received December 28, 1981; revised March 9, 1983. This work      weighted-average distortion measure, we cannot quote their re-
+was supported in part by the Sakkokai Foundation, Japan. This work was         sults.
+presented at the Fourth Symposium on Information and Its Applications,            In Section II a formal and precise statement of the problem
+Kashikojima, Japan, November 1981.
+  The author is with the Department of Electronic Engineering, Tokushima       and results are given. Section III contains some examples. All the
+University, 2-1 Minami-josanjima, Tokushima, 770 Japan.                        theorems and lemmas are proved in the Appendix.
+
+                                                   0018-9448/83/1100-0918$01.00 01983 IEEE
+

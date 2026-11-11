@@ -1,0 +1,1453 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-13",
+  "baseline_commit": "c61df92b13ad2877596450f20c1646746f1bc05a",
+  "status": "validated_native_law_followup",
+  "environment": {
+    "system_python": "3.10.20 (main, Mar  3 2026, 14:59:16) [Clang 21.1.4 ]",
+    "framework_python": "Python 3.11.15",
+    "coverage": "Coverage.py, version 7.16.2 with C extension\nFull documentation is at https://coverage.readthedocs.io/en/7.16.2",
+    "pytest": "pytest 9.1.1",
+    "cmake": "cmake version 4.4.4",
+    "compiler": {
+      "id": "GNU",
+      "path": "/usr/bin/c++",
+      "version": "13.3.0"
+    },
+    "native_bridge_used_for_integrated_suite": "/tmp/trapdoor-deletion-native-build/ribbon_bridge"
+  },
+  "execution": [
+    {
+      "stage": "initial_tests_import_collision",
+      "command": [
+        "/home/spinoza/.codex/worktrees/9c46/trapdoor-computing-oai/framework/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=research/native-law-coverage.ini",
+        "-m",
+        "pytest",
+        "framework/tests",
+        "research/experiments",
+        "-q"
+      ],
+      "duration_seconds": 167.936,
+      "exit_code": 1,
+      "stdout": "........................................................................ [ 16%]\n........................................................................ [ 32%]\n........................................................................ [ 49%]\n........................................................................ [ 65%]\n................................................................F......F [ 82%]\n.FF..................................................................... [ 98%]\n.....                                                                    [100%]\n=================================== FAILURES ===================================\n_______________ test_fixture_selection_is_declared_and_disjoint ________________\n\napi = <native.Probe object at 0x7dfbc7a69b10>\n\n    def test_fixture_selection_is_declared_and_disjoint(api):\n>       from run import fixtures\nE       ImportError: cannot import name 'fixtures' from 'run' (/home/spinoza/.codex/worktrees/9c46/trapdoor-computing-oai/research/experiments/observer-design/run.py)\n\nresearch/experiments/native-law-deletion/test_native_law_deletion.py:106: ImportError\n____________ test_direct_quick_study_checks_all_declared_transfers _____________\n\napi = <native.Probe object at 0x7dfbc7a69b10>\n\n    def test_direct_quick_study_checks_all_declared_transfers(api):\n>       from run import study\nE       ImportError: cannot import name 'study' from 'run' (/home/spinoza/.codex/worktrees/9c46/trapdoor-computing-oai/research/experiments/observer-design/run.py)\n\nresearch/experiments/native-law-deletion/test_native_law_deletion.py:172: ImportError\n___________________ test_exhausted_key_selection_is_explicit ___________________\n\napi = <native.Probe object at 0x7dfbc7a69b10>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dfbc7ba8dd0>\n\n    def test_exhausted_key_selection_is_explicit(api,monkeypatch):\n        import run\n>       monkeypatch.setattr(run,'SCAN_CAP',0)\nE       AttributeError: <module 'run' from '/home/spinoza/.codex/worktrees/9c46/trapdoor-computing-oai/research/experiments/observer-design/run.py'> has no attribute 'SCAN_CAP'\n\nresearch/experiments/native-law-deletion/test_native_law_deletion.py:187: AttributeError\n_______________ test_retry_seed_recovery_and_nonempty_exhaustion _______________\n\napi = <native.Probe object at 0x7dfbc7a69b10>\n\n    def test_retry_seed_recovery_and_nonempty_exhaustion(api):\n>       from run import select\nE       ImportError: cannot import name 'select' from 'run' (/home/spinoza/.codex/worktrees/9c46/trapdoor-computing-oai/research/experiments/observer-design/run.py)\n\nresearch/experiments/native-law-deletion/test_native_law_deletion.py:194: ImportError\n=========================== short test summary info ============================\nFAILED framework/native-law-deletion/test_native_law_deletion.py::test_fixture_selection_is_declared_and_disjoint\nFAILED framework/native-law-deletion/test_native_law_deletion.py::test_direct_quick_study_checks_all_declared_transfers\nFAILED framework/native-law-deletion/test_native_law_deletion.py::test_exhausted_key_selection_is_explicit\nFAILED framework/native-law-deletion/test_native_law_deletion.py::test_retry_seed_recovery_and_nonempty_exhaustion\n4 failed, 433 passed in 167.51s (0:02:47)\n"
+    },
+    {
+      "stage": "tests",
+      "command": [
+        "/home/spinoza/.codex/worktrees/9c46/trapdoor-computing-oai/framework/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=research/native-law-coverage.ini",
+        "-m",
+        "pytest",
+        "framework/tests",
+        "research/experiments",
+        "-q"
+      ],
+      "duration_seconds": 176.387,
+      "exit_code": 0,
+      "stdout": "........................................................................ [ 16%]\n........................................................................ [ 32%]\n........................................................................ [ 49%]\n........................................................................ [ 65%]\n........................................................................ [ 82%]\n........................................................................ [ 98%]\n.....                                                                    [100%]\n437 passed in 176.01s (0:02:56)\n"
+    },
+    {
+      "stage": "full_cli",
+      "command": [
+        "/home/spinoza/.codex/worktrees/9c46/trapdoor-computing-oai/framework/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--append",
+        "--rcfile=research/native-law-coverage.ini",
+        "research/experiments/native-law-deletion/run.py",
+        "--profile",
+        "full",
+        "--output",
+        "/tmp/trapdoor-native-law-final-results.json"
+      ],
+      "duration_seconds": 192.951,
+      "exit_code": 0,
+      "stdout": "short-opposite-survivor-42 complete\nlong-diffuse-42 complete\nlong-concentrated-42 complete\nshort-opposite-survivor-43 complete\nlong-diffuse-43 complete\nlong-concentrated-43 complete\n{\"artifacts_improving_support_ceiling\": 266, \"decoded_strict_target_met_all\": false, \"failed_builds\": 2, \"failed_selections\": 0, \"max_decoded_delta\": \"16597/65536\", \"max_delta\": \"28825/65536\", \"max_transfer_uncertainty\": \"34874110239967/64000000000000\", \"retries\": 0, \"strict_target_met_all\": false, \"successful_builds\": 266, \"transfers_improving_support_ceiling\": 260}\n"
+    },
+    {
+      "stage": "coverage_json",
+      "command": [
+        "/home/spinoza/.codex/worktrees/9c46/trapdoor-computing-oai/framework/.venv/bin/python",
+        "-m",
+        "coverage",
+        "json",
+        "--rcfile=research/native-law-coverage.ini",
+        "-o",
+        "/tmp/trapdoor-native-law-final-coverage.json"
+      ],
+      "duration_seconds": 0.385,
+      "exit_code": 0,
+      "stdout": "Wrote JSON report to /tmp/trapdoor-native-law-final-coverage.json\n"
+    }
+  ],
+  "tests": {
+    "passed": 437,
+    "failed": 0,
+    "skipped": 0,
+    "new_study_tests": 37,
+    "native_bridge_enabled": true,
+    "initial_integrated_run": {
+      "passed": 433,
+      "failed": 4,
+      "cause": "New tests imported generic run and received cached observer-design module.",
+      "resolution": "Explicit uniquely named importlib runner; existing observer module preserved.",
+      "independent_combined_normal_passed": 106,
+      "independent_combined_preloaded_collision_passed": 106
+    },
+    "final_new_test_sha256": "b30e451961be1bd0902967cbd57bf8a2a1203d8750b39ae72f170158adfe3e68"
+  },
+  "experiment": {
+    "path": "experiments/native-law-deletion/results.json",
+    "bytes": 21688811,
+    "sha256": "8f8e6df5d9707f8ed44a63a70a6d52fda5cd6769bf552adb9f5f3dfebac40c51",
+    "native_source_pin": "be92fa6f1ea982f0758851e830e3a9aee94ee357",
+    "source_hash_entries_verified": 40,
+    "requested_builds": 268,
+    "successful_builds": 266,
+    "empty_failures": 2,
+    "nonempty_failures": 0,
+    "retries": 0,
+    "successful_deletion_comparisons": 260,
+    "queries_per_artifact": 65536,
+    "native_queries_per_full_run": 17432576,
+    "parent_full_cli_byte_identical": true,
+    "full_cli_instrumented_for_coverage": true,
+    "summary": {
+      "artifacts_improving_support_ceiling": 266,
+      "decoded_strict_target_met_all": false,
+      "failed_builds": 2,
+      "failed_selections": 0,
+      "max_decoded_delta": "16597/65536",
+      "max_delta": "28825/65536",
+      "max_transfer_uncertainty": "34874110239967/64000000000000",
+      "retries": 0,
+      "strict_target_met_all": false,
+      "successful_builds": 266,
+      "transfers_improving_support_ceiling": 260
+    },
+    "scope": "Fixed artifacts and declared common finite query law only; fixtures are not independent construction samples; empty builds excluded only from successful-artifact bounds."
+  },
+  "coverage": {
+    "measurement": "Fresh complete framework and seven-study tests plus covered full native-law CLI. Old unchanged study full CLIs were not repeated in this coverage session. Python statements and branches only; native C++ coverage unmeasured.",
+    "groups": {
+      "framework_python": {
+        "covered_lines": 877,
+        "num_statements": 904,
+        "covered_branches": 259,
+        "num_branches": 280,
+        "missing_lines": 27,
+        "missing_branches": 21,
+        "num_partial_branches": 21
+      },
+      "all_research_python": {
+        "covered_lines": 1973,
+        "num_statements": 2035,
+        "covered_branches": 639,
+        "num_branches": 698,
+        "missing_lines": 62,
+        "missing_branches": 59,
+        "num_partial_branches": 57
+      },
+      "native_law_python": {
+        "covered_lines": 268,
+        "num_statements": 269,
+        "covered_branches": 114,
+        "num_branches": 128,
+        "missing_lines": 1,
+        "missing_branches": 14,
+        "num_partial_branches": 14
+      }
+    },
+    "files": {
+      "framework/src/trapdoor_framework/__init__.py": {
+        "summary": {
+          "covered_lines": 10,
+          "num_statements": 10,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100",
+          "num_branches": 0,
+          "num_partial_branches": 0,
+          "covered_branches": 0,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "framework/src/trapdoor_framework/analysis.py": {
+        "summary": {
+          "covered_lines": 131,
+          "num_statements": 131,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100",
+          "num_branches": 50,
+          "num_partial_branches": 0,
+          "covered_branches": 50,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "framework/src/trapdoor_framework/backends/__init__.py": {
+        "summary": {
+          "covered_lines": 5,
+          "num_statements": 5,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100",
+          "num_branches": 0,
+          "num_partial_branches": 0,
+          "covered_branches": 0,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "framework/src/trapdoor_framework/backends/gf2.py": {
+        "summary": {
+          "covered_lines": 55,
+          "num_statements": 56,
+          "percent_covered": 97.5,
+          "percent_covered_display": "98",
+          "missing_lines": 1,
+          "excluded_lines": 0,
+          "percent_statements_covered": 98.21428571428571,
+          "percent_statements_covered_display": "98",
+          "num_branches": 24,
+          "num_partial_branches": 1,
+          "covered_branches": 23,
+          "missing_branches": 1,
+          "percent_branches_covered": 95.83333333333333,
+          "percent_branches_covered_display": "96"
+        },
+        "missing_lines": [
+          23
+        ],
+        "missing_branches": [
+          [
+            22,
+            23
+          ]
+        ]
+      },
+      "framework/src/trapdoor_framework/backends/phf.py": {
+        "summary": {
+          "covered_lines": 61,
+          "num_statements": 62,
+          "percent_covered": 97.14285714285714,
+          "percent_covered_display": "97",
+          "missing_lines": 1,
+          "excluded_lines": 6,
+          "percent_statements_covered": 98.38709677419355,
+          "percent_statements_covered_display": "98",
+          "num_branches": 8,
+          "num_partial_branches": 1,
+          "covered_branches": 7,
+          "missing_branches": 1,
+          "percent_branches_covered": 87.5,
+          "percent_branches_covered_display": "88"
+        },
+        "missing_lines": [
+          88
+        ],
+        "missing_branches": [
+          [
+            87,
+            88
+          ]
+        ]
+      },
+      "framework/src/trapdoor_framework/backends/reference.py": {
+        "summary": {
+          "covered_lines": 30,
+          "num_statements": 30,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100",
+          "num_branches": 2,
+          "num_partial_branches": 0,
+          "covered_branches": 2,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "framework/src/trapdoor_framework/backends/ribbon.py": {
+        "summary": {
+          "covered_lines": 88,
+          "num_statements": 92,
+          "percent_covered": 92.85714285714286,
+          "percent_covered_display": "93",
+          "missing_lines": 4,
+          "excluded_lines": 0,
+          "percent_statements_covered": 95.65217391304348,
+          "percent_statements_covered_display": "96",
+          "num_branches": 20,
+          "num_partial_branches": 4,
+          "covered_branches": 16,
+          "missing_branches": 4,
+          "percent_branches_covered": 80.0,
+          "percent_branches_covered_display": "80"
+        },
+        "missing_lines": [
+          52,
+          85,
+          101,
+          125
+        ],
+        "missing_branches": [
+          [
+            51,
+            52
+          ],
+          [
+            84,
+            85
+          ],
+          [
+            100,
+            101
+          ],
+          [
+            124,
+            125
+          ]
+        ]
+      },
+      "framework/src/trapdoor_framework/contracts.py": {
+        "summary": {
+          "covered_lines": 56,
+          "num_statements": 58,
+          "percent_covered": 94.73684210526316,
+          "percent_covered_display": "95",
+          "missing_lines": 2,
+          "excluded_lines": 26,
+          "percent_statements_covered": 96.55172413793103,
+          "percent_statements_covered_display": "97",
+          "num_branches": 18,
+          "num_partial_branches": 2,
+          "covered_branches": 16,
+          "missing_branches": 2,
+          "percent_branches_covered": 88.88888888888889,
+          "percent_branches_covered_display": "89"
+        },
+        "missing_lines": [
+          45,
+          48
+        ],
+        "missing_branches": [
+          [
+            44,
+            45
+          ],
+          [
+            47,
+            48
+          ]
+        ]
+      },
+      "framework/src/trapdoor_framework/demo.py": {
+        "summary": {
+          "covered_lines": 52,
+          "num_statements": 58,
+          "percent_covered": 90.54054054054055,
+          "percent_covered_display": "91",
+          "missing_lines": 6,
+          "excluded_lines": 0,
+          "percent_statements_covered": 89.65517241379311,
+          "percent_statements_covered_display": "90",
+          "num_branches": 16,
+          "num_partial_branches": 1,
+          "covered_branches": 15,
+          "missing_branches": 1,
+          "percent_branches_covered": 93.75,
+          "percent_branches_covered_display": "94"
+        },
+        "missing_lines": [
+          47,
+          88,
+          89,
+          90,
+          91,
+          95
+        ],
+        "missing_branches": [
+          [
+            94,
+            95
+          ]
+        ]
+      },
+      "framework/src/trapdoor_framework/ensemble_demo.py": {
+        "summary": {
+          "covered_lines": 45,
+          "num_statements": 47,
+          "percent_covered": 94.73684210526316,
+          "percent_covered_display": "95",
+          "missing_lines": 2,
+          "excluded_lines": 0,
+          "percent_statements_covered": 95.74468085106383,
+          "percent_statements_covered_display": "96",
+          "num_branches": 10,
+          "num_partial_branches": 1,
+          "covered_branches": 9,
+          "missing_branches": 1,
+          "percent_branches_covered": 90.0,
+          "percent_branches_covered_display": "90"
+        },
+        "missing_lines": [
+          123,
+          127
+        ],
+        "missing_branches": [
+          [
+            126,
+            127
+          ]
+        ]
+      },
+      "framework/src/trapdoor_framework/ensembles.py": {
+        "summary": {
+          "covered_lines": 81,
+          "num_statements": 81,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100",
+          "num_branches": 20,
+          "num_partial_branches": 0,
+          "covered_branches": 20,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "framework/src/trapdoor_framework/execution.py": {
+        "summary": {
+          "covered_lines": 80,
+          "num_statements": 80,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100",
+          "num_branches": 28,
+          "num_partial_branches": 0,
+          "covered_branches": 28,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "framework/src/trapdoor_framework/representations.py": {
+        "summary": {
+          "covered_lines": 47,
+          "num_statements": 50,
+          "percent_covered": 91.42857142857143,
+          "percent_covered_display": "91",
+          "missing_lines": 3,
+          "excluded_lines": 0,
+          "percent_statements_covered": 94.0,
+          "percent_statements_covered_display": "94",
+          "num_branches": 20,
+          "num_partial_branches": 3,
+          "covered_branches": 17,
+          "missing_branches": 3,
+          "percent_branches_covered": 85.0,
+          "percent_branches_covered_display": "85"
+        },
+        "missing_lines": [
+          19,
+          22,
+          42
+        ],
+        "missing_branches": [
+          [
+            18,
+            19
+          ],
+          [
+            21,
+            22
+          ],
+          [
+            41,
+            42
+          ]
+        ]
+      },
+      "framework/src/trapdoor_framework/semantics.py": {
+        "summary": {
+          "covered_lines": 106,
+          "num_statements": 114,
+          "percent_covered": 90.2439024390244,
+          "percent_covered_display": "90",
+          "missing_lines": 8,
+          "excluded_lines": 0,
+          "percent_statements_covered": 92.98245614035088,
+          "percent_statements_covered_display": "93",
+          "num_branches": 50,
+          "num_partial_branches": 8,
+          "covered_branches": 42,
+          "missing_branches": 8,
+          "percent_branches_covered": 84.0,
+          "percent_branches_covered_display": "84"
+        },
+        "missing_lines": [
+          26,
+          45,
+          49,
+          63,
+          105,
+          107,
+          120,
+          122
+        ],
+        "missing_branches": [
+          [
+            25,
+            26
+          ],
+          [
+            44,
+            45
+          ],
+          [
+            46,
+            49
+          ],
+          [
+            62,
+            63
+          ],
+          [
+            104,
+            105
+          ],
+          [
+            106,
+            107
+          ],
+          [
+            119,
+            120
+          ],
+          [
+            121,
+            122
+          ]
+        ]
+      },
+      "framework/src/trapdoor_framework/training.py": {
+        "summary": {
+          "covered_lines": 30,
+          "num_statements": 30,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100",
+          "num_branches": 14,
+          "num_partial_branches": 0,
+          "covered_branches": 14,
+          "missing_branches": 0,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100"
+        },
+        "missing_lines": [],
+        "missing_branches": []
+      },
+      "research/experiments/artifact-observation/run.py": {
+        "summary": {
+          "covered_lines": 176,
+          "num_statements": 178,
+          "percent_covered": 98.61111111111111,
+          "percent_covered_display": "99",
+          "missing_lines": 2,
+          "excluded_lines": 0,
+          "percent_statements_covered": 98.87640449438203,
+          "percent_statements_covered_display": "99",
+          "num_branches": 38,
+          "num_partial_branches": 1,
+          "covered_branches": 37,
+          "missing_branches": 1,
+          "percent_branches_covered": 97.36842105263158,
+          "percent_branches_covered_display": "97"
+        },
+        "missing_lines": [
+          323,
+          327
+        ],
+        "missing_branches": [
+          [
+            326,
+            327
+          ]
+        ]
+      },
+      "research/experiments/codec-geometry/run.py": {
+        "summary": {
+          "covered_lines": 461,
+          "num_statements": 478,
+          "percent_covered": 94.66463414634147,
+          "percent_covered_display": "95",
+          "missing_lines": 17,
+          "excluded_lines": 0,
+          "percent_statements_covered": 96.44351464435147,
+          "percent_statements_covered_display": "96",
+          "num_branches": 178,
+          "num_partial_branches": 18,
+          "covered_branches": 160,
+          "missing_branches": 18,
+          "percent_branches_covered": 89.88764044943821,
+          "percent_branches_covered_display": "90"
+        },
+        "missing_lines": [
+          106,
+          293,
+          371,
+          374,
+          376,
+          378,
+          380,
+          387,
+          408,
+          445,
+          458,
+          466,
+          469,
+          557,
+          581,
+          652,
+          656
+        ],
+        "missing_branches": [
+          [
+            103,
+            106
+          ],
+          [
+            247,
+            245
+          ],
+          [
+            292,
+            293
+          ],
+          [
+            370,
+            371
+          ],
+          [
+            373,
+            374
+          ],
+          [
+            375,
+            376
+          ],
+          [
+            377,
+            378
+          ],
+          [
+            379,
+            380
+          ],
+          [
+            386,
+            387
+          ],
+          [
+            407,
+            408
+          ],
+          [
+            444,
+            445
+          ],
+          [
+            456,
+            458
+          ],
+          [
+            465,
+            466
+          ],
+          [
+            468,
+            469
+          ],
+          [
+            556,
+            557
+          ],
+          [
+            580,
+            581
+          ],
+          [
+            649,
+            652
+          ],
+          [
+            655,
+            656
+          ]
+        ]
+      },
+      "research/experiments/deletion-design/design.py": {
+        "summary": {
+          "covered_lines": 174,
+          "num_statements": 181,
+          "percent_covered": 93.92712550607287,
+          "percent_covered_display": "94",
+          "missing_lines": 7,
+          "excluded_lines": 0,
+          "percent_statements_covered": 96.13259668508287,
+          "percent_statements_covered_display": "96",
+          "num_branches": 66,
+          "num_partial_branches": 8,
+          "covered_branches": 58,
+          "missing_branches": 8,
+          "percent_branches_covered": 87.87878787878788,
+          "percent_branches_covered_display": "88"
+        },
+        "missing_lines": [
+          33,
+          49,
+          55,
+          97,
+          131,
+          183,
+          185
+        ],
+        "missing_branches": [
+          [
+            15,
+            20
+          ],
+          [
+            32,
+            33
+          ],
+          [
+            48,
+            49
+          ],
+          [
+            54,
+            55
+          ],
+          [
+            96,
+            97
+          ],
+          [
+            130,
+            131
+          ],
+          [
+            182,
+            183
+          ],
+          [
+            184,
+            185
+          ]
+        ]
+      },
+      "research/experiments/deletion-design/run.py": {
+        "summary": {
+          "covered_lines": 158,
+          "num_statements": 176,
+          "percent_covered": 88.84297520661157,
+          "percent_covered_display": "89",
+          "missing_lines": 18,
+          "excluded_lines": 0,
+          "percent_statements_covered": 89.77272727272727,
+          "percent_statements_covered_display": "90",
+          "num_branches": 66,
+          "num_partial_branches": 9,
+          "covered_branches": 57,
+          "missing_branches": 9,
+          "percent_branches_covered": 86.36363636363636,
+          "percent_branches_covered_display": "86"
+        },
+        "missing_lines": [
+          16,
+          17,
+          18,
+          19,
+          37,
+          190,
+          207,
+          216,
+          218,
+          221,
+          278,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          288
+        ],
+        "missing_branches": [
+          [
+            15,
+            16
+          ],
+          [
+            36,
+            37
+          ],
+          [
+            189,
+            190
+          ],
+          [
+            206,
+            207
+          ],
+          [
+            212,
+            235
+          ],
+          [
+            215,
+            216
+          ],
+          [
+            217,
+            218
+          ],
+          [
+            219,
+            221
+          ],
+          [
+            287,
+            288
+          ]
+        ]
+      },
+      "research/experiments/fixed-label-codecs/run.py": {
+        "summary": {
+          "covered_lines": 343,
+          "num_statements": 356,
+          "percent_covered": 95.850622406639,
+          "percent_covered_display": "96",
+          "missing_lines": 13,
+          "excluded_lines": 0,
+          "percent_statements_covered": 96.34831460674157,
+          "percent_statements_covered_display": "96",
+          "num_branches": 126,
+          "num_partial_branches": 5,
+          "covered_branches": 119,
+          "missing_branches": 7,
+          "percent_branches_covered": 94.44444444444444,
+          "percent_branches_covered_display": "94"
+        },
+        "missing_lines": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          407,
+          409,
+          410,
+          411,
+          412,
+          413,
+          414,
+          516
+        ],
+        "missing_branches": [
+          [
+            22,
+            23
+          ],
+          [
+            304,
+            307
+          ],
+          [
+            339,
+            341
+          ],
+          [
+            406,
+            407
+          ],
+          [
+            413,
+            395
+          ],
+          [
+            413,
+            414
+          ],
+          [
+            515,
+            516
+          ]
+        ]
+      },
+      "research/experiments/history-refresh/run.py": {
+        "summary": {
+          "covered_lines": 81,
+          "num_statements": 83,
+          "percent_covered": 97.02970297029702,
+          "percent_covered_display": "97",
+          "missing_lines": 2,
+          "excluded_lines": 0,
+          "percent_statements_covered": 97.59036144578313,
+          "percent_statements_covered_display": "98",
+          "num_branches": 18,
+          "num_partial_branches": 1,
+          "covered_branches": 17,
+          "missing_branches": 1,
+          "percent_branches_covered": 94.44444444444444,
+          "percent_branches_covered_display": "94"
+        },
+        "missing_lines": [
+          152,
+          156
+        ],
+        "missing_branches": [
+          [
+            155,
+            156
+          ]
+        ]
+      },
+      "research/experiments/native-law-deletion/laws.py": {
+        "summary": {
+          "covered_lines": 77,
+          "num_statements": 77,
+          "percent_covered": 97.52066115702479,
+          "percent_covered_display": "98",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100",
+          "num_branches": 44,
+          "num_partial_branches": 3,
+          "covered_branches": 41,
+          "missing_branches": 3,
+          "percent_branches_covered": 93.18181818181819,
+          "percent_branches_covered_display": "93"
+        },
+        "missing_lines": [],
+        "missing_branches": [
+          [
+            9,
+            -6
+          ],
+          [
+            11,
+            -6
+          ],
+          [
+            49,
+            -46
+          ]
+        ]
+      },
+      "research/experiments/native-law-deletion/native.py": {
+        "summary": {
+          "covered_lines": 98,
+          "num_statements": 99,
+          "percent_covered": 93.10344827586206,
+          "percent_covered_display": "93",
+          "missing_lines": 1,
+          "excluded_lines": 0,
+          "percent_statements_covered": 98.98989898989899,
+          "percent_statements_covered_display": "99",
+          "num_branches": 46,
+          "num_partial_branches": 9,
+          "covered_branches": 37,
+          "missing_branches": 9,
+          "percent_branches_covered": 80.43478260869566,
+          "percent_branches_covered_display": "80"
+        },
+        "missing_lines": [
+          75
+        ],
+        "missing_branches": [
+          [
+            71,
+            -67
+          ],
+          [
+            74,
+            75
+          ],
+          [
+            81,
+            -73
+          ],
+          [
+            87,
+            -84
+          ],
+          [
+            92,
+            -89
+          ],
+          [
+            98,
+            -89
+          ],
+          [
+            102,
+            -89
+          ],
+          [
+            107,
+            -104
+          ],
+          [
+            109,
+            -104
+          ]
+        ]
+      },
+      "research/experiments/native-law-deletion/run.py": {
+        "summary": {
+          "covered_lines": 93,
+          "num_statements": 93,
+          "percent_covered": 98.47328244274809,
+          "percent_covered_display": "98",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100",
+          "num_branches": 38,
+          "num_partial_branches": 2,
+          "covered_branches": 36,
+          "missing_branches": 2,
+          "percent_branches_covered": 94.73684210526316,
+          "percent_branches_covered_display": "95"
+        },
+        "missing_lines": [],
+        "missing_branches": [
+          [
+            27,
+            25
+          ],
+          [
+            90,
+            69
+          ]
+        ]
+      },
+      "research/experiments/observer-design/run.py": {
+        "summary": {
+          "covered_lines": 312,
+          "num_statements": 314,
+          "percent_covered": 99.23469387755102,
+          "percent_covered_display": "99",
+          "missing_lines": 2,
+          "excluded_lines": 0,
+          "percent_statements_covered": 99.36305732484077,
+          "percent_statements_covered_display": "99",
+          "num_branches": 78,
+          "num_partial_branches": 1,
+          "covered_branches": 77,
+          "missing_branches": 1,
+          "percent_branches_covered": 98.71794871794872,
+          "percent_branches_covered_display": "99"
+        },
+        "missing_lines": [
+          661,
+          665
+        ],
+        "missing_branches": [
+          [
+            664,
+            665
+          ]
+        ]
+      }
+    },
+    "remaining_gap_assessment": [
+      "New laws.py: all 77statements; unexercised branches reject invalid uint32/high-rank inputs or invalid window geometry.",
+      "New native.py: 98/99statements; missing line 75 rejects invalid requested seed or attempt cap. Other partial branches reject corrupt response magic/counts/geometry and bridge failures.",
+      "New run.py: all 93statements; partial branches include scanning beyond the first selection chunk and successful deletion without a successful original state.",
+      "Malformed native requests, genuine retry/exhaustion and unsupported empty inputs were tested; Python coverage does not establish C++ branch coverage."
+    ]
+  },
+  "independent_review": {
+    "mathematical": "reviews/2026-10-13-native-law-math-review.md",
+    "code": "reviews/2026-10-13-native-law-code-review.md",
+    "prior_art": "reviews/2026-10-13-native-law-prior-art.md",
+    "dossier_scope_review": "Independent mathematical reviewer accepted conditional usefulness and scope; next-goal negative conclusion narrowed to actual threshold violation or failure of the tested certificate.",
+    "checkers": [
+      {
+        "script": "reviews/native-law-theory-checks.py",
+        "output": "reviews/native-law-theory-checks.json",
+        "script_sha256": "8a944853d1684b2e64481dda1e95964421e242ef364ca506d827123bfd59e441",
+        "output_sha256": "ad3dfe733452e5fdadb5c572fa1187f7f91d1cf1b2d10b69e823d569cdc3355f",
+        "parent_reproduced_byte_identically": true,
+        "result": {
+          "scope": "independent exact Fraction raw-XOR checks; no native builder or hash emulation",
+          "exhaustive": {
+            "laws_checked": 8768,
+            "cases": [
+              {
+                "width": 1,
+                "physical_words": 5,
+                "band": 3,
+                "laws_checked": 64
+              },
+              {
+                "width": 2,
+                "physical_words": 4,
+                "band": 3,
+                "laws_checked": 512
+              },
+              {
+                "width": 3,
+                "physical_words": 4,
+                "band": 3,
+                "laws_checked": 8192
+              }
+            ]
+          },
+          "witnesses": {
+            "same_tail_ranks": [
+              0,
+              0,
+              1
+            ],
+            "rank_profile_witness_delta": [
+              "0",
+              "1/3"
+            ],
+            "one_row_feature_laws": 56,
+            "full_tail_rank_biased_coefficients_delta": "1/2",
+            "averaging_hides_fixed_artifact_delta": "1/2",
+            "rank_three_pointmass_delta": "7/8",
+            "rank_three_pointmass_fourier_energy": 7
+          },
+          "passed": true
+        }
+      },
+      {
+        "script": "reviews/native-law-review-checks.py",
+        "output": "reviews/native-law-review-checks.json",
+        "script_sha256": "658d6e705a22c09c218ebe1a7421a6a8190edb3f643e77531f19167c8e1e6b39",
+        "output_sha256": "2fcd7e4de258e44aca87d15a74acfd5378505900724e0e0019dac59d8328d636",
+        "parent_reproduced_byte_identically": true,
+        "result": {
+          "status": "pass",
+          "layout_law_cases": 3072,
+          "union_mask_checks": 18,
+          "sparse_mask_cases": 12288,
+          "native_width_one_row_cases": 510,
+          "shared_hash_support_cases": 326,
+          "clipping_counterexample": {
+            "rank": 3,
+            "point_mass_tv": "7/8",
+            "sum_b_squared": 7,
+            "fourier_bound_squared": "7/4",
+            "original_clipped_certificate": 1,
+            "corrected_clipped_certificate": "7/8"
+          },
+          "success_selection_counterexample": {
+            "unconditional_mixture_tv": 0,
+            "conditional_success_tv": "1/2",
+            "success_probability": "1/2"
+          },
+          "projection_counterexample": {
+            "coefficient_tv": "1/2",
+            "raw_output_tv": 0
+          },
+          "limits": "Exact synthetic laws and raw XOR; no native query quality or untested deletion guarantee."
+        }
+      },
+      {
+        "script": "reviews/native-law-boundary-probe.py",
+        "output": "reviews/native-law-boundary-probe.json",
+        "script_sha256": "c7cb10e174af3f313f54696dd42ac59c58863d22b96414911b012e020e45e59b",
+        "output_sha256": "557eb16a211c419d3ea827164121b62d929228d7c08ee5fdad6448b597ac4e4f",
+        "parent_reproduced_byte_identically": true,
+        "result": {
+          "adapter_sha256": "7799de849c272e676230687e26896ccca7762ebba528d9088718ef653cf2edd5",
+          "any_initial_law_worst_change_lower_bound": [
+            1051,
+            8192
+          ],
+          "baseline": "c61df92",
+          "decoder": "complete two-leaf MSB decoder; injective on {0, 0x80000000}",
+          "empty_rebuild": "invalid build count",
+          "epsilon": "native default",
+          "keys_hex": [
+            "6e61746976652d6c61772d6f70706f736974652d7375727669766f722d34322d38",
+            "6e61746976652d6c61772d6f70706f736974652d7375727669766f722d34322d30"
+          ],
+          "method": "unchanged native bridge; prior audited adapter; direct counts, no new diagnostic/law imports",
+          "native_pin": "be92fa6f1ea982f0758851e830e3a9aee94ee357",
+          "observed_worst_change": [
+            11119,
+            65536
+          ],
+          "query_universe": {
+            "disjoint_from_original_members": true,
+            "encoding": "all unsigned16 integers as two big-endian bytes",
+            "law": "uniform",
+            "size": 65536
+          },
+          "requested_seed": 42,
+          "states": [
+            {
+              "actual_deletion_loss": [
+                0,
+                1
+              ],
+              "artifact_sha256": "cc86c3f82b0aac5f156e4a6d9de8940be7f75221505176c7ee7dda18fb9e451f",
+              "decoded_reference_deviation": [
+                2725,
+                16384
+              ],
+              "deleted": [],
+              "ideal_deletion_loss": [
+                0,
+                1
+              ],
+              "nonzero_cells": [
+                [
+                  1,
+                  2147483648
+                ],
+                [
+                  2,
+                  2147483648
+                ]
+              ],
+              "physical_rows": 66,
+              "raw_counts": [
+                [
+                  0,
+                  21868
+                ],
+                [
+                  2147483648,
+                  43668
+                ]
+              ],
+              "raw_reference_deviation": [
+                2725,
+                16384
+              ],
+              "successful_seed": 13930160852258120406
+            },
+            {
+              "actual_deletion_loss": [
+                5697,
+                65536
+              ],
+              "artifact_sha256": "5451b3f5e27444b37ac5e0986268f4778e1af7f8ab2f742360842c3806e8b9bd",
+              "decoded_reference_deviation": [
+                16597,
+                65536
+              ],
+              "deleted": [
+                0
+              ],
+              "ideal_deletion_loss": [
+                0,
+                1
+              ],
+              "nonzero_cells": [
+                [
+                  1,
+                  2147483648
+                ]
+              ],
+              "physical_rows": 65,
+              "raw_counts": [
+                [
+                  0,
+                  16171
+                ],
+                [
+                  2147483648,
+                  49365
+                ]
+              ],
+              "raw_reference_deviation": [
+                16597,
+                65536
+              ],
+              "successful_seed": 13930160852258120406
+            },
+            {
+              "actual_deletion_loss": [
+                11119,
+                65536
+              ],
+              "artifact_sha256": "416d1e3b260775429749b14e2f78e808be259e1a9147f5cf18456b073f659366",
+              "decoded_reference_deviation": [
+                219,
+                65536
+              ],
+              "deleted": [
+                1
+              ],
+              "ideal_deletion_loss": [
+                0,
+                1
+              ],
+              "nonzero_cells": [
+                [
+                  0,
+                  2147483648
+                ]
+              ],
+              "physical_rows": 65,
+              "raw_counts": [
+                [
+                  0,
+                  32987
+                ],
+                [
+                  2147483648,
+                  32549
+                ]
+              ],
+              "raw_reference_deviation": [
+                219,
+                65536
+              ],
+              "successful_seed": 13930160852258120406
+            }
+          ],
+          "status": "passed",
+          "survivor_law_gap": [
+            1051,
+            4096
+          ],
+          "values": [
+            2147483648,
+            2147483648
+          ]
+        }
+      },
+      {
+        "script": "reviews/native-law-independent-review.py",
+        "output": "reviews/native-law-independent-review.json",
+        "script_sha256": "08f05641156270671c04bbcfd31bc218442a45c37e63307c2fb662c22d0b6da8",
+        "output_sha256": "8b3d2672a111e325d6d86bfa3eb1308f9256656ef9e7076491e29a868fd713b2",
+        "parent_reproduced_byte_identically": true,
+        "result": {
+          "random_raw_xor_laws": 1000,
+          "random_rational_sqrt_checks": 1000,
+          "all_zero_nonempty_native_pass": true,
+          "retry_fixture": {
+            "requested_seed": 44,
+            "attempts": 2,
+            "successful_seed": 4128681134126209196
+          }
+        }
+      },
+      {
+        "script": "reviews/native-law-report-audit.py",
+        "output": "reviews/native-law-report-audit.json",
+        "script_sha256": "aa34e517a8ffb19cb93d2afc9c6d19208f66645a075b5759ab3d24c5944ff41d",
+        "output_sha256": "519deef5c6e909b6e8ffd36d94fae521a4f486c152088afdd4564efba21527a0",
+        "parent_reproduced_byte_identically": true,
+        "result": {
+          "results_sha256": "8f8e6df5d9707f8ed44a63a70a6d52fda5cd6769bf552adb9f5f3dfebac40c51",
+          "successful_record_counts_and_laws": 266,
+          "transfer_laws": 260,
+          "artifact_hashes_verified": 266,
+          "profile": "full",
+          "source_hash_mismatches": []
+        }
+      },
+      {
+        "script": "reviews/native-law-protocol-audit.py",
+        "output": "reviews/native-law-protocol-audit.json",
+        "script_sha256": "9f63af7615a758ace193adba00f8cbdc76aa358154a012c6aa52fbe2da2194b5",
+        "output_sha256": "4536533209f34553a67190ed84b7f0cd8424fbe917b45cd958574ee24b4a712e",
+        "parent_reproduced_byte_identically": true,
+        "result": {
+          "build_truncated_prefixes_rejected": 55,
+          "trailing_bytes_rejected": true,
+          "invalid_magic_nan_geometry_count_zero_keys_rejected": true
+        }
+      }
+    ]
+  },
+  "preservation": {
+    "checked_files": 1344,
+    "changed": [],
+    "missing": [],
+    "agents_sha256": "4086ba1cf4376a0e835c280aeebd88aad52b2c0b245084d0a924e20faac03b9a",
+    "agents_unchanged": true,
+    "original_git_status_sha256": "c82fae1eb0d0e993c41ea1163a8530bc5c3a967f8e008e0787785d8a594908d8",
+    "original_git_status_unchanged": true,
+    "worktree_agents_present": false,
+    "preserved_tracked_paths_unchanged": true
+  },
+  "research_index": {
+    "claims": 81,
+    "source_records": 84,
+    "primary_inspections_this_followup": 6,
+    "new_primary_source_records": 1,
+    "markdown_files_checked": 60,
+    "local_and_external_links_parsed": 529,
+    "missing_local_links": 0,
+    "json_files_parsed": 35,
+    "unique_claim_and_source_ids": true,
+    "all_claim_source_ids_and_local_evidence_resolve": true
+  },
+  "limitations": [
+    "The structural 1/8 target fails; exact finite diffuse deviations nevertheless meet 1/8.",
+    "Uniform-span loss is zero in all 260 successful deletion comparisons; no representative optimization or general all-keys/build-average guarantee follows.",
+    "Needed parity counts are measured from exhaustive native outputs; no predictive algorithm or original general Fourier theorem is established.",
+    "Full C++ code/branch coverage and production workload applicability remain unmeasured."
+  ]
+}

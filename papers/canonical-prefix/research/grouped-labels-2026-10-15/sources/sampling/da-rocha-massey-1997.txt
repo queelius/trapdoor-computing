@@ -1,0 +1,122 @@
+                                                                                                        ISIT 1997, Ulm, Germany, June 29 { July 4
+
+      On the Entropy Bound for Optimum Homophonic Substitution
+                                        Valdemar C. da Rocha Jr.1 and James L. Massey2
+       1
+           CODEC, Dept. Electronics & Systems, P.O. Box 780, Fed. Univ. Pernambuco, 50711-970 Recife PE, BRAZIL
+            2
+              Signal & Info. Proc. Lab., Swiss Federal Inst. Tech., ETH-Zentrum, CH-8092, Zurich, SWITZERLAND
+
+   Abstract | A proof is given of the fact that, for                      distribution V jU ( j i ). Because the binary homophonic cod-
+                                                                                          P       : u
+
+optimum binary pre x-free homophonic coding, the                          ing is optimum, j+1  j 2 for all  1, which implies that
+                                                                                              p          p =          j
+
+entropy of a homophone is less than 2 bits greater                        1 2 1  1. It suces to consider 1 2 1 1. Letting
+                                                                           =   < p                                        =   < p   <
+
+than that of its antecedent regardless of the alphabet                       ( j = i ) = ( 1 2 . . .) denote the entropy in bits of the
+                                                                          H V U       u       h p ;p ;
+
+size for this antecedent.                                                 probability distribution ( 1 2 3 . . .), we have
+                                                                                                          p ;p ;p ;
+
+
+
+               I. Proof of the Entropy Bound                                 ( j = i ) = ( 1 )+(1 , 1 ) ( 2 (1 , 1 ) 3 (1 , 1 ) . . .)
+                                                                          H V U        u     h p          p    h p =     p  ;p =      p   ;     :
+
+
+Homophonic substitution is a cryptographic technique for re-              The condition 1 2 1 1 now implies that
+                                                                                             = < p <
+
+ducing the redundancy of a message to be enciphered at the
+cost of plaintext expansion. In 1988, Gunther [2] introduced                              ( j = i ) 1 + 12 ( 1 2 . . .)
+                                                                                          H V U      u    <        h q ;q ;
+
+variable-length homophonic substitution, in which the homo-
+phones (or \substitutes") for a particular letter of the mes-             where ( 1 2 3 . . .) = ( 2 (1 , 1 ) 3 (1 , 1 ) . . .). Thus
+                                                                                    q ;q ;q ;         p =        p  ;p =      p   ;
+
+sage can have di erent lengths and di erent probabilities of              qj +1  j 2 for all  1, which implies that 1 2
+                                                                                    q =          j                              =   1  1.
+                                                                                                                                    < q
+
+selection, and showed that this technique can remove all re-              Iterating this argument gives
+dundancy from the homophonically coded sequence, produc-
+ing what Shannon calls a strongly ideal cipher [1] while also                    ( j = i ) 1 + 12 (1 + 12 (1 + 12 (1 + . . . ))) = 2 (1)
+                                                                               H V U      u   <                                         ;
+
+reducing plaintext expansion.                                             which implies that ( j ) 2 bits. 2
+    For simplicity, we consider binary homophonic coding of                                     H V U <
+
+                                                                              Suppose now that U ( i ) = i 2r for positive integers i
+the output sequence U1 ; U2 ; U3 ; . . . of an L-ary discrete mem-                                 P   u       N =
+
+                                                                          and with i odd. It sucies to consider 3  i 2r ,
+                                                                                                                                             N
+
+
+oryless source, for which the homophonic coding problem re-                      r       N                                          N
+
+                                                                          which implies that  2 and that the number, i , of terms in
+                                                                                                                                          <
+
+
+duces to that for a single random variable U taking values                                      r                              n
+
+                                                                          the expansion of i as a sum of distinct nonnegative integer
+in fu1 ; u2 ; . . . ; uL g where L  2 and all L values have non-                             N
+
+                                                                          powers of 2 satis es 2  i  . This further implies that the
+zero probability. The homophone V for U takes values in                                               n      r
+
+                                                                          number of terms in the sum in (1) is i , 1 and hence that this
+the set fv1 ; v2 ; . . . g, which may be nite or countably in-                                                      n
+
+                                                                          sum is at most 2 , 2,(ni ,2) . We have proved the following
+  nite, and is characterized by the fact that for each j there            bound which, for = 2, implies ( j ) 1 bit.
+is exactly one i such that PV jU (vj jui ) 6= 0. The homophone                                n                 H V U <
+
+
+V = (X1 ; X2 ; . . . ; XW ), where Xi is a binary random vari-            Theorem 2 For optimum binary homophonic coding of an -              L
+able and where W is also a random variable. It is required                ary random variable such that U ( i ) can be expressed as
+                                                                                                   U             P    u
+that (X1 ; X2 ; . . . ; XW ) be a pre x-free encoding of V , i.e., that   a sum of at most n distict negative integer powers of 2 for =     i
+the homophones be distinct and none be the pre x of an- ; ; ; L           1 2 . . . , the conditional entropy ( j ) of the homophone
+                                                                                                                   H V U
+other. The homophonic coding is perfect if the components V                   given satis es
+                                                                                     U
+X1 ; X2 ; . . . ; XW of the homophone V are independent and
+
+coin-tossing, and is optimum if it is perfect and minimizes                                  ( j ) 2 , 2,(n,2) bits,
+                                                                                             H V U <
+
+E[W ] among perfect homophonic codings.                                   if  n > 1 and ( j ) = 0 if = 1.
+                                                                                          H V U            n
+    It was shown in [3, Proposition 3] that a binary homophonic
+coding scheme is optimum if and only if, for every i, the prob-
+abilities PV (vj ) = PV U (vj ; ui ) = PV jU (vj jui )PU (ui ), j  1, of                            References
+the homophones are equal (in some order) to the terms in the [1] C.E. Shannon, "Communication Theory of Secrecy Systems",
+decomposition of PU (ui ) as a nite sum of distinct negative                   Bell System Tech. J., vol. 28, pp. 656-715, Oct., 1949.
+integer powers of 2, when this is possible, and as an in nite [2] Ch.G. Gunther, \A Universal Algorithm for Homophonic Cod-
+such sum otherwise.                                                            ing", pp. 405-414 in Advances in ryptology-Eurocrypt'88, Lec-
+    In [3], the upper bound H (V jU ) < 2 bits, independent of                 ture Notes in Computer Science, No.330. Heidelberg and New
+L, is asserted for optimum binary homophonic substitution,
+                                                                               York: Springer, 1988.
+but the simple \proof" given there is fallacious. One purpose             [3]  H.N.  Jendal, Y.J.B. Kuhn and J.L. Massey, \An Information-
+of this paper is to present a (valid) proof. Another purpose                   Theoretic Approach to Homophonic Substitution", pp. 382-394
+                                                                               in Advances in Cryptology-Eurocrypt'89, Lecture Notes in Com-
+is to strengthen the upper bound by including its dependence                   puter Science, No.434. Heidelberg and New York: Springer,
+on the number of terms in the expansion of PU (ui ).                           1990.
+Theorem 1 For optimum binary homophonic coding of an
+L-ary random variable U , the conditional entropy H (V jU ) of
+
+the homophone V given U is less than 2 bits.                                                   Acknowledgements
+                                                              The rst author's research was supported by the Brazilian
+Proof: Let 1 2 3 . . . be the (possibly in nitely many) non- National Council for Scienti c and Technological Devel-
+             p ;p ;p ;
+
+zero terms in decreasing order of the conditional probability opment (CNPq) under Grant No. 304214/77-9.
+

@@ -1,0 +1,1250 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-15",
+  "baseline_commit": "8e5249e",
+  "baseline_inventory": "../../corpus.json",
+  "baseline_inventory_sha256": "50a06c0cd5812adf702d9a912ad87fd2bf9ed5de2e5b22907106f7df5b918da7",
+  "scope": "Bounded provenance increment. Original inventories and sources are unchanged. Public and authorized local/private relevant research only.",
+  "policies": {
+    "raw_snapshots": "Exact UTF-8 GitHub MCP payloads or original downloaded binary bytes. Captured Rmd Git blob independently checked.",
+    "byte_deduplication": "SHA-256 exact bytes only; no source/PDF equivalence assumed.",
+    "body_hash": "SHA-256 of whitespace-collapsed BeautifulSoup article div.content get_text; body matches are text equivalence only, not independent works.",
+    "passage_blocks": "Derived p/h1-h4/li/pre/table text blocks omit stand-alone math div nodes; use raw HTML or full extracted text for formulas.",
+    "reading": "Only specified ranges/pages/blocks count as read; captured content is not automatically read.",
+    "date_interpretation": "Git dates, document metadata, PDF creation and deposit timestamps remain separate. Publicly retrievable historical Git objects do not prove first public disclosure at their authored dates.",
+    "refresh": "At active research checkpoints and before claim finalization; no scheduled process."
+  },
+  "counts": {
+    "baseline_checked": 1344,
+    "baseline_unchanged": 1344,
+    "versions_cataloged": 18,
+    "distinct_snapshot_bytes": 18,
+    "new_primary_sources_found_in_baseline_roots": 0
+  },
+  "versions": [
+    {
+      "id": "entropy-map-2024",
+      "work": "entropy-map",
+      "snapshot": "snapshots/entropy-map-2024.Rmd",
+      "sha256": "2910c8f2bac5d143069c99392ecc41290191a1d51cefbc8e7775a206b46959c0",
+      "bytes": 16151,
+      "url": "https://github.com/queelius/bernoulli_data_type/blob/7fb8d42f84f8c513a55ac20a53f3fc9d964b3bfa/entropy-maps-paper/entropy-map.Rmd",
+      "visibility": "public_historical_git_blob",
+      "dates": {
+        "frontmatter": "2021-06-17",
+        "git_author": "2024-02-19T13:47:27Z",
+        "git_committer": "2024-02-19T13:47:27Z",
+        "publicly_retrieved": "2026-10-15",
+        "first_public_availability": null
+      },
+      "reading": {
+        "depth": "full_source",
+        "lines": [
+          1,
+          286
+        ],
+        "limitations": "Git commit date is not independently verified first public disclosure."
+      },
+      "passages": [
+        {
+          "locator": {
+            "kind": "lines",
+            "path": "snapshots/entropy-map-2024.Rmd",
+            "first": 19,
+            "last": 42
+          },
+          "text": "The basic theory behind an entropy map is to map values in the domain to values in\nthe codomain by *hashing* to a prefix-free code in the codomain. We do not store\nanything related to the domain, since we are simply hashing them, and a prefix\nof that hash will be used as a code for a value in the codomain.\n\nWe actually allow for many different codes for each value in the codomain, so that,\nfor instance, a code for, say, the value `a` may be `00`, `01`, `10`, and `11`.\nNotice that we can efficiently decode this as `a` if the hash is less than 4.\n\nSuppose $\\Pr\\{f(X) = y\\} = p_y$, $X \\sim p_X$, then the optimally space-efficient code,\nassuming a uniform hash function $h$, is to assign prefix-free codes for $y$ whose\nprobability of being mapped to by $h$ sums to $p_y$. In this case, the expected\nbit length is given by\n$$\n    \\ell = -\\sum_{y \\in \\mathcal{Y}} p_y \\log_2 p_y,\n$$\nwhich if we imagine sampling $x$ from $\\mathcal{X}$ with $p_X$ and then mapping to\n$y = f(x)$ and observing the sequence of $y$'s, then the expected bit length is\nthe entropy of the sequence of $y$'s. This is why we call it an entroy map.\n\nIf $\\mathcal{X}$ is finite, then we can just imagine implicitly encoding the domain\nand then for each value in the domain, storing the prefix-free code that it maps to,\nwhich has an average bit length of $\\ell$$ and\na total bit length of $|X| \\ell$.",
+          "interpretation": "Multiple prefix words per logical output and entropy claim precede the current study."
+        },
+        {
+          "locator": {
+            "kind": "lines",
+            "path": "snapshots/entropy-map-2024.Rmd",
+            "first": 44,
+            "last": 53
+          },
+          "text": "## Rate distortion: Bernoulli maps\nWe can allow rate distortion, too, by failing to code for some of the elements\nproperly. For instance, a popular choice is when one of the values, say $y'$, is\n*extremely* common such that, for instance, $p_{y'} > .99$, then we can give it a\nprefix-free code that sums to $p_{y'}$ and then *not* code for it in the entropy map,\nin which case it will, for some randomly selected $x \\in \\mathcal{X}$, be mapped to\n$y'$ with probability $p_{y'}$ (which is sufficiently large, and can be made as\nclose to $1$ as desired if we wish to trade space for accuracy), and then for the\nremaining values in the domain, code for them correctly (or also allow errors on\nthem, too, but only after trying to find correct codes for each of them).",
+          "interpretation": "Loss-sensitive omission of frequent outputs is an existing proposal."
+        },
+        {
+          "locator": {
+            "kind": "lines",
+            "path": "snapshots/entropy-map-2024.Rmd",
+            "first": 258,
+            "last": 285
+          },
+          "text": "## Algorithms\n\nThe simplest algorithm is a one-level hash function evaluation, where we hash the\ndomain values concatenated with some bit string $b$ such that when we decode the values\n$h(x + b)$, $x \\in \\mathcal{X}$, we get a prefix-free code for $y = f(x)$.\n\n### Two-level hash function evaluation\nThe more practical solution is a two-level hash scheme. First, we hash each \n$x \\in \\mathcal{X}$ concatented with the same bit string $b$, same as before. However,\nwe use this hash value to index into a hash table $H$ at, say, index $j$. Now, we\nchoose a bit string for $H[j]$ for each $x \\in \\mathcal{X}$ that hashes to $j$ such\nthat $f(x) = \\text{decode}(h(x + H[j]))$.\n\nThis way, we can keep the probability\n$p_j = \\prod_x \\Pr\\{ f(x) = \\text{decode}(h(x + H[j]))\\}$ for each $x$ that hashes\nto $j$ more or less constant, independent of the size of the codomain $\\mathcal{X}$,\nby choosing an appropriately-sized hash table $H$.\n\nSince each decoding is an independent Bernoulli trial, we see that\nthe probability that a particular $x$ that hashes to $j$ is decoded correctly is\nthe number of hashes that are a prefix-free code for $f(x)$ divided by the total number of\nhashes (e.g., an $N$ bit hash function has $2^N$ possible values).\n\n### Oblivious entropy maps\nAn *oblivious* entropy map is just an entropy map where the hash function is\napplied to trapdoors of $\\mathcal{X}$ and the prefix-free codes for $\\mathcal{Y}$\nhave no rythm or reason to them, e.g., a random selection of hash values for each\nvalue in $\\mathcal{Y}$.",
+          "interpretation": "One-level and bucketed seed search are present; no canonical linear-source theorem."
+        }
+      ],
+      "baseline_exact_duplicates": [],
+      "git_blob": "1c13b36ab9fc4c09034a68ee6e273b728ef957b5",
+      "git_commit": "7fb8d42f84f8c513a55ac20a53f3fc9d964b3bfa",
+      "status": "new_historical_version",
+      "transport": "GitHub MCP"
+    },
+    {
+      "id": "entropy-map-2025",
+      "work": "entropy-map",
+      "snapshot": "snapshots/entropy-map-2025.html",
+      "sha256": "04d595cfb13a40bc14d5489bbb0cbdd93c63321ba757db7b08197c8a816f8168",
+      "bytes": 41235,
+      "url": "https://github.com/queelius/queelius.github.io/blob/820159a014b37da3c53f19220d6d5c26a18f5571/post/entropy-map/index.html",
+      "visibility": "public_web_and_git",
+      "dates": {
+        "displayed_original": "2024-02-18T00:00:00Z",
+        "displayed_modified": "2025-04-04T13:04:12-05:00",
+        "git_author": "2025-12-18T06:32:50Z",
+        "git_committer": "2025-12-18T06:32:50Z",
+        "publicly_retrieved": "2026-10-15",
+        "first_public_availability": null
+      },
+      "reading": {
+        "depth": "selected_passages_and_comparison",
+        "blocks": [
+          2,
+          3,
+          4,
+          52,
+          54,
+          55,
+          58
+        ],
+        "limitations": "Full preserved HTML is available; selected body passages and relevant formulas were inspected. Code listings in Boolean post were not audited."
+      },
+      "passages": [
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/entropy-map-2025.blocks.json",
+            "block": 2
+          },
+          "text": "The basic theory behind an entropy map is to map values in the domain to values in\nthe codomain by hashing to a prefix-free code in the codomain. We do not store\nanything related to the domain, since we are simply hashing them, and a prefix\nof that hash will be used as a code for a value in the codomain.",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/entropy-map-2025.blocks.json",
+            "block": 3
+          },
+          "text": "We actually allow for many different codes for each value in the codomain, so that,\nfor instance, a code for, say, the value a may be 00 , 01 , 10 , and 11 .\nNotice that we can efficiently decode this as a if the hash is less than 4.",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/entropy-map-2025.blocks.json",
+            "block": 4
+          },
+          "text": "Suppose $\\Pr\\{f(X) = y\\} = p_y$, $X \\sim p_X$, then the optimally space-efficient code,\nassuming a uniform hash function $h$, is to assign prefix-free codes for $y$ whose\nprobability of being mapped to by $h$ sums to $p_y$. In this case, the expected\nbit length is given by",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/entropy-map-2025.blocks.json",
+            "block": 52
+          },
+          "text": "The simplest algorithm is a one-level hash function evaluation, where we hash the\ndomain values concatenated with some bit string $b$ such that when we decode the values\n$h(x + b)$, $x \\in \\mathcal{X}$, we get a prefix-free code for $y = f(x)$.",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/entropy-map-2025.blocks.json",
+            "block": 54
+          },
+          "text": "The more practical solution is a two-level hash scheme. First, we hash each\n$x \\in \\mathcal{X}$ concatented with the same bit string $b$, same as before. However,\nwe use this hash value to index into a hash table $H$ at, say, index $j$. Now, we\nchoose a bit string for $H[j]$ for each $x \\in \\mathcal{X}$ that hashes to $j$ such\nthat $f(x) = \\text{decode}(h(x + H[j]))$.",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/entropy-map-2025.blocks.json",
+            "block": 55
+          },
+          "text": "This way, we can keep the probability\n$p_j = \\prod_x \\Pr\\{ f(x) = \\text{decode}(h(x + H[j]))\\}$ for each $x$ that hashes\nto $j$ more or less constant, independent of the size of the codomain $\\mathcal{X}$,\nby choosing an appropriately-sized hash table $H$.",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/entropy-map-2025.blocks.json",
+            "block": 58
+          },
+          "text": "An oblivious entropy map is just an entropy map where the hash function is\napplied to trapdoors of $\\mathcal{X}$ and the prefix-free codes for $\\mathcal{Y}$\nhave no rythm or reason to them, e.g., a random selection of hash values for each\nvalue in $\\mathcal{Y}$.",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        }
+      ],
+      "baseline_exact_duplicates": [],
+      "git_commit": "820159a014b37da3c53f19220d6d5c26a18f5571",
+      "status": "new_historical_version",
+      "transport": "GitHub MCP",
+      "article_text_sha256": "3098bd547e24f3d7f14270a23b475f892e7dea496ddf5ce2f84a15a1c9489688"
+    },
+    {
+      "id": "entropy-map-current",
+      "work": "entropy-map",
+      "snapshot": "snapshots/entropy-map-current.html",
+      "sha256": "535253105056577c0c5ad4d3a74c9bf1f6fb2a947c11f4685233213ffb956b96",
+      "bytes": 82250,
+      "url": "https://github.com/queelius/queelius.github.io/blob/66123bd81149f6c37afb797e317c8cfabe2a6165/post/entropy-map/index.html",
+      "visibility": "public_web_and_git",
+      "dates": {
+        "displayed_original": "2024-02-18T00:00:00Z",
+        "displayed_modified": "2026-07-08T20:39:07-05:00",
+        "git_author": "2026-10-15T05:52:02Z",
+        "git_committer": "2026-10-15T05:52:02Z",
+        "publicly_retrieved": "2026-10-15",
+        "first_public_availability": null
+      },
+      "reading": {
+        "depth": "selected_passages_and_comparison",
+        "blocks": [
+          2,
+          3,
+          4,
+          49,
+          51,
+          52,
+          55
+        ],
+        "limitations": "Full preserved HTML is available; selected body passages and relevant formulas were inspected. Code listings in Boolean post were not audited."
+      },
+      "passages": [
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/entropy-map-current.blocks.json",
+            "block": 2
+          },
+          "text": "An entropy map approximates a function $f : \\mathcal{X} \\to \\mathcal{Y}$ by hashing domain values to prefix-free codes in the codomain. We store nothing about the domain itself. We just hash, and a prefix of that hash serves as a code for a codomain value.",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/entropy-map-current.blocks.json",
+            "block": 3
+          },
+          "text": "We allow multiple codes per codomain value. For instance, the value a might be encoded by 00 , 01 , 10 , and 11 . If the hash is less than 4, we decode it as a .",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/entropy-map-current.blocks.json",
+            "block": 4
+          },
+          "text": "Suppose $\\Pr\\lbrace f(X) = y\\rbrace = p_y$ where $X \\sim p_X$. The optimally space-efficient code, assuming a uniform hash function $h$, assigns prefix-free codes for $y$ whose probability of being selected by $h$ sums to $p_y$. The expected bit length is",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/entropy-map-current.blocks.json",
+            "block": 49
+          },
+          "text": "The simplest algorithm: hash domain values concatenated with a bit string $b$ and decode the result. Find $b$ such that $h(x + b)$ decodes to the correct $f(x)$ for all $x \\in \\mathcal{X}$.",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/entropy-map-current.blocks.json",
+            "block": 51
+          },
+          "text": "The practical version uses a two-level scheme. First, hash each $x \\in \\mathcal{X}$ concatenated with a bit string $b$ (same as before), but use the result to index into a hash table $H$ at position $j$. Then choose a bit string for $H[j]$ for each $x$ mapping to $j$ such that $f(x) = \\text{decode}(h(x + H[j]))$.",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/entropy-map-current.blocks.json",
+            "block": 52
+          },
+          "text": "This keeps the success probability $p_j = \\prod_x \\Pr\\lbrace f(x) = \\text{decode}(h(x + H[j]))\\rbrace$ roughly constant for each bucket, independent of the total domain size, by choosing an appropriately sized hash table.",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/entropy-map-current.blocks.json",
+            "block": 55
+          },
+          "text": "An oblivious entropy map applies the hash function to trapdoors of $\\mathcal{X}$ rather than elements directly, and the prefix-free codes for $\\mathcal{Y}$ have no discernible structure (a random assignment of hash values to codomain values). This is relevant to my work on encrypted search.",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        }
+      ],
+      "baseline_exact_duplicates": [],
+      "git_commit": "66123bd81149f6c37afb797e317c8cfabe2a6165",
+      "status": "revised_public_version",
+      "transport": "GitHub MCP",
+      "article_text_sha256": "bc7d97168c372cab2b9cb337f374310ed97a81b545a0a300757eb6c2f4d76f3a"
+    },
+    {
+      "id": "boolean-2025",
+      "work": "boolean-post",
+      "snapshot": "snapshots/boolean-2025.html",
+      "sha256": "9d4d430fa5291b4b4591883a6fb8059e2b650e745fd29d75d6b0fd9317e4521c",
+      "bytes": 107335,
+      "url": "https://github.com/queelius/queelius.github.io/blob/820159a014b37da3c53f19220d6d5c26a18f5571/post/trapdoor-boolean-model/index.html",
+      "visibility": "public_web_and_git",
+      "dates": {
+        "displayed_original": "2023-06-17T00:00:00Z",
+        "displayed_modified": "2025-11-05T09:23:58-06:00",
+        "git_author": "2025-12-18T06:32:50Z",
+        "git_committer": "2025-12-18T06:32:50Z",
+        "publicly_retrieved": "2026-10-15",
+        "first_public_availability": null
+      },
+      "reading": {
+        "depth": "selected_passages_and_comparison",
+        "blocks": [
+          53,
+          182,
+          184,
+          186
+        ],
+        "limitations": "Full preserved HTML is available; selected body passages and relevant formulas were inspected. Code listings in Boolean post were not audited."
+      },
+      "passages": [
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/boolean-2025.blocks.json",
+            "block": 53
+          },
+          "text": "where $\\&$, $|$, and $\\sim$ are defined on $\\{0,1\\}^n$ as the bitwise $\\operatorname{and}$, $\\operatorname{or}$, and $\\operatorname{not}$ operations respectively. We have a homomorphism\n$F$ defined as\n\\begin{align*}\nF (\\cap) &= |,\\\\\nF (\\cup) &= \\&\\\\\nF (\\complement) &= \\sim,\\\\\nF (\\emptyset) &= 0^n,\\\\\nF (X^{*}) &= 1^n,\\\\\nF (\\{x_{j_1}, \\ldots, x_{j_k}\\}) &= 0^n | h(x_{j_1}) | \\cdots | h(x_{j_k}),\n\\end{align*}\nwhere $h : X^{*} \\mapsto \\{0,1\\}^n$ is a cryptographic hash function, $s \\in X^{*}$ is a secret, and $\\{x_{j_1}, \\ldots, x_{j_k}\\} \\subseteq X^{*}$.",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/boolean-2025.blocks.json",
+            "block": 182
+          },
+          "text": "is the probability of $a$ being generated by from some data generating process $D$. We can transform the homomorphism $F$ to mapping each $a \\in X$ to multiple hashes inversely proportional to $\\Pr{}_D(a)$ to satisfy the property",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/boolean-2025.blocks.json",
+            "block": 184
+          },
+          "text": "When we do a membership query, we uniformly sample one of these representations so that the unigram distribution of elements in $\\{0,1\\}$ is uniform. This is a kind of marginal uniformity that is a property of the transformation $F$.",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/boolean-2025.blocks.json",
+            "block": 186
+          },
+          "text": "Only the marginal distribution of unigrams are uniformly distributed. Correlations in the joint distributions of the free semigroup $X^{*}$, such as bigrams, are not accounted for. We can apply this transformation to larger sequences, but the space complexity grows exponentially with the length of the sequence for a fixed false positive rate. In practice, for large $X$, even the unigram model may need to be approximated due to space limitations.",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        }
+      ],
+      "baseline_exact_duplicates": [],
+      "git_commit": "820159a014b37da3c53f19220d6d5c26a18f5571",
+      "status": "new_historical_version",
+      "transport": "GitHub MCP",
+      "article_text_sha256": "1a27383937565764c7e6611380f3ed2ab5ed87752010e0ce3ba1cd99da14d50e"
+    },
+    {
+      "id": "boolean-current",
+      "work": "boolean-post",
+      "snapshot": "snapshots/boolean-current.html",
+      "sha256": "c46758b99547707d7b74f4957c1e0a6373a91f5ef40d82272ecca30dab12e842",
+      "bytes": 139404,
+      "url": "https://github.com/queelius/queelius.github.io/blob/66123bd81149f6c37afb797e317c8cfabe2a6165/post/trapdoor-boolean-model/index.html",
+      "visibility": "public_web_and_git",
+      "dates": {
+        "displayed_original": "2023-06-17T00:00:00Z",
+        "displayed_modified": "2026-07-08T13:26:31-05:00",
+        "git_author": "2026-10-15T05:52:02Z",
+        "git_committer": "2026-10-15T05:52:02Z",
+        "publicly_retrieved": "2026-10-15",
+        "first_public_availability": null
+      },
+      "reading": {
+        "depth": "selected_passages_and_comparison",
+        "blocks": [
+          179,
+          181,
+          183
+        ],
+        "limitations": "Full preserved HTML is available; selected body passages and relevant formulas were inspected. Code listings in Boolean post were not audited."
+      },
+      "passages": [
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/boolean-current.blocks.json",
+            "block": 179
+          },
+          "text": "is the probability of $a$ being generated from some data generating process $D$. We can transform homomorphism $F$ to map each $a \\in X$ to multiple hashes inversely proportional to $\\Pr_D(a)$, satisfying",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/boolean-current.blocks.json",
+            "block": 181
+          },
+          "text": "When doing a membership query, we uniformly sample one of these representations so that the unigram distribution of elements in $\\lbrace0,1\\rbrace$ is uniform. This is a kind of marginal uniformity .",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/boolean-current.blocks.json",
+            "block": 183
+          },
+          "text": "Only the marginal distribution of unigrams is uniformly distributed. Correlations in the joint distributions of $X^{\\ast}$, such as bigrams, are not accounted for. We can apply the transformation to larger sequences, but space complexity grows exponentially with sequence length for a fixed false positive rate. In practice, even the unigram model may need approximation due to space limits.",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        }
+      ],
+      "baseline_exact_duplicates": [],
+      "git_commit": "66123bd81149f6c37afb797e317c8cfabe2a6165",
+      "status": "revised_public_version",
+      "transport": "GitHub MCP",
+      "article_text_sha256": "76a748bb788ce83d1c26ac68e941ec4d15f7c5bc851766618bf0bff0ee958c5a"
+    },
+    {
+      "id": "ranking-2025",
+      "work": "ranking-post",
+      "snapshot": "snapshots/ranking-2025.html",
+      "sha256": "54c276de68f1fb82b6e879e7351d6efb50ac7c3e407d2276e89ab16cfefe5a89",
+      "bytes": 52206,
+      "url": "https://github.com/queelius/queelius.github.io/blob/820159a014b37da3c53f19220d6d5c26a18f5571/post/rank-ordered-encrypted-search/index.html",
+      "visibility": "public_web_and_git",
+      "dates": {
+        "displayed_original": "2021-06-17T00:00:00Z",
+        "displayed_modified": "2025-04-04T13:04:12-05:00",
+        "git_author": "2025-12-18T06:32:50Z",
+        "git_committer": "2025-12-18T06:32:50Z",
+        "publicly_retrieved": "2026-10-15",
+        "first_public_availability": null
+      },
+      "reading": {
+        "depth": "selected_passages_and_comparison",
+        "blocks": [
+          9,
+          10,
+          11,
+          99,
+          100
+        ],
+        "limitations": "Full preserved HTML is available; selected body passages and relevant formulas were inspected. Code listings in Boolean post were not audited."
+      },
+      "passages": [
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/ranking-2025.blocks.json",
+            "block": 9
+          },
+          "text": "The basic theory behind an entropy map is to map values in the domain to values in\nthe codomain by hashing to a prefix-free code in the codomain. We do not store\nanything related to the domain, since we are simply hashing them, and a prefix\nof that hash will be used as a code for a value in the codomain.",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/ranking-2025.blocks.json",
+            "block": 10
+          },
+          "text": "We actually allow for many different codes for each value in the codomain, so that,\nfor instance, a code for, say, the value a may be 00 , 01 , 10 , and 11 .\nNotice that we can efficiently decode this as a if the hash is less than 4.",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/ranking-2025.blocks.json",
+            "block": 11
+          },
+          "text": "Suppose $\\Pr{f(X) = y} = p_y$, $X \\sim p_X$, then the optimally space-efficient code,\nassuming a uniform hash function $h$, is to assign prefix-free codes for $y$ whose\nprobability of being mapped to by $h$ sums to $p_y$. In this case, the expected\nbit length is given by",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/ranking-2025.blocks.json",
+            "block": 99
+          },
+          "text": "A lot of error or uncertainty is acceptable if the ranked-ordered search operations are still sufficiently useful.",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/ranking-2025.blocks.json",
+            "block": 100
+          },
+          "text": "False positives (approximate sets and approximate maps) is one kind of error. We also want to artificially inject other kinds of errors or approximations.",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        }
+      ],
+      "baseline_exact_duplicates": [],
+      "git_commit": "820159a014b37da3c53f19220d6d5c26a18f5571",
+      "status": "new_historical_version",
+      "transport": "GitHub MCP",
+      "article_text_sha256": "35c43f66aa8098e9212675e4089c9ab502ac282d07ab7fecae02da995612b66e"
+    },
+    {
+      "id": "ranking-current",
+      "work": "ranking-post",
+      "snapshot": "snapshots/ranking-current.html",
+      "sha256": "bd6531d36414b420abdd1594aa16093271428d8697e3c8da1e60e15d93a57cf0",
+      "bytes": 94836,
+      "url": "https://github.com/queelius/queelius.github.io/blob/66123bd81149f6c37afb797e317c8cfabe2a6165/post/rank-ordered-encrypted-search/index.html",
+      "visibility": "public_web_and_git",
+      "dates": {
+        "displayed_original": "2021-06-17T00:00:00Z",
+        "displayed_modified": "2026-07-09T08:44:23-05:00",
+        "git_author": "2026-10-15T05:52:02Z",
+        "git_committer": "2026-10-15T05:52:02Z",
+        "publicly_retrieved": "2026-10-15",
+        "first_public_availability": null
+      },
+      "reading": {
+        "depth": "selected_passages_and_comparison",
+        "blocks": [
+          114,
+          115,
+          116,
+          117,
+          118,
+          119
+        ],
+        "limitations": "Full preserved HTML is available; selected body passages and relevant formulas were inspected. Code listings in Boolean post were not audited."
+      },
+      "passages": [
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/ranking-current.blocks.json",
+            "block": 114
+          },
+          "text": "Encrypted Rank-Ordered Search (ERS) requires more information to compute a degree-of-relevance . The key insight: a significant amount of error is acceptable if the rank-ordering remains useful. The trade-off between information leakage and search utility is the fundamental design problem for secure indexes.",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/ranking-current.blocks.json",
+            "block": 115
+          },
+          "text": "False positives from approximate sets and maps are one kind of error. We can also deliberately inject others:",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/ranking-current.blocks.json",
+            "block": 116
+          },
+          "text": "Quantization noise : Storing only approximate term frequencies or positions",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/ranking-current.blocks.json",
+            "block": 117
+          },
+          "text": "Random perturbation : Adding noise to stored values",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/ranking-current.blocks.json",
+            "block": 118
+          },
+          "text": "Truncation : Limiting precision of stored information",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        },
+        {
+          "locator": {
+            "kind": "html_text_block",
+            "path": "extracted/ranking-current.blocks.json",
+            "block": 119
+          },
+          "text": "Aggregation : Combining information in ways that obscure individual values",
+          "interpretation": "Version-specific passage; header date does not backdate this text."
+        }
+      ],
+      "baseline_exact_duplicates": [],
+      "git_commit": "66123bd81149f6c37afb797e317c8cfabe2a6165",
+      "status": "revised_public_version",
+      "transport": "GitHub MCP",
+      "article_text_sha256": "9335af592aa5af4b6233736816c5897cc424390dc788d3b871afdf19020134d9"
+    },
+    {
+      "id": "research-hub-current",
+      "work": "research-hub-current",
+      "snapshot": "snapshots/research-hub-current.html",
+      "sha256": "d756a85ce58e84d4785855f43897553806eba28a6b4b335887ed6518429c0323",
+      "bytes": 65661,
+      "url": "https://github.com/queelius/queelius.github.io/blob/66123bd81149f6c37afb797e317c8cfabe2a6165/research/trapdoor-computing/index.html",
+      "visibility": "public_web_and_git",
+      "dates": {
+        "git_author": "2026-10-15T05:52:02Z",
+        "publicly_retrieved": "2026-10-15"
+      },
+      "reading": {
+        "depth": "discovery_and_metadata",
+        "limitations": "Hub submission labels not independently confirmed."
+      },
+      "passages": [],
+      "baseline_exact_duplicates": [],
+      "status": "discovery_index",
+      "transport": "GitHub MCP",
+      "article_text_sha256": "fe8e1ed1828fdf4911d5518bccecd2923750acafb84546b3c58d7be1448a2134"
+    },
+    {
+      "id": "publications-current",
+      "work": "publications-current",
+      "snapshot": "snapshots/publications-current.html",
+      "sha256": "aaf27a4daba3a68f09f12ddd3176e7b638768d968ac0966b538603fb6b9c21bd",
+      "bytes": 106836,
+      "url": "https://github.com/queelius/queelius.github.io/blob/66123bd81149f6c37afb797e317c8cfabe2a6165/publications/index.html",
+      "visibility": "public_web_and_git",
+      "dates": {
+        "git_author": "2026-10-15T05:52:02Z",
+        "publicly_retrieved": "2026-10-15"
+      },
+      "reading": {
+        "depth": "discovery_and_metadata",
+        "limitations": "Hub submission labels not independently confirmed."
+      },
+      "passages": [],
+      "baseline_exact_duplicates": [],
+      "status": "discovery_index",
+      "transport": "GitHub MCP"
+    },
+    {
+      "id": "bernoulli-maps-as-stochastic-matrices",
+      "work": "bernoulli-book",
+      "snapshot": "snapshots/bernoulli-maps-as-stochastic-matrices.tex",
+      "sha256": "324592cdd3774e32da0d40067ec2d215afb9749665d74bdb95457477a88bd0a9",
+      "bytes": 7663,
+      "url": "https://github.com/queelius/bernoulli/blob/9d38e038d243c3d0f024050d873cda167b6aba77/book/chapters/ch19/maps-as-stochastic-matrices.tex",
+      "visibility": "private_local_and_remote",
+      "dates": {
+        "git_path_history": [
+          "c248d78e3a983098f70537452d00652e5ffefa58 2026-06-08T17:30:14-05:00 2026-06-08T17:30:14-05:00 book(ch19): add The Operator Representation, the Part V capstone"
+        ],
+        "public_availability": null,
+        "inspected": "2026-10-15"
+      },
+      "reading": {
+        "depth": "full_source",
+        "ranges": [
+          [
+            1,
+            150
+          ]
+        ],
+        "limitations": "Private draft; remote Git tree agrees exactly with local blob. Subtree follow-history can be empty and is not used to infer an old content date."
+      },
+      "passages": [
+        {
+          "locator": {
+            "kind": "lines",
+            "path": "snapshots/bernoulli-maps-as-stochastic-matrices.tex",
+            "first": 92,
+            "last": 138
+          },
+          "text": "\\begin{proposition}[Serial composition of Bernoulli maps]\n\\label{prop:operator-map-composition}\nLet $\\tilde{f} : \\Universe \\to V$ and $\\tilde{g} : V \\to W$ be Bernoulli maps\nwith column-stochastic matrices $Q_f$ and $Q_g$, and suppose the noise of\n$\\tilde{g}$ is independent of the noise of $\\tilde{f}$. Then the composite\n$\\tilde{g} \\circ \\tilde{f} : \\Universe \\to W$ is a Bernoulli map with\ncolumn-stochastic matrix\n\\[\n  Q_{g \\circ f} \\;=\\; Q_g\\, Q_f,\n  \\qquad\n  (Q_g Q_f)_{wx} \\;=\\; \\sum_{v \\in V} (Q_g)_{wv}\\, (Q_f)_{vx}.\n\\]\n\\end{proposition}\n\n\\begin{proof}\nThe composite output law at input $x$ is $\\Prob{\\tilde{g}(\\tilde{f}(x)) = w}$.\nConditioning on the intermediate value $v = \\tilde{f}(x)$ and using the\nindependence of the two noise sources,\n\\[\n  \\Prob{\\tilde{g}(\\tilde{f}(x)) = w}\n  = \\sum_{v \\in V} \\Prob{\\tilde{g}(v) = w}\\, \\Prob{\\tilde{f}(x) = v}\n  = \\sum_{v \\in V} (Q_g)_{wv} (Q_f)_{vx},\n\\]\nthe $(w, x)$ entry of $Q_g Q_f$. Each column sums to one because $Q_f$'s column\n$x$ is a distribution and $Q_g$ maps distributions to distributions\n($\\sum_w \\sum_v (Q_g)_{wv}(Q_f)_{vx} = \\sum_v (Q_f)_{vx} = 1$), so $Q_g Q_f$ is\ncolumn-stochastic and is therefore again a Bernoulli map.\n\\end{proof}\n\nThis is the operator face of serial channel composition\n(\\Cref{rem:channel-composition}), transposed to the column-stochastic layout\n(the row-stochastic statement there is $Q_f Q_g$, the same product read in the\nother order). The composition theorem of \\Cref{thm:composition} is its\nspecialization to the one-sided error direction. Take two one-sided stages on a\nshared codomain, each correct with probability $1 - \\fnrate_i$ on a true input\nand never producing a spurious accept. The relevant entry of the product\n$Q_g Q_f$ is the probability that both stages pass the truth through, which by\nthe product is $(1 - \\fnrate_1)(1 - \\fnrate_2)$, so the composite miss rate is\n\\[\n  \\fnrate_{g \\circ f} \\;=\\; 1 - (1 - \\fnrate_1)(1 - \\fnrate_2),\n\\]\nand for a $k$-stage chain $\\fnrate_{\\mathrm{total}} = 1 - \\prod_i (1 -\n\\fnrate_i)$, exactly \\Cref{eq:composition-correctness}. The set-theoretic\nchapter proved this by induction on the chain; the operator view gets it as one\ndiagonal entry of a matrix product, and the inductive step is the associativity\nof matrix multiplication. The two derivations agree because they are the same\nderivation in two notations.",
+          "interpretation": "Existing private formulation; not a new result of this audit."
+        }
+      ],
+      "baseline_exact_duplicates": [],
+      "git_blob": "da9320cf4317cfd490e3652ef72c10d886c82dbc",
+      "git_commit": "9d38e038d243c3d0f024050d873cda167b6aba77",
+      "status": "new_to_reading_inventory",
+      "local_path": "/home/spinoza/github/bernoulli/book/chapters/ch19/maps-as-stochastic-matrices.tex",
+      "transport": "local read plus GitHub MCP tree"
+    },
+    {
+      "id": "bernoulli-sets-as-tensored-channels",
+      "work": "bernoulli-book",
+      "snapshot": "snapshots/bernoulli-sets-as-tensored-channels.tex",
+      "sha256": "5820b498f9272ad09a2c8d89614090243d576e3d0c4c35ecc558c4d8e1d29084",
+      "bytes": 10205,
+      "url": "https://github.com/queelius/bernoulli/blob/9d38e038d243c3d0f024050d873cda167b6aba77/book/chapters/ch19/sets-as-tensored-channels.tex",
+      "visibility": "private_local_and_remote",
+      "dates": {
+        "git_path_history": [
+          "c248d78e3a983098f70537452d00652e5ffefa58 2026-06-08T17:30:14-05:00 2026-06-08T17:30:14-05:00 book(ch19): add The Operator Representation, the Part V capstone"
+        ],
+        "public_availability": null,
+        "inspected": "2026-10-15"
+      },
+      "reading": {
+        "depth": "selected_sections",
+        "ranges": [
+          [
+            90,
+            170
+          ]
+        ],
+        "limitations": "Private draft; remote Git tree agrees exactly with local blob. Subtree follow-history can be empty and is not used to infer an old content date."
+      },
+      "passages": [
+        {
+          "locator": {
+            "kind": "lines",
+            "path": "snapshots/bernoulli-sets-as-tensored-channels.tex",
+            "first": 126,
+            "last": 158
+          },
+          "text": "independence, restated as a property of an operator.\n\n\\begin{proposition}[The set operator factors exactly when Axiom 1 holds]\n\\label{prop:set-operator-is-axiom-1}\nThe joint membership-report channel of a Bernoulli set is a Kronecker product of\nper-element $2 \\times 2$ channels, $Q_{\\mathrm{set}} = \\bigotimes_{x} Q_x$, if\nand only if the error events $\\{E_x : x \\in \\Universe\\}$ are mutually\nindependent, that is, if and only if \\Cref{ax:element-indep} holds.\n\\end{proposition}\n\n\\begin{proof}\nIf Axiom~1 holds, the per-element reports are mutually independent given the true\nset, so the joint report law factors across elements; the $(\\,\\cdot\\,, A)$\ncolumn of the joint channel is the product of the per-element columns, which is\nthe corresponding column of $\\bigotimes_x Q_x$. Conversely, if\n$Q_{\\mathrm{set}} = \\bigotimes_x Q_x$, then every column factors as a product of\ntwo-dimensional marginals, so the reports are independent across elements, which\nis Axiom~1. A non-factoring joint channel (one with correlation across elements,\nas in \\Cref{sec:axiom-1}) is by definition not a Kronecker product of\n$2 \\times 2$ matrices.\n\\end{proof}\n\nThis is the Kronecker factorization theorem (\\Cref{thm:kronecker}) read as the\ndefining property of the set's noise operator rather than as a statement about\n$m$ parallel queries. The chapter-4 theorem said the joint confusion matrix of\nindependent queries factors as a tensor product; \\Cref{prop:set-operator-is-axiom-1}\nsays the noise operator of an entire set \\emph{is} that tensor product, and\nthat this factorization is logically the same statement as Axiom~1. Where the\nset view writes ``the errors at distinct elements are independent,'' the\noperator view writes ``the channel is a product operator,'' and the two are\ninterchangeable.\n\n\\subsection*{Maps and sets live in different spaces}",
+          "interpretation": "Existing private formulation; not a new result of this audit."
+        }
+      ],
+      "baseline_exact_duplicates": [],
+      "git_blob": "ef4f08cbc77f0ee3da998a180dbb0ec9d5d14e79",
+      "git_commit": "9d38e038d243c3d0f024050d873cda167b6aba77",
+      "status": "new_to_reading_inventory",
+      "local_path": "/home/spinoza/github/bernoulli/book/chapters/ch19/sets-as-tensored-channels.tex",
+      "transport": "local read plus GitHub MCP tree"
+    },
+    {
+      "id": "bernoulli-composition_new",
+      "work": "bernoulli-maps-paper",
+      "snapshot": "snapshots/bernoulli-composition_new.tex",
+      "sha256": "3ee5f48babb650f65455bf225ef5b55bcbd060052d0a57b5539754efa34369c7",
+      "bytes": 17913,
+      "url": "https://github.com/queelius/bernoulli/blob/9d38e038d243c3d0f024050d873cda167b6aba77/papers/bernoulli_maps/sections/composition_new.tex",
+      "visibility": "private_local_and_remote",
+      "dates": {
+        "git_path_history": [],
+        "public_availability": null,
+        "inspected": "2026-10-15"
+      },
+      "reading": {
+        "depth": "selected_sections",
+        "ranges": [
+          [
+            15,
+            175
+          ]
+        ],
+        "limitations": "Private draft; remote Git tree agrees exactly with local blob. Subtree follow-history can be empty and is not used to infer an old content date."
+      },
+      "passages": [
+        {
+          "locator": {
+            "kind": "lines",
+            "path": "snapshots/bernoulli-composition_new.tex",
+            "first": 39,
+            "last": 70
+          },
+          "text": "Now let\n$\\APFun{f}[\\fprate_1][\\fnrate_1] \\colon \\Set{X} \\to \\Maybe{\\Set{Y}}$\nand\n$\\APFun{g}[\\fprate_2][\\fnrate_2] \\colon \\Set{Y} \\to \\Maybe{\\Set{Z}}$\nbe independent approximate maps of $\\Fun{f}$ and $\\Fun{g}$\nrespectively, each using the Maybe-type model: for every\n$x \\in \\Dod(\\Fun{f})$, $\\APFun{f}[\\fprate_1][\\fnrate_1](x)$ returns\neither the correct value $\\Fun{f}(x)$ or $\\Nothing$ (and likewise for\n$\\APFun{g}[\\fprate_2][\\fnrate_2]$).\nIndependence means that the random outcomes of\n$\\APFun{f}[\\fprate_1][\\fnrate_1]$ and\n$\\APFun{g}[\\fprate_2][\\fnrate_2]$ are determined by independent\nsources of randomness.\n\n\\begin{definition}[Composition of approximate maps]\n\\label{def:approx-comp}\nThe \\emph{composition}\n$\\APFun{g}[\\fprate_2][\\fnrate_2] \\circ\n \\APFun{f}[\\fprate_1][\\fnrate_1]\n \\colon \\Set{X} \\to \\Maybe{\\Set{Z}}$\nis the random function defined, for each $x \\in \\Set{X}$, by\n\\begin{equation}\n\\label{eq:comp-def}\n\\left(\\APFun{g}[\\fprate_2][\\fnrate_2] \\circ\n      \\APFun{f}[\\fprate_1][\\fnrate_1]\\right)(x)\n\\;\\coloneqq\\;\n\\begin{cases}\n\\APFun{g}[\\fprate_2][\\fnrate_2](y)\n  & \\text{if } \\APFun{f}[\\fprate_1][\\fnrate_1](x) = y \\in \\Set{Y},\\\\[4pt]\n\\Nothing\n  & \\text{if } \\APFun{f}[\\fprate_1][\\fnrate_1](x) = \\Nothing.\n\\end{cases}",
+          "interpretation": "Existing private formulation; not a new result of this audit."
+        },
+        {
+          "locator": {
+            "kind": "lines",
+            "path": "snapshots/bernoulli-composition_new.tex",
+            "first": 120,
+            "last": 166
+          },
+          "text": "\\begin{theorem}[Composition false negative rate]\n\\label{thm:comp-fnr}\nLet $\\APFun{f}[\\fprate_1][\\fnrate_1]$ and\n$\\APFun{g}[\\fprate_2][\\fnrate_2]$ be independent approximate maps\nunder the Maybe-type model (i.e., for positive inputs, each map\nreturns either the correct value or $\\Nothing$), satisfying\n\\cref{asm:composability}.\nThen for every $x \\in \\Dod(\\Fun{h})$,\n\\begin{equation}\n\\label{eq:comp-fnr}\n\\fnrate_{\\Fun{g} \\circ \\Fun{f}}\n\\;=\\; 1 - (1 - \\fnrate_1)(1 - \\fnrate_2)\n\\;=\\; \\fnrate_1 + (1 - \\fnrate_1)\\,\\fnrate_2\\,.\n\\end{equation}\n\\end{theorem}\n\n\\begin{proof}\nFix $x \\in \\Dod(\\Fun{h}) = \\Dod(\\Fun{f})$.  The composition returns\n\\Nothing if and only if one of the following mutually exclusive events\noccurs:\n\\begin{enumerate}\n    \\item[(i)] $\\APFun{f}[\\fprate_1][\\fnrate_1](x) = \\Nothing$ (false\n    negative from $\\APFun{f}$), which has probability $\\fnrate_1$; or\n    \\item[(ii)] $\\APFun{f}[\\fprate_1][\\fnrate_1](x) = \\Fun{f}(x)$\n    (correct output from $\\APFun{f}$) but\n    $\\APFun{g}[\\fprate_2][\\fnrate_2](\\Fun{f}(x)) = \\Nothing$ (false\n    negative from $\\APFun{g}$).\n\\end{enumerate}\nSince $\\APFun{f}[\\fprate_1][\\fnrate_1](x)$ is either $\\Fun{f}(x)$ or\n$\\Nothing$ for $x \\in \\Dod(\\Fun{f})$ (by the Maybe-type model),\nthese cases are exhaustive.\nBy \\cref{asm:composability}, $\\Fun{f}(x) \\in \\Dod(\\Fun{g})$, so\nin case~(ii) the probability of a false negative from $\\APFun{g}$ is\n$\\fnrate_2$.  By independence:\n\\begin{align}\n\\fnrate_{\\Fun{g} \\circ \\Fun{f}}\n  &= \\Prob{\\APFun{h}(x) = \\Nothing \\Given x \\in \\Dod(\\Fun{h})}\n    \\notag \\\\\n  &= \\Prob{\\APFun{f}[\\fprate_1][\\fnrate_1](x) = \\Nothing}\n   + \\Prob{\\APFun{f}[\\fprate_1][\\fnrate_1](x) = \\Fun{f}(x)} \\cdot\n     \\Prob{\\APFun{g}[\\fprate_2][\\fnrate_2](\\Fun{f}(x)) = \\Nothing}\n    \\notag \\\\\n  &= \\fnrate_1 + (1-\\fnrate_1)\\,\\fnrate_2\\,.\n    \\label{eq:fnr-derivation}\n\\end{align}\nRearranging, $\\fnrate_{\\Fun{g} \\circ \\Fun{f}} =\n1 - (1-\\fnrate_1)(1-\\fnrate_2)$.",
+          "interpretation": "Existing private formulation; not a new result of this audit."
+        }
+      ],
+      "baseline_exact_duplicates": [],
+      "git_blob": "e7a89aeb84efb24bce73b5c6a91d7e781276f72f",
+      "git_commit": "9d38e038d243c3d0f024050d873cda167b6aba77",
+      "status": "new_to_reading_inventory",
+      "local_path": "/home/spinoza/github/bernoulli/papers/bernoulli_maps/sections/composition_new.tex",
+      "transport": "local read plus GitHub MCP tree"
+    },
+    {
+      "id": "bernoulli-entropy_maps",
+      "work": "bernoulli-maps-paper",
+      "snapshot": "snapshots/bernoulli-entropy_maps.tex",
+      "sha256": "9e52a0c3b0a4607c17619ab7f7e07276a7298dc11446d1c1760eb387743ca25f",
+      "bytes": 10282,
+      "url": "https://github.com/queelius/bernoulli/blob/9d38e038d243c3d0f024050d873cda167b6aba77/papers/bernoulli_maps/sections/entropy_maps.tex",
+      "visibility": "private_local_and_remote",
+      "dates": {
+        "git_path_history": [],
+        "public_availability": null,
+        "inspected": "2026-10-15"
+      },
+      "reading": {
+        "depth": "selected_sections",
+        "ranges": [
+          [
+            1,
+            160
+          ]
+        ],
+        "limitations": "Private draft; remote Git tree agrees exactly with local blob. Subtree follow-history can be empty and is not used to infer an old content date."
+      },
+      "passages": [
+        {
+          "locator": {
+            "kind": "lines",
+            "path": "snapshots/bernoulli-entropy_maps.tex",
+            "first": 89,
+            "last": 110
+          },
+          "text": "the expected bit length per element is\n\\begin{equation}\n    \\ell = H(\\RV{Y}) = -\\sum_{y \\in \\Set{Y}} p_y \\log_2 p_y\\,,\n\\end{equation}\nwhere $H(\\RV{Y})$ is the Shannon entropy~\\cite{shannon1948} of the output distribution.\n\\end{theorem}\n\\begin{proof}\nBy Shannon's source coding theorem, the expected length\nof an optimal prefix-free code for distribution $p_{\\RV{Y}}$ equals the entropy\n$H(\\RV{Y})$. Since we assign codewords with total probability $p_y$ to each\n$y \\in \\Set{Y}$, the result follows.\n\\end{proof}\n\nIf we imagine sampling $x$ from $\\Set{X}$ with $p_{\\RV{X}}$ and then mapping to\n$y = \\Fun{f}(x)$ and observing the sequence of $y$'s, then the expected bit length\nis the entropy of the sequence of $y$'s. This is why we call it an\n\\emph{entropy map}.\n\nFor finite $\\Set{X}$, we can imagine implicitly encoding the domain and\nthen for each value in the domain, storing the prefix-free code that it maps\nto, which has an average bit length of $\\ell$ and a total bit length of\n$\\Card{\\Set{X}} \\cdot \\ell$.",
+          "interpretation": "Existing private formulation; not a new result of this audit."
+        }
+      ],
+      "baseline_exact_duplicates": [],
+      "git_blob": "cb77185a18a3c54610fa8f4c1d8ad2b27f11ada3",
+      "git_commit": "9d38e038d243c3d0f024050d873cda167b6aba77",
+      "status": "new_to_reading_inventory",
+      "local_path": "/home/spinoza/github/bernoulli/papers/bernoulli_maps/sections/entropy_maps.tex",
+      "transport": "local read plus GitHub MCP tree"
+    },
+    {
+      "id": "zenodo-20607278",
+      "work": "zenodo-20607278",
+      "snapshot": "snapshots/zenodo-20607278.pdf",
+      "sha256": "0d2ce373d868a921181ff857bb29ecfc2d15537a62605ffbe16f8d790fafbb65",
+      "bytes": 1074820,
+      "url": "https://zenodo.org/records/20607278",
+      "visibility": "public_deposited_manuscript",
+      "dates": {
+        "deposit_created": "2026-06-09T09:15:38.283283+00:00",
+        "deposit_updated": "2026-06-09T09:15:38.806436+00:00",
+        "declared_publication_date": "2026-06-09",
+        "retrieved": "2026-10-15"
+      },
+      "reading": {
+        "depth": "selected_complete_pdf_pages",
+        "pages": [
+          1,
+          6,
+          11,
+          12
+        ],
+        "visual_pages": [
+          11
+        ],
+        "limitations": "Other pages retained but unread; no claim of peer review or experimental reproduction."
+      },
+      "passages": [
+        {
+          "locator": {
+            "kind": "pdf_page",
+            "page": 11,
+            "path": "snapshots/zenodo-20607278.pdf"
+          },
+          "text": "Mutual information is preserved:",
+          "interpretation": "The public deposited version contains the equality questioned by the October 13 distribution audit."
+        }
+      ],
+      "baseline_exact_duplicates": [],
+      "status": "distinct_public_deposit_version",
+      "transport": "Zenodo API and direct PDF GET",
+      "doi": "10.5281/zenodo.20607278",
+      "repository_checksum": "md5:e98a5fe71bf781c41536d154907e29f7"
+    },
+    {
+      "id": "zenodo-20607285",
+      "work": "zenodo-20607285",
+      "snapshot": "snapshots/zenodo-20607285.pdf",
+      "sha256": "19339458a98eb1c50b4b3fa509f77bcfef78af5786ee36e3b3aae24cfda6bb8a",
+      "bytes": 374310,
+      "url": "https://zenodo.org/records/20607285",
+      "visibility": "public_deposited_manuscript",
+      "dates": {
+        "deposit_created": "2026-06-09T09:16:00.110750+00:00",
+        "deposit_updated": "2026-06-09T09:16:00.591013+00:00",
+        "declared_publication_date": "2026-06-09",
+        "retrieved": "2026-10-15"
+      },
+      "reading": {
+        "depth": "selected_complete_pdf_pages",
+        "pages": [
+          6,
+          10,
+          11
+        ],
+        "visual_pages": [
+          11
+        ],
+        "limitations": "Other pages retained but unread; no claim of peer review or experimental reproduction."
+      },
+      "passages": [
+        {
+          "locator": {
+            "kind": "pdf_page",
+            "page": 11,
+            "path": "snapshots/zenodo-20607285.pdf"
+          },
+          "text": "The observation VF (c) is supported on the finite set",
+          "interpretation": "The orbit-support model is already present in the deposited version; see the prior types audit."
+        }
+      ],
+      "baseline_exact_duplicates": [],
+      "status": "distinct_public_deposit_version",
+      "transport": "Zenodo API and direct PDF GET",
+      "doi": "10.5281/zenodo.20607285",
+      "repository_checksum": "md5:af83b59ebbd09efaf8368b42660d222f"
+    },
+    {
+      "id": "zenodo-20607283",
+      "work": "zenodo-20607283",
+      "snapshot": "snapshots/zenodo-20607283.pdf",
+      "sha256": "d51167da497aeaec294f42d5711430fd6167dd4bec4ee3edb0372251fbe5af2f",
+      "bytes": 295753,
+      "url": "https://zenodo.org/records/20607283",
+      "visibility": "public_deposited_manuscript",
+      "dates": {
+        "deposit_created": "2026-06-09T09:15:56.664077+00:00",
+        "deposit_updated": "2026-06-09T09:15:56.992451+00:00",
+        "declared_publication_date": "2026-06-09",
+        "retrieved": "2026-10-15"
+      },
+      "reading": {
+        "depth": "selected_complete_pdf_pages",
+        "pages": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "visual_pages": [],
+        "limitations": "Other pages retained but unread; no claim of peer review or experimental reproduction."
+      },
+      "passages": [
+        {
+          "locator": {
+            "kind": "pdf_page",
+            "page": 6,
+            "path": "snapshots/zenodo-20607283.pdf"
+          },
+          "text": "possibly multiplied by representation",
+          "interpretation": "The published cost discussion already admits representation multiplicity."
+        }
+      ],
+      "baseline_exact_duplicates": [],
+      "status": "distinct_public_deposit_version",
+      "transport": "Zenodo API and direct PDF GET",
+      "doi": "10.5281/zenodo.20607283",
+      "repository_checksum": "md5:99867281bb68ac8e07dc84a03ff13133"
+    },
+    {
+      "id": "thesis-2015",
+      "work": "encrypted-search-thesis",
+      "snapshot": "snapshots/thesis-2015.pdf",
+      "sha256": "ba68d6508166897d18c67a3ebee546499073d572978f152802d4fd47aa0bd844",
+      "bytes": 7586743,
+      "url": "https://raw.githubusercontent.com/queelius/encrypted_search_thesis/0c6f5b552e70dc835144319776eceeb5ad42fff4/papers/alex_towell_cs_thesis_proquest.pdf",
+      "visibility": "public_published_thesis",
+      "dates": {
+        "title_page": "September 2015",
+        "proquest_notice": "Published by ProQuest LLC (2015)",
+        "proquest_number": "1601582",
+        "current_repository_file_commit": "2026-01-25T22:02:07Z",
+        "retrieved": "2026-10-15"
+      },
+      "reading": {
+        "depth": "selected_complete_pdf_pages",
+        "pages": [
+          1,
+          2,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          65,
+          66,
+          82,
+          83,
+          96,
+          97,
+          101
+        ],
+        "visual_pages": [
+          1
+        ],
+        "limitations": "Charts text and experiment setup inspected; no plot digitization or reproduction. Remaining pages unread except contents discovery."
+      },
+      "passages": [
+        {
+          "locator": {
+            "kind": "pdf_page",
+            "page": 39,
+            "path": "snapshots/thesis-2015.pdf"
+          },
+          "text": "during the construction phase an approximation of the exact minimum pairwise distance may be",
+          "interpretation": "Task-aware noisy-distance storage already proposed."
+        },
+        {
+          "locator": {
+            "kind": "pdf_page",
+            "page": 40,
+            "path": "snapshots/thesis-2015.pdf"
+          },
+          "text": "PSIM may be used to prevent some false positives from occurring due to the biword model.",
+          "interpretation": "Earlier hybrid semantic filter."
+        },
+        {
+          "locator": {
+            "kind": "pdf_page",
+            "page": 97,
+            "path": "snapshots/thesis-2015.pdf"
+          },
+          "text": "Note that the CSP may technically do this without user permission.",
+          "interpretation": "Persistent server-side caching is already an explicit observer capability."
+        },
+        {
+          "locator": {
+            "kind": "pdf_page",
+            "page": 101,
+            "path": "snapshots/thesis-2015.pdf"
+          },
+          "text": "location uncertainty, false positive rate, and so forth.",
+          "interpretation": "Joint tuning of index and ranking parameters is already proposed."
+        }
+      ],
+      "baseline_exact_duplicates": [],
+      "git_blob": "e06c7d2dcc398a6dce964dec01ba0d4d128b675f",
+      "git_commit": "0c6f5b552e70dc835144319776eceeb5ad42fff4",
+      "status": "new_reading_and_recovered_version",
+      "transport": "GitHub MCP tree/history; direct public raw binary GET"
+    },
+    {
+      "id": "cloudcom2016-metadata",
+      "work": "cloudcom2016",
+      "snapshot": "metadata/crossref-cloudcom-2016.json",
+      "sha256": "37c1bc18d8d28dd5b7acf99fcb3bbec5cde7f3f4a9c9ec4ca2b560df9aa04844",
+      "bytes": 4485,
+      "url": "https://api.crossref.org/works/10.1109/CLOUDCOM.2016.0066",
+      "visibility": "public_publisher_deposited_metadata",
+      "dates": {
+        "published": "2016-12",
+        "crossref_created": "2017-01-26T23:11:33Z",
+        "retrieved": "2026-10-15"
+      },
+      "reading": {
+        "depth": "complete_metadata",
+        "limitations": "Reuses October 13 substantive paper reading; does not count a new full-paper read."
+      },
+      "passages": [],
+      "baseline_exact_duplicates": [],
+      "status": "metadata_correction",
+      "doi": "10.1109/CLOUDCOM.2016.0066",
+      "transport": "Crossref API"
+    }
+  ],
+  "exact_duplicate_groups": [],
+  "article_text_duplicate_groups": [],
+  "blocked_routes": [
+    {
+      "id": "entropy-map-metafunctor",
+      "url": "https://metafunctor.com/post/entropy-map/",
+      "blocked": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "id": "boolean-metafunctor",
+      "url": "https://metafunctor.com/post/trapdoor-boolean-model/",
+      "blocked": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "id": "ranking-metafunctor",
+      "url": "https://metafunctor.com/post/rank-ordered-encrypted-search/",
+      "blocked": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "id": "thesis-metafunctor",
+      "url": "https://metafunctor.com/alex_towell_cs_thesis_proquest.pdf",
+      "blocked": "HTTP 503",
+      "alternate_resolved_by": "thesis-2015"
+    },
+    {
+      "id": "old-thesis-repo",
+      "url": "https://api.github.com/repos/queelius/cs_thesis",
+      "blocked": "GitHub MCP HTTP 404",
+      "alternate_resolved_by": "queelius/encrypted_search_thesis"
+    },
+    {
+      "id": "site-2016-doi",
+      "url": "https://api.crossref.org/works/10.1109/ICCCNT.2016.7540294",
+      "blocked": "HTTP 404",
+      "alternate_resolved_by": "cloudcom2016-metadata"
+    }
+  ],
+  "repository_reading_gaps": [
+    {
+      "name": "queelius/trapdoor-maps",
+      "visibility": "private",
+      "archived": false,
+      "url": "https://github.com/queelius/trapdoor-maps",
+      "default_branch": "main",
+      "reading_status": "discovery_only_unread_this_pass"
+    },
+    {
+      "name": "queelius/trapdoor-computing",
+      "visibility": "public",
+      "archived": false,
+      "url": "https://github.com/queelius/trapdoor-computing",
+      "default_branch": "main",
+      "reading_status": "discovery_only_unread_this_pass"
+    },
+    {
+      "name": "queelius/encrypted-search",
+      "visibility": "private",
+      "archived": false,
+      "url": "https://github.com/queelius/encrypted-search",
+      "default_branch": "main",
+      "reading_status": "discovery_only_unread_this_pass"
+    },
+    {
+      "name": "queelius/paper-cipher-maps",
+      "visibility": "public",
+      "archived": false,
+      "url": "https://github.com/queelius/paper-cipher-maps",
+      "default_branch": "main",
+      "reading_status": "discovery_only_unread_this_pass"
+    },
+    {
+      "name": "queelius/boolean-algebra-over-trapdoor-sets",
+      "visibility": "public",
+      "archived": false,
+      "url": "https://github.com/queelius/boolean-algebra-over-trapdoor-sets",
+      "default_branch": "master",
+      "reading_status": "discovery_only_unread_this_pass"
+    },
+    {
+      "name": "queelius/paper-maximizing-confidentiality",
+      "visibility": "public",
+      "archived": false,
+      "url": "https://github.com/queelius/paper-maximizing-confidentiality",
+      "default_branch": "main",
+      "reading_status": "discovery_only_unread_this_pass"
+    },
+    {
+      "name": "queelius/paper-algebraic-cipher-types",
+      "visibility": "public",
+      "archived": false,
+      "url": "https://github.com/queelius/paper-algebraic-cipher-types",
+      "default_branch": "main",
+      "reading_status": "discovery_only_unread_this_pass"
+    },
+    {
+      "name": "queelius/encrypted_search_thesis",
+      "visibility": "public",
+      "archived": false,
+      "url": "https://github.com/queelius/encrypted_search_thesis",
+      "default_branch": "master",
+      "reading_status": "selected_sources_read"
+    },
+    {
+      "name": "queelius/encrypted-search-confidentiality",
+      "visibility": "public",
+      "archived": false,
+      "url": "https://github.com/queelius/encrypted-search-confidentiality",
+      "default_branch": "master",
+      "reading_status": "discovery_only_unread_this_pass"
+    },
+    {
+      "name": "queelius/encrypted-search-bernoulli-types",
+      "visibility": "public",
+      "archived": true,
+      "url": "https://github.com/queelius/encrypted-search-bernoulli-types",
+      "default_branch": "master",
+      "reading_status": "discovery_only_unread_this_pass"
+    },
+    {
+      "name": "queelius/entropy-maximization-encrypted-search",
+      "visibility": "private",
+      "archived": false,
+      "url": "https://github.com/queelius/entropy-maximization-encrypted-search",
+      "default_branch": "master",
+      "reading_status": "discovery_only_unread_this_pass"
+    },
+    {
+      "name": "queelius/encrypted_search_a_robust_approach",
+      "visibility": "private",
+      "archived": false,
+      "url": "https://github.com/queelius/encrypted_search_a_robust_approach",
+      "default_branch": "master",
+      "reading_status": "discovery_only_unread_this_pass"
+    },
+    {
+      "name": "queelius/algebraic-cipher-types",
+      "visibility": "public",
+      "archived": false,
+      "url": "https://github.com/queelius/algebraic-cipher-types",
+      "default_branch": "master",
+      "reading_status": "discovery_only_unread_this_pass"
+    },
+    {
+      "name": "queelius/cryptoid",
+      "visibility": "public",
+      "archived": false,
+      "url": "https://github.com/queelius/cryptoid",
+      "default_branch": "main",
+      "reading_status": "discovery_only_unread_this_pass"
+    },
+    {
+      "name": "queelius/estimating_es_conf_moving_avg_bootstrap",
+      "visibility": "public",
+      "archived": false,
+      "url": "https://github.com/queelius/estimating_es_conf_moving_avg_bootstrap",
+      "default_branch": "master",
+      "reading_status": "discovery_only_unread_this_pass"
+    }
+  ],
+  "unresolved_provenance": [
+    "Original 2021 rank-ordered post text and first public availability",
+    "Original 2023 Boolean-post text and first public availability",
+    "Historical public push dates or independently timestamped archives for 2024 entropy Rmd",
+    "Submission/peer-review labels on current research hub",
+    "Uninspected thesis follow-up manuscripts and implementation"
+  ],
+  "candidate_insights": [
+    {
+      "id": "cost-model-separation",
+      "source_versions": [
+        "entropy-map-2024",
+        "bernoulli-entropy_maps"
+      ],
+      "status": "existing_precursor_and_correction",
+      "target": "Separate expected decoding bits, finite linear rank, search work and storage; compare constrained sampling models without backdating the new normal form."
+    },
+    {
+      "id": "conditional-composition-contract",
+      "source_versions": [
+        "bernoulli-composition_new",
+        "bernoulli-maps-as-stochastic-matrices",
+        "bernoulli-sets-as-tensored-channels"
+      ],
+      "status": "existing_private_precursor_standard_mathematics",
+      "target": "A new result must account for transported representation laws, shared artifacts or histories beyond independent channels and absorbing erasures."
+    },
+    {
+      "id": "task-aware-hybrid",
+      "source_versions": [
+        "thesis-2015"
+      ],
+      "status": "published_precursor_new_application_question",
+      "target": "Measure a real codec hybrid exact-distance/fallback trade-off under explicit score visibility and full cost."
+    },
+    {
+      "id": "persistent-caches",
+      "source_versions": [
+        "thesis-2015"
+      ],
+      "status": "published_observer_precursor",
+      "target": "Test history laws for reused fixed artifacts rather than assigning independent fresh noise to repeated identical queries."
+    }
+  ]
+}

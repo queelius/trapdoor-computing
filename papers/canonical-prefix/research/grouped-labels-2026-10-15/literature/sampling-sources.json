@@ -1,0 +1,804 @@
+{
+  "schema_version": 1,
+  "record_type": "bounded_grouped_label_sampling_prior_art_gate",
+  "research_date": "2026-10-15",
+  "baseline_commit": "9186ad62a7f867768451c733d980cfb08d6d6623",
+  "observed_head": "9186ad62a7f867768451c733d980cfb08d6d6623",
+  "branch": "codex/finite-trapdoor-framework",
+  "path_base": "research/grouped-labels-2026-10-15",
+  "report": "literature/sampling.md",
+  "report_sha256": "946ffabb259e019121100bb477d34506ecd04a3e00562ff918d27796a81bb870",
+  "scope": {
+    "input": [
+      "Explicit finite complete binary prefix tree T, maximum depth D <= L",
+      "Fixed leaf grouping g into two semantic labels",
+      "Exact rational target p"
+    ],
+    "unknown": "Homogeneous binary subspace U <= F_2^L; uniform X in U",
+    "objective": "Feasibility and minimum dim U with Pr[g(d(X))=1]=p",
+    "rank_zero_allowed": true,
+    "affine_sources_allowed": false,
+    "distinct_leaf_theorem_role": "Checker and minimum-rank synthesizer for a supplied refinement q; does not choose q",
+    "source_limit": 6,
+    "exclusions": [
+      "No structural-family investigation",
+      "No experiments",
+      "No general novelty or complexity conclusion",
+      "No manuscript edits",
+      "No commits, external messaging, publishing, push, or spending"
+    ]
+  },
+  "gate": {
+    "status": "Proceed only to a bounded fixed-tree linear-source structural question; no broad sampling-novelty claim",
+    "close_equivalence": "Classical homophonic coding optimizes repeated-label reciprocal-power refinements with free codewords. Contracting a feasible linear source gives a repeated-label DDG sampler.",
+    "missing_match": "Inspected texts do not synthesize a minimum-dimensional homogeneous source while both tree and semantic grouping stay fixed.",
+    "precursor": "Multiple acceptance prefixes per output and two-label asymmetric-loss examples occur in the pinned author2024 source.",
+    "novelty_status": "Unresolved; no inference from search absence",
+    "exact_refinement_warning": "The classical entropy-optimal refinement need not be realizable on fixed words even when another refinement is feasible."
+  },
+  "local_inputs_read": [
+    {
+      "path": "CLAUDE.md",
+      "bytes": 15858,
+      "sha256": "a929743b3fae3438d7e83025793613a573c6a7238c2bf13120ae441cc956c0d3"
+    },
+    {
+      "path": "research/paper-priority-2026-10-15/sampling.md",
+      "bytes": 13351,
+      "sha256": "236ee29bb776f7d217ef822450578cb7e943cac48da0093f1b46129197fbe300"
+    },
+    {
+      "path": "research/paper-priority-2026-10-15/sampling-sources.json",
+      "bytes": 26522,
+      "sha256": "b15e45a990eca45f0b1f7896012dbcd26cfceb09cad4e7e14fdf628ed6bf392a"
+    },
+    {
+      "path": "research/exploration/provenance.md",
+      "bytes": 14972,
+      "sha256": "c78d3b1818cb3dea259f1e140418ce4e0d172efc290c10782e8d5d17908a8029"
+    },
+    {
+      "path": "research/exploration/corpus/catalog.json",
+      "bytes": 66657,
+      "sha256": "82a2d72986fa97cf2bd7963c134abecff4f056e17c2ad9b2d8df5171e1caf810"
+    },
+    {
+      "path": "research/exploration/prefix-sources.json",
+      "bytes": 32627,
+      "sha256": "aae6368cfe3a060109c6e409ea0aebeeead43b889179f088b86d21bc4dd250fc"
+    },
+    {
+      "path": "research/papers/canonical-prefix/revision-2026-10-15/paper.tex",
+      "bytes": 29992,
+      "sha256": "3525845efac03c89e2d7b81651b443362966bc24248386492b1ff92578d9e7ce"
+    }
+  ],
+  "sources": [
+    {
+      "id": "jendal-kuhn-massey1990",
+      "title": "An Information-Theoretic Treatment of Homophonic Substitution",
+      "authors": [
+        "Hakon N. Jendal",
+        "Yves J. B. Kuhn",
+        "James L. Massey"
+      ],
+      "year": 1990,
+      "publication": "Advances in Cryptology—EUROCRYPT 89, LNCS434, pp.382–394",
+      "version": "Author-archive PDF bearing 16 July 1996 annotation; 14 PDF pages, final page blank",
+      "reading": {
+        "depth": "Selected complete model, construction, optimality proofs",
+        "locations": [
+          {
+            "section": "3",
+            "pdf_pages": [
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "items": [
+              "memoryless source and homophonic channel model",
+              "Proposition2 and proof",
+              "free prefix-code construction"
+            ]
+          },
+          {
+            "section": "4",
+            "pdf_pages": [
+              8,
+              9
+            ],
+            "items": [
+              "equal-mass merge argument",
+              "Proposition3 and preceding proof",
+              "fallacy notice before Proposition4"
+            ]
+          },
+          {
+            "section": "5",
+            "pdf_pages": [
+              10,
+              11
+            ],
+            "items": [
+              "conditional homophone sampling by repeated tree traversal",
+              "Proposition5 and proof"
+            ]
+          }
+        ],
+        "visually_checked_pdf_pages": [
+          7,
+          8,
+          9,
+          14
+        ],
+        "not_audited": [
+          "cryptographic claims in section2 and appendix",
+          "independent proof of all generalizations in section6"
+        ]
+      },
+      "access_gap": "Page9 promises corrected proof at end; downloaded page14 is blank. Separate1997 source read instead.",
+      "model_match": {
+        "input": "Message probability law",
+        "tree_fixed": false,
+        "grouping_fixed": "Homophones and their semantic antecedents are chosen",
+        "source": "Independent fair bit stream for randomized encoding",
+        "linearity_required": false,
+        "objective": "Expected codeword length; equivalently homophone entropy under perfect coding"
+      },
+      "transfer": "Repeated-label reciprocal-power refinement and its unrestricted optimization. No fixed-prefix linear-source optimizer.",
+      "capture": {
+        "url": "https://www.isiweb.ee.ethz.ch/archive/massey_pub/pdf/BI316.pdf",
+        "final_url": "https://www.isiweb.ee.ethz.ch/archive/massey_pub/pdf/BI316.pdf",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "retrieved_on": "2026-10-15",
+        "path": "sources/sampling/jendal-kuhn-massey-1990-annotated1996.pdf",
+        "bytes": 43047,
+        "sha256": "c3e471b7c4b022ace9c6cce0695572abb3501f5a876564853f3fa609d5d169d3",
+        "acquisition": "new_primary_download"
+      },
+      "url": "https://www.isiweb.ee.ethz.ch/archive/massey_pub/pdf/BI316.pdf"
+    },
+    {
+      "id": "da-rocha-massey1997",
+      "title": "On the Entropy Bound for Optimum Homophonic Substitution",
+      "authors": [
+        "Valdemar C. da Rocha Jr.",
+        "James L. Massey"
+      ],
+      "year": 1997,
+      "publication": "ISIT1997, Ulm, one-page author manuscript; cited proceedings page93",
+      "version": "One-page author-archive PDF",
+      "reading": {
+        "depth": "Complete one-page text and formulas",
+        "locations": [
+          {
+            "section": "I",
+            "pdf_pages": [
+              1
+            ],
+            "items": [
+              "Theorem1 and proof",
+              "Theorem2 and preceding derivation",
+              "explicit correction of JKM entropy-bound proof"
+            ]
+          }
+        ],
+        "visually_checked_pdf_pages": [
+          1
+        ]
+      },
+      "model_match": {
+        "input": "Message probability law and its optimal homophonic refinement",
+        "tree_fixed": false,
+        "linearity_required": false,
+        "objective": "Conditional entropy overhead bound"
+      },
+      "transfer": "Correction/source integrity; no fixed-tree synthesis result.",
+      "capture": {
+        "url": "https://www.isiweb.ee.ethz.ch/archive/massey_pub/pdf/BI635.pdf",
+        "final_url": "https://www.isiweb.ee.ethz.ch/archive/massey_pub/pdf/BI635.pdf",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "retrieved_on": "2026-10-15",
+        "path": "sources/sampling/da-rocha-massey-1997.pdf",
+        "bytes": 109754,
+        "sha256": "613a417d425baa2b5b630a8ca07d7638637c473283d2759ff887a7582fccab76",
+        "acquisition": "new_primary_download"
+      },
+      "url": "https://www.isiweb.ee.ethz.ch/archive/massey_pub/pdf/BI635.pdf"
+    },
+    {
+      "id": "devroye1986",
+      "title": "Non-Uniform Random Variate Generation, ChapterXV: The Random Bit Model",
+      "authors": [
+        "Luc Devroye"
+      ],
+      "year": 1986,
+      "version": "Author-hosted chapter scan reused byte-identically from prior audit",
+      "reading": {
+        "depth": "Specified definitions and complete lower-bound and construction proofs reread",
+        "locations": [
+          {
+            "section": "XV.2.1",
+            "printed_pages": [
+              771
+            ],
+            "pdf_pages": [
+              4
+            ],
+            "items": [
+              "repeated terminal-label DDG definition"
+            ]
+          },
+          {
+            "section": "XV.2.2",
+            "printed_pages": [
+              772,
+              773
+            ],
+            "pdf_pages": [
+              5,
+              6
+            ],
+            "items": [
+              "Theorem2.1 and proof"
+            ]
+          },
+          {
+            "section": "XV.3.2",
+            "printed_pages": [
+              778,
+              779
+            ],
+            "pdf_pages": [
+              11,
+              12
+            ],
+            "items": [
+              "Theorem3.1 and proof",
+              "internal-node recurrence and existence construction"
+            ]
+          }
+        ],
+        "visually_checked_pdf_pages": [
+          5,
+          6,
+          11,
+          12
+        ],
+        "not_audited": [
+          "Remaining chapter algorithms and exercises"
+        ]
+      },
+      "model_match": {
+        "input": "Probability vector; binary expansion coefficients",
+        "tree_fixed": false,
+        "source": "Independent fair bits",
+        "linearity_required": false,
+        "objective": "Expected random-bit count and all stopping-time tails"
+      },
+      "source_role": "Primary authored exposition; underlying result credited to Knuth–Yao. Original1976 chapter not read.",
+      "transfer": "Label-specific leaf counts and construction with freely assigned words; no placement within prescribed physical prefixes.",
+      "capture": {
+        "url": "https://luc.devroye.org/chapter_fifteen_1.pdf",
+        "reused_from": "research/paper-priority-2026-10-15/sources/sampling/devroye-1986-chapter15.pdf",
+        "path": "sources/sampling/devroye-1986-chapter15.pdf",
+        "bytes": 2272280,
+        "sha256": "a47ca9380083a3d405469829afd578b7138255ffdc7c8c9342faf0d14e4bcb09",
+        "acquisition": "byte-identical local copy from prior primary-source capture; reread for new question",
+        "retrieved_on": "2026-10-15"
+      },
+      "url": "https://luc.devroye.org/chapter_fifteen_1.pdf"
+    },
+    {
+      "id": "saad-freer-rinard-mansinghka2020",
+      "title": "The Fast Loaded Dice Roller: A Near-Optimal Exact Sampler for Discrete Probability Distributions",
+      "authors": [
+        "Feras A. Saad",
+        "Cameron E. Freer",
+        "Martin C. Rinard",
+        "Vikash K. Mansinghka"
+      ],
+      "year": 2020,
+      "publication": "AISTATS2020, PMLR108",
+      "version": "Publisher PDF reused byte-identically from prior audit",
+      "reading": {
+        "depth": "Model and specified statements/algorithm; not whole-paper correctness audit",
+        "locations": [
+          {
+            "section": "2",
+            "pdf_pages": [
+              2,
+              3
+            ],
+            "items": [
+              "integer-weight input and random-bit model",
+              "sum of repeated-label leaf masses",
+              "Theorem2.1",
+              "Examples2.2–2.3",
+              "Definition2.4"
+            ]
+          },
+          {
+            "section": "3",
+            "pdf_pages": [
+              3
+            ],
+            "items": [
+              "Theorem3.2 statement only"
+            ]
+          },
+          {
+            "section": "4",
+            "pdf_pages": [
+              4
+            ],
+            "items": [
+              "dyadic proposal",
+              "Algorithm2 and accompanying explanation"
+            ]
+          }
+        ],
+        "visually_checked_pdf_pages": [
+          3
+        ],
+        "not_audited": [
+          "FLDR correctness proof",
+          "experiments",
+          "implementation"
+        ]
+      },
+      "model_match": {
+        "input": "Positive integer weights in finite binary encoding",
+        "tree_fixed": false,
+        "source": "Unbounded fresh independent fair bits; rejection allowed",
+        "linearity_required": false,
+        "objective": "Expected random-bit consumption and memory"
+      },
+      "transfer": "Repeated labels and finite-encoding/infinite-execution distinction; encoded DDG depth is not finite seed rank.",
+      "capture": {
+        "url": "https://proceedings.mlr.press/v108/saad20a/saad20a.pdf",
+        "reused_from": "research/paper-priority-2026-10-15/sources/sampling/saad-fldr-2020-pmlr.pdf",
+        "path": "sources/sampling/saad-fldr-2020-pmlr.pdf",
+        "bytes": 1285651,
+        "sha256": "f2fda7e3772ffda86751d5c0908fd486f261191bd44315126aadb7386749b4f5",
+        "acquisition": "byte-identical local copy from prior primary-source capture; reread for new question",
+        "retrieved_on": "2026-10-15"
+      },
+      "url": "https://proceedings.mlr.press/v108/saad20a/saad20a.pdf"
+    },
+    {
+      "id": "mihaljevic-oggier-imai2010v1",
+      "title": "Homophonic Coding Design for Communication Systems Employing the Encoding-Encryption Paradigm",
+      "authors": [
+        "Miodrag J. Mihaljević",
+        "Frédérique Oggier",
+        "Hideki Imai"
+      ],
+      "year": 2010,
+      "version": "arXiv:1012.5895v1, submitted2010-12-29T09:27:44Z; PDF title page displays2018-11-13",
+      "metadata_url": "https://arxiv.org/abs/1012.5895",
+      "reading": {
+        "depth": "Selected model equations and full design-criteria section",
+        "locations": [
+          {
+            "section": "2.1",
+            "pdf_pages": [
+              2,
+              3
+            ],
+            "items": [
+              "random padding",
+              "equations(1)–(3)"
+            ]
+          },
+          {
+            "section": "4–4.2",
+            "pdf_pages": [
+              10,
+              11
+            ],
+            "items": [
+              "invertibility",
+              "security, weight and dependability criteria",
+              "sparsity objective"
+            ]
+          }
+        ],
+        "visually_checked_pdf_pages": [
+          3,
+          11
+        ],
+        "not_audited": [
+          "LPN/security proofs",
+          "construction correctness in section5",
+          "rank-criterion equivalences"
+        ]
+      },
+      "model_match": {
+        "input": "Message vector, random padding, and channel-code design",
+        "tree_fixed": "No prefix decoder in this formulation",
+        "source": "Fair random padding passed through binary matrices",
+        "linearity_required": true,
+        "objective": "Security-related matrix constraints and implementation overhead, not law-fitting rank"
+      },
+      "transfer": "Near match in linear randomized encoding only. Fixed-message affine-coset observation is this audit’s algebraic deduction.",
+      "capture": {
+        "url": "https://arxiv.org/pdf/1012.5895v1",
+        "final_url": "https://arxiv.org/pdf/1012.5895v1",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "retrieved_on": "2026-10-15",
+        "path": "sources/sampling/mihaljevic-oggier-imai-2010-v1.pdf",
+        "bytes": 262132,
+        "sha256": "dec919a3d235243f6347ffdb701f27d2426d3fd03a66c9533f13e81dd2e49ff2",
+        "acquisition": "new_primary_download"
+      },
+      "url": "https://arxiv.org/pdf/1012.5895v1"
+    },
+    {
+      "id": "towell-entropy-map2024",
+      "title": "Entropy Maps",
+      "authors": [
+        "Alexander Richard Towell"
+      ],
+      "year": 2024,
+      "version": "Publicly retrievable Git commit7fb8d42f84f8c513a55ac20a53f3fc9d964b3bfa; blob1c13b36ab9fc4c09034a68ee6e273b728ef957b5",
+      "reading": {
+        "depth": "Selected original-source passages reread for grouping",
+        "locations": [
+          {
+            "lines": [
+              1,
+              16
+            ],
+            "items": [
+              "metadata"
+            ]
+          },
+          {
+            "lines": [
+              19,
+              42
+            ],
+            "items": [
+              "multiple prefixes per semantic output",
+              "sum of uniform-hash acceptance mass",
+              "asserted Shannon equality"
+            ]
+          },
+          {
+            "lines": [
+              44,
+              95
+            ],
+            "items": [
+              "asymmetric loss and binary membership example"
+            ]
+          },
+          {
+            "lines": [
+              258,
+              285
+            ],
+            "items": [
+              "one-level seed search",
+              "bucketed seed search",
+              "acceptance-mass formula"
+            ]
+          }
+        ],
+        "not_audited": [
+          "Remaining source sections beyond cited passages; prior full-source audit retained in provenance catalog"
+        ]
+      },
+      "provenance": {
+        "commit_date": "2024-02-19T13:47:27Z",
+        "frontmatter_date": "2021-06-17",
+        "blog_display_date_from_existing_catalog": "2024-02-18",
+        "first_public_availability": null,
+        "limit": "Commit date and metadata do not certify first public disclosure."
+      },
+      "model_match": {
+        "input": "Function/input-output constraints and input distribution",
+        "tree_fixed": "Acceptance prefixes are chosen during design",
+        "source": "Ideal uniform hash law; seed search conditions the hash on mapping constraints",
+        "linearity_required": false,
+        "objective": "Storage, seed-search work, and asymmetric error"
+      },
+      "transfer": "Authentic grouped-acceptance precursor; no subspace optimizer or general exact Shannon-cost theorem.",
+      "capture": {
+        "url": "https://github.com/queelius/bernoulli_data_type/blob/7fb8d42f84f8c513a55ac20a53f3fc9d964b3bfa/entropy-maps-paper/entropy-map.Rmd",
+        "reused_from": "research/exploration/corpus/snapshots/entropy-map-2024.Rmd",
+        "path": "sources/sampling/towell-entropy-map-2024.Rmd",
+        "bytes": 16151,
+        "sha256": "2910c8f2bac5d143069c99392ecc41290191a1d51cefbc8e7775a206b46959c0",
+        "acquisition": "byte-identical local copy from prior primary-source capture; reread for new question",
+        "retrieved_on": "2026-10-15"
+      },
+      "url": "https://github.com/queelius/bernoulli_data_type/blob/7fb8d42f84f8c513a55ac20a53f3fc9d964b3bfa/entropy-maps-paper/entropy-map.Rmd"
+    }
+  ],
+  "query_log": [
+    {
+      "kind": "web_search",
+      "date": "2026-10-15",
+      "query": "Jendal Kuhn Massey An information theoretic approach to homophonic substitution pdf",
+      "purpose": "Locate original author text",
+      "selected": "Author archive BI316.pdf"
+    },
+    {
+      "kind": "web_search",
+      "date": "2026-10-15",
+      "query": "homophonic coding fixed code tree uniform bits source linear exact sampling",
+      "purpose": "Identify possible model matches",
+      "selected": "Linear homophonic arXiv1012.5895; other hits discovery only"
+    },
+    {
+      "kind": "web_search",
+      "date": "2026-10-15",
+      "query": "site.isiweb.ee.ethz.ch \"Jendal\" \"homophonic\"",
+      "purpose": "Resolve original version and correction",
+      "selected": "BI316.pdf and BI635.pdf"
+    },
+    {
+      "kind": "web_search",
+      "date": "2026-10-15",
+      "query": "site.isiweb.ee.ethz.ch \"Homophonic coding\" \"Massey\"",
+      "purpose": "Check author-hosted correction route",
+      "selected": "Author archive; unrelated hits not used"
+    },
+    {
+      "kind": "direct_primary_open",
+      "date": "2026-10-15",
+      "urls": [
+        "https://www.isiweb.ee.ethz.ch/archive/massey_pub/pdf/BI316.pdf",
+        "https://www.isiweb.ee.ethz.ch/archive/massey_pub/pdf/BI635.pdf",
+        "https://proceedings.mlr.press/v108/saad20a/saad20a.pdf",
+        "https://luc.devroye.org/chapter_fifteen_1.pdf",
+        "https://arxiv.org/abs/1012.5895",
+        "https://arxiv.org/pdf/1012.5895v1"
+      ],
+      "purpose": "Actual source reading and version verification"
+    },
+    {
+      "kind": "local_structured_catalog_read",
+      "paths": [
+        "research/paper-priority-2026-10-15/sampling-sources.json",
+        "research/exploration/corpus/catalog.json",
+        "research/exploration/prefix-sources.json"
+      ],
+      "purpose": "Reuse pinned captures; identify previous reading and access gaps"
+    }
+  ],
+  "access_gaps": [
+    {
+      "source": "Knuth–Yao1976 original chapter",
+      "status": "Inherited prior gap; not recovered or read in this pass",
+      "consequence": "Devroye and FLDR attributions are not represented as direct reading of original theorem numbering."
+    },
+    {
+      "source": "JKM author copy appended1996 correction",
+      "status": "Annotation present but final page14 visually blank",
+      "consequence": "Use separately read da Rocha–Massey1997 correction."
+    },
+    {
+      "source": "Towell first public disclosure",
+      "status": "Unresolved in existing provenance catalog",
+      "consequence": "Pinned2024 Git version is not certified public-first date."
+    }
+  ],
+  "analytical_deductions": [
+    {
+      "name": "Fixed-tree failure of optimum homophonic refinement",
+      "data": {
+        "tree": "full depth2",
+        "one_label_leaves": [
+          "00",
+          "01",
+          "10"
+        ],
+        "zero_label_leaves": [
+          "11"
+        ],
+        "p": {
+          "numerator": 3,
+          "denominator": 4
+        }
+      },
+      "argument": "Full plane gives four masses1/4. A free optimal semantic refinement uses1/2,1/4,1/4, which no uniform subspace can assign to these same-length fixed words. No experiment."
+    },
+    {
+      "name": "Optimization over recognized refinements",
+      "argument": "Minimize the existing sharp leaf-rank value over all recognizedq with grouped sum p; this is a reformulation, not a selection algorithm."
+    },
+    {
+      "name": "Projected subspace density",
+      "argument": "Projection to firstD coordinates and zero extension preserve the law, giving |W intersectA|=p2^dimW without enumerating the truth table."
+    },
+    {
+      "name": "Dimension-zero and denominator checks",
+      "argument": "Reduced dyadic denominator2^k lower-bounds rank; zero source givesg(d(0)); opposite-label point mass impossible for any homogeneous source."
+    }
+  ],
+  "proposed_families": [
+    {
+      "family": "Bounded number of live internal nodes per physical depth, beginning with comb trees",
+      "status": "Suggested only; no investigation, algorithm, or experiment",
+      "reason": "Potentially limits the frontier needed for branch counting and homogeneous parity constraints."
+    }
+  ],
+  "downloads": [
+    {
+      "url": "https://www.isiweb.ee.ethz.ch/archive/massey_pub/pdf/BI316.pdf",
+      "final_url": "https://www.isiweb.ee.ethz.ch/archive/massey_pub/pdf/BI316.pdf",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "retrieved_on": "2026-10-15",
+      "path": "sources/sampling/jendal-kuhn-massey-1990-annotated1996.pdf",
+      "bytes": 43047,
+      "sha256": "c3e471b7c4b022ace9c6cce0695572abb3501f5a876564853f3fa609d5d169d3",
+      "acquisition": "new_primary_download"
+    },
+    {
+      "url": "https://www.isiweb.ee.ethz.ch/archive/massey_pub/pdf/BI635.pdf",
+      "final_url": "https://www.isiweb.ee.ethz.ch/archive/massey_pub/pdf/BI635.pdf",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "retrieved_on": "2026-10-15",
+      "path": "sources/sampling/da-rocha-massey-1997.pdf",
+      "bytes": 109754,
+      "sha256": "613a417d425baa2b5b630a8ca07d7638637c473283d2759ff887a7582fccab76",
+      "acquisition": "new_primary_download"
+    },
+    {
+      "url": "https://luc.devroye.org/chapter_fifteen_1.pdf",
+      "reused_from": "research/paper-priority-2026-10-15/sources/sampling/devroye-1986-chapter15.pdf",
+      "path": "sources/sampling/devroye-1986-chapter15.pdf",
+      "bytes": 2272280,
+      "sha256": "a47ca9380083a3d405469829afd578b7138255ffdc7c8c9342faf0d14e4bcb09",
+      "acquisition": "byte-identical local copy from prior primary-source capture; reread for new question",
+      "retrieved_on": "2026-10-15"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v108/saad20a/saad20a.pdf",
+      "reused_from": "research/paper-priority-2026-10-15/sources/sampling/saad-fldr-2020-pmlr.pdf",
+      "path": "sources/sampling/saad-fldr-2020-pmlr.pdf",
+      "bytes": 1285651,
+      "sha256": "f2fda7e3772ffda86751d5c0908fd486f261191bd44315126aadb7386749b4f5",
+      "acquisition": "byte-identical local copy from prior primary-source capture; reread for new question",
+      "retrieved_on": "2026-10-15"
+    },
+    {
+      "url": "https://github.com/queelius/bernoulli_data_type/blob/7fb8d42f84f8c513a55ac20a53f3fc9d964b3bfa/entropy-maps-paper/entropy-map.Rmd",
+      "reused_from": "research/exploration/corpus/snapshots/entropy-map-2024.Rmd",
+      "path": "sources/sampling/towell-entropy-map-2024.Rmd",
+      "bytes": 16151,
+      "sha256": "2910c8f2bac5d143069c99392ecc41290191a1d51cefbc8e7775a206b46959c0",
+      "acquisition": "byte-identical local copy from prior primary-source capture; reread for new question",
+      "retrieved_on": "2026-10-15"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1012.5895v1",
+      "final_url": "https://arxiv.org/pdf/1012.5895v1",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "retrieved_on": "2026-10-15",
+      "path": "sources/sampling/mihaljevic-oggier-imai-2010-v1.pdf",
+      "bytes": 262132,
+      "sha256": "dec919a3d235243f6347ffdb701f27d2426d3fd03a66c9533f13e81dd2e49ff2",
+      "acquisition": "new_primary_download"
+    }
+  ],
+  "supporting_artifacts": [
+    {
+      "path": "sources/sampling/da-rocha-massey-1997-p1.png",
+      "bytes": 161465,
+      "sha256": "057c61e18a2dce39bb090a48da67d9bb31d7d74ce0eb1d214600f71039787d84"
+    },
+    {
+      "path": "sources/sampling/da-rocha-massey-1997.txt",
+      "bytes": 9887,
+      "sha256": "e73e26f1b93c28d4624405732631f1b95c3e02cdf70cf1ca52c0ff8127953eaa"
+    },
+    {
+      "path": "sources/sampling/devroye-1986-chapter15-p11.png",
+      "bytes": 130136,
+      "sha256": "b95f6307393b7f6d5f62c22de1da646450011ad45faf790c22fa616519975771"
+    },
+    {
+      "path": "sources/sampling/devroye-1986-chapter15-p12.png",
+      "bytes": 124514,
+      "sha256": "4f6f3a616d4c87470d1c21d8067f46e83eb620f17ab5d7b353084dc086a53973"
+    },
+    {
+      "path": "sources/sampling/devroye-1986-chapter15-p5.png",
+      "bytes": 85783,
+      "sha256": "4eb14a7fc066ec4eb000c5868abc6d741737e06bae632a1cc43ced4f08755760"
+    },
+    {
+      "path": "sources/sampling/devroye-1986-chapter15-p6.png",
+      "bytes": 68812,
+      "sha256": "2159c56ab22c7671c03dca83b1350243d15149cacb1d8db06522452bb263d9b1"
+    },
+    {
+      "path": "sources/sampling/devroye-1986-chapter15.txt",
+      "bytes": 68428,
+      "sha256": "26145f8140139830e3407596c4c506da867321a596bd08222504ba879168d107"
+    },
+    {
+      "path": "sources/sampling/download-log.json",
+      "bytes": 2859,
+      "sha256": "73e5fd828546c235e37dddcc04a447e87b2459d55fff9726748ed8155930e4e2"
+    },
+    {
+      "path": "sources/sampling/jendal-kuhn-massey-1990-annotated1996-p14.png",
+      "bytes": 6515,
+      "sha256": "7a3104fbb1d30f56492e75009a63bc32bb0f01ef660d35abe04d854929545b3f"
+    },
+    {
+      "path": "sources/sampling/jendal-kuhn-massey-1990-annotated1996-p7.png",
+      "bytes": 333332,
+      "sha256": "f506848217f0b67c947366705afe17ace1edf657a664befbd5fdcdec7ee3c00f"
+    },
+    {
+      "path": "sources/sampling/jendal-kuhn-massey-1990-annotated1996-p8.png",
+      "bytes": 345597,
+      "sha256": "1c9be8bbc6266e4246e8df9d96418d040c5b7a845fc32dc0d43b6b69ac3585e9"
+    },
+    {
+      "path": "sources/sampling/jendal-kuhn-massey-1990-annotated1996-p9.png",
+      "bytes": 281796,
+      "sha256": "f7793efaac887005f4a317d0d8458f7a2d3de18b63f40cb58c18d6d694dbc5b2"
+    },
+    {
+      "path": "sources/sampling/jendal-kuhn-massey-1990-annotated1996.txt",
+      "bytes": 31702,
+      "sha256": "50ff3c5266a8b36a6ed7298df1e2321a4a230b4061c0c2ea38fc57565df0bbd3"
+    },
+    {
+      "path": "sources/sampling/mihaljevic-oggier-imai-2010-v1-p10.png",
+      "bytes": 229287,
+      "sha256": "8de35cf776266ae1be3e0c8cf4eb3c4d38cf9afc86474687459223da5bfec90d"
+    },
+    {
+      "path": "sources/sampling/mihaljevic-oggier-imai-2010-v1-p11.png",
+      "bytes": 176373,
+      "sha256": "98849e48438e7df17495c74a20d2bf4d95952541e94f229bbffa098368ce6c52"
+    },
+    {
+      "path": "sources/sampling/mihaljevic-oggier-imai-2010-v1-p3.png",
+      "bytes": 169652,
+      "sha256": "89586b54b97e5e322e34f042c85d8298f33de5d2e5324378b78b4535be26cd5a"
+    },
+    {
+      "path": "sources/sampling/mihaljevic-oggier-imai-2010-v1.txt",
+      "bytes": 74866,
+      "sha256": "f007f8791bc882407c9e87be43e6a87af1be51ad065d6c1d97684f9cc1c483af"
+    },
+    {
+      "path": "sources/sampling/saad-fldr-2020-pmlr-p2.png",
+      "bytes": 412706,
+      "sha256": "531e9b11c5910f4f6e17f593cc1ceae7c1d6b964ceea1bc2647ea9310b843847"
+    },
+    {
+      "path": "sources/sampling/saad-fldr-2020-pmlr-p3.png",
+      "bytes": 385863,
+      "sha256": "c96e0ac52109799cd6f14bd7ea5610ebc48bbedf33cef0265ec556963fcf5fb9"
+    },
+    {
+      "path": "sources/sampling/saad-fldr-2020-pmlr.txt",
+      "bytes": 69610,
+      "sha256": "b7f6c9ace10cc6e330c337de3fee0236831ddc55bdc884a1f2477760e932b63f"
+    }
+  ],
+  "verification": {
+    "json_parse": "passed",
+    "primary_capture_hashes": "All 6 verified",
+    "paths": "all captures, derivatives, and report verified",
+    "scope": "All writes limited to assigned sampling report, catalog, and sources/sampling subtree; no code or manuscript change."
+  }
+}

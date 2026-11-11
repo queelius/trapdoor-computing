@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-15",
+  "record_type": "append_only_integrated_paper_claim_amendments",
+  "path_base": "repository root",
+  "base_ledgers": [
+    "research/grouped-labels-2026-10-15/claims.json",
+    "research/papers/canonical-prefix/revision-2026-10-15-priority/claims.json"
+  ],
+  "bibliography_verification": "research/paper-integration-2026-10-15/bibliography-verification.json",
+  "claims": [
+    {
+      "id": "integrated-leaf-synthesis",
+      "classification": "existing_local_result",
+      "statement": "An explicit complete tree and rational distinct-leaf law admit polynomial homogeneous linear-source recognition and minimum-rank synthesis by synchronized branching and stopped-path completion.",
+      "manuscript_location": "Lemma 1, Theorem 2, Section 2",
+      "prior_art_status": "Elementary stopped inverse characterization using established code-projection and interpolation facts; historical priority unresolved.",
+      "bibkeys": [
+        "mceliece1996"
+      ],
+      "evidence": [
+        "research/papers/canonical-prefix/revision-2026-10-15-grouped/paper.tex",
+        "research/experiments/inverse-prefix/results.json",
+        "research/paper-integration-2026-10-15/reviews/math-review.md",
+        "research/paper-integration-2026-10-15/reviews/significance-review.md"
+      ]
+    },
+    {
+      "id": "integrated-grouped-hardness",
+      "classification": "local_result_transferred_from_known_work",
+      "statement": "Two-label exact feasibility and dimension-bounded feasibility are NP-complete for explicit trees; minimum dimension with infeasibility output is NP-hard.",
+      "manuscript_location": "Lemma 3, Theorem 4, Corollary 5",
+      "prior_art_status": "Classical coloring/critical-problem hardness transferred by an arbitrary-rank probability extraction and polynomial sparse trie.",
+      "bibkeys": [
+        "garey1976",
+        "geelen2016",
+        "abbe2016"
+      ],
+      "evidence": [
+        "research/papers/canonical-prefix/revision-2026-10-15-grouped/paper.tex",
+        "research/grouped-labels-2026-10-15/family-a.md",
+        "research/experiments/grouped-labels/results.json",
+        "research/paper-integration-2026-10-15/reviews/math-review.md"
+      ],
+      "not_claimed": [
+        "constant target probability hardness",
+        "one globally constant decoder",
+        "promised-feasible optimization hardness",
+        "approximation hardness",
+        "unconditional P versus NP separation",
+        "native-query hardness"
+      ]
+    },
+    {
+      "id": "aabs-exact-sparse-antecedent",
+      "classification": "established_prior_art",
+      "statement": "AABS linear classification with classes {0},E has minimum classifier rank D minus maximum E-avoiding dimension.",
+      "manuscript_location": "Sections 3 and 5",
+      "prior_art_status": "Exact known avoidance threshold; classifier rank minimizes the opposite quantity from source dimension. It does not itself state the stopped-tree exact-law theorem.",
+      "bibkeys": [
+        "abbe2016"
+      ],
+      "evidence": [
+        "research/paper-integration-2026-10-15/priority.md",
+        "research/paper-integration-2026-10-15/priority-sources.json",
+        "research/paper-integration-2026-10-15/reviews/math-review.md"
+      ]
+    },
+    {
+      "id": "integrated-quadratic-rank-gap",
+      "classification": "classical_specialization",
+      "statement": "The stated hyperbolic quadratic spectrum is complete; probability 3/8 needs rank 4, and minimum rank 2m versus denominator exponent m+1 gives unbounded additive gap.",
+      "manuscript_location": "Theorem 6, Section 4",
+      "prior_art_status": "Classical quadratic weights with explicit origin-preserving witnesses; explanatory limitation, not an independent new weight theorem.",
+      "bibkeys": [
+        "carlet2021"
+      ],
+      "evidence": [
+        "research/papers/canonical-prefix/revision-2026-10-15-grouped/paper.tex",
+        "research/grouped-labels-2026-10-15/family-b.md",
+        "research/grouped-labels-2026-10-15/reviews/reproduction.md",
+        "research/paper-integration-2026-10-15/reviews/math-review.md"
+      ],
+      "not_claimed": [
+        "universal factor-two guarantee",
+        "succinct quadratic-tree input",
+        "affine-source theorem"
+      ]
+    },
+    {
+      "id": "constrained-code-design-prior-art",
+      "classification": "established_prior_art",
+      "statement": "Rameshwar–Kashyap provides actual controlled 2-charge code design as well as Fourier counting; evaluation-only descriptions of that literature would be too strong.",
+      "manuscript_location": "Section 5",
+      "prior_art_status": "Strengthens the prior comparison without changing a mathematical result. Structured finite-state synthesis is credited; no general stopped-tree theorem imported.",
+      "bibkeys": [
+        "rameshwar2023",
+        "gluesing2015"
+      ],
+      "evidence": [
+        "research/paper-integration-2026-10-15/priority.md",
+        "research/paper-integration-2026-10-15/priority-sources.json"
+      ]
+    },
+    {
+      "id": "sampling-and-author-provenance",
+      "classification": "established_prior_art_and_existing_author_work",
+      "statement": "Homophonic repeated-label refinement and free DDG sampling are established; the pinned 2024 Entropy Maps source already uses multiple acceptance prefixes and seed search.",
+      "manuscript_location": "Sections 1 and 5",
+      "prior_art_status": "The precursor motivates grouping but does not establish the present uniform-linear optimizer or complexity theorem. First public availability is unresolved; no backdating.",
+      "bibkeys": [
+        "jendal1990",
+        "devroye1986",
+        "saad2020",
+        "towell2024"
+      ],
+      "evidence": [
+        "research/grouped-labels-2026-10-15/provenance.md",
+        "research/grouped-labels-2026-10-15/literature/sampling.md",
+        "research/papers/canonical-prefix/revision-2026-10-15-grouped/paper.tex"
+      ]
+    },
+    {
+      "id": "integrated-boundary-priority",
+      "classification": "unresolved_novelty_candidate",
+      "statement": "Whether the precise combined stopped-tree/observation boundary has already appeared or follows as an explicitly stated earlier corollary remains unresolved.",
+      "manuscript_location": "Sections 1 and 5",
+      "prior_art_status": "No inspected equivalent combined theorem identified; that is not evidence of historical priority. Positive matches consume the critical, sampling and quadratic cores.",
+      "bibkeys": [
+        "abbe2016",
+        "mceliece1996",
+        "rameshwar2023"
+      ],
+      "evidence": [
+        "research/paper-integration-2026-10-15/priority.md",
+        "research/paper-integration-2026-10-15/reviews/significance-review.md"
+      ]
+    },
+    {
+      "id": "native-application-limit",
+      "classification": "unresolved_application",
+      "statement": "A freely chosen uniform logical-span source is not automatically a native retrieval query law or an admissible change to prescribed stored values.",
+      "manuscript_location": "Section 5",
+      "prior_art_status": "No native rebuild, speed, security or confidentiality guarantee is claimed, and no published Ribbon guarantee is refuted.",
+      "bibkeys": [
+        "ribbon2026"
+      ],
+      "evidence": [
+        "research/papers/canonical-prefix/revision-2026-10-15-grouped/paper.tex",
+        "research/grouped-labels-2026-10-15/prospectus-addendum.md"
+      ]
+    },
+    {
+      "id": "one-short-note-effort",
+      "classification": "reviewed_investment_recommendation",
+      "statement": "One bounded short refereed-note effort is justified after human author review; no further experiment or broad priority cycle is justified solely to strengthen the story.",
+      "manuscript_location": "Dossier decision; not a mathematical theorem",
+      "prior_art_status": "Significance judgment, not a novelty certificate, author approval, venue fit or acceptance prediction.",
+      "bibkeys": [],
+      "evidence": [
+        "research/paper-integration-2026-10-15/reviews/significance-review.md",
+        "research/paper-integration-2026-10-15/README.md"
+      ]
+    }
+  ],
+  "human_author_approval": "pending",
+  "historical_priority": "unresolved",
+  "external_peer_review": "not performed"
+}

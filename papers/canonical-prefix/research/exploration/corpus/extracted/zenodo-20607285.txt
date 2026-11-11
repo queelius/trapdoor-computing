@@ -1,0 +1,1024 @@
+             Algebraic Cipher Types: Confidentiality Trade-offs
+              in Type Constructors over Trapdoor Computing
+                                          Alexander Towell
+                                        lex@metafunctor.com
+
+                                               March 2026
+
+
+                                                  Abstract
+          Cipher types form an algebra: starting from primitive ciphered values, the type construc-
+      tors of ordinary programming (products, sums, exponentials) build complex cipher types from
+      simpler ones, with each constructor inducing a specific confidentiality cost absent in plaintext
+      programming. We characterize the algebra constructor-by-constructor: products leak correla-
+      tions, sums force a categorical impossibility (tag hiding and untrusted pattern matching cannot
+      coexist), and the cipher exponential is the cipher map abstraction itself, closing the algebra
+      back on the trapdoor framework. A uniform information-theoretic bound holds across the alge-
+      bra: the conditional entropy of the latent value given the untrusted machine’s view is at least
+      H(X) − log2 |orbit|, where the orbit is the set of cipher values reachable under the operations
+      the untrusted machine holds. A typed-composition discipline turns this bound into a design-
+      time budget: the depth of a cipher computation determines how deeply its orbit can grow. We
+      instantiate the algebra in a cipher Boolean type and evaluate it on a 20 Newsgroups Boolean
+      search task, and show how the same bag-gated machinery supports partial filtering—returning
+      a superset of the relevant documents while hiding which are actually relevant, trading precision
+      for confidentiality by a tunable amount.
+
+
+1     Introduction
+Trapdoor computing is a paradigm for evaluating functions on data whose meaning is hidden
+behind a one-way trapdoor (a cryptographic hash). A trusted machine encodes plaintext values
+into cipher values—opaque bit strings—and hands them, together with cipher maps (total functions
+on bit strings), to an untrusted machine. The untrusted machine evaluates the cipher maps and
+returns results. Without the trapdoor (the secret seed), it cannot decode the results or determine
+what function it computed. The formal framework of cipher maps, their four defining properties
+(totality, representation uniformity, correctness, composability), and three concrete constructions
+(HashSet, entropy map, trapdoor boolean algebra) are developed in [17].
+    Ordinary programming languages build complex types from simpler ones using a small set of
+type constructors: products (A × B, pairs and records), sums (A + B, tagged unions and variants),
+and exponentials (A → B, functions). In plaintext computing, these constructors are transparent:
+a product exposes both components, a sum carries a tag that enables pattern matching, and a
+function is called by providing an argument. When values are hidden behind a trapdoor, each of
+these operations introduces a confidentiality cost that has no plaintext analogue.
+    This paper identifies and formalizes those costs. The main contributions are:
+
+    1. An algebra of cipher types (Section 4). We survey the standard type constructors over
+       cipher values (void, unit, product, sum, exponential) and identify the confidentiality cost
+
+                                                     1
+      each one introduces. Products leak correlations under component-wise encoding (Propo-
+      sition 4.1); sums force an impossibility between tag hiding and untrusted pattern matching
+      (Theorem 4.2); the cipher exponential is exactly the cipher map abstraction (Proposition 4.3),
+      closing the algebra back on the trapdoor framework, with its own granularity trade-off (Propo-
+      sition 4.4). The encoding-granularity knob (joint vs. component-wise) runs uniformly through
+      the algebra; the costs differ by constructor.
+
+    2. A uniform information-theoretic bound (Section 5). We define the orbit closure of
+       a cipher value under the operations available to the untrusted machine (Definition 5.1),
+       prove monotonicity (Theorem 5.1), and derive an entropy-form confidentiality bound H(X |
+       VF (c)) ≥ H(X) − log2 |orbitF (c)| (Theorem 5.3) that is independent of the underlying cipher-
+       map construction. A typed-composition discipline (Section 5.5) converts the bound into a
+       design-time budget: the type of a cipher program bounds its orbit depth, and hence its
+       worst-case confidentiality loss.
+
+    3. Instantiation and evaluation (Section 6). We instantiate the algebra in a cipher Boolean
+       type with AND/OR/NOT and evaluate Boolean search on the 20 Newsgroups corpus, mea-
+       suring precision, recall, and how the false-positive rate compounds through AND/OR chains
+       (it tracks the Bernoulli prediction for OR but diverges sharply for AND). The same construc-
+       tion supports partial filtering: returning a superset of the relevant documents while hiding
+       which are relevant, a tunable precision-for-confidentiality trade governed by the orbit bound.
+
+    We deliberately avoid game-based or simulation-based cryptographic definitions. Privacy in
+trapdoor computing comes from the one-way hash and the representation uniformity of cipher
+values, not from access-pattern indistinguishability. This is not ORAM [7], FHE [6], or garbled
+circuits [21]; it is a distinct paradigm where totality and noise closure provide the confidentiality
+guarantees.
+
+
+2     Related Work
+Information flow type systems. The sum-type impossibility (Theorem 4.2) is closely related
+to the implicit flow problem in language-based information security [12]: a conditional branch on
+a secret value leaks information through the control flow path taken. Our result formalizes this
+for cipher values: pattern matching on a cipher sum type is an implicit flow that leaks the tag.
+The difference is that information flow type systems prevent the leak at compile time, while cipher
+types quantify it at the representation level.
+
+Functional encryption. Functional encryption [3] allows computing f (x) on an encrypted x by
+issuing function-specific decryption keys. Cipher maps differ in two ways: (1) they are information-
+theoretic (parameterized by η, ε, δ) rather than game-based, and (2) they are approximate (the
+untrusted machine evaluates a total function with bounded error, not an exact decryption). The
+type-constructor trade-offs we identify (tag leakage for sums, correlation leakage for products) apply
+equally to functional encryption schemes that support algebraic operations.
+
+Searchable symmetric encryption. SSE originates with Song, Wagner, and Perrig [15] and is
+placed on rigorous foundations by Curtmola et al. [5]. The Boolean search construction in Section 6
+provides an alternative with information-theoretic parameters: cipher sets with cipher Boolean
+AND/OR/NOT, rather than encrypted indices with leakage profiles. Subsequent work established
+
+
+                                                  2
+that leakage profiles in SSE are attackable in practice: Islam, Kuzu, and Kantarcioglu [9] demon-
+strated access-pattern disclosure attacks; Cash et al. [4] and Grubbs, Ristenpart, and Shmatikov [8]
+mounted leakage-abuse attacks against deployed SSE and encrypted databases; Naveed, Kamara,
+and Wright [11] did the same for property-preserving encryption. Cipher maps avoid property
+preservation entirely and limit the adversary to the orbit-closure bound of Theorem 5.3.
+
+Quantitative information flow. The entropy-form confidentiality bound of Theorem 5.3 places
+this work in the quantitative information flow tradition [14], where leakage is measured as condi-
+tional entropy or min-entropy of the secret given the adversary’s observations. Our contribution is to
+specialize this framework to cipher values under an algebraic operation set, yielding a construction-
+independent bound in terms of orbit size.
+
+Related concepts. Cipher maps realize the oblivious evaluation of a computable function (after
+Turing [20]) through a total function on bit strings, and the cipher Boolean construction (Section 6)
+is structurally related to the Bloom filter [2], which it generalizes by allocating an explicit False
+region alongside the True region. Our experiments sit on the 20 Newsgroups corpus of Lang [10].
+Maximizing-confidentiality analyses complementary to this paper’s information-theoretic bound
+appear in a companion work [19].
+
+
+3     Preliminaries
+We recall the cipher map abstraction from [17]. All notation follows that paper; we cite rather than
+re-derive.
+Definition 3.1 (Cipher map [17, Def. 3.1]). A cipher map for a latent function f : X → Y
+is a tuple (fˆ, enc, dec, s) where fˆ : {0, 1}n → {0, 1}n is a total function on n-bit strings, enc :
+X × {0, . . . , K−1} → {0, 1}n is an encoding function, dec : {0, 1}n → Y ∪ {⊥} is a decoding
+function, and s is a secret (the trapdoor). The untrusted machine holds fˆ. The trusted machine
+holds enc, dec, and s.
+    A cipher map satisfies four properties, parameterized by (η, ε, µ, δ) [17, Sec. 4]:
+    1. Totality. fˆ is defined on all 2n inputs. Out-of-domain outputs are indistinguishable from
+       uniform under the random oracle model [1].
+    2. Representation uniformity (δ-bounded). The marginal distribution of cipher values is
+       δ-close (in total variation distance) to uniform over {0, 1}n .
+    3. Correctness (η-bounded). For a random in-domain element x and random representation
+       index k, Pr[dec(fˆ(enc(x, k))) ̸= f (x)] ≤ η.
+    4. Composability. For cipher maps fˆ (correctness ηf ) and ĝ (correctness ηg ), the composition
+       ĝ ◦ fˆ has correctness ηg◦f ≤ 1 − (1 − ηf )(1 − ηg ), with equality under the re-randomization
+       condition of [17, Thm. 4.2].
+    The Bernoulli error model [16] provides the quantitative foundation: element-wise independence
+of errors reduces the composition analysis from exponentially many joint failure modes to per-
+element Bernoulli parameters. We use h : {0, 1}∗ → {0, 1}n throughout to denote a cryptographic
+hash modeled as a random oracle.
+    A cipher value enc(v, k) is a cipher map for the constant function fv (x) = v; we use “cipher
+value” and “cipher map from a trivial domain” interchangeably.
+
+                                                   3
+Definition 3.2 (Trusted and untrusted machines [17, Sec. 5]). The trusted machine T holds the
+trapdoor s, enc, dec, and can encode, decode, and inject filler queries. The untrusted machine U
+holds fˆ and a collection of cipher values. U can evaluate fˆ on any bit string; it cannot decode,
+distinguish real from filler queries, or determine the domain X.
+
+Definition 3.3 (Cipher type). For a finite latent type X with encoding enc : X × {0, . . . , K−1} →
+{0, 1}n , the cipher type of X is
+
+                     C(X) = {enc(x, k) : x ∈ X, 0 ≤ k < K(x)} ⊆ {0, 1}n .
+
+We use C(X) for both the set and the type-theoretic constructor: C(X × Y ) denotes the cipher type
+for the latent product, and similarly for sums and exponentials. A cipher map fˆ : C(X) → C(Y ) is
+the cipher form of the latent function f : X → Y (extended totally over {0, 1}n per Property 1).
+
+   We build cipher maps for chosen functions over a finite domain using the batch (perfect-
+hash) construction of [17, Sec. 6], whose space (− log2 ε + µ bits per element), correctness, and
+representation-uniformity parameters we take as given and do not re-derive. This paper constructs
+cipher maps only to analyze how their algebraic structure and composition leak; assembling many
+cipher maps into a general program is a separate problem, treated in [18].
+
+
+4     Cipher Type Constructors
+Cipher types form an algebra: starting from primitive ciphered values, the type constructors of
+ordinary programming (void, unit, product, sum, exponential) build complex cipher types from
+simpler ones. We examine each constructor in turn and identify its confidentiality cost: the ir-
+reducible information the untrusted machine learns when the constructor is realized over cipher
+values.
+    A common knob runs through the algebra. For every binary type constructor, the cipher type
+can be built by joint encoding (the constructed type as a single cipher value, C(A⋆B)) or component-
+wise encoding (the constructed type as a structure over the cipher types of its components, C(A) ⋆
+C(B)). Joint encoding hides more structure but demands a fresh cipher map for each operation that
+exposes it (projection, pattern matching); component-wise encoding makes operations available to
+the untrusted machine at the cost of leaking exactly the structural relationship that joint encoding
+was hiding. The cost is constructor-specific: products leak correlations (Proposition 4.1), sums
+leak the tag (Theorem 4.2), and exponentials leak the computation pattern (Proposition 4.4).
+    The same encoding-granularity knob extends to the orbit-closure analysis of Section 5: the
+operations a constructor exposes to the untrusted machine determine the size of the reachable cipher
+space, and the typed-composition discipline of Section 5.5 bounds the resulting confidentiality loss.
+Together, the per-constructor costs of this section and the uniform information-theoretic bound of
+the next combine into a confidentiality calculus over the cipher-type algebra.
+
+4.1   Void and Unit
+The void type 0 has no values. A cipher map fˆ for a function with domain 0 is vacuously correct
+(η = 0) and carries no information—it is a total function on {0, 1}n that is never queried on a
+valid encoding. From the untrusted machine’s perspective, fˆ is indistinguishable from a random
+function.
+    The unit type 1 has exactly one value, ⋆. A cipher value enc(⋆, k) ∈ {0, 1}n encodes ⋆; with
+K(⋆) ≥ 1 representations, all cipher values are representations of the same underlying value. The
+
+                                                 4
+untrusted machine knows that every valid cipher value encodes ⋆ but cannot distinguish valid
+encodings from noise (by totality). A cipher map fˆ : {0, 1}n → {0, 1}n for a function from 1 is a
+cipher constant: it maps every valid encoding of ⋆ to a cipher encoding of f (⋆).
+
+4.2   Product Types
+The product type A × B consists of pairs (a, b) with a ∈ A and b ∈ B. In plaintext computing, a
+product comes with two projections π1 : A × B → A and π2 : A × B → B. Under cipher encoding,
+we have two choices.
+
+Joint encoding: C(A×B). Encode the pair (a, b) as a single cipher value enc((a, b), k) ∈ {0, 1}n .
+The untrusted machine sees one opaque bit string. It cannot determine a or b individually, nor
+can it detect correlations between a and b. But the projections π1 , π2 are not available: to extract
+a from a cipher encoding of (a, b), one would need a cipher map π̂1 : {0, 1}n → {0, 1}n such that
+decA (π̂1 (enc((a, b), k))) = a—which requires a separate cipher map construction for each projection.
+
+Component-wise encoding: C(A) × C(B). Encode a and b independently as (encA (a, k1 ),
+encB (b, k2 )). The untrusted machine sees a pair of cipher values. Projections are trivially available
+(just take the first or second component). But the joint distribution of (a, b) is no longer hidden:
+even if each component has marginal representation uniformity (δ ≈ 0), the correlation between
+a and b is preserved in the joint distribution of the cipher pair. This is the encoding granularity
+principle of [17, Sec. 8.1]: coarser encoding hides more correlations but blocks more operations.
+
+Proposition 4.1 (Product confidentiality trade-off). Let A and B be finite types.
+
+  1. Under joint encoding C(A×B), the untrusted machine cannot distinguish (a1 , b1 ) from (a2 , b2 )
+     (up to δ), but projections require a cipher map (and thus a separate construction by the trusted
+     machine).
+
+  2. Under component-wise encoding C(A)×C(B), projections are free, but an adversary observing
+     N pairs (encA (ai , k1i ), encB (bi , k2i )) can estimate the joint distribution of (A, B) to arbitrary
+     precision as N → ∞.
+
+Proof. Part (1): Under joint encoding with representation uniformity δ, each cipher value is δ-close
+to uniform over {0, 1}n . Without the trapdoor, the untrusted machine cannot decode. Projections
+require mapping a cipher encoding of (a, b) to a cipher encoding of a; this is a function from the
+code space of A × B to the code space of A, which is exactly a cipher map and requires construction
+by the trusted machine.
+    Part (2): Under component-wise encoding, the i-th observation is (encA (ai , k1i ), encB (bi , k2i )).
+Even with perfect marginal uniformity (δ = 0), each encA is a deterministic function of (ai , k1i ).
+If the same representation index is reused, repeated values produce identical cipher values; even
+without reuse, the number of distinct cipher values associated with each latent value is finite (K(a)
+for each a). Given N observations, the adversary builds the empirical joint distribution over cipher-
+value pairs. Since each cipher value maps to at most one latent value (given a fixed representation
+index), the empirical joint distribution of cipher pairs converges to a mixture of the latent joint
+distribution. By standard convergence results, N = O(|A| · |B|/ξ 2 ) observations suffice to estimate
+the joint to accuracy ξ in total variation distance.
+
+
+
+
+                                                    5
+4.3   Sum Types
+The sum type A + B is a tagged union: each value is either inl(a) for some a ∈ A, or inr(b) for
+some b ∈ B. The tag (left vs. right) enables pattern matching: given a value of type A + B, one
+inspects the tag to determine which handler to apply.
+    In plaintext computing, the tag is always available and pattern matching is free. Under cipher
+encoding, this is no longer the case.
+
+Theorem 4.2 (Sum-type impossibility). Let A and B be non-empty finite types with |A| ≥ 1 and
+|B| ≥ 1. For cipher values of sum type A + B, the following two properties are mutually exclusive:
+
+  1. Tag hiding: the untrusted machine cannot determine, from a cipher value alone, whether it
+     encodes an A-value or a B-value with advantage better than δ (the representation uniformity
+     parameter).
+
+  2. Untrusted pattern matching: holding the A-handler fˆ and the B-handler ĝ separately,
+     the untrusted machine can apply exactly one of them to a cipher value, choosing which as a
+     function of that value, with no per-query assistance from the trusted machine.
+
+Proof. We prove the two directions by exhibiting the information-theoretic constraint.
+Joint encoding (C(A + B)) achieves tag hiding but blocks pattern matching. Under
+joint encoding, each value v ∈ A + B (whether inl(a) or inr(b)) is encoded as a single cipher
+value enc(v, k) ∈ {0, 1}n . Representation uniformity (δ-bounded) guarantees that the marginal
+distribution of enc(v, k) over random v and k is δ-close to uniform on {0, 1}n . In particular, the set
+of cipher values encoding A-values and the set encoding B-values are not efficiently distinguishable
+by the untrusted machine: both are subsets of {0, 1}n , and their union is δ-close to covering {0, 1}n
+uniformly. Therefore the tag (which variant) is hidden up to δ.
+    Now suppose the untrusted machine could nonetheless perform dispatch: holding fˆ and ĝ
+separately, it applies exactly one of them to c = enc(v, k), choosing which as a function of c. That
+choice is a selector s : {0, 1}n → {A, B} with s(enc(inl(a), k)) = A for all a, k and s(enc(inr(b), k)) =
+B for all b, k. But such an s is exactly a distinguisher between A-encodings and B-encodings, which
+exists only if the two sets of cipher values are separable without the trapdoor. If s is correct with
+probability 1 − γ, then the tag is leaked with advantage at least 1 − γ − δ, contradicting tag hiding
+when γ is small. Note the obligation is to form the selector, not merely to compute the eliminator’s
+result: the result of the case analysis can be produced as a cipher value with the tag hidden (by a
+fused eliminator, or by evaluating both branches), but neither route forms s or constitutes untrusted
+dispatch (Remark 4.3).
+Component-wise encoding (C(A) + C(B)) permits pattern matching but leaks the tag.
+Under component-wise encoding, the value is stored as a tagged pair: either (L, encA (a, k)) or
+(R, encB (b, k)), where the tag L or R is in the clear (or distinguishable by the encoding structure—
+for instance, A-cipher-values and B-cipher-values occupy disjoint regions of bit-string space, or
+carry a type identifier). The untrusted machine reads the tag and routes to the correct handler.
+Pattern matching is available.
+    But the tag is observable. Given a cipher value, the untrusted machine learns whether it encodes
+an A-value or a B-value. For any distribution D on A + B, the fraction of queries that are A-values
+is observable, leaking Prv∼D [v ∈ A].
+No intermediate encoding achieves both. Suppose an encoding achieves both tag hiding
+(advantage ≤ δ ′ for some small δ ′ ) and untrusted dispatch (success probability ≥ 1 − γ). Dispatch
+
+
+                                                   6
+requires a selector s : {0, 1}n → {A, B} that is correct on valid encodings with probability ≥ 1 − γ.
+Tag hiding requires that no such function exists with advantage better than δ ′ . Let p = Pr[v ∈ A]
+be the prior probability of an A-value. A trivial strategy that ignores the encoding and always
+guesses the majority type achieves accuracy max(p, 1 − p). The advantage of s over this baseline
+is at least (1 − γ) − max(p, 1 − p). Tag hiding requires this advantage to be at most δ ′ . Therefore
+(1 − γ) − max(p, 1 − p) ≤ δ ′ , which means either γ ≥ 1 − max(p, 1 − p) − δ ′ (dispatch fails often) or
+δ ′ ≥ (1 − γ) − max(p, 1 − p) (the tag is substantially leaked). For the balanced case p = 1/2, this
+simplifies to 1/2 − γ ≤ δ ′ . Unbalanced distributions (p ̸= 1/2) make the impossibility stronger: the
+baseline accuracy is higher, leaving less room for the encoding to add information without leaking
+the tag.
+
+Remark 4.1 (Contrast with products). Products leak correlations; sums leak the tag. The asymme-
+try is structural. For a product A × B, the two components are always both present; the question is
+whether their relationship (correlation) is visible. For a sum A + B, only one component is present;
+the question is whether which one is visible. A product hides what values co-occur ; a sum hides
+what type is occupied.
+Remark 4.2 (Trusted pattern matching). Under joint encoding C(A + B), pattern matching is still
+possible—by the trusted machine. The trusted machine decodes dec(c), inspects the tag, applies the
+appropriate handler in plaintext, and re-encodes the result. This requires a round trip through the
+trusted machine for every case analysis. The cost is a communication round, not an impossibility.
+The impossibility is for untrusted pattern matching without the trapdoor.
+Remark 4.3 (Oblivious elimination without dispatch). Theorem 4.2 forbids dispatch: selecting
+which of two separately held handlers to apply. It does not forbid computing the result of a case
+analysis as a cipher value with the tag hidden, which is possible in two ways, neither of which is
+untrusted dispatch. First, the trusted machine can compile the entire eliminator h(inl a) = f (a),
+h(inr b) = g(b) into a single cipher map ĥ : C(A + B) → C(Z) over the joint encoding; the untrusted
+machine evaluates ĥ(c) blindly, learning neither the tag nor which branch fired. This is the efficient
+form of trusted pattern matching (Remark 4.2): the case analysis is compiled once at construction
+time instead of paid as a per-query round trip, and no trapdoor is needed at evaluation. Crucially
+ĥ is a trusted construction over the whole domain A + B (building it requires f , g, and the secret);
+the untrusted machine can evaluate it but could not have formed it, and applying one fixed map to
+every input is not the data-dependent selection that Theorem 4.2 rules out. Second, the untrusted
+machine can evaluate both handlers, fˆ(c) and ĝ(c), and obliviously combine them through a cipher
+multiplexer (the branching construction of Example 5.3); this hides the tag as well, at the cost of
+evaluating both branches. In both routes the case analysis is internalized—fused into one map,
+or computed on both branches—so the untrusted machine never forms the selector s and never
+branches on the tag.
+Example 4.1 (Cipher optionals). The optional type Maybe(A) = 1 + A is a sum. Under C(1 + A),
+the untrusted machine cannot tell whether a cipher value encodes Nothing or Just(a). Under
+C(1) + C(A), the untrusted machine knows whether the value is present, but not what it is. For a
+database application, the first encoding hides which records have null fields; the second reveals the
+null pattern but permits null-checking without the trapdoor.
+
+4.4   Exponential Types
+The exponential type B A = A → B is the type of functions from A to B. The cipher exponential
+closes the algebra back on itself.
+
+
+                                                   7
+Proposition 4.3 (Cipher exponential is the cipher map abstraction). For finite types A and B,
+the cipher exponential C(A → B) is precisely the set of cipher maps for functions f : A → B. A
+function fˆ : {0, 1}n → {0, 1}n is a well-formed element of C(A → B) if and only if it satisfies
+the four cipher-map properties of Definition 3.1 (totality, representation uniformity, correctness,
+composability).
+
+Proof. A cipher map fˆ for f : A → B is by construction a total function on {0, 1}n that, when
+restricted to valid encodings of A, produces approximate encodings of B-values (per [17]). Con-
+versely, any total function on {0, 1}n that is correct (with parameter η) on some encoding of A is a
+cipher map for the function it computes on the latent values. The four cipher-map properties are
+exactly the well-formedness conditions for membership in C(A → B).
+
+    This identity has a structural consequence: every cipher type constructor in the paper, including
+products, sums, and exponentials, ultimately reduces to a question about cipher maps. The orbit-
+closure framework of Section 5 therefore applies uniformly to operations on cipher exponentials,
+just as it applies to operations on cipher products and sums.
+    The encoding-granularity knob applies to exponentials too, with its own constructor-specific
+cost.
+
+Proposition 4.4 (Exponential confidentiality trade-off). Let f : A → B and g : C → D be
+functions with cipher realizations fˆ and ĝ.
+
+  1. Under component-wise application (fˆ, ĝ) : C(A) × C(C) → C(B) × C(D), the untrusted ma-
+     chine sees the two cipher maps applied independently and learns that both f and g are being
+     computed (the computation pattern).
+                               [
+  2. Under joint application (f,  g) : C(A × C) → C(B × D) realized as a single cipher map for the
+     product function (f, g)(a, c) = (f (a), g(c)), the untrusted machine sees one opaque cipher-map
+     invocation and cannot determine which constituent functions were applied. This requires a
+     dedicated cipher map of size O(|A| · |C|) rather than O(|A|) + O(|C|).
+
+Proof. Part (1): The untrusted machine evaluates fˆ and ĝ separately and observes that two distinct
+cipher maps were applied. The identities of fˆ and ĝ, as objects in C(A → B) and C(C → D)
+respectively, are themselves part of the cipher-program code visible to the untrusted machine.
+                                   [
+    Part (2): A single cipher map (f, g) over the product domain has only one invocation, indistin-
+guishable from any other cipher-map invocation of the same arity and shape. The product-domain
+construction has size proportional to |A × C| = |A| · |C| rather than the sum of the component
+domains, per the lookup-table cost in [17, Sec. 6].
+
+    The asymmetry in part (2) recapitulates the product-type trade-off of Proposition 4.1: hiding
+the computation pattern is itself an instance of joint product encoding, applied to the exponentials
+rather than to their inputs.
+
+4.5   Summary: The Cipher-Type Algebra
+Table 1 consolidates the per-constructor results. Three observations stand out.
+
+
+
+
+                                                 8
+Table 1: Confidentiality cost by type constructor. “Joint” encodes the constructed type as a single
+cipher value; “component-wise” builds the cipher type from cipher types of the components.
+          Constructor                   Joint encoding hides           Component-wise encoding leaks
+          0 (void)                      N/A                            N/A
+          1 (unit)                      nothing to hide                nothing to leak
+          A × B (Proposition 4.1)       correlations between a, b      joint distribution as N → ∞
+          A + B (Theorem 4.2)           the tag (which variant)        the tag, by impossibility
+          A → B (Proposition 4.4)       the computation pattern        which functions are being applied
+
+
+Universal granularity knob. For each binary constructor, joint versus component-wise encod-
+ing forms a continuous spectrum (Remark 4.1, the entanglement parameter p of [17, Sec. 8.1]), and
+the constructor determines what sits on each side. The product spectrum runs from full correlation
+hiding to projections that leak it; the sum spectrum runs from full tag hiding to pattern matching
+that leaks it; the exponential spectrum runs from a single product cipher map to independent
+component cipher maps.
+
+Sums are categorically different. Products and exponentials admit intermediate encodings:
+an adversary can recover correlations or computation patterns asymptotically but never exactly
+from a finite observation. The sum-type result is sharper: tag hiding and untrusted pattern match-
+ing cannot coexist at any encoding, intermediate or otherwise (Theorem 4.2). The asymmetry is
+structural, not quantitative: products and exponentials always have both components present so
+the question is which relationships are observable; sums commit to one variant per value so the
+question is whether the variant itself is observable.
+
+Closure under the orbit framework. The per-constructor costs of Table 1 are local: they
+describe what one cipher value or one operation reveals. The next section lifts these into a uniform
+information-theoretic bound (Theorem 5.3) that controls what the untrusted machine learns by
+actively composing the operations exposed to it. The typed-composition discipline (Section 5.5) is
+the algebra’s design-time budget: the type of a cipher program bounds how deeply the untrusted
+machine can chase those compositions.
+
+
+5     Orbit Closure and Information Leakage
+The type constructors of Section 4 describe static confidentiality properties: what the untrusted
+machine can learn from the structure of a single cipher value. We now develop a tool for analyzing
+dynamic confidentiality: what the untrusted machine can learn by actively applying the cipher
+maps it holds.
+
+5.1     Definition
+Definition 5.1 (Orbit closure). Let F = {fˆ1 , . . . , fˆk } be a set of cipher maps (total functions
+{0, 1}n → {0, 1}n ) available to the untrusted machine, and let c ∈ {0, 1}n be a cipher value. The
+orbit closure of c under F is the smallest set orbitF (c) ⊆ {0, 1}n such that:
+
+    1. c ∈ orbitF (c), and
+
+    2. if c′ ∈ orbitF (c) and fˆi ∈ F , then fˆi (c′ ) ∈ orbitF (c).
+
+
+                                                         9
+Equivalently, orbitF (c) is the set of all bit strings reachable from c by composing operations in F
+in any order and any number of times.
+   Since {0, 1}n is finite, orbitF (c) is always finite and can be computed by iterative expansion
+(breadth-first search from c, applying each fˆi at each step, until no new values appear).
+Remark 5.1. The orbit closure depends only on the cipher maps F available to the untrusted
+machine and the starting cipher value c. It does not depend on the latent function, the domain,
+or the trapdoor. This makes it a tool for analysis by the trusted machine designer: given the
+operations you plan to expose, how much can the untrusted machine explore?
+
+5.2    Monotonicity
+Theorem 5.1 (Monotonicity of orbit closure). If F ⊆ G (every operation in F is also in G), then
+orbitF (c) ⊆ orbitG (c) for all c ∈ {0, 1}n .
+Proof. By induction on the iterative construction of orbitF (c).
+     Base case. c ∈ orbitF (c) and c ∈ orbitG (c) by definition.
+     Inductive step. Suppose c′ ∈ orbitF (c) and c′ ∈ orbitG (c) (inductive hypothesis). For any
+fˆi ∈ F , we have fˆi (c′ ) ∈ orbitF (c) by Definition 5.1. Since F ⊆ G, fˆi ∈ G, so fˆi (c′ ) ∈ orbitG (c) by
+Definition 5.1 applied to G.
+     Every element of orbitF (c) is therefore also in orbitG (c).
+
+    The interpretation is direct: exposing more operations to the untrusted machine can only enlarge
+(never shrink) the set of cipher values it can reach. Each additional operation is an additional edge
+in the reachability graph over {0, 1}n .
+Corollary 5.2. orbit∅ (c) = {c} for all c. If the untrusted machine has no cipher maps, it learns
+nothing beyond the cipher value it was given.
+Proof. With F = ∅, only the base case of the orbit definition applies.
+
+5.3    Confidentiality Bound
+The orbit closure quantifies reachability. We now turn it into a confidentiality bound. The argument
+is a one-line counting bound on mutual information; the content is in correctly identifying what the
+untrusted machine observes.
+    Let X be the random latent value encoded by c, drawn from the trusted machine’s input
+distribution. By probing c with the operations in F , the untrusted machine resolves its computation
+to one of the cipher values reachable from c; write VF (c) for this observation and model it as a
+random variable supported on orbitF (c). Two facts pin down its role. First, the orbit set is
+computable from c and F alone, without the trapdoor (Remark 5.1); it is therefore not itself a
+secret-dependent signal, and the orbit is precisely the support of the observation, not a set-valued
+random variable in its own right. Second, what varies with the latent value, and hence carries
+information about X, is which element of that support the computation resolves to, and there
+are at most |orbitF (c)| of those. The adversary’s residual uncertainty about X is the conditional
+entropy H(X | VF (c)).
+Theorem 5.3 (Confidentiality bound, entropy form). Let F be a set of cipher maps available to
+the untrusted machine and c a cipher value. Then
+
+                               H(X | VF (c)) ≥ H(X) − log2 |orbitF (c)|.
+
+                                                     10
+Proof. The observation VF (c) is supported on the finite set orbitF (c), so it takes at most |orbitF (c)|
+distinct values. The entropy of a random variable supported on a set of size M is at most log2 M
+(with equality iff it is uniform), hence H(VF (c)) ≤ log2 |orbitF (c)|. Mutual information is bounded
+by the entropy of either argument, so
+                            I(X; VF (c)) ≤ H(VF (c)) ≤ log2 |orbitF (c)|,
+and substituting into H(X | VF (c)) = H(X) − I(X; VF (c)) gives the claim.
+
+Remark 5.2 (Which scale this bounds). Theorem 5.3 is an active-adversary bound: it limits what
+the untrusted machine learns by composing the operations it holds, and the controlling quantity is
+the orbit size, not the representation-uniformity parameter δ (Property 2). This is a different axis
+from the marginal confidentiality of a single cipher value, whose leakage is governed by δ through
+the entropy-ratio bound of [17, 19]. The two are complementary and do not reduce to each other: a
+cipher value can be marginally near-uniform (δ ≈ 0) yet leak its latent value through a large orbit
+if the exposed operation set is rich, and conversely a small orbit caps active leakage even when δ
+is not negligible. No value of δ bounds the orbit, and no orbit bound improves δ. The bound is
+loose: it ignores the functional relationships between orbit elements (the adversary knows c′ = fˆ(c),
+which constrains the possible latent values beyond mere set size) and the algebraic structure of F .
+Tighter bounds for specific operations are an open problem. Equality is approached when orbit
+elements behave like independent signals about X, e.g., when the cipher maps in F are modeled
+as random oracles [1].
+Remark 5.3 (Extremes). When |orbitF (c)| ≥ |X| the bound is vacuous (the subtracted term exceeds
+H(X)); in principle a rich enough operation set can identify every latent value. When |orbitF (c)| =
+1 (no operations available, per Corollary 5.2), the bound is tight in the strongest sense: H(X |
+VF (c)) = H(X), so the untrusted machine learns nothing about X beyond what the bare cipher
+value already revealed.
+
+5.4   Examples
+Example 5.1 (Boolean operations). Let X = {0, 1} (Boolean) with cipher maps AND [ and NOT [
+available to the untrusted machine. Given a cipher value c encoding some unknown Boolean x, the
+untrusted machine can compute:
+                                c1 = NOT(c),
+                                     [
+
+                                c2 = AND(c,
+                                     [ c1 ) = AND(c,
+                                              [ NOT(c)).
+                                                     [
+
+    Now, AND(x, NOT(x)) = 0 for all x (up to correctness η). So c2 is an (approximate) cipher
+encoding of the constant FALSE. If the untrusted machine has a reference cipher value cF known
+                                                           [ ′ , NOT(c
+to encode FALSE (for instance, from a prior computation AND(c        [ ′ )) for some other cipher
+value c′ ), it can compare c2 with cF .
+    This comparison reveals information: if c2 = cF (same representation), the untrusted ma-
+chine confirms the tautology and potentially identifies the representation index. Writing F0 =
+{AND,
+  [ NOT},[ the orbit orbitF0 (c) includes c, c1 , c2 , and all further compositions—quickly cover-
+ing a nontrivial fraction of the cipher space for small n.
+Example 5.2 (Successor on a bounded type). Let X = {0, 1, . . . , m − 1} (integers mod m) with a
+                  d implementing the successor function x 7→ (x + 1) mod m. Given any cipher
+single cipher map succ
+value c encoding some x:
+
+                            d (c) = {c, succ(c),
+                      orbit{succ}       d        d 2 (c), . . . , succ
+                                                 succ             d m−1 (c)}.
+
+                                                   11
+After m applications, the orbit returns to c (since successor is cyclic on Z/mZ). The orbit has
+exactly m elements (assuming η = 0). The untrusted machine does not learn which element is
+enc(0, k), but it learns the cycle structure: there exists a cycle of length m starting from c. This
+reveals m = |X|, the domain cardinality.
+    By Theorem 5.3, the confidentiality is 1 − m/2n . For m ≪ 2n , this is close to 1: the orbit covers
+a tiny fraction of the cipher space. For m close to 2n , confidentiality degrades.
+Example 5.3 (Branching). Suppose the untrusted machine holds cipher maps fˆ and ĝ and evaluates
+both on a cipher value c, obtaining fˆ(c) and ĝ(c). The orbit of c under {fˆ, ĝ} includes both results
+plus all further compositions. If fˆ and ĝ are the two branches of a conditional (the “then” and
+“else” handlers), both cipher results are visible to the untrusted machine—even though in plaintext
+computing, only one branch would be taken.
+    This is a form of information leakage specific to trapdoor computing: the untrusted machine
+does not know which branch is “correct,” but it sees both outcomes, enlarging the orbit and reducing
+confidentiality. Mitigating this requires either (a) evaluating both branches and having the trusted
+machine select the correct result, or (b) encoding the branch selection as part of the cipher map (a
+joint encoding of the conditional). Strategy (a) doubles the computation; strategy (b) requires a
+dedicated cipher map construction.
+Remark 5.4 (Active probing via Boolean operations). Exposing cipher Boolean operations creates
+an active probing risk beyond passive observation. Given cipher AND and a cipher value c, the
+adversary computes AND(c, c), AND(c, c′ ) for other values c′ , and checks structural consistency.
+Over many probes, the adversary partitions cipher values into equivalence classes corresponding
+to latent Boolean values. Each probe enlarges the orbit, and confidentiality degrades per Theo-
+rem 5.3. This is a concrete instance of orbit closure: Boolean operations are probing tools that
+trade functionality for confidentiality.
+
+5.5    Typed Composition Chains
+The active probing risk motivates controlling the orbit by construction. The orbit grows because
+the adversary can feed cipher map outputs back as inputs, composing operations to reach new
+cipher values. A direct mitigation: prevent self-composition by typing the cipher spaces.
+
+Definition 5.2 (Typed composition chain). A typed composition chain of depth k is a sequence of
+cipher maps fˆ0 , . . . , fˆk−1 where fˆi : C(A)ai i → C(A)i+1 has arity ai ≥ 1 over the cipher space C(A)i ,
+and the cipher spaces C(A)0 , . . . , C(A)k are distinct (disjoint hash value sets, different secrets).
+
+   Since C(A)i ̸= C(A)j for i ̸= j, the output of fˆi cannot be fed into fˆj for j ̸= i + 1. The
+adversary can compose at most k operations in sequence and cannot loop.
+
+Proposition 5.4 (Orbit bound for typed chains). Let V0 ⊆ C(A)0 be a set of m initial cipher
+values available to the adversary, and let F = {fˆ0 , . . . , fˆk−1 } be a typed composition chain of depth
+k with arities a0 , . . . , ak−1 . Define N0 = m and Ni+1 = Niai . Then
+                                                            k
+                                                            X
+                                         |orbitF (V0 )| ≤         Ni ,
+                                                            i=0
+
+a finite bound determined entirely by (k, m, a0 , . . . , ak−1 ) and independent of the cipher-space sizes
+|C(A)i |. Two useful special cases:
+
+   • Single-value start (m = 1), any arities: |orbitF (V0 )| ≤ 1 + k.
+
+                                                     12
+    • Unary chain (ai = 1), any m: |orbitF (V0 )| ≤ m(k + 1).
+                         P
+       P |orbitF (V0 )| ≤ i Ni into Theorem 5.3 bounds the corresponding confidentiality loss
+Substituting
+at log2 i Ni bits.
+
+Proof. Partition orbitF (V0 ) by level: L0 = V0 ⊆ C(A)0 , and Li+1 ⊆ C(A)i+1 is the image of fˆi
+applied to all ai -tuples of elements of Li . Distinct cipher spaces prevent back-references, so every
+                                                           ai−1 , induction gives |L | ≤ N , and therefore
+orbit element lies
+                Pin exactly Pone Li . Since |Li | ≤ |Li−1 |                         i     i
+|orbitF (V0 )| = i |Li | ≤ i Ni . For m = 1, Ni = 1 at every level (identical inputs produce one
+output for a deterministic cipher map), so the sum is 1 + k. For ai = 1, Ni = m at every level, so
+the sum is m(k + 1).
+
+Example 5.4 (Depth-limited Boolean search). Consider Boolean search with maximum query depth
+2 (e.g., w1 ∧ w2 but not w1 ∧ w2 ∧ w3 ):
+
+    • Cipher sets output to C(Bool)0 .
+
+    • AND0 : C(Bool)0 × C(Bool)0 → C(Bool)1 (binary, a0 = 2).
+
+    • AND1 : C(Bool)1 × C(Bool)1 → C(Bool)2 (binary, a1 = 2).
+
+    • No AND2 is defined.
+
+Starting from a single cipher Boolean c (one membership-query output), the orbit has size at
+most 1 + k = 3: namely {c, AND0 (c, c), AND1 (AND0 (c, c), AND0 (c, c))}. With m membership-
+query outputs as initial values, the bound is m + m2 + m4 , still finite and controlled by the chain
+depth. Contrast with a single shared cipher Boolean space, where the adversary can self-compose
+indefinitely and the orbit grows up to 2n .
+    The general principle: the type system controls the orbit. By choosing how many cipher
+space levels to define, the system designer sets the maximum composition depth and therefore
+the maximum orbit size and minimum confidentiality. This is a compile-time (construction-time)
+decision with no runtime cost: the untrusted machine simply does not have cipher maps for deeper
+levels.
+
+
+6     Cipher Boolean Algebra and Evaluation
+The cipher Boolean type C(Bool) specializes the sum-type trade-off to the most fundamental alge-
+braic structure and provides the concrete instantiation we evaluate on a real corpus.
+
+6.1    Cipher Boolean Type
+Definition 6.1 (Cipher Boolean type). A cipher Boolean type over {0, 1}n is a partition of the
+hash space into three disjoint regions:
+
+    • T ⊂ {0, 1}n : the True region (|T |/2n = ptrue ),
+
+    • F ⊂ {0, 1}n : the False region (|F |/2n = pfalse ),
+
+    • N = {0, 1}n \ (T ∪ F ): the noise region.
+
+The partition is derived from a secret via a pseudorandom permutation. Without the secret,
+membership in T , F , or N is indistinguishable from random.
+
+                                                    13
+Remark 6.1 (Generalization beyond Bool). Definition 6.1 generalizes to any finite type Y . A cipher
+type C(Y ) partitions {0, 1}n into |Y | value regions plus a noise region, with |Ry |/2n ∝ Pr[Y = y]
+(Shannon-optimal allocation per the source coding theorem [13]). Operations f : Y1 × · · · × Yk → Z
+become cipher maps over the product of input regions. The cipher Boolean is the special case
+Y = {True, False}; the same construction applies to enumerated types, bounded integers, or any
+codomain where the output distribution is known.
+Remark 6.2 (Algebra of the underlying trapdoor sets). The cipher Boolean type is the confidential
+lift of a simpler object: the trapdoor set, whose elements are one-way encodings τk (v) = H(k ∥ v)
+on which union, intersection, difference, and symmetric difference act directly over the encodings.
+The algebraic structure of these sets is weaker than full Boolean algebra. Over an unbounded
+universe the finite trapdoor sets under (∪, ∩, \, △, ∅) form a generalized Boolean algebra: a relatively
+complemented distributive lattice with least element ∅ but no greatest element, equivalently a
+Boolean ring without unit (△ as addition, ∩ as multiplication). They are not a Boolean algebra,
+because complement is absent: X \ A is infinite and has no finite trapdoor-set representation. A
+finite universe restores the greatest element τ (X) and hence complement τ (X) \ τ (A), at the cost
+of materializing the encoding of the entire universe. The compact single-hash bit-vector (Bloom)
+representation supplies a syntactic bitwise complement, but it does not preserve set complement.
+The cipher Boolean type of Definition 6.1 is the confidential (K > 1, trusted-decode) lift of this
+algebra; the deterministic (K = 1) case is its online instantiation in the foundation paper [17],
+where membership is answered untrusted-side by equality of encodings and the trapdoor set carries
+the leakage profile of deterministic and searchable encryption.
+
+6.2   Noise Unreliability
+The noise region N plays a structural role beyond mere error tolerance.
+Proposition 6.1 (Noise unreliability). Let AND, OR, NOT be cipher maps implementing Boolean
+operations over the cipher Boolean type. If any input is a noise value n ∈ N , the output is
+uncorrelated with the intended Boolean result: it lands in T , F , or N according to the allocation
+ratios pT , pF , pN , independent of the other input’s value.
+Proof. The AND, OR, and NOT cipher maps are constructed over the domain T ∪ F . An input
+from N is outside this domain. Since the cipher map is total (backed by a PHF with random noise
+in unused slots), a noise input maps to a random slot whose contents decode to a value in T with
+probability pT , in F with probability pF , and in N with probability pN . For the standard allocation
+(pT = 0.05, pF = 0.90, pN = 0.05), a noise input produces False 90% of the time, True 5%, and
+noise 5%. Crucially, this output is independent of the other (valid) input: the cipher map cannot
+“correct” for a noise input because it does not know which inputs are noise.
+Remark 6.3 (Noise prevents output certainty). The noise region ensures that an adversary observing
+a sequence of Boolean cipher map evaluations cannot achieve certainty about any individual result.
+Consider an adversary that repeatedly ANDs a cipher value c with random cipher values r1 , r2 , . . ..
+If c ∈ T (True), then AND(c, ri ) produces True when ri ∈ T and False when ri ∈ F . But
+when ri ∈ N (5% probability), the output is noise, which the adversary cannot distinguish from a
+legitimate False. After k ANDs, the adversary has seen some True and some False/noise results,
+but cannot determine with certainty whether any given False result is real or noise-induced.
+    Dually, an adversary that repeatedly ORs c with random values sees True for c ∈ T (always
+True), but again noise inputs produce unpredictable outputs. For c ∈ F , the OR produces True
+only when ri ∈ T (5%), False when ri ∈ F (90%), and noise when ri ∈ N (5%). The noise fraction
+creates a floor of uncertainty in any statistical test the adversary performs.
+
+                                                  14
+Practical allocation. The cipher Boolean allocation |T |/2n = 0.05, |F |/2n = 0.90, |N |/2n =
+0.05 is motivated by the set membership use case. A cipher set 1̂A : C(X) → C(Bool) maps domain
+elements to cipher Booleans. Members are forced into T by the construction. Non-members land
+randomly: 90% decode as False (correct rejection), 5% as True (false positive), 5% as noise. The
+false positive rate equals ptrue and is a system parameter, not dependent on the set size or universe.
+
+Composition with set operations. Boolean search queries like “w1 ∧ w2 ∧ ¬w3 ” are evaluated
+entirely on the untrusted machine by chaining cipher set evaluations through cipher AND/OR/NOT
+maps. Each Boolean operation is itself a cipher map (constructed via PHF over the |T ∪ F |2 input
+pairs for AND/OR, or |T ∪ F | for NOT). The untrusted machine sees opaque hash values flowing
+through opaque total functions at every stage.
+
+6.3   Experimental Validation
+A reference implementation (cipher-maps, Python with PHF backend via phobic) validates the
+construction on the 20 Newsgroups corpus [10] (18,266 documents, 58,903 unique words). With
+n = 8 bits, |T | = 13, |F | = 230, the AND and OR cipher maps each have (13 + 230)2 = 59,049
+entries. All numbers below are means ± one standard deviation across five independent seeds;
+hardware: x86 64, single-threaded, Python 3.12.
+
+Boolean search at scale. Table 2 shows precision and recall for representative Boolean queries
+over a fixed random 5,000-document sample, with all Boolean operations evaluated on the un-
+trusted machine. Build rate: 1835 documents per second (mean over seeds). Plaintext baseline
+columns are 1.00/1.00 by construction (the cipher Boolean type is a sound over-approximation of
+set membership); they are included to make the cipher-side recall degradation explicit.
+
+Table 2: Boolean encrypted search, 5,000 documents, pT = 0.05, nseeds = 5. Plaintext baseline is
+1.00/1.00 by construction.
+                   Query              Precision          Recall      FP count   Time
+                   Single term      0.408 ± 0.014    1.000 ± 0.000   233 ± 13   0.04s
+                   2-term AND       0.262 ± 0.024    1.000 ± 0.000    43 ± 5    0.13s
+                   3-term AND       0.291 ± 0.043    1.000 ± 0.000    15 ± 3    0.22s
+                   OR               0.365 ± 0.010    0.959 ± 0.010   437 ± 16   0.13s
+                   OR AND NOT       0.330 ± 0.008    0.909 ± 0.010   402 ± 15   0.26s
+
+    AND queries maintain perfect recall while false positives decrease (233 → 15 from single term
+to 3-term AND). OR and NOT queries lose recall (0.96 and 0.91) due to noise propagation: when a
+cipher set returns a noise value n ∈ N , the subsequent OR or NOT operation produces noise or an
+unpredictable result, effectively dropping the document from the result set. Precision values reflect
+the pT = 0.05 false-positive rate per cipher set; for a true set of size k in a corpus of size N , the
+expected precision is approximately k/(k + pT (N − k)), which for our representative single-term
+query yields ≈ 0.4.
+
+FPR compounding vs. Bernoulli model. The Bernoulli composition model [16] predicts
+that k independent AND operations yield FPRk = pkT and k independent OR operations yield
+1 − (1 − pT )k . Table 3 reports empirical FPRs over 1,000 trials per seed across five seeds. OR
+chains match theory tightly across all k (ratio in [0.90, 1.02]). AND chains diverge sharply with
+
+
+                                                    15
+depth: the empirical FPR exceeds pkT by a factor of three at k = 2, by 35× at k = 3, and by more
+than four orders of magnitude at k = 5.
+
+Table 3: FPR through Boolean chains, 200-document subset, 1,000 trials per seed, nseeds = 5. Last
+column is empirical / theoretical ratio.
+                       Chain   k   Theoretical FPR       Empirical FPR     Ratio
+                                                   −2
+                       AND     1           5.00 × 10     0.0504 ± 0.0026   1.01
+                       AND     2           2.50 × 10−3   0.0074 ± 0.0029   2.96
+                       AND     3           1.25 × 10−4   0.0044 ± 0.0021   35.2
+                       AND     4           6.25 × 10−6   0.0016 ± 0.0018   256
+                       AND     5           3.13 × 10−7   0.0038 ± 0.0029   12,160
+                        OR     1                0.0500   0.0448 ± 0.0086   0.90
+                        OR     2                0.0975   0.0912 ± 0.0078   0.94
+                        OR     3                0.1426   0.1452 ± 0.0051   1.02
+                        OR     4                0.1855   0.1724 ± 0.0101   0.93
+                        OR     5                0.2262   0.2098 ± 0.0062   0.93
+
+    The asymmetry has a structural explanation. A Bernoulli AND test of k independent draws
+is itself k-independent, but cipher Boolean AND is a deterministic cipher map: once a chain
+produces an intermediate cipher Boolean value c′ , feeding c′ into the next AND produces a fixed
+(not redrawn) output. Independence holds within a single cipher set (each non-member draws a
+fresh hash) but breaks when the same cipher Boolean cipher map is composed with itself k times.
+The OR chain sees the same composition pattern but stays close to theory because the Bernoulli
+OR formula is dominated by the larger 1 − (1 − pT )k term, which is comparatively insensitive to
+within-chain dependence; AND collapses to pkT , a small number that is easy to overshoot. A formal
+correction term is open work; the empirical floor of ∼ 10−3 at k ≥ 3 is one of this paper’s concrete
+contributions to the cipher-Boolean error model.
+
+Encoding granularity. The product-encoding trade-off of Section 4.2 is measurable. We built
+a 7-function loan approval pipeline at three granularities (Table 4): as one coarse cipher map over
+the full domain, as 3 grouped component maps, and as 7 leaf maps, the finer two composed by
+hand over the components’ cipher outputs. The coarse map uses the PHF backend; the component
+maps use a seed-search backend, which occasionally fails to find a valid hash assignment for a given
+component domain—which is why the intermediate row reports n = 2 successful seeds rather than
+5.
+
+Table 4: Encoding granularity over the 150-input loan-approval domain, nseeds = 5 attempted
+(successful seed count shown for the seed-search levels).
+          Level                                  Build (s)   Space   Bits/elem     Intermediates
+          Root (1 cipher map)               0.003 ± 0.000    694 B         37.0               0
+          Intermediate (3 groups, n = 2)      1.67 ± 1.16    138 B          7.4               3
+          Leaf (7 nodes)                      1.14 ± 1.45    140 B          7.5               7
+
+
+    As expected from the PHF construction, all three produce zero errors on the full domain (150
+inputs); each cipher map is built over its declared input set, so on-domain inputs are exact lookups
+by construction. The coarse map is roughly 400× faster to build (PHF lookup vs. per-element seed
+search) and exposes zero intermediate cipher values. Counter-intuitively, the finer constructions
+
+                                                   16
+use less total space (≈ 140 B vs. the coarse map’s 694 B): each component map’s domain is smaller
+than the product domain of the whole function, and the seed-search backend stores one n-bit seed
+per element. The space-leakage trade-off is therefore not a uniform “coarser is larger”; the coarse
+map buys hidden intermediate values at the cost of construction time and a build that requires the
+full input domain up front, while the fine-grained maps are smaller and compose dynamically but
+expose every intermediate cipher value (the correlation leakage of Proposition 4.1).
+
+6.4    Partial Filtering
+The Boolean search of Section 6.3 returns a per-document verdict, so an untrusted machine observ-
+ing the results learns which documents match. Hand composition buys a more interesting object:
+a cipher map that returns a superset of the relevant documents while hiding which of them are
+actually relevant, trading precision for confidentiality by a tunable amount.
+      Partition the corpus into B bags of m documents. For a bag holding cipher document handles
+d1 , . . . , dm , let b1 , . . . , bm ∈ C(Bool) be the cipher Boolean match results of a query against those
+documents (Section 6). Construct a gate in W                  two steps. First chain the cipher Boolean operations
+of Section 6 to compute the cipher Boolean i bi (an m-ary cipher OR, or a chain of binary ORs
+over the input domain (T ∪ F )m , cheaper than the O(2m ) flat table). Then declassify that single
+bit to a cleartext verdict                                         (        W
+                                                                    fire if i bi ,
+                                          gate(b1 , . . . , bm ) =
+                                                                    idle otherwise.
+The declassification is deliberate and is the only thing the scheme reveals: the m per-document
+match bits and every intermediate cipher Boolean stay opaque, so the verdict says that the bag
+contains a match, never which document. When the gate fires, the untrusted machine returns the
+bag’s m handles d1 , . . . , dm ; the trusted machine decodes them and applies the exact per-document
+filter privately.
+     The untrusted machine therefore learns only which bags contain a match—one bit per bag, the
+coarse relevance vector—never which document within a fired bag is the true match. The relevant
+document is hidden among the m in its bag: a 1-in-m anonymity set, with m the tunable knob.
+This is the orbit bound of Theorem 5.3 in operational form: the adversary’s per-bag observation
+ranges over a two-element set (fired or idle), so it gains at most one bit per bag about the latent
+relevance pattern, regardless of m.
+     The cost is precision. If the |R| relevant documents for a query fall in distinct bags, partial
+filtering returns up to m|R| documents of which |R| are relevant, so precision falls to ≈ 1/m while
+recall is preserved (every relevant document’s bag fires)—up to the cipher-OR noise floor, since
+a noise value among the m bits can flip a verdict, the same effect that holds OR-query recall to
+≈ 0.96 in Table 2 (Proposition 6.1). This is the same precision axis measured in Table 2, now
+a deliberate, tunable lever rather than an artifact of the false-positive rate: larger bags hide the
+relevant document better and return more chaff, smaller bags do the reverse. Bags may be padded
+with decoy handles to raise m without enlarging the real corpus, a separate mechanism we do not
+pursue here.
+
+
+7     Discussion
+Relationship to cipher maps. This paper extends the cipher map framework of [17] in two
+directions: inward (what happens when cipher values carry algebraic structure) and outward (what
+happens when the untrusted machine actively explores the cipher space). The cipher map paper
+
+
+                                                       17
+focuses on individual maps and their four properties; this paper studies how those properties interact
+with type constructors and how confidentiality degrades under active use. The two frameworks
+measure confidentiality on complementary axes. The cipher map paper bounds the leakage of a
+single cipher value’s marginal distribution through the representation-uniformity parameter δ [17,
+Prop. 5.1], and analyzes cross-instance collision leakage when many cipher values are observed
+together [17, §8.2]; the entropy-ratio treatment is developed further in [19]. Our orbit-closure bound
+(Theorem 5.3) measures a third, orthogonal axis: the reachability leakage an adversary accrues by
+actively composing the operations it holds. The three are complementary, not competing: a cipher
+value can be marginally uniform (δ ≈ 0), collision-free, and still leak through a large orbit if the
+exposed operation set is rich.
+
+Relationship to Bernoulli data types. The accuracy-side analysis of algebraic types over
+approximate values is developed in [16], which studies the Kronecker factorization of joint confusion
+matrices for product types and the error propagation through sum-type constructors. That paper
+asks: how does η change when types are composed? This paper asks the complementary question:
+how does confidentiality change when types are composed? Together, they characterize the full
+trade-off space (accuracy × confidentiality) for algebraic types over trapdoor computing.
+
+The encoding granularity principle. The product and sum trade-offs in Sections 4.2 and 4.3
+are instances of a single principle developed in [17, Sec. 8.1]: coarser encoding granularity (encoding
+more values as a single unit) yields better confidentiality but fewer operations available to the
+untrusted machine. The entanglement parameter p [17, Sec. 8.1] controls the spectrum: p = 1
+(component-wise) gives maximum functionality and minimum confidentiality; p = k (whole-state)
+gives maximum confidentiality and minimum functionality.
+
+Open questions.
+
+  1. Recursive types. Lists, trees, and other recursive types are built from sums and products. The
+     sum-type impossibility (Theorem 4.2) implies that recursive traversal (which requires pattern
+     matching at each node) either leaks the structure (which constructors are used at each level)
+     or requires a trusted-machine round trip at each node. Quantifying the total leakage for a
+     recursive traversal of depth d is open.
+
+  2. Tight orbit bounds for specific constructions. Theorem 5.3 gives a general upper bound on
+     confidentiality in terms of orbit size. For specific cipher map constructions (e.g., the trapdoor
+     boolean algebra of [17]), tighter bounds may be possible by exploiting the structure of the
+     construction.
+
+  3. Partial sum-type hiding. Theorem 4.2 shows that full tag hiding and full untrusted pattern
+     matching are mutually exclusive. Is there a meaningful intermediate notion—hiding the tag
+     from some adversary classes while permitting restricted pattern matching? For instance, one
+     could imagine a construction where the tag is hidden against passive adversaries (who only
+     observe cipher values) but available to active adversaries (who evaluate cipher maps).
+
+  4. Realizing whole programs. Assembling cipher maps into a general program—placing cut
+     points, propagating ciphering through control flow, and discharging the expose-versus-hide
+     choice at each branch—is a substantial problem in its own right, with its own confidentiality
+     and cost trade-offs. We take it up in a companion paper [18].
+
+
+                                                  18
+8    Conclusion
+Cipher types form an algebra with a coherent confidentiality calculus. We surveyed the algebra
+constructor by constructor: products leak correlations, sums force a categorical impossibility (tag
+hiding and untrusted pattern matching cannot coexist), and the cipher exponential is the cipher
+map abstraction itself, closing the algebra back on the trapdoor framework. Across the algebra,
+a uniform information-theoretic bound holds: the conditional entropy of the latent value given
+the untrusted machine’s view is at least H(X) − log2 |orbit|. A typed-composition discipline turns
+this bound into a design-time budget; these results apply to any cipher map construction, not just
+specific implementations.
+    These results are about cipher types and their composition, established by constructing cipher
+maps for specific functions and analyzing what they leak. Assembling many cipher maps into a
+general program—deciding where to place each one, propagating ciphering through control flow,
+and discharging the expose-versus-hide choice at every branch—is a distinct problem that we take
+up in a companion paper [18].
+    On the practical side, cipher Boolean types with AND/OR/NOT as cipher maps enable Boolean
+search queries evaluated entirely on the untrusted machine. Experiments on the 20 Newsgroups
+corpus (5,000 documents, five seeds) show perfect recall for AND queries and noise-driven recall loss
+to ≈ 0.91 for queries containing OR or NOT. The most striking empirical finding is that AND-chain
+FPR diverges from the Bernoulli independence prediction by orders of magnitude: empirical FPR
+exceeds pkT by 35× at k = 3 and by over 104 × at k = 5, while OR chains stay within 10% of theory
+at every depth. This points to a structural correction term for composed deterministic cipher maps
+as future work. The encoding granularity spectrum is measurable: constructing a function as one
+coarse cipher map is roughly 400× faster to build than as several fine-grained component maps,
+exposes no intermediate cipher values, but consumes more space than the smaller component maps;
+the trade-off is not a single axis but a multi-dimensional choice over build time, total space, and
+intermediate exposure.
+
+
+Acknowledgments
+The algebraic cipher types concept originates in a 2019–2022 C++ notebook by the author, which
+explored cipher Booleans, cipher unions, and several iterated constructions through concrete imple-
+mentations. The present paper extracts and formalizes the theoretical content from that notebook,
+building on the cipher map framework developed in [17].
+
+
+References
+ [1] Mihir Bellare and Phillip Rogaway. Random oracles are practical: A paradigm for designing
+     efficient protocols. In Proceedings of the 1st ACM Conference on Computer and Communica-
+     tions Security, pages 62–73, 1993.
+
+ [2] Burton H Bloom. Space/time trade-offs in hash coding with allowable errors. Communications
+     of the ACM, 13(7):422–426, 1970.
+
+ [3] Dan Boneh, Amit Sahai, and Brent Waters. Functional encryption: Definitions and challenges.
+     In Theory of Cryptography Conference, pages 253–273, 2011.
+
+
+
+
+                                                 19
+ [4] David Cash, Paul Grubbs, Jason Perry, and Thomas Ristenpart. Leakage-abuse attacks against
+     searchable encryption. In Proceedings of the 22nd ACM Conference on Computer and Com-
+     munications Security, pages 668–679, 2015.
+
+ [5] Reza Curtmola, Juan Garay, Seny Kamara, and Rafail Ostrovsky. Searchable symmetric
+     encryption: Improved definitions and efficient constructions. In Proceedings of the 13th ACM
+     Conference on Computer and Communications Security, pages 79–88, 2006.
+
+ [6] Craig Gentry. Fully homomorphic encryption using ideal lattices. In Proceedings of the 41st
+     Annual ACM Symposium on Theory of Computing, pages 169–178, 2009.
+
+ [7] Oded Goldreich and Rafail Ostrovsky. Software protection and simulation on oblivious RAMs.
+     Journal of the ACM, 43(3):431–473, 1996.
+
+ [8] Paul Grubbs, Thomas Ristenpart, and Vitaly Shmatikov. Why your encrypted database is
+     not secure. In Proceedings of the 16th Workshop on Hot Topics in Operating Systems, pages
+     162–168, 2017.
+
+ [9] Mohammad Saiful Islam, Mehmet Kuzu, and Murat Kantarcioglu. Access pattern disclosure
+     on searchable encryption: Ramification, attack and mitigation. In Proceedings of the 19th
+     Network and Distributed System Security Symposium, 2012.
+
+[10] Ken Lang. NewsWeeder: Learning to filter netnews. In Proceedings of the 12th International
+     Conference on Machine Learning, pages 331–339, 1995.
+
+[11] Muhammad Naveed, Seny Kamara, and Charles V Wright. Inference attacks on property-
+     preserving encrypted databases. In Proceedings of the 22nd ACM Conference on Computer
+     and Communications Security, pages 644–655, 2015.
+
+[12] Andrei Sabelfeld and Andrew C Myers. Language-based information-flow security. IEEE
+     Journal on Selected Areas in Communications, 21(1):5–19, 2003.
+
+[13] Claude E Shannon. A mathematical theory of communication. Bell System Technical Journal,
+     27(3):379–423, 1948.
+
+[14] Geoffrey Smith. On the foundations of quantitative information flow. In Proceedings of the 12th
+     International Conference on Foundations of Software Science and Computational Structures,
+     pages 288–302, 2009.
+
+[15] Dawn Xiaodong Song, David Wagner, and Adrian Perrig. Practical techniques for searches on
+     encrypted data. In Proceedings of the 2000 IEEE Symposium on Security and Privacy, pages
+     44–55, 2000.
+
+[16] Alexander Towell. Bernoulli data types: Approximate algebraic types with quantitative error,
+     2026. Manuscript in preparation.
+
+[17] Alexander Towell. Cipher maps: Total functions as trapdoor approximations, 2026. Manuscript
+     in preparation; cross-references (Def. 3.1, §4–§5, §6, §8.1, Thm. 4.2) follow the 2026-05 revision
+     and may shift in later versions.
+
+[18] Alexander Towell. Realizing cipher programs: Cut-point decomposition and control-flow obliv-
+     iousness, 2026. Manuscript in preparation.
+
+
+                                                  20
+[19] Alexander Towell. Maximizing confidentiality under trapdoor computing: Encoding granular-
+     ity and optimal space, 2026. Manuscript in preparation.
+
+[20] Alan M Turing. On computable numbers, with an application to the Entscheidungsproblem.
+     Proceedings of the London Mathematical Society, s2-42(1):230–265, 1936.
+
+[21] Andrew C Yao. Protocols for secure computations. In 23rd Annual Symposium on Foundations
+     of Computer Science, pages 160–164, 1982.
+
+
+
+
+                                             21
+

@@ -1,0 +1,1672 @@
+       SEEC: Memory Safety Meets Efficiency in Secure Two-Party
+                           Computation
+                                Henri Dohmen                                                                       Robin Hundt
+                             TU Darmstadt                                                                      TU Darmstadt
+                           Darmstadt, Germany                                                                Darmstadt, Germany
+                   henri.dohmen@stud.tu-darmstadt.de                                               robin.hundt@encrypto.cs.tu-darmstadt.de
+
+                                 Nora Khayata                                                                  Thomas Schneider
+                           TU Darmstadt                                                                        TU Darmstadt
+                         Darmstadt, Germany                                                                  Darmstadt, Germany
+                  khayata@encrypto.cs.tu-darmstadt.de                                               schneider@encrypto.cs.tu-darmstadt.de
+
+Abstract                                                                                    ACM Reference Format:
+Secure Multi-Party Computation (MPC) allows multiple parties to                             Henri Dohmen, Robin Hundt, Nora Khayata, and Thomas Schneider. 2025.
+                                                                                            SEEC: Memory Safety Meets Efficiency in Secure Two-Party Computation.
+perform privacy-preserving computation on their secret data. MPC
+                                                                                            In ACM Asia Conference on Computer and Communications Security (ASIA
+protocols based on secret sharing have high throughput which                                CCS ’25), August 25–29, 2025, Hanoi, Vietnam. ACM, New York, NY, USA,
+makes them well-suited for batch processing, where multiple in-                             18 pages. https://doi.org/10.1145/3708821.3736224
+stances are evaluated in parallel. So far, practical implementations
+of secret sharing-based MPC protocols mainly focus on runtime and
+communication efficiency, so the memory overhead of protocol im-                            1   Introduction
+plementations is often overlooked. Established techniques to reduce                         Privacy-enhancing technologies (PETs) are essential to secure the
+the memory overhead for constant-round garbled circuit protocols                            fundamental right of privacy in an increasingly digital world. An
+cannot be directly applied to secret sharing-based protocols because                        important PET building block is secure multi-party computation
+they would increase the round complexity. Additionally, state-of-                           (MPC). It allows two or more distrusting parties to jointly compute a
+the-art implementations of secret sharing-based MPC protocols                               public function on their private inputs. MPC ensures that each party
+are implemented in C/C++ and may exhibit memory unsafety and                                learns only the output of the functionality and nothing more [74].
+memory leaks, which could lead to undefined behavior.                                       MPC has several applications such as privacy-preserving machine
+   In this paper, we present SEEC: SEEC Executes Enormous Circuits,                         learning [60], and secure financial data analysis [14].
+a framework for secret sharing-based MPC with a novel approach                                 The seminal works on MPC in the late 1980s [8, 38, 96, 97] have
+to address memory efficiency and safety without compromising on                             been mostly of theoretical interest. However, with increasing com-
+runtime and communication efficiency. We realize SEEC in Rust,                              putational and network resources together with protocol improve-
+a language known for memory-safety at close-to-native speed. To                             ments, real-world deployment of MPC is becoming more and more
+reduce the memory footprint, we develop an in-memory repre-                                 realistic [1, 4, 32, 52]. There are two main classes of MPC protocols:
+sentation for sub-circuits. Thus, we never inline sub-circuit calls                         (1) Constant round protocols like Yao’s garbled circuits (GCs) [97]
+during circuit evaluation, a common issue that blows up memory                              evaluate costly symmetric cryptographic operations in the online
+usage in MPC implementations. We compare SEEC with the state-                               phase. With state-of-the-art protocol optimizations [10, 61, 89], GCs
+of-the-art secret sharing-based MPC frameworks ABY (NDSS’15),                               provide free XORs and one AND gate has communication 1.5𝜅 bits,
+MP-SPDZ (CCS’20), and MOTION (TOPS’22) w.r.t. runtime, mem-                                 𝜅 is the symmetric security parameter. In summary, these protocols
+ory, and communication efficiency. Our results show that our re-                            have constant rounds and low latency, but low throughput.
+liable and memory-safe implementation has competitive or even                               (2) Secret sharing-based MPC protocols like GMW [38], SPDZ [29],
+better performance.                                                                         or ABY2.0 [80] allow to precompute as many cryptographic op-
+                                                                                            erations as possible in an input-independent setup phase using
+CCS Concepts                                                                                Oblivious Transfer (OT)-extension [5, 45], SilentOT [15], or Homo-
+• Security and privacy → Cryptography; Privacy-preserving                                   morphic Encryption [29]. This yields a very efficient online phase
+protocols; • Software and its engineering → Software libraries                              without any expensive cryptographic operations, but needs inter-
+and repositories; Development frameworks and environments.                                  action between the parties for every layer of AND gates. The total
+                                                                                            communication can be as low as 2 bits per AND gate [80]. Secret
+                                                                                            sharing-based MPC protocols have high throughput, which makes
+                                                                                            them very well-suited for batch processing [35]. Batch processing
+                                                                                            is useful in outsourcing scenarios [23] that are commonly used in
+This work is licensed under a Creative Commons Attribution 4.0 International License.       privacy-preserving machine learning (PPML) [75, 88]. Outsourcing
+ASIA CCS ’25, Hanoi, Vietnam                                                                allows utilizing efficient passively (semi-honestly) secure protocols,
+© 2025 Copyright held by the owner/author(s).
+ACM ISBN 979-8-4007-1410-8/25/08                                                            even if the client is malicious because the MPC protocol is run only
+https://doi.org/10.1145/3708821.3736224                                                     between the outsourcing servers. However, finding non-colluding
+                                                                                        1
+
+
+
+
+                                                                                    118
+ASIA CCS ’25, August 25–29, 2025, Hanoi, Vietnam                                                     Henri Dohmen, Robin Hundt, Nora Khayata, and Thomas Schneider
+
+
+parties to run the outsourcing servers in practice is challenging,                    (2) State-of-the-art protocols and high-level abstraction: We imple-
+so the number of parties should be kept as low as possible [32].                      ment the Boolean, Arithmetic, and mixed-mode ABY2.0 [80] proto-
+Hence, many practical works, e.g., in MPC-based PPML, are in the                      cols which use function-dependent preprocessing and offer highly
+two-party setting [16, 62, 75].                                                       efficient MPC protocols on vectors and matrices. With this, we fully
+   State-of-the-art implementations of general-purpose MPC pro-                       include the secret sharing-based protocols of the ABY2.0 protocol
+tocols, including secret sharing-based protocols such as ABY [31],                    family in our general-purpose framework. In addition, we imple-
+MP-SPDZ [53], and MOTION [16, 17], are developed in C/C++ and                         ment both Boolean and Arithmetic GMW as well as conversions
+focus on optimizing runtime and communication efficiency. Being                       for mixed-mode computation. For the setup phase, SEEC supports
+implemented in C++ for efficiency reasons, these frameworks can                       OT-based multiplication triple generation using OT extension [5]
+be prone to memory leakage and more general memory-safety is-                         and Silent OT [15]. Besides providing Rust implementations for
+sues such as data races, buffer overflows, and use-after-free errors,                 OT protocols, SEEC also integrates libOTe, a highly efficient C++
+which can impact the reliability of the frameworks. For example,                      library of various OT protocols. To run pre-compiled circuits, SEEC
+during our experiments with ABY [31], the framework sometimes                         supports Boolean circuits in Bristol Fashion format [2] as well as
+crashed due to memory-related bugs, so we had to restart evaluation                   mixed circuits in the FUSE intermediate representation (IR) [18].
+runs frequently (see Section 5.1.3 and Table 3).                                      FUSE IR includes a representation for sub-circuits with calls that
+   Earlier works have presented memory-efficient and memory-safe                      are preserved when executing them in SEEC.
+implementations for GCs in Java [41, 43, 63, 72, 77] or Python [40].                  (3) Modular MPC phases and communication abstractions: To be
+However, Java and Python use garbage collection to free unused                        both reliable and efficient, SEEC is implemented in Rust. The design
+memory which takes a lot of runtime. Especially in secret sharing-                    abstracts the different phases of MPC via Rust’s powerful type sys-
+based MPC protocols, where the operations are very lightweight                        tems which combines functional programming paradigms with sys-
+in the critical online phase (mainly additions and multiplications),                  tems programming. This design allows us to support both function-
+garbage collection significantly impacts runtime performance. All                     independent and function-dependent preprocessing phases that
+previous works on memory-efficient MPC were restricted to constant-                   can both be used. Additionally, it allows the addition of new phases,
+round GC protocols, where they introduced optimizations like                          such as those necessary for maliciously secure protocols and general
+pipelining [6, 41, 47, 72] and compact sequential circuit representa-                 protocol advancements in the future. Using Rust’s abstraction for
+tions [44, 92] (details in Section 6.1). However, these optimizations                 communication channels, SEEC offers various implementations for
+are not directly translatable to multi-round secret sharing-based                     communication between the parties with minimal communication
+MPC protocols, because they would increase round complexity and                       overhead. These include in-memory communication, as well as TCP
+need careful scheduling of the online phase.                                          and TLS1.3 communication. This improves over the state-of-the-art
+   Due to the aforementioned challenges with C/C++ and languages                      design of MOTION [17], which provides generalized communica-
+using garbage collection, many new cryptography projects moved                        tion channels in C++ but with a lot of communication overhead due
+to developing their frameworks in the programming language Rust.                      to the underlying serialization library that is used to realize this.
+NIST promotes the use of Rust as a safe language1 , Google joined                     (4) Memory safety without runtime overhead and developer-friendly
+the Rust foundation and moved to development with Rust2 , and first                   programming framework: Being implemented in Rust, SEEC pro-
+implementations of MPC protocols are realized in Rust [19, 36, 102].                  vides a memory-safe and reliable framework with competitive per-
+                                                                                      formance. Rust’s packet manager, cargo, allows researchers to de-
+Our Contributions. We present SEEC, the first memory-efficient and                    velop new protocols without distractions by project management
+memory-safe framework for secret sharing-based MPC protocols                          challenges that are common in C/C++ with CMake. Instead, it is
+implemented in Rust. Our contributions are:                                           possible to use SEEC as a library without fine-tuning build systems
+(1) Optimized memory consumption via our compact in-memory                            and achieve reliable and good performance.
+representation (Section 4): We optimize memory consumption for se-                    (5) Reproducible benchmarks of memory and runtime efficiency: We
+cret sharing-based protocols through an in-memory representation                      provide a comprehensive evaluation of memory and runtime effi-
+that efficiently realizes sub-circuits together with Single Instruction               ciency by comparing SEEC with the state-of-the-art secret sharing-
+Multiple Data (SIMD). Our sub-circuit iteration algorithms (Sec-                      based MPC frameworks ABY [31], MP-SPDZ [53], and MOTION [16,
+tion 4.1 and Section 4.2.1) allow reducing the memory footprint                       17]. We have developed a benchmarking tool that enables easily
+while maintaining low round complexity during evaluation. This no-                    reproducible results of all four frameworks which is of independent
+tion works together with SIMD, a runtime optimization known from                      interest. Our evaluations show that SEEC provides memory-safety
+state-of-the-art MPC frameworks [17, 31, 53]. Although SIMD itself                    and -efficiency without sacrificing runtime efficiency. Our notion of
+already reduces the memory footprint, it requires that there are no                   sub-circuits is able to reduce the memory consumption of securely
+data-flow dependencies between the instances of a sub-circuit. Our                    evaluating the MNIST neural network by factor 2×. Our framework
+representation generalizes this and maintains a memory-compact                        is available open-source3 .
+representation even when sub-circuit calls have data-flow depen-
+dencies.
+
+
+1 https://www.nist.gov/itl/ssd/software-quality-group/safer-languages
+2 https://opensource.googleblog.com/2021/02/google-joins-rust-foundation.html         3 https://encrypto.de/code/SEEC
+
+                                                                                  2
+
+
+
+
+                                                                                119
+SEEC: Memory Safety Meets Efficiency in Secure Two-Party Computation                                     ASIA CCS ’25, August 25–29, 2025, Hanoi, Vietnam
+
+
+2     Related Work                                                           language that is compiled into bytecode for protocol-specific virtual
+We compare SEEC with three modern implementations of secret                  machines (VM). This bytecode representation plays a significant
+sharing-based MPC protocols: ABY [31], MP-SPDZ [53], and MO-                 role in MP-SPDZ’s low memory consumption for functionalities
+TION [16, 17]. We provide further related work on memory-efficient           that use sequential function calls (cf. Section 5.1, specifically Fig. 2)
+garbled circuits, other MPC frameworks, and compilers in Section 6.          since the bytecode allows for expressing functions via jump in-
+                                                                             structions, very similar to assembly. For ABY and MOTION, every
+2.1    ABY                                                                   function call is inlined into one big combinational circuit, which
+                                                                             results in a very significant memory overhead.
+ABY [31] is a secure two-party computation framework offering
+                                                                                On the other hand, one challenge with using VMs as interpreters
+mixed-protocol evaluation with passive security. It implements GCs,
+                                                                             for bytecode is more complicated parallelization, since computing
+Boolean, and Arithmetic GMW [38] using multiplication triples [7]
+                                                                             the evaluation layers heavily depends on the function call sites
+with efficient conversions between shares of different types. Users
+                                                                             during the execution. The biggest implication is that the VM evalu-
+can manually choose different protocols for sub-functionalities.
+                                                                             ation potentially adds additional communication rounds due to the
+   The implementation allocates gates within contiguous memory
+                                                                             function calls. SEEC’s layer iteration algorithms for sub-circuits (cf.
+and compactly stores the output values for the gates internally. ABY
+                                                                             Section 4.1.1) make sure that function calls do not incur additional
+provides rudimentary support for storing and loading multiplica-
+                                                                             rounds in the circuit evaluation.
+tion triples which are used in the online phase. Single Instruction
+                                                                                Keller [54] explores loop unrolling with budgets in MP-SPDZ
+Multiple Data (SIMD) operations are supported, but the framework
+                                                                             and the trade-offs between different unrolling budgets, the resulting
+has no functionality for sub-circuits. Loops are not supported, be-
+                                                                             bytecode size, and runtime. Notably, while no unrolling at all results
+cause ABY’s internal representation is a combinational circuit. ABY
+                                                                             in the most compact bytecode representation, choosing a good
+provides an implementation of GMW and preprocessing with mul-
+                                                                             budget achieves better runtime at the expense of bytecode size.
+tiplication triples (MTs) but no function-dependent preprocessing.
+                                                                             SEEC explores a similar trade-off, but in the more intricate version
+   ABY is closely related to SEEC, as its design is in many aspects
+                                                                             of keeping sub-circuits, while making sure to evaluate “as if inlined”.
+similar to ABY. SEEC can be seen as a modern descendant of ABY
+                                                                                In a sense, SEEC combines the runtime benefits of combinational
+with the capability for compact and efficient sub-circuits.
+                                                                             circuit-based frameworks like ABY and MOTION with a very com-
+                                                                             pact representation that enjoys compact memory overhead very
+2.2    MOTION
+                                                                             close to MP-SPDZ bytecode.
+MOTION [17] is an MPC framework for passively secure mixed-
+protocol evaluation among 𝑁 ≥ 2 parties of which all but one can
+                                                                             3     SEEC Architecture
+be corrupted. It implements the multi-party BMR protocol [8] and
+the Boolean and Arithmetic variants of GMW using MTs [7]. Addi-              At a very high level, secret sharing-based MPC protocol imple-
+tionally, MOTION implements conversions between these protocols.             mentations work as follows: For a public functionality represented
+The fork MOTION2NX [16] implements the ABY2.0 protocols [80]                 by a circuit, secret-share the private inputs, (non/̄)interactively
+and is geared towards private inference of neural networks.                  evaluate the gates in topological order on the secret shares, and
+   Instead of allocating gates within contiguous memory, MOTION              finally reconstruct the outputs. Our design abstracts and modu-
+individually allocates each gate on the heap and stores the out-             larizes the different parts of an MPC execution to achieve usable,
+put of gates internally within their representation. MOTION inter-           extensible, and composable zero-overhead abstractions (Section 3.1).
+leaves the preprocessing phase with the online phase but does not            Optional functionality like single instruction, multiple data (SIMD)
+allow the storage of the preprocessing material. Similar to ABY,             sub-circuits (Section 4.2.3) or mixed-protocol support have no cost
+MOTION supports SIMD operations and furthermore supports                     if not used. We present an overview of SEEC’s architecture in Fig. 1
+function-dependent preprocessing. However, performing prepro-                and introduce its components next.
+cessing independently of any function, i.e., precomputing multi-
+plication triples without knowing the circuit in advance, is not             3.1    Zero-Overhead Abstractions
+straightforwardly possible.                                                  The zero-overhead principle stems originally from the design of
+   MOTION’s design differs from ABY and SEEC in several impor-               C++. In its original wording it states: “What you don’t use, you don’t
+tant aspects. Of particular interest is its asynchronous evaluation          pay for” [93]. Additionally, “What you do use is just as efficient as
+mode and in-memory representation of circuits. To provide sub-               what you could reasonably write by hand” [87]. This principle is
+circuits, the representation of a circuit must be decoupled from the         realized in the Rust programming language through an abstraction
+data that is being processed. As MOTION directly stores the values           called traits. Traits are the only means to realize interfaces in Rust
+of each gate within the gate, it would require significant changes           code and can be statically as well as dynamically dispatched. Static
+in the architecture to support sub-circuits.                                 dispatching means that the compiler generates a dedicated copy
+                                                                             of every instance of the trait that is being used in the code, hence
+2.3    MP-SPDZ                                                               removing the abstraction in the compiled code completely. This con-
+MP-SPDZ [53, 54] offers protocol implementations based on binary             cept is similar to templates known from C++. Dynamic dispatching
+and arithmetic secret sharing in various security models. Contrary           means that whenever runtime indirection is necessary, this can still
+to ABY, MOTION, and SEEC, MP-SPDZ does not use a circuit rep-                be done using the same trait. An example of this is when a concrete
+resentation for the functionality, but a high-level domain-specific          type is only known during runtime, so it is not possible for the
+                                                                         3
+
+
+
+
+                                                                       120
+ASIA CCS ’25, August 25–29, 2025, Hanoi, Vietnam                                                                              Henri Dohmen, Robin Hundt, Nora Khayata, and Thomas Schneider
+
+
+compiler to remove abstraction completely. Resolving indirections                                             or function-dependent preprocessing, as needed for ABY2.0 [80]
+will incur an extra cost during runtime but allow more flexibility                                            and FLUTE [19]. For OT, we use the Rust library ZappOT from [19].
+if necessary. Conveniently, it is possible to use the same trait with
+static dispatching in some parts and dynamic dispatching in other                                             Circuit Executor. The Executor component coordinates the execu-
+parts and only incur the extra cost for the dynamically dispatched                                            tion of a circuit using a specific protocol implementation. As this
+part.   We ’25,
+ ASIA CCS     refer    to [94]
+                    August   25–29,for2025,
+                                        more      information
+                                             Hanoi,     Vietnam on the exact realisation                      component onlyHenri depends  on the
+                                                                                                                                  Dohmen, Robin   generic
+                                                                                                                                                Hundt,      Protocol
+                                                                                                                                                       Nora Khayata, andinterface, it can
+                                                                                                                                                                         Thomas Schneider
+and use-cases in Rust. SEEC’s code architecture heavily relies on                                             be used with any of the protocols provided by SEEC. Hence, our
+zero-overhead                                                                                                 framework can be extended with new protocols by adding it as
+ and use-cases abstractions
+                        in Rust. SEEC’s    to provide        modularity, extensibility,
+                                                    code architecture             heavily reliesand     on    framework can be extended with new protocols by adding it as
+efficiency       at theabstractions
+                           same time.to provide modularity, extensibility, and                                a dependency to a project with a single command, requiring no
+ zero-overhead                                                                                                a dependency to a project with a single command, requiring no
+                                                                                                              changes to SEEC itself. When implementing a new protocol, it
+ efficiency at the same time.                                                                                 changes to SEEC itself. When implementing a new protocol, it
+SEEC Frontend. The functionality to evaluate securely can be im-                                              is easy to build upon the existing protocols and functionality in
+                                                                                                              is easy to build upon the existing protocols and functionality in
+ported     from the Bristol
+ SEEC Frontend.                      Fashion format
+                           The functionality                   [2], as a FUSE
+                                                          to evaluate         securelyIR circuit
+                                                                                            can be[18],im-    SEEC. For example, our implementation of mixed arithmetic and
+                                                                                                              SEEC. For example, our implementation of mixed arithmetic and
+or   written
+ ported     frominthe Rust    usingFashion
+                           Bristol      our high-level
+                                                    format [2],    application
+                                                                       as a FUSEprogramming
+                                                                                       IR circuit [18],       Boolean GMW uses the individual protocol implementations for
+                                                                                                              Boolean GMW uses the individual protocol implementations for
+interface
+ or written    (API)
+                   in Rust
+                        Secret     . Regardless
+                               using     our high-level of the application
+                                                                    input format,         SEEC trans-
+                                                                                      programming             single-protocol gates and only adds the necessary conversion gates.
+                                                                                                              single-protocol gates and only adds the necessary conversion gates.
+lates   the functionality
+ interface      (API) Secret.into          its internal
+                                      Regardless         of the circuit
+                                                                    inputrepresentation
+                                                                              format, SEEC based   trans-
+on   a directed
+ lates                acyclic graph
+         the functionality           into (DAG).
+                                            its internal It is circuit
+                                                                 also possible        to directly
+                                                                            representation            im-
+                                                                                                  based                                                        SEEC Framework
+plement
+ on a directedcircuits     usinggraph
+                       acyclic      this lower-level
+                                             (DAG). It iscircuit           description,
+                                                                  also possible               although
+                                                                                       to directly     im-                                                      Benchmarking
+this  is notcircuits
+ plement         as straightforward             as the other
+                           using this lower-level               circuitoptions.
+                                                                            description, although                                                                   API
+
+ this is not as straightforward as the other options.                                                            Bristol
+In-memory representation. The in-memory representation of SEEC                                                  Fashion                                           Executor
+                                                                                                               Format [2]
+realizes
+ In-memory   circuits,    connectionsThe
+                    representation.           between       circuits,
+                                                    in-memory               and evaluation
+                                                                         representation        oflayers
+                                                                                                   SEEC                                                                Preprocessing
+of  a circuit.
+ realizes          A circuit
+             circuits,           itself is abetween
+                           connections           graph-based circuits,  structure     that is generic
+                                                                            and evaluation        layers          FUSE           compiles       In-memory
+                                                                                                                                                                                       OT
+                                                                                                                                              representation
+over   the underlying
+ of a circuit.      A circuitplaintext
+                                  itself is atype(s),
+                                                  graph-basedgate type,        and wire
+                                                                        structure     that type.     Sub-
+                                                                                             is generic          IR [18]            to
+
+circuit
+ over the  calls    are translated
+              underlying        plaintext intotype(s),
+                                                    circuitgateconnections
+                                                                       type, andwhichwire type.mapSub-the       SEEC API                          Gate            Protocol             Communication
+caller
+ circuitgatecallsIDs aretotranslated
+                            the calleeinto    (i.e.,circuit
+                                                      the sub-circuit
+                                                                connections     being
+                                                                                    which called)
+                                                                                               mapgatethe        Secret
+
+IDs.  Depending
+ caller   gate IDs to    onthewhat     the gate
+                                    callee    (i.e.,IDstheexactly
+                                                            sub-circuit  are, we    either
+                                                                                 being        maintain
+                                                                                          called)    gate                                                                          TCP           TLS
+two
+ IDs. lists    of all the
+       Depending          on caller
+                               what the andgate calleeIDsgate
+                                                           exactly  IDsare,or compress         the lists
+                                                                                we either maintain
+into
+ tworanges
+       lists ofofallgate theIDs.
+                               callerForand
+                                          example,
+                                                 calleeinstead
+                                                           gate IDs      of or
+                                                                            storing
+                                                                                compressa mapthe of indi-
+                                                                                                     lists                Figure 1: Architecture of the SEEC Framework
+vidual    IDs such
+ into ranges          of as
+                          gate    IDs. For ,example,
+                              {1,2,3,4,5}            we only store instead  a mapping
+                                                                                 of storing  of ranges,
+                                                                                                 a map
+i.e., [1,5]. TheIDs
+ of individual          evaluation
+                              such aslayers{1,2,3,4,5}are computed
+                                                                 , we only    using
+                                                                                  store iterators
+                                                                                           a mapping that
+are   generici.e.,
+ of ranges,          over   the . underlying
+                         [1,5]      The evaluation      circuit      typeare
+                                                                layers       in acomputed
+                                                                                     layer-by-layer
+                                                                                                  using       High-Level API Secret. To specify and use sub-circuits in a high-
+                                                                                                              High-Level   API
+                                                                                                              level fashion,  one       . Toour
+                                                                                                                                   can use
+                                                                                                                                 Secret       specify and use
+                                                                                                                                                API Secret       sub-circuits
+                                                                                                                                                            . It provides      in a high-
+                                                                                                                                                                          an abstraction
+fashion.
+ iteratorsWe   thatprovide       two over
+                       are generic       different       iteration strategies:
+                                                 the underlying            circuit type   A in
+                                                                                             dynamic,
+                                                                                                a layer-
+                                                                                                              level fashion,  one  can use  our API         . It provides an
+                                                                                                              over the concrete sharing semantics and gates of any underlying
+                                                                                                                                                    Secret                    abstraction
+on-the-fly       generation
+ by-layer fashion.                  during circuit
+                             We provide                     execution
+                                                  two different                (Section
+                                                                          iteration         4.1) and A
+                                                                                         strategies:     a
+                                                                                                              over  the concrete
+                                                                                                              protocol.   A value sharing    semantics
+                                                                                                                                    of type Secret   canand    gatessimilar
+                                                                                                                                                         be used     of any to
+                                                                                                                                                                             underlying
+                                                                                                                                                                                standard
+static,
+ dynamic, compile-time
+                on-the-fly precomputation
+                                 generation during          (Section
+                                                                 circuit 4.2.1).
+                                                                             execution (§4.1) and
+                                                                                                              protocol.
+                                                                                                              value types A like
+                                                                                                                             value
+                                                                                                                                 intofwith
+                                                                                                                                       typeoverloaded
+                                                                                                                                             Secret can  be used such
+                                                                                                                                                       operators    similar
+                                                                                                                                                                         as “to standard
+                                                                                                                                                                             +” or “&”. To
+ a static, compile-time precomputation (§4.2.1).
+Protocols and Gates. We model Protocol and Gate as two different                                              value
+                                                                                                              declaretypes like intaswith
+                                                                                                                       a function          overloadeditoperators
+                                                                                                                                       a sub-circuit,   suffices tosuch
+                                                                                                                                                                     add as
+                                                                                                                                                                         the“+annotation
+                                                                                                                                                                              ” or “&”. To
+traits   (cf. Section
+ Protocols      and Gates.  3.1) Wesuch  model
+                                           that everyProtocol        and Gate as two
+                                                              implementation                  different
+                                                                                          of Protocol         declare  a function
+                                                                                                              #[sub_circuit]        as a the
+                                                                                                                                 above   sub-circuit,
+                                                                                                                                             functionitdeclaration.
+                                                                                                                                                        suffices to add the annotation
+ traits
+has   an(cf.    §3.1) suchGate
+            associated           thattype
+                                        everythat   implementation
+                                                         also implements        of Protocol
+                                                                                      the Gatehas       an
+                                                                                                    trait.    #[sub_circuit] above the function declaration.
+                                                                                                              Listing 1: Multi-input AND sub-circuit creation and usage
+ associated Gate
+Associated        typestypeare athat     also in
+                                    feature          Rust4 , which
+                                                 implements           the basically
+                                                                            Gate trait.encapsulate
+                                                                                           Associated
+                                                                                                              using high-level
+                                                                                                              Listing               API Secret
+                                                                                                                        1: Multi-input      AND . sub-circuit creation and usage
+ types
+the       are a feature
+      associated         type,     Rust4the
+                               in here      , which typebasically
+                                                            Gate, inside  encapsulate
+                                                                                  a trait,the    associ-
+                                                                                              here    the
+ ated type,trait.
+Protocol          hereTaking
+                          the type      Gate, inside
+                                   Boolean        GMW aastrait,           here thethe
+                                                                  an example,          Protocol
+                                                                                           BooleanGMWtrait.   using high-level API Secret.
+                                                                                                              #[sub_circuit]
+                                                                                                              fn multi_and(a: Vec<Secret>, b: Vec<Secret>)
+ Taking      Boolean GMW
+  implementation                      as an example,
+                             is connected            to the the        BooleanGMW
+                                                                BooleanGate              implementa-
+                                                                                     concrete       type.     #[sub_circuit]
+                                                                                                                   -> Vec<Secret> {
+ tion is connected
+Methods                       to the BooleanGate
+               that are implemented                   insideconcrete
+                                                                  Protocol    type.    Methods
+                                                                                 operate      over that
+                                                                                                      the
+                                                                                                              fn multi_and(a: Vec<Secret>, b: Vec<Secret>)
+                                                                                                                   a.into_iter()
+                                                                                                                  -> Vec<Secret> {
+ are implemented
+Protocol::Gate               inside
+                          type           is insideoperate
+                                  thatProtocol           the Protocol over the trait.
+                                                                                    Protocol::Gate                     .zip(b)
+                                                                                                                  a.into_iter()
+ type that is inside the Protocol trait.                                                                               // Apply AND to each tuple of elements.
+                                                                                                                       .zip(b)
+Communication Channels. We provide a wrapper library on top                                                            .map(|(el_a, el_b)| {
+                                                                                                                       // Apply AND to each tuple of elements.
+of  the communication
+ Communication              Channels.library Weremoc provide       a wrapper
+                                                            5 . Remoc        creates library     on top
+                                                                                         multiplexed                       el_a & el_b
+                                                                                                                       .map(|(el_a, el_b)| {
+ of  the   communication              library      remoc    5 . Remoc creates multiplexed                              }).collect()
+channels over any ordered and reliable transport. We extend it                                                }
+                                                                                                                           el_a & el_b
+ channels
+with    APIs over        any TCP
+                 to create      ordered        and reliable
+                                        or in-memory                  transport.
+                                                                 channels.              We extend
+                                                                                 Integrating       other it            }).collect()
+ with APIs layer
+transport         to create     TCP or e.g.,
+                           protocols,        in-memory
+                                                     QUIC [67],   channels.       Integrating
+                                                                          is feasible              other
+                                                                                           with some
+                                                                                                              }
+                                                                                                              // Initialize vectors a, b and c with constants for demonstration.
+ transport glue
+additional       layercode,protocols,
+                                   requiring e.g.,no  QUIC       [67], is feasible
+                                                         modifications           to SEEC.  with some          let a = vec![Secret::from_const(0, false); 10];
+                                                                                                              // Initialize vectors a, b and c with constants for demonstration.
+ additional glue code, requiring no modifications to SEEC.                                                    let b = vec![Secret::from_const(0, true); 10];
+                                                                                                              let a = vec![Secret::from_const(0, false); 10];
+Preprocessing and Oblivious Transfer (OT). SEEC’s preprocessing                                               let c = vec![Secret::from_const(0, true); 10];
+                                                                                                              let b = vec![Secret::from_const(0, true); 10];
+ Preprocessing and
+implementation                 Oblivious
+                           varies    depending Transfer on the (OT).      SEEC’s
+                                                                    selected      MPC preprocessing
+                                                                                           protocol. It       let c = vec![Secret::from_const(0, true); 10];
+                                                                                                              // multi_and can be called as a simple function.
+ implementation            varies     depending          on  the
+offers dedicated interfaces for function-independent preprocessing,  selected      MPC     protocol. It
+                                                                                                              let result = multi_and(a, b);
+ offers   dedicated        interfaces      for    function-independent
+e.g., the generation of multiplication triples (see Appendix A.3.1),                  preprocessing,          // multi_and can be called as a simple function.
+                                                                                                              // Calling it again will not duplicate the multi_and sub-circuit.
+ e.g., the generation of multiplication triples (see Appendix A.3.1),                                         let result = multi_and(a, b);
+                                                                                                              // Both sub-circuits are evaluated in parallel.
+                                                                                                              // Calling it again will not duplicate the multi_and sub-circuit.
+4or  function-dependent preprocessing, as needed for ABY2.0 [80]
+  https://doc.rust-lang.org/rust-by-example/generics/assoc_items/types.html
+                                                                                                              let second_result = multi_and(a, c);
+                                                                                                              // Both sub-circuits are evaluated in parallel.
+5and   FLUTE [19]. For OT, we use the Rust library ZappOT from [19].                                          let We
+  https://crates.io/crates/remoc                                                                                      present an=example
+                                                                                                                  second_result            usingc);
+                                                                                                                                   multi_and(a,  the API Secret in Listing 1. Here,
+                                                                                                              we define a sub-circuit for multi-input AND gates called multi_and
+Circuit Executor. The Executor component coordinates the execu- 4
+                                                                                                              which we can now use with function calls. We call multi_and twice,
+tion of a circuit using a specific protocol implementation. As this
+                                                                                                              once with inputs (a,b) and once with inputs (a,c). Clearly, these
+component only depends on the generic Protocol interface, it can
+                                                                                                              two sets of inputs do not dependent on each other, so they can be
+be used with any of the protocols provided by SEEC. Hence, our
+                                                                    121                                       evaluated in parallel with secret sharing-based MPC protocols. The
+4 https://doc.rust-lang.org/rust-by-example/generics/assoc_items/types.html                                   iteration algorithm from §4.1 makes sure that SEEC evaluates these
+5 https://crates.io/crates/remoc                                                                              two sub-circuit calls in parallel.
+SEEC: Memory Safety Meets Efficiency in Secure Two-Party Computation                                     ASIA CCS ’25, August 25–29, 2025, Hanoi, Vietnam
+
+
+   We present an example using the API Secret in Listing 1. Here,            of each other, as it adds rounds compared to evaluating the same
+we define a sub-circuit for multi-input AND gates called multi_and           circuit representation with inlined sub-circuits.
+which we can now use with function calls. We call multi_and twice,              Instead, SEEC implements sub-circuits using a collection of
+once with inputs (a,b) and once with inputs (a,c). Clearly, these            graphs represented by efficient adjacency lists. Each unique sub-
+two sets of inputs do not dependent on each other, so they can               circuit is represented by one graph in this collection. Connections
+be evaluated in parallel with secret sharing-based MPC protocols.            between individual usages of sub-circuits are stored externally in
+The iteration algorithm from Section 4.1 makes sure that SEEC                a data structure based on a B-Tree for fast and cache-efficient
+evaluates these two sub-circuit calls in parallel.                           lookup [26]. To reduce the memory overhead of sub-circuit us-
+                                                                             age, we compress edges between consecutive groups of nodes into
+3.2     Memory Safety                                                        edges on ranges of nodes. During the online phase, we create an
+The implementation of SEEC’s in-memory representation and the                iteration object per usage of each sub-circuit. This iterator lazily
+vast majority of the code base is written in Safe Rust6 . Safe Rust          computes the layers of the corresponding sub-circuit use without
+has the following soundness property: Whatever is written in Safe            completely expanding it, which we refer to as dynamic layer itera-
+Rust cannot cause Undefined Behavior (UB). Code that could poten-            tion (Section 4.1).
+tially lead to UB has to be marked explicitly and contained in code
+                                                                             Terminology. With base-circuit we denote a circuit object that stores
+blocks using the unsafe keyword. In the context of MPC, memory
+                                                                             its gates and wires in the form of a graph, i.e., the actual circuit
+bugs could lead to crashes for the honest parties even without any
+                                                                             definition. The main-circuit is the base-circuit with ID = 0 and
+party aborting. This in turn could introduce security flaws and leak
+                                                                             serves as the starting point for circuit execution. Hence, the main-
+private information to the other party.
+                                                                             circuit is not a sub-circuit. Any sub-circuit is another base-circuit
+   SEEC requires no Unsafe Rust code to operate. Uses of unsafe
+                                                                             with a different ID ≠ 0. A sub-circuit use is the connection between
+are limited to 1) the FUSE frontend’s flatbuffers-based [39] deserial-
+                                                                             the main-circuit and a sub-circuit. We call a circuit that contains
+ization of FUSE IR, and 2) optional SIMD optimizations for matrix
+                                                                             sub-circuit calls but itself is not a sub-circuit an aggregate circuit.
+transposition using specific hardware instructions.
+FUSE Frontend. The FUSE frontend uses Google’s flatbuffers [39]              Main Idea. The main idea of our algorithms for computing the
+to deserialize FUSE IR into SEEC’s in-memory representation (cf.             evaluation layers is to separate the representation of a sub-circuit,
+Section 3.1). Flatbuffers generates code from a schema defining              i.e., the nodes and edges of the graph, from the storage of the actual
+FUSE IR’s structure. In Rust, this code generation produces unsafe           values during execution. This allows the evaluation of sub-circuits
+blocks. The unsafe usage is confined to flatbuffers’ mechanically            in parallel multiple times while having a low memory footprint
+generated code that maps FUSE IR to in-memory data structures.               and a minimal number of communication rounds, which was not
+                                                                             possible in previous MPC frameworks. ABY [31] and MOTION [17]
+Matrix Transposition. SEEC’s matrix transposition algorithm in-              store the output of a gate during execution within the gate object.
+cludes an architecture-specific optimized variant as an alternative          This is incompatible with sub-circuits, where the output of a gate is
+to the safe implementation. This version uses x86 SSE2 intrinsics            different for different call-sites, i.e., sub-circuit uses. MP-SPDZ [53]
+for SIMD parallelization which necessitates unsafe blocks.                   provides different possibilities of defining and introducing sub-
+   In practice, SEEC’s strictly controlled unsafe usage leads to high        functionalities, e.g., by defining them in bytecode, when importing
+operational stability. Being primarily C/C++-based, existing MPC             Bristol Fashion circuits [2], in the high-level Python syntax, or
+frameworks are inherently unsafe. While other frameworks fre-                via loop annotations. Depending on how a sub-functionality is
+quently crashed in our benchmarks, SEEC maintained consistent                defined and which specific optimizations are applied, it might not
+execution without memory safety violations.                                  always happen that MP-SPDZ evaluates the overall functionality
+                                                                             with optimal rounds. In contrast, SEEC’s dynamic layer iteration
+4     Sub-Circuits With Secret Sharing-based MPC                             (Section 4.1) selects the evaluation layers in a round-optimal way.
+      Protocols
+To reduce the memory consumption for evaluating secret sharing-              4.1    Dynamic Layer Iteration (DL)
+based MPC protocols, we define sub-circuits. This allows users of
+                                                                             The goal of dynamic layer iteration is to allow any sub-circuit to
+SEEC to designate parts of a circuit separately as a reusable sub-
+                                                                             be used multiple times within the main-circuit without duplicating
+circuit. When using a sub-circuit, SEEC only stores the connections
+                                                                             the underlying sub-circuit’s base-circuit representation (inlining)
+of gates between the main circuit and the specific sub-circuit use.
+                                                                             which would increase memory consumption. At the same time, we
+Sub-circuit uses can be thought of as function calls in regular pro-
+                                                                             aim to keep the number of communication rounds minimal. We
+gramming languages. However, the evaluation of a sub-circuit by
+                                                                             achieve this by developing two nested iterators that compute each
+a secret sharing-based MPC protocol results in an important con-
+                                                                             layer on the fly: one for computing the evaluation layers inside a
+straint: They should not incur additional communication rounds, as
+                                                                             sub-circuit which itself has no calls (BaseLayerIter, Section 4.1.1)
+the number of communication rounds can significantly impact the
+                                                                             and one that uses this information to compute the evaluation layers
+runtime of the online phase, especially in high-latency networks.
+                                                                             in aggregate circuits (AggregateLayerIter, Section 4.1.2). For each
+Hence, this rules out the trivial solution — which works fine for
+                                                                             sub-circuit use, we create a new BaseLayerIter object (Listing 2)
+constant-round GCs — of evaluating all sub-circuits independently
+                                                                             which computes the evaluation layers for the specific sub-circuit.
+6 https://doc.rust-lang.org/nomicon/meet-safe-and-unsafe.html                This allows us to concurrently iterate over one base-circuit multiple
+                                                                         5
+
+
+
+
+                                                                       122
+ASIA CCS ’25, August 25–29, 2025, Hanoi, Vietnam                                          Henri Dohmen, Robin Hundt, Nora Khayata, and Thomas Schneider
+
+
+times. Using the base layer iteration, the AggregateLayerIter object           graph: Graph,
+creates one global evaluation layer.                                           inputs_needed: [int]
+                                                                               next_layer: Queue<Id>
+4.1.1 Base Layer Iteration. We present our iteration algorithm                 current_layer: Queue<Id>
+which lazily computes the current evaluation layer in Listing 2.               prev_interactive: Queue<Id>
+The goal of the iterator is to generate the local and global evalua-           def __init__(self, i, G, I, O):
+tion layers on the fly in one iteration over the whole circuit and               self.graph = G
+sub-circuits. This way, the algorithm maintains low runtime and                  self.inputs_needed = [len(pred(v)) for v in G.V]
+memory overhead. The BaseLayerIter object contains the following                 self.next_layer = Queue()
+data structures:                                                                 self.current_layer = Queue()
+                                                                                 self.prev_interactive = Queue()
+     • next_layer: queue of gate IDs which are part of the next
+       layer to be executed.                                                   # decrement successors' inputs_needed of v and add to queue if
+     • current_layer: queue of gate IDs which contains all gates of            # no more inputs are needed
+                                                                               def add_ready_successors(self, v, queue):
+       the current evaluation layer.                                             for s in succ(v):
+     • prev_interactive: queue of gate IDs which are all interactive               self.inputs_needed[s] -= 1
+       gates from the previous rounds. This is used to check if their              if self.inputs_needed[s] == 0:
+       children are ready to evaluate in the current layer.                          queue.push_back(s)
+     • inputs_needed: mapping of gate IDs to the remaining number
+                                                                               # returns next layer in topological order or None
+       of inputs needed to evaluate this gate. The gate ID implicitly          def next(self):
+       acts as an index to access the inputs that are needed for                 # next layer queue becomes the current layer
+       evaluating the sub-circuit call.                                          swap(next_layer, current_layer)
+                                                                                 # current layer is empty, as we popped all elements
+The iterator returns a Layer object which contains all non-interactive           # in previous iteration
+and interactive gates of the current evaluation layer. The iteration             layer = Layer()
+algorithm starts with an initial set of gates, which are usually the
+input gates, that are added to the next_layer. After evaluating the              # check previous interactive gates successors for current layer
+gates in the current layer, we compute the next evaluation layer                 while v = prev_interactive.pop_front():
+                                                                                   self.add_ready_successors(v, inputs_needed, current_layer)
+using the BaseLayerIt::next function. Although the iterator ap-
+proach results in a memory cost per iterator object that is linear in            # pop from the front of the queue until empty
+the size of the underlying base-circuit, it consumes less memory                 while v = current_layer.pop_front():
+than inlining the whole base-circuit for each of its uses.                         if G.is_interactive(v):
+                                                                                     layer.push_interactive(v)
+   BaseLayerIter::next Function. Computing the next evaluation                       # consider successors in **next** iteration
+layer during circuit execution is done via BaseLayerIter::next.                      self.prev_interactive.push_back(v)
+                                                                                   else:
+Upon calling next, the queues for the next and current (empty)                       layer.push_non_interactive(v)
+layers are swapped in place. After the swap, the next_layer queue                    # potentially add successors of non-interactive gate to
+will be empty, and current_layer now contains the contents of                        # **current layer**
+next_layer before the swap. If interactive gates were returned in                    self.add_ready_successors(v, inputs_needed, current_layer)
+the previous layer, i.e., they were executed in the previous layer, we
+                                                                                 if layer.is_empty():
+check for their successor gates if all inputs are available and if so,             # we have yielded all gates and this iterator is exhausted
+add them into current_layer. We dequeue gate IDs from the front                    return None
+of current_layer until the queue is empty, where for each gate ID,               else:
+we check if the corresponding gate in the base-circuit is interactive              # this layer can be evaluated in one round
+                                                                                   return layer
+or not. When interactive gates are added to the Layer object to
+return, they are also pushed onto the prev_interactive queue, so
+that their successors are checked for the next layer. When a non-             4.1.2 Aggregating layers from different calls. With BaseLayerIter
+interactive gate is added to the Layer object, its successors are added       we can so far compute the next evaluation layer for every sub-
+to the current layer queue if all their inputs are available as well. A       circuit use in a layer-by-layer fashion. Using the evaluation layers
+non-interactive gate may depend on previous non-interactive gates             of sub-circuit uses, AggregateLayerIter now, in a similar fashion,
+within the same layer. An interactive gate may only depend on                 computes the evaluation layers for an aggregate circuit. The idea
+non-interactive gates in the same layer, otherwise it would depend            is to aggregate all of the sub-circuit layers and evaluate them in
+on other interactive gates of the same layer and hence not yet ready          the same round, which allows us to maintain the global minimal
+for evaluation. Any gate within a layer may depend on any gate of             number of rounds. We present the algorithm of the aggregate iter-
+a previous layer.                                                             ator in Listing 3. AggregateLayerIter contains the following data
+                                                                              structures:
+Listing 2: Pseudocode for the definition and iteration of the
+base circuit layer iterator. This iterator lazily partitions a                    • circuits: list of underlying BaseCircuits for sub-circuits and
+circuit into layers of gates in topological order.                                  aggregate circuit.
+class BaseLayerIter:                                                              • call_map: a mapping of gates for inter-circuit connections.
+                                                                          6
+
+
+
+
+                                                                       123
+SEEC: Memory Safety Meets Efficiency in Secure Two-Party Computation                                     ASIA CCS ’25, August 25–29, 2025, Hanoi, Vietnam
+
+
+     • base_layer_iters: mapping of unique CallIds to the under-              store this partitioning once and not per each call site. Only if, due
+       lying BaseLayerIter for all call. Each sub-circuit use inside          to different data flows, the layer partitions end up looking differ-
+       the aggregate circuit has a distinct CallId.                           ent for two call sites do we create and store two different layer
+Similar to BaseLayerIter, the AggregateLayerIter returns a Layer              partitions. By precomputing the layers, we improve the runtime
+object which contains all non-interactive and interactive gates of            of the online phase at the expense of performing the precompu-
+the current global evaluation layer. First, it collects all the current       tation. Additionally, precomputation allows us to choose a more
+layers of all base iterators which are to be evaluated now. Then              compact circuit representation for evaluation that does not include
+it checks inside every layer if a gate is connected to a gate inside          node successor information and results in better memory efficiency.
+another circuit. If that is the case, the aggregate iterator resolves         The dynamic layer representation (Section 4.1) would need this
+the inter-circuit connections using the call_map and schedules the            successor information for computing the layers ad hoc.
+connected gate for the next evaluation layer.
+                                                                              4.2.2 Interleaved Setup using Stored Multiplication Triples (IS). By
+Listing 3: Pseudocode for the definition and iteration of the                 leveraging our generic function-independent and -dependent setup
+aggregate circuit layer iterator. This iterator collects all ex-              interfaces, we provide an API to precompute multiplication triples
+isting layers and aggregates them into one final layer for                    (MTs) in batches, store them to a file, and use them during the online
+evaluation.                                                                   phase. This circumvents the need to keep all MTs for the entire
+class AggregateLayerIter:                                                     circuit in memory. While we currently use the interleaved setup
+  circuits: [BaseCircuit],                                                    feature to only read precomputed MTs, this is easily extensible to
+  call_map: CallMap,
+                                                                              compute the preprocessing data interleaved with the online phase.
+  base_layer_iters: HashMap<CallId, BaseLayerIter>
+
+  def __init__(self, circuits, call_map):                                     4.2.3 Single Instruction, Multiple Data (SIMD). Building on prior
+    self.circuits = circuits                                                  work that showed the clear relevance of SIMD operations [17, 31, 73,
+    self.call_map = call_map                                                  90], we apply this concept to our sub-circuit approach. In contrast
+    base_layer_iters[0] = BaseLayerIter(*circuits[0])                         with a scalar circuit that operates on individual shared values, SIMD
+  def next(self):
+                                                                              operations process a vector of shares. By applying SIMD at a higher
+    layers = []                                                               level than an individual gate or instruction, we keep the evaluation
+    for call_id, iter in self.base_layer_iters:                               of scalar circuits memory-efficient. Concretely, we store the outputs
+      if layer := iter.next() is not None:                                    of a scalar circuit in a flat memory region, bit-packed in the case of
+        layers.push((call_id, layer))
+                                                                              Boolean GMW, whereas the output of gates in a SIMD circuit are
+      # remove layer if exhausted
+      if iter.is_exhausted():                                                 individually allocated. Supporting gate-level SIMD would increase
+        self.base_layer_iters.remove(iter)                                    the memory consumption of executing scalar circuits.
+
+    # for each gate in layers, check if connected to another circuit.         4.2.4 Early Freeing of SIMD Gate Outputs (FG). The output of
+    # If yes, update BaseLayerIter state of corresponding BaseCircuit         a gate in a SIMD sub-circuit is an individually allocated vector
+    # call to continue with these gates in next iteration
+    for from_call_id, layer in layers:
+                                                                              (Section 4.2.3), which, in turn, means that we can also individually
+      for gate in layer:                                                      deallocate them. Our free gates (FG) optimization tracks the uses
+        for to_call_id, outgoing in self.call_map.outgoing(                   of gate outputs by successor gates. If the last successor of a gate is
+              from_call_id, gate):                                            added to a layer, we mark the associated storage for deallocation.
+          self.base_layer_iters[to_call_id].next_layer.push_back(
+                                                                              While waiting on the network in the interactive part of a layer, we
+                outgoing)
+                                                                              free the memory of these gate outputs. The effect of this is similar
+                                                                              to storing gate outputs in reusable registers [41, 53]. Currently, this
+4.2    Further Memory Optimizations                                           optimization is only done when executing a SIMD sub-circuit with
+To improve memory and runtime performance, SEEC implements                    the dynamic layer representation.
+optimizations on the level of the circuit representation, the setup
+phase, and the online phase.                                                  5   Evaluation
+4.2.1 Static Layer Representation (SL). In Section 4.1, we described          We performed benchmarks and comparisons of SEEC with the
+our approach for dynamically computing the layers of each sub-                state-of-the-art MPC frameworks ABY [31], MOTION [17], and MP-
+circuit use. Our evaluation (Section 5) revealed a higher than antic-         SPDZ [53], comparing their memory consumption, runtime, and
+ipated overhead of this dynamic approach. To further improve the              communication. We have designed and implemented SEEC with
+memory consumption of sub-circuits and reduce the runtime cost                benchmarking in mind and extended the frameworks ABY [31] and
+resulting from the intermediate representation (IR), SEEC offers              MOTION [17] with insecure preprocessing implementations for a
+a second circuit representation. This representation is composed              fair comparison. We implemented a dedicated distributed bench-
+of static layers and computed from the dynamic representation                 mark executor, that builds the compared frameworks, evaluates
+in an offline compilation phase. We reuse the dynamic layer iter-             user-specified benchmarks either locally or remotely, sets up simu-
+ation API to precompute the layers of every sub-circuit use and               lated networks, restricts the number of CPU cores, and parses and
+store them in a deduplicated way. In this context, deduplication              aggregates the benchmark results. This ensures the reproducibility
+means that if two call sites have the same layer partitions, we only          and transparency of our benchmarking setup. Listing 4 shows an
+                                                                          7
+
+
+
+
+                                                                        124
+ASIA CCS ’25, August 25–29, 2025, Hanoi, Vietnam                                                        Henri Dohmen, Robin Hundt, Nora Khayata, and Thomas Schneider
+
+
+example configuration for the benchmark executor that specifies                                         ABY [32]
+                                                                                                        SEEC , DL
+                                                                                                                          MOTION [17]
+                                                                                                                          SEEC , DL/SC
+                                                                                                                                           MP-SPDZ [55]
+                                                                                                                                           SEEC , SL/SC
+command line parameters for the different frameworks.                                                                                                     74435
+                                                                                                 100k                             73566
+                                                                                                                                                          50299
+Listing 4: Example configuration for the benchmarking tool.
+net_settings = ["RESET", "LAN", "WAN"]
+                                                                                                  10k
+repeat = 5
+
+
+
+
+                                                                              Peak Memory (MB)
+                                                                                                                                                           2212
+[[bench]]
+                                                                                                 1000
+framework = "SEEC"
+                                                                                                                                                           376
+target = "bristol"                                                                                                                                         211
+tag = "seec_aes_ctr_no_setup"
+compile_flags = ["../../../circuits/advanced/aes_128.bristol"]                                   100
+flags = ["--insecure-setup"]
+# restrict number of cores for taskset.
+# 0 means no restriction.                                                                         10
+cores = [0,1]
+[bench.compile_args]
+--simd = ["1", "10", "100", "1000", "10000", "100000", "1000000"]                                       1            10             100         1000        10k
+
+                                                                                                                          Sequential AES Circuits
+[[bench]]
+framework = "MOTION"
+tag = "motion_aes_no_setup"                                               Figure 2: Peak memory for the sequential AES benchmark.
+target = "aes128"                                                         Evaluated excluding setup in the LAN setting with 32 cores.
+flags = ["--insecure-setup"]
+cores = [0,1]
+[bench.args]                                                              Evaluated Circuits. To determine the performance characteristics of
+--num-simd = ["1", "10", "100", "1000", "10000", "100000",                the evaluated frameworks, we benchmark a small number of circuits
+      "1000000"]
+                                                                          comprehensively with different input sizes, CPU core counts, and
+[[bench]]                                                                 network settings. We construct a circuit from sequentially chained
+framework = "ABY"                                                         AES-128 evaluations8 to benchmark the memory-savings enabled
+tag = "aby_aes_setup"                                                     by sub-circuits for a sequential functionality. To evaluate SIMD
+target = "bristol"
+                                                                          sub-circuits and our optimizations (Section 4.2), we execute parallel
+flags = ["-c", "../../bin/circ/aes_128.aby", "-d", "256"]
+[bench.args]                                                              AES and SHA-256 circuits. 𝑁𝑆 denotes the number of sequential
+-n = ["1", "10", "100", "1000", "10000", "100000"]                        circuits, and 𝑁𝑃 is the number of parallel circuits. We increase these
+                                                                          exponentially to gain insight into how the different frameworks
+[[bench]]                                                                 perform across a wide range of circuit sizes.
+framework = "MP-SPDZ"
+tag = "mp_spdz_aes_no_setup"
+target = "aes_circuit"                                                    5.1                    Memory Usage
+compile_flags = ["1", "10", "100", "1000", "10000", "100000"]             The main goal of SEEC is reducing memory consumption for secret
+flags = ["-F"]
+cores = [0,1]
+                                                                          sharing-based MPC protocols at scale. Hence, in this section, we in-
+                                                                          vestigate the peak memory consumption of ABY [31], MOTION [17],
+Benchmarking Setup. We run our benchmarks on two servers, each            and MP-SPDZ [53] and compare those with the memory needed by
+with an Intel Core i9-7960X CPU with 16 physical and 32 logical           SEEC when using sub-circuits (Section 5.1.1 and Section 5.1.2) or
+cores, a clock speed of 2.8 GHz, and a 22 MB cache. The servers           SIMD with optimizations (Section 5.1.3).
+have 128 GB of DDR4 RAM and are connected via a 10 Gbit/s Eth-
+ernet connection. We execute the benchmarks using the following           5.1.1 Memory-efficiency via sub-circuits (Fig. 2). Our evaluation
+network settings:                                                         of the sequential AES circuit shows substantial differences in peak
+                                                                          heap memory consumption of the different frameworks.
+    • The Fast-LAN setting is the unrestricted 10 Gbit/s con-
+                                                                             For SEEC, peak memory consumption reduces when using sub-
+       nection between the servers, with an average round trip
+                                                                          circuits (DL/SC from Section 4.1) by factor 22× compared to a
+       time (RTT) of 0.25 ms.
+                                                                          single circuit (DL from Section 4.1). When using the static layer
+    • In the LAN setting, we use the tc program to restrict the
+                                                                          representation (SL/SC from Section 4.2.1), this factor increases to
+       bandwidth to 1 Gbit/s and add a send delay of 0.5 ms for
+                                                                          134× compared to the dynamic representation without sub-circuits
+       each party (1.25 ms RTT).
+                                                                          (for 𝑁𝑆 = 10k).
+    • Representative of a slow intercontinental connection is the
+                                                                             MOTION consumes the most memory by a wide margin. The
+       WAN setting, with a bandwidth of 100 Mbit/s and an added
+                                                                          high memory overhead of MOTION is due to its use of boost::
+       delay of 50 ms (100.25 ms RTT).
+                                                                          fibers9 in its implementation of asynchronous evaluation. For
+To accurately record the maximum heap usage of the different              each gate, MOTION creates one fiber with a fixed stack size of 14
+frameworks, we use the memory profiler heaptrack7 . We run each           KB, which is the major part of memory consumption in MOTION.
+benchmark configuration five times and report the mean.
+                                                                          8 The AES-128 Bristol Fashion circuit we use as a basis includes the key schedule.
+7 https://github.com/KDE/heaptrack                                        9 Fibers are userland-threads with lower overhead than native OS threads.
+
+                                                                      8
+
+
+
+
+                                                                    125
+SEEC: Memory Safety Meets Efficiency in Secure Two-Party Computation                                                                ASIA CCS ’25, August 25–29, 2025, Hanoi, Vietnam
+
+
+                      Inline
+                                                                                       Table 1: Peak memory consumption in MB of 𝑁𝑃 parallel SHA
+Dynamic Layer                                                                          circuit evaluation including setup. Best results are marked
+                 Sub-Circuit                                                           in bold. SEEC’s IS (§4.2.2) uses precomputed MTs.
+                      Inline
+  Static Layer                                                                                                                    𝑁𝑃            100     10,000    500,000
+                 Sub-Circuit                                                                                     Framework        Optim.
+                           0   10   20   30   40    50   60    70      80   90                                   MOTION [17]                 3,381.2   74,332.2         –
+                                                                                                                                  SL           189.6   18,524.2         –
+                                                                                                                 SEEC
+Figure 3: Peak memory consumption of SEEC of the online                                                                           DL/IS/FG      27.6       37.5     361.8
+phase for executing the MNIST neural network of [75] with
+mixed-protocol (A+B) GMW with dynamic (Section 4.1) and
+static layer iteration (Section 4.2.1).                                                increases for 𝑁𝑃 > 1k parallel circuits and does not allow evaluat-
+                                                                                       ing a SIMD size of 𝑁𝑃 > 10𝑘. Similarly, ABY could not evaluate the
+                                                                                       largest number of parallel circuits due to a segmentation fault.
+                                                                                          Our evaluation shows that SIMD operations and sub-circuits
+For 𝑁𝑆 = 100 sequential AES evaluations, a circuit with only 3.6                       significantly improve the memory efficiency of secret sharing-based
+million gates, the memory consumption is over 70 GB. This is almost                    MPC. With SEEC’s notion of SIMD sub-circuits and optimizations
+10, 000× larger than that of the best framework MP-SPDZ (7.5 MB).                      (Section 4.2), we can evaluate larger circuits than ABY or MP-SPDZ
+   For ABY, the memory consumption is very similar to SEEC with-                       and significantly improve the memory consumption compared to
+out sub-circuits, which confirms that SEEC does not introduce ad-                      MOTION. For 𝑁𝑃 = 106 , SEEC consumes 15.54× less memory than
+ditional baseline memory overhead compared to ABY. This is also                        MOTION. The amortized peak memory consumption is 0.2 bits
+what one would expect as some implementation parts of SEEC were                        per gate. Our early gate output deallocation optimization (FG in
+inspired by ABY (Section 2.1). In addition, introducing sub-circuits                   Section 4.2.4) improves peak memory consumption by a factor of
+results in an overall lower memory consumption than ABY.                               2.44× over the SEEC baseline. This improvement factor increases
+   While SEEC needs the lowest amount of memory for small cir-                         to 10.9× when combining the deallocation optimization with the
+cuits (𝑁𝑆 ∈ {1, 10} sequential circuits), MP-SPDZ is more memory-                      usage of interleaved precomputed setup (IS in Section 4.2.2).
+efficient for larger circuits. MP-SPDZ performs better than SEEC in                       Our evaluation for parallel SHA-256 circuit evaluations, includ-
+this benchmark, as it supports loops, which allow a more compact                       ing setup, shows a similar picture (see Table 1), with an even
+representation and reuse of virtual machine (VM) registers.                            higher improvement factor of up to 1, 983× when comparing SEEC,
+                                                                                       with precomputed interleaved setup (Section 4.2.2) and MOTION.
+5.1.2 Use-case: Neural Networks (Fig. 3). Neural networks often                        Our best-in-class memory consumption for massively parallel cir-
+comprise multiple layers of matrix multiplication. For repeating                       cuits, which is SEEC with dynamic layers (Section 4.1), interleaved
+matrix multiplications with identical input dimensions, such as
+in the MNIST neural network benchmarked in [75], we can use                                                       ABY [32]           MOTION [17]       MP-SPDZ [55]
+SEEC’s sub-circuits to reduce the size of the circuit and the memory                                              SEEC , DL/FG       SEEC , DL/IS/FG   SEEC , SL
+consumption of the evaluation. We benchmark our implementation                                                                                                              10813
+of the mixed-protocol (A+B) GMW implementation with the MNIST                                              10k                                                               7578
+
+neural network from [75] as implemented in FUSE [18]. Our evalua-                                                                                                 2652      3105
+tion in Fig. 3 shows the difference in memory consumption between
+using sub-circuits (Section 4) and inlining every occurrence of a                                                                                                  887
+                                                                                       Peak Memory (MB)
+
+
+
+
+                                                                                                          1000                                                               696
+matrix multiplication and activation function, i.e., using a single
+circuit and no sub-circuits. For both the dynamic layer (Section 4.1)
+and static layer representation (Section 4.2.1), the use of sub-circuits
+decreases the peak memory needed to evaluate the network by up                                            100
+
+to 2×. We anticipate larger differences for more complex neural
+networks.
+                                                                                                           10
+5.1.3 Memory efficient-SIMD (Fig. 4 and Table 1). The GMW im-
+plementation of [90] emphasized the impact of SIMD gates on the
+memory consumption of the Boolean GMW protocol. In Fig. 4,
+we show the relation between the peak memory consumption                                                           1         10      100      1000       10k       100k       1M
+
+and the number of parallel circuits 𝑁𝑃 , i.e., SIMD size. Depend-                                                                     Parallel AES Circuits
+ing on the framework, the memory consumption of evaluating up
+to 𝑁𝑃 ∈ {100, 1k} parallel AES circuits is close to that of evaluating                 Figure 4: Peak memory consumption of parallel AES circuit
+a single circuit. Only for massively parallel circuits, the memory                     evaluations with differing SIMD sizes 𝑁𝑃 in the LAN setting
+consumption increases linearly with 𝑁𝑃 for MOTION, ABY, and                            excluding OT-based setup. 𝑁𝑃 = 106 lead to errors for ABY
+SEEC. MP-SPDZ shows irregular memory consumption that rapidly                          and MP-SPDZ.
+                                                                                   9
+
+
+
+
+                                                                                 126
+ASIA CCS ’25, August 25–29, 2025, Hanoi, Vietnam                                                                         Henri Dohmen, Robin Hundt, Nora Khayata, and Thomas Schneider
+
+
+                          ABY [32]       MOTION [17]       MOTION [17], IS               runtime overhead due to its asynchronous evaluation. MOTION’s
+                          MP-SPDZ [55]   SEEC , DL/IS/FG   SEEC , SL
+                                                                                         asynchronous evaluation mode adds considerable overhead when
+                                                                   211098
+                                                                   210340                operating on such circuits that especially impacts the LAN setting.
+                   100k                                             52511                   For different SEEC variants, we observe that the dynamic layer
+                                                                                         iteration (Section 4.1) has a notable impact on the runtime. Precom-
+                                                                                         puting the static layer representation (Section 4.2.1) yields the same
+                    10k
+                                                                                         runtime as without sub-circuits. In the high-latency WAN setting
+Peak Memory (MB)
+
+
+
+
+                                                                     3072
+                                                                     1579                (Fig. 7b), the relative overhead of MOTION’s asynchronous circuit
+                   1000                                                      696         evaluation is lower than in lower latency settings.
+                                                                                         5.2.2 Efficiency across protocols (Table 2). To compare the effi-
+                   100
+                                                                                         ciency of the different protocols ABY2.0 [80] and GMW [38] when
+                                                                                         using sub-circuits, we conduct runtime and communication bench-
+                                                                                         marks in the LAN setting. We report the results in Table 2. The
+                    10                                                                   main improvement of ABY2.0 over GMW is that the online commu-
+                                                                                         nication cost is halved due to function-dependent preprocessing on
+                                                                                         paper. This effect is also reflected in our benchmarks, where ABY2.0
+                          1        10    100      1000      10k      100k    1M
+                                                                                         improves online communication 1.53× for SHA-256 and 1.86−1.96×
+                                         Parallel AES Circuits
+                                                                                         for AES-CBC. The runtimes of ABY2.0 are slightly worse than for
+                                                                                         GMW in the online. This is due to more and slightly more expensive
+Figure 5: Peak memory consumption of parallel AES evalua-
+                                                                                         operations that need to be performed over ABY2.0 shares. We have
+tions in the LAN setting including OT-based setup. MOTION,
+                                                                                         also run SEEC using ABY2.0 and GMW using different Bristol cir-
+IS uses an interleaved setup.
+                                                                                         cuits [2], for which we report the online communication, runtime,
+                                                                                         and peak memory in Appendix B.3.
+setup (Section 4.2.2), and early freeing of SIMD gate outputs (Sec-
+tion 4.2.4), is particularly relevant in the outsourcing scenario [50].                  6             Further Related Work
+SEEC’s optimized memory consumption allows such a deployment                             Beyond ABY, MP-SPDZ, and MOTION (Section 2), we review fur-
+to operate at a reduced cost, as servers need to utilize less memory.                    ther related work on efficient MPC implementations next. We dis-
+                                                                                         cuss memory optimization advancements for GCs and compare
+5.1.4 Memory Impact of the Setup Phase (Fig. 5). We show the
+                                                                                         the different implementation challenges to secret sharing-based
+impact of precomputing MTs via oblivious transfer (OT) (Appen-
+                                                                                         protocols (Section 6.1). Afterward, we summarize MPC frameworks
+dix A.3.3) on the peak memory consumption. MOTION’s and SEEC’s
+                                                                                         and compilers that translate high-level programs to efficient proto-
+(without stored MTs as explained in Section 4.2.2) memory con-
+                                                                                         cols (Section 6.2).
+sumption increases the most due to the setup, whereas the increase
+in memory consumption of MP-SPDZ and ABY is smaller. The peak
+memory consumption of MP-SPDZ can be influenced by selecting                             6.1                      Memory-Efficient Garbled Circuits
+the batch size for OTs. SEEC with memory-reducing optimizations                          Garbled Circuits (GC), first introduced by Yao [97] allow secure
+(Section 4.2), particularly the on-demand streaming of precomputed                       two-party computation in a constant number of rounds. Here, the
+MTs (Section 4.2.2), provides the best memory efficiency. Our evalu-
+ation shows the impact of the setup phase and storage of MTs on the
+                                                                                                                        Fast-LAN    LAN          WAN
+memory consumption of secret sharing-based MPC frameworks.
+
+5.2                   Runtime
+As SEEC should achieve memory efficiency (see Section 5.1.1) and
+                                                                                                                  100
+safety without compromizing on runtime, we investigate the ef-
+                                                                                             Online Runtime (s)
+
+
+
+
+fect of sub-circuits and optimizations (Section 4.2) on the online
+runtime of SEEC. Setup runtimes mostly depend on the circuit-
+depth-independent and hence constant-round OT implementation,                                                     10
+which is not the focus of our work.
+5.2.1 Online runtime of deep circuits (Figs. 6 and 7). We show the
+impact of the network setting on the online runtime of the eval-                                                   1
+uated frameworks in Fig. 6. MP-SPDZ is the slowest framework
+in the WAN setting and the fastest in the Fast-LAN setting. SEEC                                                         ABY [32]     MOTION [17]      MP-SPDZ [55]   SEEC - SL/SC
+performs the best in the WAN setting. In the LAN setting, SEEC                                                                                Framework
+
+achieves a similar online runtime performance as MP-SPDZ for
+a single circuit with sequential AES evaluations. While ABY [31]                         Figure 6: Online runtimes for 𝑁𝑆 = 100 sequential AES cir-
+is the fastest for every circuit size, MOTION [17] has the highest                       cuits run on 32 cores in different network settings.
+                                                                                    10
+
+
+
+
+                                                                                   127
+SEEC: Memory Safety Meets Efficiency in Secure Two-Party Computation                                                 ASIA CCS ’25, August 25–29, 2025, Hanoi, Vietnam
+
+
+                           𝑁𝑆                           1     100       10,000
+           Framework       Optim.                                                             𝑁𝑆                                1        10        100
+                                                                                              Framework
+           ABY [31]                                0.062     6.684    658.523
+           MOTION [17]                             0.187    18.712           –                ABY [31]                       3.250    31.508    313.833
+           MP-SPDZ [53]                            0.087     8.527     849.446                MOTION [17]                    4.050    41.668    423.433
+                           DL                      0.081     8.325     830.017                MP-SPDZ [53]                   6.370    61.798    616.090
+           SEEC            DL/SC (Section 4.1)     0.087     8.839   1,117.498                SEEC - SL/SC (Section 4.2.1)   3.054   30.492    305.193
+                           SL/SC (Section 4.2.1)   0.073     7.187     831.173
+                                                                                                                (b) WAN setting
+                                 (a) LAN setting
+
+                         Figure 7: Online runtimes in seconds for 𝑁𝑆 sequential AES circuits. Best results in bold.
+
+Table 2: Online runtime in ms and communication of SEEC                                proof (ZKP) protocols, including oblivious transfer, private set in-
+with static layer iteration (SL) for ABY2.0 [80] compared to                           tersection, and other secure computation utilities like serialization
+GMW with differing numbers of sub-circuits.                                            and communication channel abstractions. While swanky imple-
+                                                                                       ments GCs, it does not contain secret sharing-based protocols like
+                                         Online                Online                  GMW. This is unlike SEEC which is rather built specifically with
+     Circuit               Protocol
+                                       Runtime (ms)         Communication              the specialties of secret sharing-based protocols in mind.
+                   𝑁𝑆
+
+                           ABY2.0               1,646                32.9 kB           6.1.2 Pipelining. To reduce memory consumption of GCs, pipelin-
+     SHA-256        1
+                           GMW               1,676.92                 50.3 kB
+                                                                                       ing the GC generation and evaluation is effective, as demonstrated
+                           ABY2.0                  71                  1.9 kB
+                    1
+                           GMW                     73                   3.7 kB         by [47, 72] and was used in subsequent GC implementations [6,
+                           ABY2.0               7,534                 190 kB           41, 43, 64, 69]. Instead of garbling and sending the whole circuit,
+     AES-CBC       100                                                                 garbling and evaluation are performed in a pipelining fashion. Thus,
+                           GMW                  7,187                  355 kB
+                           ABY2.0             850,662                 19 MB            only a subset of the GC is stored in memory which significantly
+                  10000
+                           GMW               831,173                 35.5 MB           reduces memory consumption. However, this close coupling of a
+                                                                                       pipelined setup and online phase can slow down the online phase.
+                                                                                          Since GC protocols are constant-round, there is no penalty for
+major challenge for memory and network consumption is the fact                         executing sub-functions sequentially. However, for secret sharing-
+that the garbler sends a huge data packet for the GC to the evaluator.                 based MPC protocols, independent sub-functions must be evaluated
+Several optimizations have reduced the size of the garbled tables [8,                  in parallel to reduce the round complexity and latency. Pipelined
+10, 61, 78, 89, 99], and today’s best construction takes 192 bits per                  evaluation for generation of multiplication triples in secret sharing-
+AND gate [89].                                                                         based MPC protocols was implemented in [17, 53]. However, pipelin-
+                                                                                       ing gets more complicated with function-dependent preprocessing,
+6.1.1 Compact Circuit Representation. There is substantial prior                       as in [80]. Here, the batching of preprocessing material, which now
+work on the memory consumption of representing and executing                           depends on the function, must be coordinated with the interactive
+GCs. [77] focuses on generating memory-efficient GCs to deploy                         multi-round online phase.
+secure function evaluation on mobile devices. They present the
+Pseudo Assembly Language (PAL) which acts as an intermediate                           6.2    MPC Frameworks and Compilers
+representation (IR) between the high-level Secure Function Defini-
+                                                                                       There are many MPC frameworks and compilers. In the context
+tion Language (SFDL) and low-level Secure Hardware Definition
+                                                                                       of MPC, frameworks frequently incorporate compilers and the
+Language (SHDL) of the first MPC implementation Fairplay [73].
+                                                                                       distinction between a framework and a compiler can get blurry.
+The compiler for the Portable Circuit Format (PCF) [63] improves
+on this with a compact bytecode IR that is optimized and executed                      6.2.1 MPC Frameworks for Secret Sharing. Sharemind [12, 13] is
+by an interpreter. This allows the interpreter to perform online                       one of the earliest frameworks for secret sharing-based protocols.
+loop unrolling such that it is no longer required to hold in mem-                      It compiles a domain-specific language (DSL) for evaluation with
+ory all garbled gates for every iteration. Similarly, [41] implements                  a three-party protocol. Wysteria [83, 84] is a high-level DSL that
+sub-circuits for GC with a focus on memory efficiency. Memory ef-                      supports mixed-protocol evaluation. Its interpreter produces a cir-
+ficiency is also important for implementing GCs in hardware which                      cuit representation with function call inlining which is evaluated
+was explored in [47, 48]. TinyGarble [92] proposes the use of logic                    by the GMW implementation of [25]. FRESCO [3] is a Java frame-
+synthesis tools to produce compact sequential circuits. Sequential                     work focusing on developer usability and implements SPDZ-style
+circuits are more expressive than combinational circuits, which are                    secret sharing-protocols [27, 29, 82]. SCALE-MAMBA [65] and MP-
+directed acyclic graphs that are often used in MPC implementations.                    SPDZ [53] implement numerous secret sharing-based protocols.
+Sequential circuits support clock cycles and states that may change                    SCALE-MAMBA solely implements maliciously secure protocols
+with each cycle which allows a compact loop representation. For                        and fewer optimization passes compared to MP-SPDZ. SCALE-
+example, a 1024-bit addition circuit can be described as a single                      MAMBA is written in a mix of C/C++ and Rust. However, the Rust
+1-bit full adder that is evaluated for 1024 sequential cycles. The                     part mainly considers compiling for the VM, while the runtime
+swanky [36] Rust library is a suite of MPC and zero-knowledge                          is mostly written in C/C++. We discuss MP-SPDZ in more detail
+                                                                                  11
+
+
+
+
+                                                                                 128
+ASIA CCS ’25, August 25–29, 2025, Hanoi, Vietnam                                          Henri Dohmen, Robin Hundt, Nora Khayata, and Thomas Schneider
+
+
+in Section 2.3. FLUTE [19] is a recent work on fast lookup table              with optimal protocol mixing of the ABY protocol family [31]. For
+evaluations, generalizing boolean gates in ABY2.0 [80]. The main              secure evaluation, Silph uses ABY as its MPC backend.
+contributions of FLUTE are protocol improvements with proto-
+                                                                              6.2.4 MPC Compilers. Sub-circuits have been explored for effi-
+typical Rust implementations. The Rust implementation contains
+                                                                              cient MPC circuit compilation. [20] provide an extension of CBMC-
+the LUT protocols with ABY2.0 sharing semantics and Boolean
+                                                                              GC [42] which splits the original source code into multiple sub-
+GMW for benchmarks. In contrast, SEEC implements the full secret
+                                                                              circuits, runs optimizations on each sub-circuit and merges them
+sharing-based ABY2.0 protocol family, including Boolean, Arith-
+                                                                              again together into one global circuit for evaluation. The IRs of
+metic (including vector and matrix multiplications), mixed-mode
+                                                                              HyCC [21], FUSE [18], and Silph [102] support function calls on the
+ABY2.0 and Boolean, Arithmetic, mixed-mode GMW. Focusing on
+                                                                              IR level and are designed for the mixed-protocol setting including
+usability, MPyC [91] implements threshold secret sharing over fi-
+                                                                              secret sharing-based protocols. However, when evaluating any IR
+nite fields and utilizes the co-routine support in Python to define a
+                                                                              with ABY [31], MP-SPDZ [53], and MOTION [17], the function
+comprehensive runtime and operations library with asynchronous
+                                                                              calls are inlined inside the frameworks’ in-memory representations.
+evaluation. [28] and [71] also investigated asynchronous evaluation
+                                                                              This is not the case for SEEC, as it maintains the sub-circuits from
+for MPC.
+                                                                              FUSE IR and uses this during evaluation for low memory consump-
+6.2.2 MPC Frameworks for Garbled Circuits. The first implementa-              tion. FUSE [18] is a compiler framework with several optimization
+tion of GCs and MPC in general was Fairplay [73] which contains               and analysis passes, including automatic SIMD vectorization and
+a compiler that translates programs written in SFDL into a circuit            subcircuit replacement. FUSE IR is both a flexible in-memory and
+representation called SHDL that is evaluated with Yao’s GC proto-             file format based on flatbuffers [39], enabling cross-platform usage.
+col [97]. FairplayMP [11] extends this to the multi-party setting by              In the context of efficient secret sharing-based MPC, several
+implementing an improved version of the BMR protocol [8]. CBMC-               compiler works have studied the problem of compiling circuits
+GC [42] compiles ANSI-C programs to boolean circuits for evalua-              with low multiplicative depth [22, 30, 81]. Demmler et al. [30] and
+tion with GCs. Similarly, Frigate [76] compiles a C-like language to          SynCirc [81] use hardware synthesis tools to achieve this while
+boolean circuits with any number of inputs. [63] presents a compiler          ShallowCC [22] provide a compiler extension to CBMC-GC [42]
+that translates bytecode generated from a C compiler into a com-              that compiles ANSI-C to low depth Boolean circuits.
+pact bytecode called Portable Circuit Format (PCF). The PCF code is               SIMD gates significantly improve efficiency as shown in [90],
+evaluated by an interpreter that constructs a circuit on the fly. This        so they are implemented in most modern MPC frameworks [9, 16,
+idea is similar to our sub-circuits, where the evaluation layers are          17, 31, 37, 53, 57, 100]. [68] propose a compiler framework for auto-
+lazily computed using iterators (Section 4.1). Obliv-C [98] is a tran-        matic SIMD vectorization. Their IR does not support mixed-protocol
+spiler for an extension of C to plain C code for secure computation.          settings or sub-circuits. GraphSC [79] presents programming ab-
+TinyGarble [92] and subsequent works [44] employ industry-grade               stractions for automatic parallelization. Expression localization
+logic synthesis tools to generate compact circuit representations             reduces the expressions that are computed with MPC inside a pro-
+in the form of sequential circuits which was extended to secret               gram. This notion was first presented in [43] and automated by
+sharing-based protocols by [30]. [77] focuses on memory-efficient             Kerschbaum [58, 59].
+GCs to enable deployment on memory-constrained devices. [64]
+were able to evaluate a boolean circuit with billions of gates with a         7   Conclusion and Future Work
+maliciously secure GC protocol by re-generating the circuit instead           We envision multiple future directions for SEEC. As we focused
+of keeping it in memory the whole time.                                       on improving secret-sharing-based protocol implementations, we
+6.2.3 Frameworks for Mixed-Protocol MPC. TASTY [40] is the first              have left out GC protocols. To utilize the complete set of A/B/Y
+work for mixed-protocol MPC and mixes GC with Homomorphic                     protocols for applications, SEEC can be extended with a pipelined
+Encryption and compiles from a subset of Python. HyCC [21] com-               evaluation of the three-halves GC protocol [89]. Our evaluation
+piles ANSI-C into an optimized mixed-protocol MPC representation.             showed that layer-by-layer gate evaluation performs worse than
+For this, the HyCC decomposes a program into multiple modules                 asynchronous evaluation for very large SIMD sizes. To tackle this,
+and compiles each to boolean and arithmetic circuits. The circuits            adding an asynchronous version of the Executor with stackless
+are independently optimized and can be evaluated by MPC frame-                futures allows the utilization of both evaluation variants, depending
+works such as ABY [31] or MOTION [16, 17]. Because ABY does not               on the use case. The asynchronous evaluation also paves the way
+support sub-circuits, any calls in the HyCC representation are com-           to efficiently evaluate gates with differing communication rounds
+pletely inlined into one circuit. This also holds for the ABY backends        or computation complexities, necessary for the mixing of garbled
+in EzPC [24] and CrypTFlow [66, 85]. OPA [46], Silph [102], and               circuits and secret-sharing-based protocols.
+CostCO [34] provide optimized protocol assignment and scheduling
+for mixed-protocol evaluation. CostCO [34] is a Python framework              Acknowledgments
+that models the cost of MPC operations. It runs microbenchmarks of            The authors thank the shepherd and the anonymous reviewers for
+different operations under different MPC protocols to estimate their          their helpful inputs and support for this paper. We also thank Raine
+cost when composing them in bigger secure programs. CostCO uses               Nieminen for his initial inputs that led to this project. The authors
+ABY [31] and agmpc [95] internally. The generated cost models are             used Grammarly to revise the text in the paper.
+used by the Silph compiler framework [102]. Silph uses the cost                  This project received funding from the European Research Coun-
+models to efficiently compile a given program into a mixed circuit            cil (ERC) under the European Union’s research and innovation
+                                                                         12
+
+
+
+
+                                                                     129
+SEEC: Memory Safety Meets Efficiency in Secure Two-Party Computation         ASIA CCS ’25, August 25–29, 2025, Hanoi, Vietnam
+
+
+programs Horizon 2020 (PSOTI/850990) and Horizon Europe (PRIV-
+TOOLS/101124778). It was co-funded by the Deutsche Forschungs-
+gemeinschaft (DFG) within SFB 1119 CROSSING/236615297 and
+GRK 2050 Privacy & Trust/251805230.
+
+
+
+
+                                                                        13
+
+
+
+
+                                                                       130
+ASIA CCS ’25, August 25–29, 2025, Hanoi, Vietnam                                                               Henri Dohmen, Robin Hundt, Nora Khayata, and Thomas Schneider
+
+
+References                                                                                      [32] Kasra EdalatNejad, Wouter Lueks, Julien Pierre Martin, Soline Ledésert,
+  [1] 2020. MPC Alliance. https://www.mpcalliance.org.                                               Anne L’Hôte, Bruno Thomas, Laurent Girod, and Carmela Troncoso. 2020.
+  [2] Victor Arribas Abril, Pieter Maene, Nele Mertens, Danilo Sijacic, and Nigel Smart.             DatashareNetwork: A Decentralized Privacy-Preserving Search Engine for In-
+      2019. Bristol Fashion MPC Circuits. https://nigelsmart.github.io/MPC-Circuits/.                vestigative Journalists. In USENIX Security.
+  [3] Alexandra Institute. 2022. FRESCO: A FRamework for Efficient Secure COmpu-                [33] Steven Englehardt. 2019.           Next steps in privacy-preserving telemetry
+      tation. https://github.com/aicis/fresco.                                                       with Prio. https://blog.mozilla.org/security/2019/06/06/next-steps-in-privacy-
+  [4] David W. Archer, Dan Bogdanov, Yehuda Lindell, Liina Kamm, Kurt Nielsen,                       preserving-telemetry-with-prio/.
+      Jakob Illeborg Pagter, Nigel P. Smart, and Rebecca N. Wright. 2018. From Keys             [34] Vivian Fang, Lloyd Brown, William Lin, Wenting Zheng, Aurojit Panda, and
+      to Databases - Real-World Applications of Secure Multi-Party Computation.                      Raluca Ada Popa. 2022. CostCO: An Automatic Cost Modeling Framework for
+      Comput. J. (2018).                                                                             Secure Multi-Party Computation. In EuroS&P.
+  [5] Gilad Asharov, Yehuda Lindell, Thomas Schneider, and Michael Zohner. 2013.                [35] Jun Furukawa, Yehuda Lindell, Ariel Nof, and Or Weinstein. 2017. High-
+      More Efficient Oblivious Transfer and Extensions for Faster Secure Computation.                throughput secure three-party computation for malicious adversaries and an
+      In CCS.                                                                                        honest majority. In EUROCRYPT.
+  [6] Marshall Ball, Brent Carmer, Tal Malkin, Mike Rosulek, and Nichole Schimanski.            [36] Galois, Inc. 2019. swanky: A suite of Rust libraries for secure computation.
+      2019. Garbled Neural Networks are Practical. Cryptology ePrint Archive, Report                 https://github.com/GaloisInc/swanky.
+      2019/338.                                                                                 [37] Daniel Genkin, Yuval Ishai, and Antigoni Polychroniadou. 2015. Efficient multi-
+  [7] Donald Beaver. 1992. Efficient multiparty protocols using circuit randomization.               party computation: From passive to active security via secure SIMD circuits. In
+      In CRYPTO.                                                                                     CRYPTO.
+  [8] Donald Beaver, Silvio Micali, and Phillip Rogaway. 1990. The Round Complexity             [38] Oded Goldreich, Silvio Micali, and Avi Wigderson. 1987. How to Play any
+      of Secure Protocols (Extended Abstract). In STOC.                                              Mental Game or A Completeness Theorem for Protocols with Honest Majority.
+  [9] Gabrielle Beck, Aarushi Goel, Abhishek Jain, and Gabriel Kaptchuk. 2021. Order-                In STOC.
+      C secure multiparty computation for highly repetitive circuits. In EUROCRYPT.             [39] Google. 2014. FlatBuffers. https://github.com/google/flatbuffers.
+ [10] Mihir Bellare, Viet Tung Hoang, Sriram Keelveedhi, and Phillip Rogaway. 2013.             [40] Wilko Henecka, Stefan Kögl, Ahmad-Reza Sadeghi, Thomas Schneider, and
+      Efficient Garbling from a Fixed-Key Blockcipher. In S&P.                                       Immo Wehrenberg. 2010. TASTY: Tool for Automating Secure Two-Party
+ [11] Assaf Ben-David, Noam Nisan, and Benny Pinkas. 2008. FairplayMP: A System                      Computations. In CCS.
+      for Secure Multi-Party Computation. In CCS.                                               [41] Wilko Henecka and Thomas Schneider. 2013. Faster Secure Two-Party Compu-
+ [12] Dan Bogdanov, Roman Jagomägis, and Sven Laur. 2012. A universal toolkit for                    tation with Less Memory. In ASIACCS.
+      cryptographically secure privacy-preserving data mining. In PAISI.                        [42] Andreas Holzer, Martin Franz, Stefan Katzenbeisser, and Helmut Veith. 2012.
+ [13] Dan Bogdanov, Sven Laur, and Jan Willemson. 2008. Sharemind: A framework                       Secure two-party computations in ANSI C. In CCS.
+      for fast privacy-preserving computations. In ESORICS.                                     [43] Yan Huang, David Evans, Jonathan Katz, and Lior Malka. 2011. Faster Secure
+ [14] Dan Bogdanov, Riivo Talviste, and Jan Willemson. 2012. Deploying Secure                        Two-Party Computation Using Garbled Circuits. In USENIX Security.
+      Multi-Party Computation for Financial Data Analysis - (Short Paper). In FC.               [44] Siam U. Hussain, Baiyu Li, Farinaz Koushanfar, and Rosario Cammarota. 2020.
+ [15] Elette Boyle, Geoffroy Couteau, Niv Gilboa, Yuval Ishai, Lisa Kohl, and Pe-                    TinyGarble2: Smart, Efficient, and Scalable Yao’s Garble Circuit. In PPMLP@CCS.
+      ter Scholl. 2019. Efficient Pseudorandom Correlation Generators: Silent OT                [45] Y. Ishai, J. Kilian, K. Nissim, and E. Petrank. 2003. Extending Oblivious Transfers
+      Extension and More. In CRYPTO.                                                                 Efficiently. In CRYPTO.
+ [16] Lennart Braun, Rosario Cammarota, and Thomas Schneider. 2021. POSTER:                     [46] Muhammad Ishaq, Ana L. Milanova, and Vassilis Zikas. 2019. Efficient MPC via
+      A Generic Hybrid 2PC Framework with Application to Private Inference of                        Program Analysis: A Framework for Efficient Optimal Mixing. In CCS.
+      Unmodified Neural Networks. Privacy in Machine Learning Workshop (PriML)                  [47] Kimmo Järvinen, Vladimir Kolesnikov, Ahmad-Reza Sadeghi, and Thomas
+      (2021).                                                                                        Schneider. 2010. Embedded SFE: Offloading server and network using hardware
+ [17] Lennart Braun, Daniel Demmler, Thomas Schneider, and Oleksandr Tkachenko.                      tokens. In FC.
+      2022. MOTION - A Framework for Mixed-Protocol Multi-Party Computation.                    [48] Kimmo Järvinen, Vladimir Kolesnikov, Ahmad-Reza Sadeghi, and Thomas
+      TOPS (2022).                                                                                   Schneider. 2010. Garbled Circuits for Leakage-Resilience: Hardware Imple-
+ [18] Lennart Braun, Moritz Huppert, Nora Khayata, Thomas Schneider, and Olek-                       mentation and Evaluation of One-Time Programs. In CHES.
+      sandr Tkachenko. 2023. FUSE - Flexible File Format and Intermediate Represen-             [49] Daniel Kales, Christian Rechberger, Thomas Schneider, Matthias Senker, and
+      tation for Secure Multi-Party Computation. In ASIACCS.                                         Christian Weinert. 2019. Mobile private contact discovery at scale. In USENIX
+ [19] Andreas Brüggemann, Robin Hundt, Thomas Schneider, Ajith Suresh, and Hos-                      Security.
+      sein Yalame. 2023. FLUTE: Fast and Secure Lookup Table Evaluations. In S&P.               [50] Seny Kamara, Payman Mohassel, and Mariana Raykova. 2011. Outsourcing
+ [20] Niklas Buescher, David Kretzmer, Arnav Jindal, and Stefan Katzenbeisser. 2016.                 Multi-Party Computation. Cryptology ePrint Archive, Paper 2011/272.
+      Scalable secure computation from ANSI-C. In International Workshop on Infor-              [51] Jonathan Katz and Yehuda Lindell. 2007. Introduction to modern cryptography:
+      mation Forensics and Security (WIFS).                                                          Principles and protocols. Chapman and hall/CRC.
+ [21] Niklas Büscher, Daniel Demmler, Stefan Katzenbeisser, David Kretzmer, and                 [52] Darya Kaviani and Raluca Ada Popa. 2023. MPC Deployments. https://mpc.cs.
+      Thomas Schneider. 2018. HyCC: Compilation of Hybrid Protocols for Practical                    berkeley.edu.
+      Secure Computation. In CCS.                                                               [53] Marcel Keller. 2020. MP-SPDZ: A Versatile Framework for Multi-Party Compu-
+ [22] Niklas Büscher, Andreas Holzer, Alina Weber, and Stefan Katzenbeisser. 2016.                   tation. In CCS.
+      Compiling low depth circuits for practical secure computation. In ESORICS.                [54] Marcel Keller. 2024. How To Scale Multi-Party Computation. Cryptology ePrint
+ [23] Henry Carter, Benjamin Mood, Patrick Traynor, and Kevin Butler. 2015. Out-                     Archive, Paper 2024/1990.
+      sourcing secure two-party computation as a black box. In CANS.                            [55] Marcel Keller, Emmanuela Orsini, and Peter Scholl. 2016. MASCOT: faster
+ [24] Nishanth Chandran, Divya Gupta, Aseem Rastogi, Rahul Sharma, and Shardul                       malicious arithmetic secure computation with oblivious transfer. In CCS.
+      Tripathi. 2019. EzPC: Programmable and Efficient Secure Two-Party Computa-                [56] Marcel Keller, Dragos Rotaru, Peter Scholl, and Nigel P. Smart. 2018. SPDZ-2.
+      tion for Machine Learning. In EuroS&P.                                                         https://github.com/bristolcrypto/SPDZ-2.
+ [25] Seung Geol Choi, Kyung-Wook Hwang, Jonathan Katz, Tal Malkin, and Dan                     [57] Marcel Keller, Peter Scholl, and Nigel P Smart. 2013. An architecture for practical
+      Rubenstein. 2012. Secure Multi-Party Computation of Boolean Circuits with                      actively secure MPC with dishonest majority. In CCS.
+      Applications to Privacy in On-Line Marketplaces. In CT-RSA. Springer.                     [58] Florian Kerschbaum. 2011. Automatically optimizing secure computation. In
+ [26] Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein.                  CCS.
+      2022. Introduction to Algorithms, 4th Edition. MIT Press.                                 [59] Florian Kerschbaum. 2013. Expression rewriting for optimizing secure compu-
+ [27] Ronald Cramer, Ivan Damgård, Daniel Escudero, Peter Scholl, and Chaoping                       tation. In CODASPY.
+                                                                                                [60] Brian Knott, Shobha Venkataraman, Awni Y. Hannun, Shubho Sengupta, Mark
+      Xing. 2018. SPDZ2𝑘 : Efficient MPC mod 2𝑘 for Dishonest Majority. In CRYPTO.
+                                                                                                     Ibrahim, and Laurens van der Maaten. 2021. CrypTen: Secure Multi-Party
+ [28] Ivan Damgård, Martin Geisler, Mikkel Krøigaard, and Jesper Buus Nielsen. 2009.                 Computation Meets Machine Learning. In NeurIPS.
+      Asynchronous multiparty computation: Theory and implementation. In PKC.                   [61] Vladimir Kolesnikov and Thomas Schneider. 2008. Improved Garbled Circuit:
+ [29] Ivan Damgård, Valerio Pastro, Nigel Smart, and Sarah Zakarias. 2012. Multiparty                Free XOR Gates and Applications. In ICALP.
+      computation from somewhat homomorphic encryption. In CRYPTO.                              [62] Nishat Koti, Mahak Pancholi, Arpita Patra, and Ajith Suresh. 2021. SWIFT: Super-
+ [30] Daniel Demmler, Ghada Dessouky, Farinaz Koushanfar, Ahmad-Reza Sadeghi,                        fast and Robust Privacy-Preserving Machine Learning. In USENIX Security.
+      Thomas Schneider, and Shaza Zeitouni. 2015. Automated synthesis of optimized              [63] Benjamin Kreuter, abhi shelat, Benjamin Mood, and Kevin R. B. Butler. 2013.
+      circuits for secure computation. In CCS.                                                       PCF: A Portable Circuit Format for Scalable Two-Party Secure Computation. In
+ [31] Daniel Demmler, Thomas Schneider, and Michael Zohner. 2015. ABY – A                            USENIX Security.
+      Framework for Efficient Mixed-Protocol Secure Two-Party Computation. In                   [64] Benjamin Kreuter, abhi shelat, and Chih-Hao Shen. 2012. Billion-Gate Secure
+      NDSS.                                                                                          Computation with Malicious Adversaries. In USENIX Security.
+                                                                                           14
+
+
+
+
+                                                                                       131
+SEEC: Memory Safety Meets Efficiency in Secure Two-Party Computation                                                          ASIA CCS ’25, August 25–29, 2025, Hanoi, Vietnam
+
+
+ [65] KULeuven-COSIC. 2019. SCALE-MAMBA. https://github.com/KULeuven-                          [97] Andrew Chi-Chih Yao. 1986. How to Generate and Exchange Secrets (Extended
+      COSIC/SCALE-MAMBA.                                                                            Abstract). In FOCS.
+ [66] Nishant Kumar, Mayank Rathee, Nishanth Chandran, Divya Gupta, Aseem                      [98] Samee Zahur and David Evans. 2015. Obliv-C: A Language for Extensible
+      Rastogi, and Rahul Sharma. 2020. CrypTFlow: Secure TensorFlow Inference. In                    Data-Oblivious Computation. Cryptology ePrint Archive, Report 2015/1153.
+      S&P.                                                                                     [99] Samee Zahur, Mike Rosulek, and David Evans. 2015. Two Halves Make a Whole
+ [67] Adam Langley, Alistair Riddoch, Alyssa Wilk, Antonio Vicente, Charles Krasic,                 - Reducing Data Transfer in Garbled Circuits Using Half Gates. In EUROCRYPT.
+      Dan Zhang, Fan Yang, Fedor Kouranov, Ian Swett, Janardhan Iyengar, et al.               [100] Wenting Zheng, Ryan Deng, Weikeng Chen, Raluca Ada Popa, Aurojit Panda,
+      2017. The QUIC transport protocol: Design and internet-scale deployment. In                    and Ion Stoica. 2021. CEREBRO: A platform for Multi-Party cryptographic
+      SIGCOMM.                                                                                       collaborative learning. In USENIX Security.
+ [68] Benjamin Levy, Ben Sherman, Muhammad Ishaq, Lindsey Kennard, Ana L.                     [101] Yifeng Zheng, Huayi Duan, and Cong Wang. 2019. Towards secure and efficient
+      Milanova, and Vassilis Zikas. 2023. Compilation and Backend-Independent                        outsourcing of machine learning classification. In ESORICS.
+      Vectorization for Multi-Party Computation. In CCS.                                      [102] Jinhao Zhu, Alex Ozdemir, Riad Wahby, Fraser Brown, and Wenting Zheng.
+ [69] Chang Liu, Xiao Shaun Wang, Kartik Nayak, Yan Huang, and Elaine Shi. 2015.                     2022. Silph: A Framework for Scalable and Accurate Generation of Hybrid MPC
+      ObliVM: A Programming Framework for Secure Computation. In S&P.                                Protocols. In S&P.
+ [70] Xiaoning Liu, Yifeng Zheng, Xingliang Yuan, and Xun Yi. 2022. Securely out-
+      sourcing neural network inference to the cloud with lightweight techniques.
+      IEEE Transactions on Dependable and Secure Computing (2022).
+ [71] Donghang Lu, Thomas Yurek, Samarth Kulshreshtha, Rahul Govind, Aniket
+      Kate, and Andrew Miller. 2019. Honeybadgermpc and asynchromix: Practical
+      asynchronous mpc and its application to anonymous communication. In CCS.
+ [72] Lior Malka. 2011. VMCrypt: Modular Software Architecture for Scalable Secure
+      Computation. In CCS.
+ [73] Dahlia Malkhi, Noam Nisan, Benny Pinkas, and Yaron Sella. 2004. Fairplay -
+      Secure Two-Party Computation System. In USENIX Security.
+ [74] Silvio Micali, Oded Goldreich, and Avi Wigderson. 1987. How to play ANY
+      mental game. In STOC.
+ [75] Payman Mohassel and Yupeng Zhang. 2017. SecureML: A system for scalable
+      privacy-preserving machine learning. In S&P.
+ [76] Benjamin Mood, Debayan Gupta, Henry Carter, Kevin R. B. Butler, and Patrick
+      Traynor. 2016. Frigate: A Validated, Extensible, and Efficient Compiler and
+      Interpreter for Secure Computation. In EuroS&P.
+ [77] Benjamin Mood, Lara Letaw, and Kevin Butler. 2012. Memory-Efficient Garbled
+      Circuit Generation for Mobile Devices. In FC.
+ [78] Moni Naor, Benny Pinkas, and Reuban Sumner. 1999. Privacy Preserving Auc-
+      tions and Mechanism Design. In Electronic Commerce.
+ [79] Kartik Nayak, Xiao Shaun Wang, Stratis Ioannidis, Udi Weinsberg, Nina Taft,
+      and Elaine Shi. 2015. GraphSC: Parallel secure computation made easy. In S&P.
+ [80] Arpita Patra, Thomas Schneider, Ajith Suresh, and Hossein Yalame. 2021. ABY2.0:
+      Improved Mixed-Protocol Secure Two-Party Computation. In USENIX Security.
+ [81] Arpita Patra, Thomas Schneider, Ajith Suresh, and Hossein Yalame. 2021. Syn-
+      Circ: Efficient synthesis of depth-optimized circuits for secure computation. In
+      HOST.
+ [82] Samuel Ranellucci. 2017. The TinyTable Protocol for 2-Party Secure Computa-
+      tion, or: Gate-Scrambling Revisited. In CRYPTO.
+ [83] Aseem Rastogi, Matthew A. Hammer, and Michael Hicks. 2014. Wysteria: A
+      Programming Language for Generic, Mixed-Mode Multiparty Computations. In
+      S&P.
+ [84] Aseem Rastogi, Nikhil Swamy, and Michael Hicks. 2017. WYS*: A DSL for
+      Verified Secure Multi-party Computations. arXiv preprint arXiv:1711.06467
+      (2017).
+ [85] Deevashwer Rathee, Mayank Rathee, Nishant Kumar, Nishanth Chandran, Divya
+      Gupta, Aseem Rastogi, and Rahul Sharma. 2020. CrypTFlow2: Practical 2-Party
+      Secure Inference. In CCS.
+ [86] Deevashwer Rathee, Thomas Schneider, and KK Shukla. 2019. Improved multi-
+      plication triple generation over rings via RLWE-based AHE. In CANS.
+ [87] C++ Reference. 2023. Zero-overhead principle. https://en.cppreference.com/w/
+      cpp/language/Zero-overhead_principle.
+ [88] M. Sadegh Riazi, Christian Weinert, Oleksandr Tkachenko, Ebrahim M. Songhori,
+      Thomas Schneider, and Farinaz Koushanfar. 2018. Chameleon: A Hybrid Secure
+      Computation Framework for Machine Learning Applications. In ASIACCS.
+ [89] Mike Rosulek and Lawrence Roy. 2021. Three Halves Make a Whole? Beating
+      the Half-Gates Lower Bound for Garbled Circuits. In CRYPTO.
+ [90] Thomas Schneider and Michael Zohner. 2013. GMW vs. Yao? Efficient Secure
+      Two-Party Computation with Low Depth Circuits. In FC.
+ [91] Berry Schoenmakers. 2018. MPyC—Python Package for Secure Multiparty
+      Computation. In Workshop on the Theory and Practice of MPC. https://github.
+      com/lschoe/mpyc
+ [92] Ebrahim M. Songhori, Siam U. Hussain, Ahmad-Reza Sadeghi, Thomas Schneider,
+      and Farinaz Koushanfar. 2015. TinyGarble: Highly Compressed and Scalable
+      Sequential Garbled Circuits. In S&P.
+ [93] Bjarne Stroustrup. 1994. The Design and Evolution of C++. Addison Wesley.
+ [94] Aaron Turon. 2015. Abstraction without overhead: traits in Rust. https://blog.
+      rust-lang.org/2015/05/11/traits.html.
+ [95] Xiao Wang, Samuel Ranellucci, and Jonathan Katz. 2017. Global-Scale Secure
+      Multiparty Computation. CCS.
+ [96] Andrew Chi-Chih Yao. 1982. Protocols for Secure Computations (Extended
+      Abstract). In FOCS.
+
+                                                                                         15
+
+
+
+
+                                                                                     132
+ASIA CCS ’25, August 25–29, 2025, Hanoi, Vietnam                                                    Henri Dohmen, Robin Hundt, Nora Khayata, and Thomas Schneider
+
+
+A     Preliminaries                                                                    A.3.1 GMW [74]. We revisit the GMW protocol from [74] with
+Let P0 and P1 denote two parties that carry out secure compu-                          Beaver’s multiplication triples (MTs) [7, 90].
+tation over the ring Z2𝑘 , where 𝑘 ∈ N \ {0}. In practice, these                       Sharing Semantics. The [·]-sharing of a value 𝑥 ∈ Z2𝑘 is an addi-
+two parties can be instantiated by two non-colluding servers for                       tively homomorphic sharing of 𝑥, i.e., P0 holds [𝑥] 0 and P1 holds
+computation-heavy tasks like privacy-preserving machine learning                       [𝑥] 1 such that [𝑥] 0 + [𝑥] 1 = 𝑥.
+in the outsourcing scenario [24, 50]. For other services like privacy-                    To compute a secret share, P𝑖 who holds the secret 𝑥, samples
+preserving contact discovery [49], one party is a server and the                       [𝑥] 0 ←$ Z2𝑘 , sets [𝑥] 1 = 𝑥 − [𝑥] 1 and sends [𝑥] 1−𝑖 to P1−𝑖 , where
+other is the client. Our framework can be used in both settings.                       𝑖 ∈ {0, 1}. To publicly reconstruct a value 𝑥 from the secret shares,
+   Secure Multi-Party Computation (MPC) allows P0 and P1 to                            P𝑖 sends [𝑥]𝑖 to P1−𝑖 and both parties compute 𝑥 = [𝑥] 0 + [𝑥] 1 .
+jointly compute a function on their private inputs, such that no                       Linear Operations. Given two secret shares [𝑥], [𝑦] and constants 𝛼,
+information beyond the output of the function is leaked. In an ideal                   𝛽, 𝛾, the parties can non-interactively compute linear combinations
+world, P0 and P1 would send their inputs to a trusted party that                       of [𝑥] and [𝑦] by computing 𝛼 [𝑥]𝑖 + 𝛽 [𝑦]𝑖 + 𝑖𝛾.
+computes the function and returns the output. MPC protocols allow
+                                                                                       Multiplication. The original multiplication protocol of [74] utilizes
+P0 and P1 to securely simulate this trusted party.
+                                                                                       Oblivious Transfer (OT), but [7] shows how to more efficiently re-
+                                                                                       alize multiplication with precomputed multiplication triples (MTs).
+A.1      Circuits                                                                      An MT is a triple ([𝑎]𝑖 , [𝑏]𝑖 , [𝑐]𝑖 ) such that ( 𝑖 [𝑎]𝑖 ) · ( 𝑖 [𝑏]𝑖 ) =
+                                                                                                                                          Í            Í
+
+MPC protocols are commonly defined to operate on a circuit rep-                          𝑖 [𝑐] 𝑖 , for 𝑖 ∈ {0, 1}, i.e., 𝑎 · 𝑏 = 𝑐. Given the shares of a pre-
+                                                                                       Í
+
+resentation of the function to compute. This circuit is commonly                       computed MT ([𝑎]𝑖 , [𝑏]𝑖 , [𝑐𝑖 ]), the parties interactively compute
+represented as a DAG where the set of nodes 𝑉 are the gates the                        the multiplication of two secret shares [𝑥] and [𝑦] as follows.
+protocol supports, e.g. XOR and AND for GMW [38]. Edges be-                            P𝑖 locally computes [𝑒]𝑖 := [𝑥]𝑖 + [𝑎]𝑖 and [𝑑]𝑖 := [𝑦]𝑖 + [𝑏]𝑖
+tween nodes correspond to wires connecting gates. We define a                          and reconstructs 𝑒 and 𝑑 by sending the shares [𝑒]𝑖 , [𝑑]𝑖 to P1−𝑖 .
+base circuit 𝐶𝑖 as a tuple (𝑖, 𝑉𝑖 , 𝐸𝑖 , 𝐼𝑖 , 𝑂𝑖 , 𝜙) consisting of the circuit        This requires sending two independent messages for each layer of
+identifier 𝑖 ∈ N, the set of gates 𝐺𝑖 ⊂ N, the wires between gates                     MULT/AND gates. Given 𝑒, 𝑑, each party P𝑖 computes the output
+𝑊𝑖 ⊂ {(𝑥, 𝑦) | (𝑥, 𝑦) ∈ 𝐺𝑖2 }, the input gates 𝐼𝑖 ⊂ 𝑉𝑖 , the output gates              share as [𝑥𝑦] = 𝑖𝑒𝑑 + 𝑑 [𝑏]𝑖 + 𝑒 [𝑎]𝑖 + [𝑐]𝑖 .
+𝑂𝑖 ⊂ 𝑉𝑖 , and the mapping function 𝜙 : 𝑉𝑖 → G that maps a gate
+                                                                                       A.3.2 ABY2.0 [80]. We revisit the protocol from [80] which im-
+identifier to its corresponding gate type. For a Boolean circuit, G is
+                                                                                       proves the online communication over GMW by 2× using function-
+set to {AND, XOR, NOT}. The graph defined by 𝐺𝑖 and 𝑊𝑖 must be
+                                                                                       dependent preprocessing.
+acyclic and there is no gate which is contained in 𝐼𝑖 and 𝑂𝑖 .
+                                                                                       Sharing Semantics. In addition to the [·]-sharing, which is the same
+                                                                                       as in GMW (see Appendix A.3.1), the ⟨·⟩-sharing of 𝑥 is a tuple
+A.2      Adversary Model                                                               ([𝛿𝑥 ], Δ𝑥 ) such that Δ𝑥 = 𝑥 + 𝛿𝑥 . An individual ⟨·⟩-share of a value
+The adversary A corrupts a subset of the parties. Thus, in the two-                    𝑥 held by Party P𝑖 is a tuple of its components ⟨𝑥⟩𝑖 = ( [𝛿𝑥 ]𝑖 , Δ𝑥 ).
+party setting, A corrupts either P0 or P1 . We differentiate between                   Note that Δ𝑥 is known to both parties.
+two types of adversaries: (1) The semi-honest, or passive, adversary                      To compute a ⟨·⟩-share of P𝑖 ’s secret value 𝑥, the party P𝑖 sam-
+is honest-but-curious, i.e., it follows the protocol without any de-                   ples [𝛿𝑥 ]𝑖 ←$ {0, 1}𝑘 and both parties sample [𝛿𝑥 ] 1−𝑖 ←$ {0, 1}𝑘 ,
+viations but tries to learn additional information about the inputs.                   e.g., by using pre-shared keys and a pseudo-random generator. P𝑖
+(2) The malicious, or active, adversary may arbitrarily deviate from                   can compute the masking value 𝛿𝑥 := [𝛿𝑥 ]𝑖 + [𝛿𝑥 ] 1−𝑖 and with that
+the protocol, but cheating is detected with an overwhelming proba-                     compute Δ𝑥 = 𝑥 + 𝛿𝑥 . Each party P𝑖 then sets ⟨𝑥⟩𝑖 = ( [𝛿𝑥 ]𝑖 , Δ𝑥 ).
+bility. In this work, we focus on semi-honest adversaries because                      To reconstruct 𝑥 from its ⟨·⟩-sharing, P𝑖 sends [𝛿𝑥 ]𝑖 to P1−𝑖 . Both
+they are more efficient in terms of computation and communication                      parties then locally compute 𝑥 = Δ𝑥 − [𝛿𝑥 ] 0 − [𝛿𝑥 ] 1 .
+complexity and often suffice in practice [33]. However, the design of
+                                                                                       Linear Operations. Similar to GMW (see Appendix A.3.1), linear
+our framework SEEC is not limited to semi-honest security and can
+                                                                                       combinations of secret shares of 𝑥, 𝑦 and constants 𝛼, 𝛽, 𝛾 can be
+be extended with additional checks to provide maliciously secure
+                                                                                       computed non-interactively. For [·]-shares, this is equal to GMW.
+secret sharing-based protocols in the style of SPDZ [29, 56].
+                                                                                       For ⟨·⟩-shares, the parties locally compute (𝛼 [𝛿𝑥 ]𝑖 +𝛽 [𝛿 𝑦 ]𝑖 +𝛾, 𝛼Δ𝑥 +
+                                                                                       𝛽Δ𝑦 + 𝛾).
+A.3      Secret Sharing-based Protocols                                                Multiplication. Given two shares ⟨𝑥⟩, ⟨𝑦⟩ and intended output of
+The idea of secret sharing in the two-party setting is that a secret                   the multiplication 𝑧 := 𝑥𝑦, we observe that 𝑧 = 𝑥𝑦 = (𝛿𝑥 +
+value 𝑥 is split into two additive shares 𝑥 0 and 𝑥 1 such that 𝑥 0 +                  Δ𝑥 )(𝛿 𝑦 + Δ𝑦 ) = 𝛿𝑥 𝛿 𝑦 + 𝛿𝑥 Δ𝑦 + 𝛿 𝑦 Δ𝑥 + Δ𝑥 Δ𝑦 . Since Δ𝑥 and Δ𝑦
+𝑥 1 = 𝑥. Here, P0 holds share 𝑥𝑖 and each share 𝑥 0 and 𝑥 1 “looks                     are known to both parties in the clear, everything apart from 𝛿𝑥 𝛿 𝑦
+random”, i.e., seeing only one share provides no information about                     are linear combinations and can thus be computed locally. The
+the original secret (see [51]).                                                        leftover term 𝛿𝑥 𝛿 𝑦 is input-independent as the [·]-shares of 𝛿𝑥
+    We revisit two protocol variants of semi-honest secret sharing-                    and 𝛿 𝑦 were obtained by sampling random values. Hence, the
+based MPC: GMW [74] and ABY2.0 [80]. We assume that compu-                             [·]-shares of 𝛿𝑥 𝛿 𝑦 can be precomputed offline, i.e., when the in-
+tation is done over the ring Z2𝑘 , where operations are performed                      puts are not yet known (see Appendix A.3.3). Note that 𝛿𝑥 𝑦 is
+modulo 2𝑘 . In the special case of 𝑘 = 1, addition corresponds to                      input-independent, but function-dependent, in contrast to MTs in
+XOR (exclusive-or) and multiplication to AND.                                          GMW. To compute ⟨𝑧⟩ from ⟨𝑥⟩, ⟨𝑦⟩, and precomputed [𝛿𝑥 𝛿 𝑦 ], the
+                                                                                  16
+
+
+
+
+                                                                              133
+SEEC: Memory Safety Meets Efficiency in Secure Two-Party Computation                                                 ASIA CCS ’25, August 25–29, 2025, Hanoi, Vietnam
+
+
+parties first non-interactively sample [𝛿𝑧 ]𝑖 and locally compute                   Table 3: Parallel AES online runtimes in the LAN setting. We
+[Δ𝑧 ]𝑖 = 𝑖 · Δ𝑥 Δ𝑦 + Δ𝑥 [𝛿 𝑦 ]𝑖 + Δ𝑦 [𝛿𝑥 ]𝑖 + [𝛿𝑥 𝛿 𝑦 ] + [𝛿𝑧 ]𝑖 . Then, P𝑖         report the numbers for single-core performance and multi-
+sends [Δ𝑧 ]𝑖 to P1−𝑖 , both compute Δ𝑧 = [Δ𝑧 ] 0 + [Δ𝑧 ] 1 and set                  core performance with 32 cores. Best results are marked in
+([𝛿𝑧 ]𝑖 , Δ𝑧 ) as the output share.                                                 bold. SEEC optimizations are explained in Section 4.2.1 (SL),
+                                                                                    Section 4.2.4 (FG), and Section 4.2.2 (IS).
+A.3.3 Obtaining Preprocessing Material. The optimizations of the
+multiplication protocols from [7, 80] use specific forms of cor-                                       𝑁𝑃           1     100    1,000   10,000    100,000     1,000,000
+related randomness to achieve lower communication and round                           Framework        Cores
+complexity than the original OT-based multiplication protocol of                      ABY [31]
+                                                                                                       1          48.8    53.6    73.8   230.8      1,386.0            –
+GMW [74]. The idea behind both optimizations is to shift as many                                       32         60.4    62.4    86.4   314.0      1,537.4            –
+                                                                                                       1         815.4   730.2   969.2   927.6      1,583.6      9,794.8
+computational-heavy parts as possible to an input-independent                         MOTION [17]
+                                                                                                       32        189.6   186.8   208.2   294.4       732.0      2,594.2
+offline phase. The concrete precomputation protocols are based on                                      1          84.4    85.8   124.6   540.4      1,821.2            –
+                                                                                      MP-SPDZ [53]
+either Oblivious Transfer (OT) [5, 55, 90], or Homomorphic Encryp-                                     32         89.4    88.6   139.8   547.0      2,139.8            –
+tion (HE) [29, 40, 86]. We will focus on OT-based protocols because                   SEEC - SL
+                                                                                                       1          81.8    90.0   128.0   363.0      1,735.4     13,290.0
+                                                                                                       32         76.8    84.8   137.8   607.2      1,916.0     11,295.0
+OT has much better communication due to recent breakthroughs
+                                                                                                       1          93.4   111.8   161.8   309.8      1,673.2     14,984.2
+in Silent OT [15].                                                                    SEEC - DL/FG
+                                                                                                       32        103.4   111.4   164.4   655.4      2,197.6     12,060.4
+
+
+B Additional Experiments                                                            Table 4: Online runtimes in seconds for 𝑁𝑆 = 100 sequential
+B.1 Runtime Benchmarks                                                              AES circuits in the LAN setting. Best runtimes per framework
+                                                                                    are bold.
+B.1.1 Runtime of massively parallel circuits (Table 3). As elaborated
+in Section 1, massive parallelization is relevant in outsourcing sce-
+narios [50] where the outsourcing servers process the data of many                       Cores                       1           2         8         16           32
+users simultaneously which is heavily used for privacy-preserving                        Framework
+machine learning [70, 75, 88, 101].                                                      ABY [31]                5.450         –          –            –       6.684
+    We present our online runtimes for the parallel AES circuit in                       MOTION [17]           131.352   124.981     20.321       20.966      18.712
+the LAN setting, shown in Table 3 which uses a single core and 32                        MP-SPDZ [53]            8.548         –          –            –       8.527
+cores in all frameworks. The results reveal a better performance                         SEEC - SL/SC            5.908     6.760      7.184        7.159       7.187
+of ABY for circuits with a small SIMD size, but also its unreliabil-
+ity, as we were unable to execute 𝑁𝑃 = 106 parallel circuits due
+to a segmentation fault. Similarly, MP-SPDZ performed well for                      single-core runtime performance by 8.97× for 𝑁𝑃 = 1 and still by
+small 𝑁𝑃 , but likewise failed to execute the largest parallel circuit.             1.56× for 𝑁𝑃 = 104 .
+Particularly interesting is MOTION, which is 2.77× slower than                         Considering applications, MOTION is generally better suited for
+ABY for small 𝑁𝑃 , but handles the execution of the largest circuit                 massive parallelization of the same function inside a big data center.
+without error and is 4.35× faster than SEEC. SEEC’s runtime is,                     However, when considering virtualization scenarios where MPC
+depending on the used optimizations, between ABY and MOTION                         parties run on limited compute cores like AWS instances, SEEC is
+for small 𝑁𝑃 . For 𝑁𝑃 = 106 , the early deallocation of gates (FG from              the better choice, as it would improve MOTION’s performance in
+Section 4.2) increases the runtime by 1.07× over the baseline (SL).                 this scenario. SEEC is also the more efficient choice when running
+    Our online runtime evaluation shows the drawbacks and bene-                     MPC on more resource-constrained devices than data centers, like
+fits of the asynchronous circuit evaluation in MOTION. For scalar                   smartphones with limited memory and CPU cores. An interesting
+circuits or small SIMD sizes, asynchronous evaluation adds signif-                  future optimization for SEEC would be the addition of an asynchro-
+icant runtime overhead over evaluation in layers. However, the                      nous execution mode and automatic mode change when beneficial.
+asynchronous evaluation allows MOTION to evaluate massively                         B.1.2 Impact of using multiple CPU cores (Table 4). We report the
+parallel circuits faster than SEEC (Table 3). When comparing SEEC                   LAN runtimes of sequential AES circuits when utilizing multiple
+with the other frameworks that employ layer-by-layer evaluation,                    CPU cores in Table 4. For ABY and SEEC, restricting the available
+namely ABY and MP-SPDZ, the differences in performance are                          number of CPU cores to a single core via taskset10 can result in
+very minimal. Across all of these three frameworks, multi-core                      better performance than when using all available 32 cores. The per-
+execution does not improve runtime at all and even worsens it                       formance of MOTION highly depends on the available parallelism.
+a little. This is due to the overhead that comes from multi-core                    Increasing the number of cores decreases runtime substantially.
+execution, e.g., synchronization and workload distribution across                   Especially for massively parallel circuits, e.g., 𝑁𝑃 = 106 parallel
+the different cores. Hence, this experiment shows the single benefit                AES circuits, MOTION is the fastest option.
+of asynchronous evaluation that comes with significant costs (cf.                      Notably, the runtimes for ABY and SEEC worsen similarly by
+Section 5.1 and Section 5.2). When comparing just the single-core                   around 22% due to multi-core execution. We expect this to be due
+performance of MOTION and the other frameworks, the perfor-                         to ABY’s and SEEC’s memory layout which uses arena allocation of
+mance gap closes significantly. Only at a SIMD size of 1,000,000,                   gates, i.e., gates are stored inside one continuous block of memory
+MOTION shows a runtime improvement of up to 26%, whereas
+for smaller SIMD sizes, SEEC massively improves over MOTION’s                       10 https://man7.org/linux/man-pages/man1/taskset.1.html
+
+                                                                               17
+
+
+
+
+                                                                              134
+ASIA CCS ’25, August 25–29, 2025, Hanoi, Vietnam                                               Henri Dohmen, Robin Hundt, Nora Khayata, and Thomas Schneider
+
+
+to minimize memory consumption. While arena allocation allows                 Table 6: Online runtime in ms and communication of SEEC
+for compact memory layout, it does not trivially allow for efficient          with static layer iteration (SL) for ABY2.0 [80] compared to
+multi-threading. Especially for scalar circuits, memory accesses              GMW [38] for different Bristol circuits.
+incur a high overhead in relation to the actual gate operation and
+can be negatively affected by multi-threading.                                                                                  Online        Online
+                                                                                                                                                        Peak
+                                                                                    Circuit    #ANDs    #Rounds   Protocol   Communication   Runtime
+    For MP-SPDZ, using multiple cores barely improves performance                                                                (B)           (ms)
+                                                                                                                                                       Memory
+in this benchmark, however, comparing it with the results in Table 3                                              GMW                  184         2   953.31 kB
+                                                                                    mul8           70         6
+(cf. Appendix B.1.1), multi-core execution does not always have a                                                 ABY2.0               119         3   953.31 kB
+
+positive impact on the runtimes observed.                                           mul16         286        10
+                                                                                                                  GMW                  354         4    953.31K
+                                                                                                                  ABY2.0               221         4    953.57K
+    Combining our observations with the previous ones from Table 3,
+                                                                                                                  GMW                  669         6    953.31K
+it is clear that the asynchronous evaluation method of MOTION is                    mul32        1118        13
+                                                                                                                  ABY2.0               468         7      1.47M
+perfectly suited to exploit multi-threading in the best way possible.                                             GMW                 1678        11      1.10M
+                                                                                    mul64        4350        16
+On the other hand, the layer-by-layer evaluation seems to not profit                                              ABY2.0               930        10      3.64M
+
+from multi-threading at all or at least not in the same way. However,               FP-eq         315         9
+                                                                                                                  GMW                  333         3    953.57K
+                                                                                                                  ABY2.0               215         3    963.95K
+even the significant runtime improvements that MOTION enjoys
+                                                                                                                  GMW                 1903        32    953.57K
+due to asynchronous evaluation do not come for free. As discussed                   FP-lt         381        67
+                                                                                                                  ABY2.0              1308        29      1.01M
+in Section 5.1, MOTION has a very high memory overhead due to                                                     GMW                 2003        10    953.31K
+                                                                                    FP-ceil       650        71
+the boost::fibers and a significant single-core runtime overhead.                                                 ABY2.0              1470        28      1.17M
+                                                                                                                  GMW                 2933        41    953.57K
+                                                                                    FP-f2i       1467        94
+                                                                                                                  ABY2.0              1926        46      1.67M
+
+B.2     Communication                                                               FP-i2f       2416       206
+                                                                                                                  GMW
+                                                                                                                  ABY2.0
+                                                                                                                                      6090
+                                                                                                                                      4129
+                                                                                                                                                  94
+                                                                                                                                                  92
+                                                                                                                                                          1.01M
+                                                                                                                                                          2.29M
+We give a comparison of the communication, as reported by the                                                     GMW                 7667       106      1.26M
+                                                                                    FP-add       5385       235
+frameworks, in Table 5. Although the number of AND gates is the                                                   ABY2.0              4975       101      4.12M
+
+same for a sequential or parallel circuit of the same size, the ac-                 FP-mul      19626       129
+                                                                                                                  GMW                 9089        63      2.07M
+                                                                                                                  ABY2.0              4842        59     12.31M
+tual communication can differ. This effect is largest for MOTION,
+                                                                                                                  GMW               120615      1687      6.82M
+where the communication for 100 sequential AES circuits is 76.48×                   FP-div      82269      3619
+                                                                                                                  ABY2.0             78224      1752     48.40M
+higher than the parallel version. This overhead is a factor 1.88×                                                 GMW               200487      3174      8.99M
+                                                                                    FP-sqrt     91504      6507
+for SEEC, and 1.37× for ABY. The self-reported communication                                                      ABY2.0            133653      3106     59.63M
+
+of MP-SPDZ is nearly identical between both versions of the cir-                    AES-128      6400        60
+                                                                                                                  GMW                 3646        36      1.82M
+                                                                                                                  ABY2.0              1990        32      5.02M
+cuit. However, this is in part due to a difference in the way the                                                 GMW                 4058        45      1.96M
+communication metrics are collected. ABY, MOTION, and SEEC                          AES-192      7168        72
+                                                                                                                  ABY2.0              2226        41      5.22M
+track the number of bytes written to a socket, which includes any                   AES-256      8832        84
+                                                                                                                  GMW                 5012        52      2.22M
+overhead introduced by serialization schemes but omits TCP/IP                                                     ABY2.0              2691        47      7.30M
+                                                                                                                  GMW                11448        70      6.13M
+headers. In contrast, MP-SPDZ tracks only the payload as commu-                     Keccak-f    38400        24
+                                                                                                                  ABY2.0              5232        59     29.10M
+nication, i.e., the shares [𝑒]𝑖 , [𝑑]𝑖 for GMW (Appendix A.3.1), hence                                            GMW                50393       800      5.01M
+                                                                                    SHA-256     57947      1607
+ignoring overheads on the application layer and of TCP/IP. When                                                   ABY2.0             32851       802     17.77M
+applicable, the use of SIMD operations cannot only reduce memory
+consumption and runtime but also the communication due to a
+more efficient encoding.                                                      B.3       Additional Circuits
+                                                                              We benchmark SEEC using both GMW and ABY2.0 with additional
+                                                                              Bristol circuits [2]. We report the online communication, runtimes
+                                                                              and peak memory consumptions for both protocols in Table 6.
+                                                                                 As expected, the online communication almost halves when
+Table 5: Online communication in MB for evaluating 𝑁𝑃                         evaluating the circuits using ABY2.0 compared to GMW while
+parallel or 𝑁𝑆 sequential AES circuits. Best results are marked               having similar runtimes. However, we also observe a higher peak
+in bold.                                                                      memory consumption for ABY2.0 which is due to the setup phase.
+                                                                              The setup phase for ABY2.0 computes all necessary multiplication
+                                                                              masks (cf. Appendix A.3.2) by running GMW multiplication on the
+                             𝑁𝑃 or 𝑁𝑆          1     100    10,000
+                                                                              input masks, which, in turn, currently does not make use of sub-
+            Framework        Circuit
+                                                                              circuit iteration and, unfortunately, currently resorts to inlining
+                             Par.         0.002     0.153    15.259           sub-circuits. We leave incorporating a similar sub-circuit iteration
+            ABY [31]
+                             Seq.         0.002     0.209    20.943
+                             Par.         0.635     0.830    15.870
+                                                                              algorithm (cf. Section 4.1.1) for the preprocessing phase as future
+            MOTION [17]                                                       work.
+                             Seq.         0.635    63.477         –
+                             Par.         0.002     0.159   15.259
+            MP-SPDZ [53]
+                             Seq.         0.002     0.154    15.411
+                             Par.         0.010     0.180    17.186
+            SEEC
+                             Seq.         0.004     0.339    33.853
+
+                                                                         18
+
+
+
+
+                                                                      135
+

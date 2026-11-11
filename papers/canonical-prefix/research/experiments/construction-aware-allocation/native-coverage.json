@@ -1,0 +1,5205 @@
+{
+  "branch_limit": "Compiler branch totals include exception/unwind and stream/library paths, not only semantic decisions.",
+  "command": "ALLOCATION_NATIVE=<experiment>/build/gcov/allocation_native python -m pytest <experiment>/tests -q -k native; gcov --json-format --branch-counts --branch-probabilities ...gcno",
+  "compiler": "GNU13.3.0",
+  "files": [
+    {
+      "branches_taken": 363,
+      "branches_total": 598,
+      "file": "native/allocation_native.cpp",
+      "lines_covered": 232,
+      "lines_total": 235,
+      "raw_gcov_file": {
+        "file": "/home/spinoza/.codex/worktrees/9c46/trapdoor-computing-oai/research/experiments/construction-aware-allocation/native/allocation_native.cpp",
+        "functions": [
+          {
+            "blocks": 15,
+            "blocks_executed": 11,
+            "demangled_name": "study::big_bytes[abi:cxx11](unsigned long)",
+            "end_column": 1,
+            "end_line": 30,
+            "execution_count": 4297312,
+            "name": "_ZN5study9big_bytesB5cxx11Em",
+            "start_column": 13,
+            "start_line": 26
+          },
+          {
+            "blocks": 7,
+            "blocks_executed": 7,
+            "demangled_name": "study::Hash::operator()(unsigned long) const",
+            "end_column": 5,
+            "end_line": 36,
+            "execution_count": 2148656,
+            "name": "_ZNK5study4HashclEm",
+            "start_column": 14,
+            "start_line": 34
+          },
+          {
+            "blocks": 11,
+            "blocks_executed": 11,
+            "demangled_name": "study::Hash::mix(unsigned long, unsigned long) const",
+            "end_column": 5,
+            "end_line": 40,
+            "execution_count": 2148656,
+            "name": "_ZNK5study4Hash3mixEmm",
+            "start_column": 14,
+            "start_line": 37
+          },
+          {
+            "blocks": 2,
+            "blocks_executed": 2,
+            "demangled_name": "study::Identity::operator()(unsigned long) const",
+            "end_column": 55,
+            "end_line": 44,
+            "execution_count": 2148656,
+            "name": "_ZNK5study8IdentityclEm",
+            "start_column": 14,
+            "start_line": 44
+          },
+          {
+            "blocks": 7,
+            "blocks_executed": 7,
+            "demangled_name": "study::seeds()",
+            "end_column": 1,
+            "end_line": 52,
+            "execution_count": 41,
+            "name": "_ZN5study5seedsEv",
+            "start_column": 33,
+            "start_line": 47
+          },
+          {
+            "blocks": 10,
+            "blocks_executed": 9,
+            "demangled_name": "study::check(unsigned int, unsigned int, unsigned int)",
+            "end_column": 1,
+            "end_line": 55,
+            "execution_count": 23,
+            "name": "_ZN5study5checkEjjj",
+            "start_column": 6,
+            "start_line": 53
+          },
+          {
+            "blocks": 8,
+            "blocks_executed": 8,
+            "demangled_name": "study::decode(unsigned long, unsigned int, unsigned int)",
+            "end_column": 1,
+            "end_line": 58,
+            "execution_count": 49968,
+            "name": "_ZN5study6decodeEmjj",
+            "start_column": 5,
+            "start_line": 56
+          },
+          {
+            "blocks": 22,
+            "blocks_executed": 20,
+            "demangled_name": "study::artifact[abi:cxx11](unsigned int, unsigned int, unsigned int, unsigned long)",
+            "end_column": 1,
+            "end_line": 65,
+            "execution_count": 19,
+            "name": "_ZN5study8artifactB5cxx11Ejjjm",
+            "start_column": 13,
+            "start_line": 59
+          },
+          {
+            "blocks": 3,
+            "blocks_executed": 3,
+            "demangled_name": "study::put16(std::ostream&, unsigned int)",
+            "end_column": 1,
+            "end_line": 68,
+            "execution_count": 3067886,
+            "name": "_ZN5study5put16ERSoj",
+            "start_column": 6,
+            "start_line": 66
+          },
+          {
+            "blocks": 11,
+            "blocks_executed": 11,
+            "demangled_name": "study::checked_output(std::filesystem::__cxx11::path const&, bool)",
+            "end_column": 1,
+            "end_line": 73,
+            "execution_count": 21,
+            "name": "_ZN5study14checked_outputERKNSt10filesystem7__cxx114pathEb",
+            "start_column": 15,
+            "start_line": 69
+          },
+          {
+            "blocks": 10,
+            "blocks_executed": 6,
+            "demangled_name": "study::get8(std::istream&)",
+            "end_column": 1,
+            "end_line": 78,
+            "execution_count": 1858,
+            "name": "_ZN5study4get8ERSi",
+            "start_column": 10,
+            "start_line": 74
+          },
+          {
+            "blocks": 4,
+            "blocks_executed": 4,
+            "demangled_name": "study::get16(std::istream&)",
+            "end_column": 86,
+            "end_line": 79,
+            "execution_count": 30,
+            "name": "_ZN5study5get16ERSi",
+            "start_column": 10,
+            "start_line": 79
+          },
+          {
+            "blocks": 13,
+            "blocks_executed": 13,
+            "demangled_name": "void study::array_json<std::vector<unsigned long, std::allocator<unsigned long> > >(std::ostream&, std::vector<unsigned long, std::allocator<unsigned long> > const&)",
+            "end_column": 1,
+            "end_line": 84,
+            "execution_count": 8,
+            "name": "_ZN5study10array_jsonISt6vectorImSaImEEEEvRSoRKT_",
+            "start_column": 25,
+            "start_line": 80
+          },
+          {
+            "blocks": 13,
+            "blocks_executed": 13,
+            "demangled_name": "void study::array_json<std::vector<unsigned int, std::allocator<unsigned int> > >(std::ostream&, std::vector<unsigned int, std::allocator<unsigned int> > const&)",
+            "end_column": 1,
+            "end_line": 84,
+            "execution_count": 510,
+            "name": "_ZN5study10array_jsonISt6vectorIjSaIjEEEEvRSoRKT_",
+            "start_column": 25,
+            "start_line": 80
+          },
+          {
+            "blocks": 10,
+            "blocks_executed": 10,
+            "demangled_name": "void study::array_json<std::array<unsigned long, 4ul> >(std::ostream&, std::array<unsigned long, 4ul> const&)",
+            "end_column": 1,
+            "end_line": 84,
+            "execution_count": 510,
+            "name": "_ZN5study10array_jsonISt5arrayImLm4EEEEvRSoRKT_",
+            "start_column": 25,
+            "start_line": 80
+          },
+          {
+            "blocks": 257,
+            "blocks_executed": 227,
+            "demangled_name": "study::bank(std::filesystem::__cxx11::path const&, unsigned int, unsigned int, unsigned int)",
+            "end_column": 1,
+            "end_line": 166,
+            "execution_count": 6,
+            "name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "start_column": 6,
+            "start_line": 86
+          },
+          {
+            "blocks": 59,
+            "blocks_executed": 42,
+            "demangled_name": "study::construct(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, std::array<unsigned int, 128ul> const&)",
+            "end_column": 1,
+            "end_line": 203,
+            "execution_count": 14,
+            "name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "start_column": 7,
+            "start_line": 174
+          },
+          {
+            "blocks": 41,
+            "blocks_executed": 38,
+            "demangled_name": "study::build_json(std::ostream&, study::Build const&, unsigned int, unsigned int, unsigned int)",
+            "end_column": 1,
+            "end_line": 214,
+            "execution_count": 14,
+            "name": "_ZN5study10build_jsonERSoRKNS_5BuildEjjj",
+            "start_column": 6,
+            "start_line": 204
+          },
+          {
+            "blocks": 171,
+            "blocks_executed": 137,
+            "demangled_name": "study::measured(std::filesystem::__cxx11::path const&, std::filesystem::__cxx11::path const&)",
+            "end_column": 1,
+            "end_line": 270,
+            "execution_count": 7,
+            "name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "start_column": 6,
+            "start_line": 215
+          },
+          {
+            "blocks": 235,
+            "blocks_executed": 162,
+            "demangled_name": "main",
+            "end_column": 1,
+            "end_line": 295,
+            "execution_count": 24,
+            "name": "main",
+            "start_column": 5,
+            "start_line": 273
+          }
+        ],
+        "lines": [
+          {
+            "branches": [],
+            "count": 4297312,
+            "function_name": "_ZN5study9big_bytesB5cxx11Em",
+            "line_number": 26,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 4297312,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 4297312,
+            "function_name": "_ZN5study9big_bytesB5cxx11Em",
+            "line_number": 27,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 34378496,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 34378496,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 4297312,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 38675808,
+            "function_name": "_ZN5study9big_bytesB5cxx11Em",
+            "line_number": 28,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 4297312,
+            "function_name": "_ZN5study9big_bytesB5cxx11Em",
+            "line_number": 29,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 0,
+            "function_name": "_ZN5study9big_bytesB5cxx11Em",
+            "line_number": 30,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 2148656,
+            "function_name": "_ZNK5study4HashclEm",
+            "line_number": 34,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2148656,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2148656,
+            "function_name": "_ZNK5study4HashclEm",
+            "line_number": 35,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 2148656,
+            "function_name": "_ZNK5study4Hash3mixEmm",
+            "line_number": 37,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2148656,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2148656,
+            "function_name": "_ZNK5study4Hash3mixEmm",
+            "line_number": 38,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 1049605,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 1099051,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 525024,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 524581,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 2148656,
+            "function_name": "_ZNK5study4Hash3mixEmm",
+            "line_number": 39,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 2148656,
+            "function_name": "_ZNK5study8IdentityclEm",
+            "line_number": 44,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 41,
+            "function_name": "_ZN5study5seedsEv",
+            "line_number": 47,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 41,
+            "function_name": "_ZN5study5seedsEv",
+            "line_number": 48,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 10496,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 41,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 10537,
+            "function_name": "_ZN5study5seedsEv",
+            "line_number": 49,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 10496,
+            "function_name": "_ZN5study5seedsEv",
+            "line_number": 50,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 41,
+            "function_name": "_ZN5study5seedsEv",
+            "line_number": 51,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 23,
+            "function_name": "_ZN5study5checkEjjj",
+            "line_number": 53,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 23,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 23,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 22,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 1,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 22,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 1,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 23,
+            "function_name": "_ZN5study5checkEjjj",
+            "line_number": 54,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 22,
+            "function_name": "_ZN5study5checkEjjj",
+            "line_number": 55,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 49968,
+            "function_name": "_ZN5study6decodeEmjj",
+            "line_number": 56,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 28102,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 21866,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 24863,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 3239,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 49968,
+            "function_name": "_ZN5study6decodeEmjj",
+            "line_number": 57,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 19,
+            "function_name": "_ZN5study8artifactB5cxx11Ejjjm",
+            "line_number": 59,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 19,
+            "function_name": "_ZN5study8artifactB5cxx11Ejjjm",
+            "line_number": 60,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 152,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 19,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 171,
+            "function_name": "_ZN5study8artifactB5cxx11Ejjjm",
+            "line_number": 61,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 19,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 19,
+            "function_name": "_ZN5study8artifactB5cxx11Ejjjm",
+            "line_number": 62,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 304,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 304,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 304,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 304,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 19,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 323,
+            "function_name": "_ZN5study8artifactB5cxx11Ejjjm",
+            "line_number": 63,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 19,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 38,
+            "function_name": "_ZN5study8artifactB5cxx11Ejjjm",
+            "line_number": 64,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 19,
+            "function_name": "_ZN5study8artifactB5cxx11Ejjjm",
+            "line_number": 65,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 3067886,
+            "function_name": "_ZN5study5put16ERSoj",
+            "line_number": 66,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 3067886,
+            "function_name": "_ZN5study5put16ERSoj",
+            "line_number": 67,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 3067886,
+            "function_name": "_ZN5study5put16ERSoj",
+            "line_number": 68,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 21,
+            "function_name": "_ZN5study14checked_outputERKNSt10filesystem7__cxx114pathEb",
+            "line_number": 69,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 11,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 10,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 21,
+            "function_name": "_ZN5study14checked_outputERKNSt10filesystem7__cxx114pathEb",
+            "line_number": 70,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 16,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 5,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 21,
+            "function_name": "_ZN5study14checked_outputERKNSt10filesystem7__cxx114pathEb",
+            "line_number": 71,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 16,
+            "function_name": "_ZN5study14checked_outputERKNSt10filesystem7__cxx114pathEb",
+            "line_number": 72,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 5,
+            "function_name": "_ZN5study14checked_outputERKNSt10filesystem7__cxx114pathEb",
+            "line_number": 73,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 1858,
+            "function_name": "_ZN5study4get8ERSi",
+            "line_number": 74,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 1858,
+            "function_name": "_ZN5study4get8ERSi",
+            "line_number": 75,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 1858,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 1858,
+            "function_name": "_ZN5study4get8ERSi",
+            "line_number": 76,
+            "unexecuted_block": true
+          },
+          {
+            "branches": [],
+            "count": 1858,
+            "function_name": "_ZN5study4get8ERSi",
+            "line_number": 77,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 30,
+            "function_name": "_ZN5study5get16ERSi",
+            "line_number": 79,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 8,
+            "function_name": "_ZN5study10array_jsonISt6vectorImSaImEEEEvRSoRKT_",
+            "line_number": 80,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 8,
+            "function_name": "_ZN5study10array_jsonISt6vectorImSaImEEEEvRSoRKT_",
+            "line_number": 81,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 34,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 8,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 34,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 42,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 42,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 8,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 50,
+            "function_name": "_ZN5study10array_jsonISt6vectorImSaImEEEEvRSoRKT_",
+            "line_number": 82,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 8,
+            "function_name": "_ZN5study10array_jsonISt6vectorImSaImEEEEvRSoRKT_",
+            "line_number": 83,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 8,
+            "function_name": "_ZN5study10array_jsonISt6vectorImSaImEEEEvRSoRKT_",
+            "line_number": 84,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 510,
+            "function_name": "_ZN5study10array_jsonISt5arrayImLm4EEEEvRSoRKT_",
+            "line_number": 80,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 510,
+            "function_name": "_ZN5study10array_jsonISt5arrayImLm4EEEEvRSoRKT_",
+            "line_number": 81,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 1530,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 510,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 2040,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 2550,
+            "function_name": "_ZN5study10array_jsonISt5arrayImLm4EEEEvRSoRKT_",
+            "line_number": 82,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 510,
+            "function_name": "_ZN5study10array_jsonISt5arrayImLm4EEEEvRSoRKT_",
+            "line_number": 83,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 510,
+            "function_name": "_ZN5study10array_jsonISt5arrayImLm4EEEEvRSoRKT_",
+            "line_number": 84,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 510,
+            "function_name": "_ZN5study10array_jsonISt6vectorIjSaIjEEEEvRSoRKT_",
+            "line_number": 80,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 510,
+            "function_name": "_ZN5study10array_jsonISt6vectorIjSaIjEEEEvRSoRKT_",
+            "line_number": 81,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 11426,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 465,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 11426,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 11891,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 11891,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 12401,
+            "function_name": "_ZN5study10array_jsonISt6vectorIjSaIjEEEEvRSoRKT_",
+            "line_number": 82,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 510,
+            "function_name": "_ZN5study10array_jsonISt6vectorIjSaIjEEEEvRSoRKT_",
+            "line_number": 83,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 510,
+            "function_name": "_ZN5study10array_jsonISt6vectorIjSaIjEEEEvRSoRKT_",
+            "line_number": 84,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 6,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 86,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 6,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 87,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 6,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 6,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 88,
+            "unexecuted_block": true
+          },
+          {
+            "branches": [
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 6,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 89,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 6,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 90,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 6,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 91,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 12,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 92,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 6,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 93,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 5,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 1,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 8,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 94,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 5,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 5,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 4,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 1,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 7,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 95,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 4,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 4,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 3,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 1,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 6,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 96,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 3,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 3,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 1,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 5,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 97,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 512,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 514,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 98,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 512,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 99,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2098688,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 512,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 2099200,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 100,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2097152,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 1536,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 2098688,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 101,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2098688,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2098688,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 102,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2098688,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2098688,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 103,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2097152,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 1536,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 2098688,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 104,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 107,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 2,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 108,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 510,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 512,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 109,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 510,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 110,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 130560,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 131070,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 111,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 130560,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 112,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 216771,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 11891,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 228662,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 113,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 216771,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 114,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 118669,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 98102,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 216771,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 115,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 11891,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 118669,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 11891,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 130560,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 117,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 1020,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 119,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 510,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 120,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 510,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 121,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 11891,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 12401,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 122,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 48705536,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 11891,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 48717427,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 123,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 22204327,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 26501209,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 48705536,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 124,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 11891,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 126,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 510,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 128,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 510,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 129,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 11891,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 12401,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 130,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 484599,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 11891,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 496490,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 131,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 484599,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 132,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 31014336,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 484599,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 31498935,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 133,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 484599,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 134,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 484599,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 135,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 484599,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 484599,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 484599,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 136,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 484599,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 137,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 969198,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 484599,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 1453797,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 138,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 969198,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 139,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 510,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 142,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 65280,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 65790,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 143,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 510,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 144,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 510,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 145,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 510,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 146,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 510,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 147,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 510,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 148,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 510,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 149,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 510,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 150,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 510,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 510,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 151,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 510,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 152,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 510,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 153,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 154,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 155,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 156,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 157,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 158,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 159,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 160,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 161,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 162,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 163,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 164,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 1,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 1,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 165,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 16,
+            "function_name": "_ZN5study4bankERKNSt10filesystem7__cxx114pathEjjj",
+            "line_number": 166,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 14,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 174,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 14,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 176,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 14,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 177,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 14,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 178,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 650,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 5,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 655,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 179,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 650,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 180,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 650,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 181,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 650,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 182,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 788,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 9,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 797,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 183,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 788,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 184,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 788,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 641,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 147,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 788,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 185,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 9,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 641,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 650,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 187,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 9,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 188,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 9,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 189,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 9,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 9,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 9,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 190,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 18,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 9,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 27,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 192,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 18,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 193,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 18,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 18,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 18,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 194,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 0,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 195,
+            "unexecuted_block": true
+          },
+          {
+            "branches": [
+              {
+                "count": 9,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 9,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 9,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 197,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 9,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 198,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 5,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 9,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 5,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 5,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 14,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 201,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 28,
+            "function_name": "_ZN5study9constructEjjjjjRKSt5arrayIjLm128EE",
+            "line_number": 202,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 14,
+            "function_name": "_ZN5study10build_jsonERSoRKNS_5BuildEjjj",
+            "line_number": 204,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 9,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 5,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 14,
+            "function_name": "_ZN5study10build_jsonERSoRKNS_5BuildEjjj",
+            "line_number": 205,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 14,
+            "function_name": "_ZN5study10build_jsonERSoRKNS_5BuildEjjj",
+            "line_number": 206,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 14,
+            "function_name": "_ZN5study10build_jsonERSoRKNS_5BuildEjjj",
+            "line_number": 207,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 14,
+            "function_name": "_ZN5study10build_jsonERSoRKNS_5BuildEjjj",
+            "line_number": 208,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 9,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 5,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 14,
+            "function_name": "_ZN5study10build_jsonERSoRKNS_5BuildEjjj",
+            "line_number": 209,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 9,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 5,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 14,
+            "function_name": "_ZN5study10build_jsonERSoRKNS_5BuildEjjj",
+            "line_number": 210,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 14,
+            "function_name": "_ZN5study10build_jsonERSoRKNS_5BuildEjjj",
+            "line_number": 211,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 9,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 5,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 9,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 9,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 9,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 14,
+            "function_name": "_ZN5study10build_jsonERSoRKNS_5BuildEjjj",
+            "line_number": 212,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 14,
+            "function_name": "_ZN5study10build_jsonERSoRKNS_5BuildEjjj",
+            "line_number": 213,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 14,
+            "function_name": "_ZN5study10build_jsonERSoRKNS_5BuildEjjj",
+            "line_number": 214,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 215,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 216,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 217,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 3,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 4,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 1,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 218,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 6,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 219,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 6,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 220,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 6,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 221,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 6,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 6,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 222,
+            "unexecuted_block": true
+          },
+          {
+            "branches": [
+              {
+                "count": 7,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 13,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 223,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 224,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 896,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 896,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 903,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 225,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 896,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 896,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 903,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 226,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 227,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 228,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 4,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 3,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 229,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 21,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 230,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 231,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 4,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 3,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 232,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 4,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 233,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 16384,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 4,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 16388,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 234,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 16384,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 16384,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 235,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 16384,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 236,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 239,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 240,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 4,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 3,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 4,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 241,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 4,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 242,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 4,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 243,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 16384,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 4,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 16388,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 244,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 16384,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 16384,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 16384,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 245,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 4,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 247,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 249,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 5,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 250,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 251,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 252,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 253,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 254,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 255,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 256,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 2,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 257,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 259,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 260,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 261,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 262,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 4,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 3,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 4,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 4,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 3,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 263,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 264,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 4,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 3,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 4,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 3,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 265,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 4,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 3,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 266,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 7,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 267,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 6,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 6,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 268,
+            "unexecuted_block": true
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 4,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 1,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 1,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 6,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 269,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 9,
+            "function_name": "_ZN5study8measuredERKNSt10filesystem7__cxx114pathES4_",
+            "line_number": 270,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 24,
+            "function_name": "main",
+            "line_number": 273,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 24,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 24,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 24,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 11,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 13,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 11,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 24,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 24,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 11,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 13,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 72,
+            "function_name": "main",
+            "line_number": 275,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 11,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 11,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 11,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 11,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 44,
+            "function_name": "main",
+            "line_number": 276,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 11,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 11,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 11,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 11,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 11,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 11,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 55,
+            "function_name": "main",
+            "line_number": 277,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 10,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 1,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 11,
+            "function_name": "main",
+            "line_number": 278,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 10,
+            "function_name": "main",
+            "line_number": 279,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 10,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 10,
+            "function_name": "main",
+            "line_number": 280,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 10,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 10,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 10,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 10,
+            "function_name": "main",
+            "line_number": 281,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 8,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 2,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 8,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 10,
+            "function_name": "main",
+            "line_number": 282,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 10,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 10,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 10,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 10,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 10,
+            "function_name": "main",
+            "line_number": 283,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 7,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 7,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 7,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 7,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 25,
+            "function_name": "main",
+            "line_number": 284,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 6,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 1,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 5,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 41,
+            "function_name": "main",
+            "line_number": 285,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 3,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 4,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 3,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 21,
+            "function_name": "main",
+            "line_number": 286,
+            "unexecuted_block": true
+          },
+          {
+            "branches": [
+              {
+                "count": 3,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 4,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 7,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 5,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 2,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 11,
+            "function_name": "main",
+            "line_number": 287,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 0,
+            "function_name": "main",
+            "line_number": 288,
+            "unexecuted_block": true
+          },
+          {
+            "branches": [
+              {
+                "count": 16,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 16,
+            "function_name": "main",
+            "line_number": 289,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 16,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 16,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 16,
+            "function_name": "main",
+            "line_number": 290,
+            "unexecuted_block": true
+          },
+          {
+            "branches": [],
+            "count": 16,
+            "function_name": "main",
+            "line_number": 291,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 0,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 8,
+                "fallthrough": false,
+                "throw": false
+              }
+            ],
+            "count": 8,
+            "function_name": "main",
+            "line_number": 292,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 8,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              },
+              {
+                "count": 8,
+                "fallthrough": true,
+                "throw": false
+              },
+              {
+                "count": 0,
+                "fallthrough": false,
+                "throw": true
+              }
+            ],
+            "count": 8,
+            "function_name": "main",
+            "line_number": 293,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 8,
+            "function_name": "main",
+            "line_number": 294,
+            "unexecuted_block": false
+          }
+        ]
+      },
+      "uncovered_lines": [
+        30,
+        195,
+        288
+      ]
+    },
+    {
+      "branches_taken": 0,
+      "branches_total": 0,
+      "file": "snapshots/hash_map.hpp",
+      "lines_covered": 4,
+      "lines_total": 4,
+      "raw_gcov_file": {
+        "file": "/home/spinoza/.codex/worktrees/9c46/trapdoor-computing-oai/research/experiments/construction-aware-allocation/snapshots/hash_map.hpp",
+        "functions": [
+          {
+            "blocks": 1,
+            "blocks_executed": 1,
+            "demangled_name": "bernoulli::hash_map<study::Hash, study::Identity>::hash_map(study::Hash, study::Identity, unsigned long, double)",
+            "end_column": 41,
+            "end_line": 35,
+            "execution_count": 1184,
+            "name": "_ZN9bernoulli8hash_mapIN5study4HashENS1_8IdentityEEC2ES2_S3_md",
+            "start_column": 9,
+            "start_line": 34
+          },
+          {
+            "blocks": 4,
+            "blocks_executed": 4,
+            "demangled_name": "auto bernoulli::hash_map<study::Hash, study::Identity>::operator()<unsigned long>(unsigned long const&) const",
+            "end_column": 9,
+            "end_line": 47,
+            "execution_count": 2148656,
+            "name": "_ZNK9bernoulli8hash_mapIN5study4HashENS1_8IdentityEEclImEEDaRKT_",
+            "start_column": 14,
+            "start_line": 44
+          }
+        ],
+        "lines": [
+          {
+            "branches": [],
+            "count": 1184,
+            "function_name": "_ZN9bernoulli8hash_mapIN5study4HashENS1_8IdentityEEC2ES2_S3_md",
+            "line_number": 34,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 1184,
+            "function_name": "_ZN9bernoulli8hash_mapIN5study4HashENS1_8IdentityEEC2ES2_S3_md",
+            "line_number": 35,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 2148656,
+            "function_name": "_ZNK9bernoulli8hash_mapIN5study4HashENS1_8IdentityEEclImEEDaRKT_",
+            "line_number": 44,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 2148656,
+            "function_name": "_ZNK9bernoulli8hash_mapIN5study4HashENS1_8IdentityEEclImEEDaRKT_",
+            "line_number": 46,
+            "unexecuted_block": false
+          }
+        ]
+      },
+      "uncovered_lines": []
+    },
+    {
+      "branches_taken": 2,
+      "branches_total": 2,
+      "file": "snapshots/hash.hpp",
+      "lines_covered": 10,
+      "lines_total": 10,
+      "raw_gcov_file": {
+        "file": "/home/spinoza/.codex/worktrees/9c46/trapdoor-computing-oai/research/experiments/construction-aware-allocation/snapshots/hash.hpp",
+        "functions": [
+          {
+            "blocks": 2,
+            "blocks_executed": 2,
+            "demangled_name": "lapidary::phf_remix(unsigned long)",
+            "end_column": 1,
+            "end_line": 21,
+            "execution_count": 4307808,
+            "name": "_ZN8lapidary9phf_remixEm",
+            "start_column": 41,
+            "start_line": 17
+          },
+          {
+            "blocks": 6,
+            "blocks_executed": 6,
+            "demangled_name": "lapidary::phf_hash_with_seed(std::basic_string_view<char, std::char_traits<char> >, unsigned long)",
+            "end_column": 1,
+            "end_line": 31,
+            "execution_count": 4297312,
+            "name": "_ZN8lapidary18phf_hash_with_seedESt17basic_string_viewIcSt11char_traitsIcEEm",
+            "start_column": 31,
+            "start_line": 24
+          }
+        ],
+        "lines": [
+          {
+            "branches": [],
+            "count": 4307808,
+            "function_name": "_ZN8lapidary9phf_remixEm",
+            "line_number": 17,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 4307808,
+            "function_name": "_ZN8lapidary9phf_remixEm",
+            "line_number": 18,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 4307808,
+            "function_name": "_ZN8lapidary9phf_remixEm",
+            "line_number": 19,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 4307808,
+            "function_name": "_ZN8lapidary9phf_remixEm",
+            "line_number": 20,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 4297312,
+            "function_name": "_ZN8lapidary18phf_hash_with_seedESt17basic_string_viewIcSt11char_traitsIcEEm",
+            "line_number": 24,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 4297312,
+            "function_name": "_ZN8lapidary18phf_hash_with_seedESt17basic_string_viewIcSt11char_traitsIcEEm",
+            "line_number": 25,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [
+              {
+                "count": 34378496,
+                "fallthrough": false,
+                "throw": false
+              },
+              {
+                "count": 4297312,
+                "fallthrough": true,
+                "throw": false
+              }
+            ],
+            "count": 38675808,
+            "function_name": "_ZN8lapidary18phf_hash_with_seedESt17basic_string_viewIcSt11char_traitsIcEEm",
+            "line_number": 26,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 34378496,
+            "function_name": "_ZN8lapidary18phf_hash_with_seedESt17basic_string_viewIcSt11char_traitsIcEEm",
+            "line_number": 27,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 34378496,
+            "function_name": "_ZN8lapidary18phf_hash_with_seedESt17basic_string_viewIcSt11char_traitsIcEEm",
+            "line_number": 28,
+            "unexecuted_block": false
+          },
+          {
+            "branches": [],
+            "count": 4297312,
+            "function_name": "_ZN8lapidary18phf_hash_with_seedESt17basic_string_viewIcSt11char_traitsIcEEm",
+            "line_number": 30,
+            "unexecuted_block": false
+          }
+        ]
+      },
+      "uncovered_lines": []
+    }
+  ],
+  "instrumentation": "--coverage -O0; CMake Debug",
+  "native_tests_passed": 8
+}

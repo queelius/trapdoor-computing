@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-13",
+  "baseline_commit": "198228a",
+  "status": "validated_fixed_label_followup",
+  "tests": {
+    "passed": 383,
+    "failed": 0,
+    "skipped": 0,
+    "new_study_tests": 26,
+    "duration_seconds": 158.28,
+    "native_bridge_enabled": true,
+    "command": "TRAPDOOR_RIBBON_BRIDGE=\"$PWD/framework/build/native/ribbon_bridge\" framework/.venv/bin/python -m coverage run --rcfile=research/fixed-label-coverage.ini -m pytest framework/tests research/experiments -q"
+  },
+  "experiment": {
+    "bounds": {
+      "max_depth": 4,
+      "max_rows": 4
+    },
+    "codec_store_pairs_across_widths": 3293320,
+    "fixed_law_criterion_comparisons_across_widths": 42107579,
+    "criterion_mismatches": 0,
+    "result_path": "experiments/fixed-label-codecs/results.json",
+    "result_bytes": 76968,
+    "result_sha256": "65e8c1f5699bad067e399ce47d1d6f121da89192aa4113a2d9591ae7a91e5d5a",
+    "source_sha256": {
+      "codec-geometry/run.py": "3ff2e7013faa31347a05689311567859013f5dd92b30e499d3612220dcfc22a7",
+      "fixed-label-codecs/run.py": "1ffa8a03674f7dd20cf9e4736dc34b648a5f244c0498694552562eee370d14d5"
+    },
+    "test_sha256": "4dbbb170428037e265ef936fa338f62e9f9d48a0200cbfda1e316af6bb498662",
+    "fresh_full_cli_byte_identical": true
+  },
+  "coverage": {
+    "measurement": "Integrated unit/native suite plus a covered depth-three CLI. The separately reproduced full depth-four CLI was uninstrumented.",
+    "fixed_label_study": {
+      "covered_lines": 349,
+      "num_statements": 356,
+      "covered_branches": 121,
+      "num_branches": 126
+    },
+    "all_research_python": {
+      "covered_lines": 1379,
+      "num_statements": 1409,
+      "covered_branches": 412,
+      "num_branches": 438
+    },
+    "framework_python": {
+      "covered_lines": 877,
+      "num_statements": 904,
+      "covered_branches": 259,
+      "num_branches": 280
+    },
+    "native_cpp": "not measured"
+  },
+  "independent_probes": {
+    "fixed-label-theory-checks": {
+      "source_sha256": "0a224e7845cd4584b040e1c416300d54c4736ce18dff90420cd7dd85e53afa67",
+      "result_sha256": "060d3ec550aa8b504c83fcf27bbdcace57deb601e81080151c91cf73e67cc676",
+      "parent_reproduced_byte_identically": true
+    },
+    "fixed-label-review-checks": {
+      "source_sha256": "7c3c7691ec2efe79483864e459bcb604a45128973b53515473de8e911845bee5",
+      "result_sha256": "99f16c082bde6756c58d844d1f07efc132fc3fc4c15a67105de7cfc0ad1aa2b4",
+      "parent_reproduced_byte_identically": true
+    }
+  },
+  "reviews": {
+    "mathematics": "reviews/2026-10-13-fixed-label-math-review.md",
+    "code": "reviews/2026-10-13-fixed-label-code-review.md",
+    "primary_prior_art": "reviews/2026-10-13-fixed-label-prior-art.md"
+  },
+  "records": {
+    "claims": 64,
+    "classifications": {
+      "prior_art": 10,
+      "local_result": 24,
+      "novelty_candidate": 6,
+      "invalid_or_underspecified": 19,
+      "proposed_extension": 5
+    },
+    "sources": 69
+  },
+  "preservation_record": "preservation.json",
+  "scope_limits": [
+    "All distributions are conditional uniform logical-row-span laws; native Ribbon laws and costs were not measured.",
+    "Supplied-span, promised-realizable-law and arbitrary-target inverse feasibility are distinct requests.",
+    "General Pareto groups hold labels and law fixed but may have different spans.",
+    "Core selection and first-positive-loss thresholds reduce to established matroid/coding results.",
+    "No foundational novelty or general robust optimizer is established."
+  ],
+  "preservation_verification": {
+    "checked_source_files": 1344,
+    "changed": 0,
+    "missing": 0,
+    "agents_unchanged": true,
+    "original_git_status_unchanged": true,
+    "original_git_status_entries": 118
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "recorded_utc": "2026-10-16T04:58:27.980115+00:00",
+  "purpose": "Determine which actual journal declarations can be answered from evidence rather than guessing personal facts.",
+  "completed": {
+    "funding_conflicts_concurrent_submission": "Explicit user declaration",
+    "identity_contact": "User supplied canonical identity plus live profile and author record",
+    "manuscript_prior_publication_submission": "Local manuscript development and first-submission workflow records"
+  },
+  "sanctions_screening_completed": false,
+  "sources_reviewed": [
+    {
+      "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+      "finding": "Current official UK source identified; portal still refers to older OFSI list. No completed name matching."
+    },
+    {
+      "url": "https://sanctionslist.ofac.treas.gov/Home/SdnList",
+      "finding": "Official SDN data service identified; web extraction did not expose list data for complete screening."
+    },
+    {
+      "url": "https://data.europa.eu/data/datasets/consolidated-list-of-persons-groups-and-entities-subject-to-eu-financial-sanctions?locale=en",
+      "finding": "Official EU dataset identified; web extraction did not expose complete list data."
+    }
+  ],
+  "conclusion": "Do not infer a negative sanctions finding from search results. Ask the author to confirm the actual No declarations; do not fabricate personal reading or policy assent."
+}

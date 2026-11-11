@@ -1,0 +1,1615 @@
+                   Probabilistic Abstract Interpretation
+
+                              Patrick Cousot and Michael Monerau
+
+                   Courant Institute, NYU and École Normale Supérieure, France
+
+
+    Abstract. Abstract interpretation has been widely used for verifying properties of computer
+    systems. Here, we present a way to extend this framework to the case of probabilistic systems.
+       The probabilistic abstraction framework that we propose allows us to systematically lift
+    any classical analysis or verification method to the probabilistic setting by separating in the
+    program semantics the probabilistic behavior from the (non-)deterministic behavior. This sep-
+    aration provides new insights for designing novel probabilistic static analyses and verification
+    methods.
+       We define the concrete probabilistic semantics and propose different ways to abstract them.
+    We provide examples illustrating the expressiveness and effectiveness of our approach.
+
+1    Introduction
+As programs get larger and larger, it has become untractable to verify their properties and/or
+correctness by hand or testing. Formal methods have thus been developed in order to be
+able to verify program properties automatically, at least in part. One of them is abstract
+interpretation which has proved successful both in solving hard problems and scaling up
+nicely.
+     When probabilities come into play, the verification of program properties is even more
+difficult. Our work precisely tackles this issue, that is verifying properties of probabilistic
+programs. We propose a formal, general and modular framework, extending the classical
+abstract interpretation framework to take probabilities into account, allowing for crafting of
+new analyses, as well as lifting of existing non-probabilistic analyses to the probabilistic
+setting.
+     Probabilities come into play because of program randomness (such as calls to a random
+number generator rand()) and input randomness (for which a distribution may be known).
+Usually, all this randomness is forgotten for non-determinism. It is sound but loses a lot of
+information. So our goal here is to use hypotheses on randomness to be able to infer more
+precise probabilistic program properties.
+     The goals of having probabilistic static analyses are various, let alone the fact that we
+can actually verify some probabilistic properties on the program. A couple of more original
+examples of interesting applications are to enable compilers to gain access to more useful in-
+formation to decide register allocations or cache/scratchpad allocations, or to provide useful
+information about branching for Just In Time compilers without having to do any profiling
+or execution, among many other applications.
+     There is a lot of work on probabilistic program construction and verification meth-
+ods [13,15,19,23], probabilistic model-checking [11], probabilistic abstract model-checking
+[2,27,29], probabilistic abstract interpretation [21,25,28], with, in the case of model-checking
+and abstract interpretation, existing applications to biological pathways [1,3,18]. One of our
+objectives is to unify and generalize these frameworks.
+
+2    The abstract interpretation framework
+Abstract interpretation is a theory of approximation. Applied to semantics of computer pro-
+grams, it allows oneself for generic design of static analyses [5].
+   The concrete semantics S JPK of a program P is, by hypothesis, an element S JPK ∈ D,
+where D is a fixed semantics domain. It is often expressed as a least fixpoint S JPK = lfp FP
+where the concrete transformer is FP : D −→ D and  is the concrete semantic partial
+order on D.
+    Semantic properties of programs are elements of the concrete domain h℘ (D) , ⊆i where
+⊆ is logical implication. A program P is said to verify a property Γ ∈ ℘ (D) iff S JPK ∈
+Γ ⇐⇒ {S JPK} ⊆ Γ, which is often undecidable or intractable so that approximations are
+necessary for total automation.
+    A partially ordered abstract domain hA, vi is considered and linked to the concrete
+                                                           γ
+domain by means of a Galois connection h℘ (D) , ⊆i ←     −−−
+                                                           −−− hA, vi defined such that ∀P ∈
+                                                           α→
+℘ (D) : ∀Q ∈ A : α(P) v Q ⇐⇒ P ⊆ γ(Q). For example the interval abstraction is h℘ (Z) ,
+     γ
+⊆i ←
+   −−−
+     −−− hI(Z), vI i with I(Z) , {⊥} ∪ {[a, b] | a ⩽ b}, α(∅) , ⊥, and α(S ) = [min S , max S ]
+     α→
+when S , ∅ where min Z , −∞, max Z , +∞, and vI is interval inclusion. In a Galois
+connection one adjoint uniquely determines the other (which we often leave implicit). Galois
+connections are used for the sake of simplicity although not necessary (a concretization
+function γ may be sufficient [7]). The only way to know what is the meaning of verifying an
+abstract property Q ∈ A is to evaluate the concretization function γ. Indeed, by definition it
+means that S JPK ⊆ γ(Q), i.e. P verifies the property γ(Q).
+    Static analysis consists in computing an abstract semantics S JPK] of the program that is
+less precise but still sound S JPK ⊆ γ(S JPK] ) (and sometimes even complete for a given class
+of properties when it loses no essential information for proofs). Thus the program P is said
+to satisfy an abstract property Q ∈ A iff S JPK] v Q (which implies S JPK ⊆ γ(S JPK] ) since
+γ is increasing and ⊆ transitive). An adequate cost/precision ratio consists in choosing hA,
+vi and S JPK] to be algorithmically tractable hence imprecise so incomplete but nevertheless
+precise enough so that S JPK] v Q implies S JPK ⊆ γ(Q). Soundness is always guaranteed
+along the way by the framework.
+
+3   A quick review of probabilities in mathematics
+Let us recall basic elements of probability theory (see e.g. [16]).
+Measurable/probability space The notion of probability in mathematics relies upon the
+notion of a measurable space hΩ, Ei.
+     The main ingredient is a set Ω of what we will call scenarios (sometimes also called
+states or samples). Then, an event is defined as a set of scenarios (an event can be seen as a
+property of scenarios: it is the set of the scenarios that make the event occur).
+     The second ingredient is a tribe or σ-algebra E of events. By definition, a σ-algebra
+over the set Ω is a non-empty collection E ∈ ℘ (℘ (Ω)) of subsets of Ω called observable
+events that includes ∅ and itself and is closed under complementation and countable unions
+of its members (by applying De Morgan’s laws, the σ-algebra is also closed under countable
+intersections). So ∅ and E are observable, and the countable unions of observable events are
+also observable. Observable events are the events we have probabilistic information upon.
+     The probabilistic information upon observable events is formalized by a probability
+measure on hΩ, Ei which is defined as a function µ : E −→ [0, 1], with a few addi-
+tional technical properties: µ(∅) = 0, µ(E) = 1 and compatibility with countable unions
+µ(∪i≥1 Ei ) = i≥1 µ(Ei ) when the hEi , i ∈ Ni are pairwise disjoint observable events (i.e. the
+              P
+union of two disjoint events by the measure should be the sum of the probabilities of the
+events).
+     A triple hΩ, E, µi is a measured space (more precisely a probability space) where µ(E)
+is the probability of an event E ∈ E (so µ is called the probability measure).
+Example 1. The program repeat x = rand[1,6] until (x==6) throws a dice until getting
+6. We choose Ω , N −→ {1, . . . , 6} since there can be infinitely many throws, E is the
+smallest tribe such that all events Xd1 ,...,dk = {d ∈ Ω | ∀i ≤ k : d(i) = dk }, where k ≥ 0
+and (d0 , . . . , dk ) is any tuple in [1, 6] with di , 6 for i < k and dk = 6, are observable and
+                   k
+µ(Xd1 ,...,dk ) = 16 .                                                                           t
+                                                                                                 u
+Measurable functions To link probabilities to actual actions (i.e. depending on the result
+of a random experience), measurable functions are introduced. Measurable functions are
+structure-preserving functions between measurable spaces. Specifically, a function between
+measurable spaces is said to be measurable if the pre-image of each measurable set is mea-
+surable, analogous to the situation of continuous functions between topological spaces.
+    Let (Ω, E) and (F, F ) be two measurable spaces. A function f : Ω −→ F is said to be
+measurable iff for any observable event ∆ ∈ F we have f −1 (∆) ∈ E, written f : Ω  F or
+f : Ω  (F, F ) or even f : (Ω, E)  (F, F ).
+    Intuitively, f can be seen as a mapping from scenarios to actions where f (ω) is the action
+occuring when in scenario ω. f is measurable when for any observable set of actions (event
+∆ in F ), the causes of these actions are also observable ( f −1 (∆) ∈ E). This definition enables
+measuring any element ∆ in the target space by looking at its pre-image f −1 (∆) which, by
+assumption, is measurable.
+Random variables If hΩ, E, µi is a probability space and (F, F ) is a measurable space, a
+random variable or stochastic variable is a measurable function f : Ω  F (the term
+“variable” is traditional but in fact inappropriate for a “function”). It is used to describe an
+experience whose value results from a measurement on some type of random process. The
+probability Pr f (∆) = Pr( f ∈ ∆) for an observable action ∆ ∈ F to take place is defined as1
+               Pr f (∆) = Pr( f ∈ ∆) , Pr({ω ∈ Ω | f (ω) ∈ ∆}) = µ( f −1 (∆)) .
+The probability distribution Pr f is called the law (or distribution) of variable f . Pr f defines
+a new probability law on F derived from µ on E describing the probabilities of different
+values occurring.
+Example 2. Continuing Ex. 1, we assume that the dice is unbiased. So µ is easily defined
+                                             k
+on the measurable events: µ(Xd1 ,...,dk ) = 61 . Then we consider the measurable function
+X: hΩ, Ei  hN ∪ {+∞}, ℘ (N) ∪ {N ∪ {+∞}}i defined by X(ω) , inf{ j | ω( j) = 6},
+                                                                  k      k−1
+Pr(X = k) = Pr( {ω | ∀i < k : ω(i) ∈ [1, 5] ∧ ω(k) = 6}) = 5k−1 16 = 61 65
+                 S
+                                                                                 . Note that
+Pr(X = ∞) is not defined because we assumed that the non-termination is not an observable
+property. Had we supposed the property was observable, this quantity would have been 0
+because it can be expressed as a countable intersection of countable unions of Xd1 ,...,dk with
+k → +∞ (and then a classical lemma from probability theory gives the conclusion).            t
+                                                                                             u
+Lebesgue integrals We then have the classical theory that allows us to compute Lebesgue
+integrals of measurable functions f : Ω  R ∪ {±∞} on measurable spaces hΩ,        R Ei
+and hR ∪ {±∞}, ℘ (R ∪ {±∞})i. The (possibly infinite) Lebesgue integral is written Ω f dµ
+to emphasize that the integral is taken with respect to the measure µ (or Ω f (ω)dµ(ω) to
+                                                                         R
+
+explicitly name the argument ω ∈ Ω of f ).
+Example 3. Let us consider classical examples to grasp the intuition behind Lebesgue inte-
+grals.
+ 1
+     by convention f ∈ ∆ abbreviates {ω ∈ Ω | f (ω) ∈ ∆}.
+     If χA : Ω −→ R is the characteristic function    of a set A ∈ ℘ (Ω) such that χA (ω) = 1
+when ω ∈ A and χA (ω) = 0 when ω < A then Ω χA dµ = µ(A).
+                                               R
+
+     In the discrete case of a simple function f (ω) , nk=1 ck χAk (ω) where ck ∈ R for some
+                                                       P
+
+finite pairwise disjoint family Ak ∈ E, we have Ω f dµ , nk=1 ck µ(Ak ):
+                                                  R        P
+
+                           f(ω)
+                              c#                                                                        Ω = A1 ∪ A2 ∪ A3
+                                                                                                          = c1 µ1 + c2 µ2 + c3 µ3 .
+                                                                                                R
+                              c"                                                                     f dµ
+                              c!                                                                   Ω
+                                         A!               A"                A#            ω
+
+                                                                                 µ#       A
+                                               µ!
+                           µ(A)                               µ"
+   If f is a Rnon-negative Rmeasurable function (possibly attaining the value ∞ at some
+points), then Ω f dµ , sup{ Ω hdµ | h is simple ∧ ∀x ∈ Ω : h(x) ⩽ f (x)}.             t
+                                                                                      u
+Expectation For a probability space hΩ, E, µi, the expectation (or expected value or mean
+or first moment) of the measurable function f : Ω  R can be interpreted as the long-run
+average of the results of manyR independent repetitions of an experiment in Ω. The expecta-
+tion is the integral E( f ) , Ω f dµ of the random variable f with respect to its probability
+measure µ. It is the weighted average of all possible values that the random variable f can
+take on.
+Event probabilities Let hΩ, E, µi be a probability space. The probability Pr(Φ) that a
+certain event Φ ∈ ℘ (E) occurs is given by: Z
+                                                                 Pr(Φ) , µ(Φ) =                                χΦ dµ .
+                                                                                                          Ω
+       New York University, CIMS, Graduate Division, Computer Science, Course G22.3110-001-2011, Honors Programming Languages                  1         © P. Cousot
+
+
+
+Distributions As we already mentioned, for all f : (Ω, E, µ)  (F, F ), the distribution
+of f is f (µ) : F  [0, 1] (written Pr f for brievety) such that the probability of actions
+∆ ∈ F is the probability of the “parent” scenarios.
+                                               Z We have Z
+                  Pr f (∆) = Pr( f ∈ ∆) , µ( f −1 (∆)) =                                                 χ f −1 (∆) dµ =            χ∆ ( f (ω))dµ(ω) .
+                                                                                                     Ω                          Ω
+Conditional probability It is sometimes the case that it is known that a specific event has
+already occured, and you want to know what is the probability of another event to occur.
+As we will see, it is typically the case when we want to estimate the probability of a pro-
+gram property when inside a conditional construct: if the control flow went through the “if”
+branch, then you know that the guard condition is true.
+    Let A, B ∈ E be two observable events in a probability space hΩ, E, µi, with Pr(B) , 0.
+Then the probability of A knowing B is defined as
+                                               Pr(A ∩ B)
+                                   Pr(A | B) ,             .
+                                                 Pr(B)
+4   Probabilistic concrete semantics
+Our approach relies on basic concepts of classical abstract interpretation and probability
+theory that we recalled in Sect. 2 and 3.
+    In this section, we introduce how we describe the semantics of probabilistic programs (or
+systems). It is a very general way of associating a semantics with any probabilistic system.
+That is, it is not tied to a particular description of probabilities nor to a specific program-
+ming language but rather allows for a precise construction of semantics for any probabilistic
+situation.
+4.1     Definition
+We look at probabilistic systems as a superposition of (non)-deterministic systems. That is,
+when a probabilistic program is run we consider that it can be any element of a specific set
+of (non)-deterministic programs chosen by a random experience. It is as if all the random
+choices that will be made in the subsequent execution are decided by an oracle at startup
+(although a program knows only during the course of its execution about which random
+choices have been made up to the current execution point and ignores the later ones2 ).
+Definition 1 (Probabilistic semantics). A probabilistic semantics S p JPK ∈ D p , Ω  D
+of a program P is a measurable function of a probability space hΩ, E, µi into a semantics
+domain D (considered as a measurable space hD, Oi with observable semantic properties in
+O ⊆ ℘ (D)).                                                                            t
+                                                                                       u
+     By observable, we mean that semantic properties in O will be the ones we eventually
+have probabilistic information upon.
+     The meaning of the probabilistic semantics S p JPK is that when a scenario ω ∈ Ω is
+picked (randomly according to µ), then the execution of the program P yields the (non)-
+deterministic semantics S p JPK(ω) ∈ D. That is, ω embodies all the possible random choices
+that the program will have to make during its execution. D can be any non-probabilistic
+semantics domain (e.g. the powerset of maximal execution traces as in Ex. 7 below or any of
+its abstractions [4] such as the prefix trace semantics in Ex. 4). This definition covers most
+probabilistic models of computation found in the literature such as program semantics [17],
+Markov decision processes [2,3,10,11,22,29], etc.
+Example 4. Suppose the program P starts by tossing a coin x = random(1,2), and then ex-
+ecutes other statements. The prefix trace semantics of P would be described by Ω = {ω1 , ω2 }
+and S p JPK ∈ D p = Ω  D, where D = ℘ (S+ ) is the set of finite sequences of states
+and the observable properties are simply ℘ (D), defined as S p JPK(ω1 ) = { prefix traces of
+P starting with x = 1 } and S p JPK(ω2 ) = {prefix traces of P starting with x = 2}. Then the
+definition of µ would tell what is the probability of scenarios ω1 and ω2 . For a non-biased
+coin, µ would be defined by µ({ω1 }) = 1/2, µ({ω2 }) = 1/2, µ(∅) = 0, µ(Ω) = 1.             t
+                                                                                            u
+Example 5 (Markov chains). Markov chains can be formalized in our framework by taking
+Ω = [0, 1]N (sequences of elements in [0,1]) with the uniform Lebesgue measure. For a
+specific sequence un ∈ Ω, the execution of the Markov chain is as follows.
+    From a state s0 , at step i ≥ 0, where multiple states s1 , . . . , sk of the Markov chain can
+be chosen for the next step and where the probability of going to state sa is pa ∈ [0, 1]. By
+definition, 1≤a≤k pa = 1, so [0, 1] can be divided in k segments S a each of length pa . Now,
+           P
+choose si+1 = sa such that ui ∈ S a .                                                            t
+                                                                                                 u
+Definition 2 (Probability of a program property). The probability that a program P has
+property Φ ∈ O is Pr(S p JPK ∈ Φ) = S p JPK(µ)(Φ).                                  t
+                                                                                    u
+Example 6. The semantics S p JPK ∈ D p = ΩP  DP of P as shown in Fig. 1 can                  n be
+defined with DP , Z denoting the final value of the variables x, y and z and ΩP , ω ∈
+                           3
+
+
+{←
+ −
+ x ,→
+    −x } · {←
+            −
+            y ,→
+               −y } · {←
+                       −
+                       z ,→
+                                     −→
+                          −z , } · {←  −
+                                     z , z , } |ω| = 3 where ←
+                                                       o      −
+                                                              x (resp. →
+                                                                       −x ) denotes the left (resp.
+right) branch of the first probabilistic choice on x, ←
+                                                      −
+                                                      y (resp. →
+                                                               −y ) denotes the left (resp. right)
+branch of the second probabilistic choice on y, and ←   −
+                                                        z and →−z (resp. ←
+                                                                         −       →
+                                                                                 −
+                                                                          z and z ) denotes the
+ 2
+     This is usually formalized by a filtration in measure theory/probabilities.
+                                  P              ω    S p JPK(ω)       µ({ω})
+                                              ←
+                                              −
+                                              x←−
+                                                y←−
+                                                  z h1, 0, 2i 12 · 13 · 41 = 241
+                      x = 1 1 ⊕ x = 2;        ←
+                                              − ←
+                                                − →
+                                                  −
+                                              x y z h1, 0, 4i 1 · 1 · 3 = 1
+                                                                   2   3   4    8
+                              2
+                      y = 0 x ⊕ y = 1;        ←
+                                              −
+                                              x→−y ←
+                                                   −
+                                                   z h1, 1, 1i 12 · 13 · 51 = 301
+                              3
+                      if (y = 0) then         ←
+                                              −    →
+                                                   −
+                                              x→−y z h1, 1, 3i 1 · 1 · 4 = 2
+                                                           2 3 5         15
+                        z = 2 1⊕ z = 4 →
+                                       −x ←−
+                              4            y← −
+                                              z h2, 0, 2i 12 · 23 · 41 = 121
+                      else             →
+                                       −x ←−
+                                           y→−z h2, 0, 4i 1 · 2 · 3 = 1
+                                                            2 3 4         4
+                        z = 1 1⊕ z = 3
+                              5        →  −y ←
+                                       −x →   −
+                                              z h2, 1, 1i 12 · 23 · 51 = 151
+                                       →  −y →
+                                       −x →  −
+                                              z h2, 1, 3i 12 · 23 · 54 = 154
+                     Fig. 1. Program P and its probabilistic concrete semantics
+
+left or right branch of the third (resp. fourth) probabilistic choice on z. Note that the second
+probabilistic choice depends on the value of x.
+
+   We suppose that any scenario is observable, so observable properties are simply ℘ (ΩP ),
+and ω∈ΩP µ({ω}) = 1. The probability that z = 3 is 25 since Φ = {hx, y, zi ∈ Z3 | z = 3} and
+    P
+
+Pr(S p JPK ∈ Φ) = 15
+                   2
+                     + 15
+                        4
+                          = 25 .                                                           t
+                                                                                           u
+4.2   Fixpoint semantics
+This formalization allows us to give an easy definition of probabilistic semantics as fix-
+points. Indeed, let Fω : D −→ D denote the fixpoint semantic transformer for the (non)-
+deterministic program P(ω) such that S p JPK(ω) = lfp Fω . Now define the lifted operator
+F p : (Ω → D) −→ (Ω → D) as F p (λ ω . Xω ) , λ ω . Fω (Xω ). It easily follows from the
+                             ˙
+definition that S p JPK = lfp F p . Thus, we can use the usual abstract interpretation framework
+since semantics are still fixpoints.
+
+Definition 3 (Probabilistic fixpoint semantics). Let hD, i be a cpo, hΩ, E, µi where
+E ⊆ ℘ (Ω) is a probabilistic space, FJPK : Ω −→ D −→ D be a pointwise continuous
+                                                                                      ˙
+transformer for program P. The probabilistic fixpoint semantics of P is S p JPK , lfp F p JPK
+where ˙ is the pointwise extension of  and the probabilistic transformer is F p JPK(sP )ω ,
+FJPK(ω)(sP (ω)) such that F p JPK : D p −→ D p .                                             t
+                                                                                             u
+
+Lemma 1. Under the conditions of Def. 1 and 3, S p JPK , lfp F p JPK = λ ω . lfp FJPK(ω)
+                                                                       ˙
+
+is a probabilistic semantics.                                                            t
+                                                                                         u
+
+Example 7 (Probabilistic maximal trace semantics). Let hΩ, E, µi be a probability space, Σ
+be a set of states, Σ + be the non-empty finite sequences of states, Σ ∗ , Σ + ∪ {} where  is
+the empty trace, Σ ∞ be infinite sequences of states, Σ +∞ , Σ + ∪ Σ ∞ , and Σ ∗∞ , Σ ∗ ∪ Σ ∞ .
+The probabilistic maximal trace semantics is S +∞     p JPK ∈ Ω  ℘ (Σ
+                                                                           +∞
+                                                                              ). For each scenario
+ω, S +∞
+     p  JPKω     describes a finite maximal or infinite execution of program P  and, following [4],
+can be defined in fixpoint form.
+    Define sequencing as X # Y , X ∞ ∪ {σsσ0 | σs ∈ X + ∧ sσ0 ∈ Y} where X ∞ , X ∩ Σ ∞ and
+X , X ∩ Σ + and the restriction YX , {sσ0 ∈ Y | ∃σ : σs ∈ X + } so that X # Y = X # (YX ).
+  +
+
+This is extended pointwise to (X # Y)ω , X(ω) # Y(ω). For a while language, we would have
+(B , {tt, ff}, ff ⇒ tt)
+                S +∞
+                  p JskipKω , {ss | s ∈ Σ}
+                  +∞
+                               n                      o
+                S p Jx := eKω , ss[x :=EJeK(ω)s] s ∈ Σ 3 ,               EJeK : Ω  (Σ −→ Σ)
+                S +∞                +∞           +∞
+                  p JC 1 ;C 2 K , S p JC 1 K # S p JC 2 K
+
+              S +∞
+                        n          o
+                p JbKω , s EJbK(ω)s ,                           EJbK : Ω  (Σ −→ B)
+                                    4
+
+       S p Jif b then C1 else C2 K , S +∞
+         +∞
+                                       p  JbK # S +∞
+                                                  p  JC 1 K ˙
+                                                            ∪ S +∞         +∞
+                                                                p J¬bK # S p JC 2 K
+       S +∞                        . +∞ ˙ +∞               +∞
+         p Jwhile b do CK , lfp λ X S p JbK ∪ S p J¬bK # S p JCK # X
+                               v̇
+
+where v is the computational ordering on infinite traces of [4] (such that (X v Y) , (X + ⊆
+Y + ∧ X ∞ ⊇ Y ∞ ) and v̇ is the pointwise extension of v. We do not specify the dependence on
+ω which would also be possible as e.g. in the Semantics 2 of [17].                          t
+                                                                                            u
+4.3   Probabilistic concrete transformers
+Observe that in Def. 3, probabilistic transformers are defined pointwise. A transformer F : D p
+−→ D p is the lifting of the non-deterministic transformer for each scenario: for all sP ∈ D p ,
+F(sP )(ω) = Fω (sP (ω)).
+    It follows that the different probabilistic transformers Fω do not need to share any com-
+mon properties. But if they do (e.g. they describe two slightly different paths in the control
+flow graph of the probabilistic program), it can be exploited by the analysis.
+    In particular, this framework implies the very important fact that transformers that do not
+correspond to probabilistic statements have a particular form: all the Fω are the same. Indeed,
+this can be understood by the fact that the evolution of the program after a particular non-
+probabilistic statement does not depend on what scenario has been chosen at the beginning
+of the execution.
+Example 8. If the statement after x = random(1,2) is x = x+1 and has G as its trans-
+former, then for any ωi , Gωi has just the effect of incrementing the value of x by one, regard-
+less of the fact that x took the value 1 or 2.                                                t
+                                                                                              u
+However, the Fω are distinct in full generality (e.g. it is the case for x = random(1,2)).
+4.4   Examples of probabilistic semantics
+Since each possible (non)-deterministic semantics of the probabilistic program is an outcome
+of a scenario, the framework totally separates the probabilistic behavior (on the Ω and µ side)
+from the (non)-deterministic semantic one (located in the D part). As we will see later, it
+allows for independent and fruitful abstractions.
+Example 9 (Trace to transition system abstraction and profiling). For all s, s0 ∈ Σ, con-
+                                                   γs
+sider the abstractions hΩ  ℘ (Σ +∞ ), ⊆i    ˙ ←−−−
+                                                  −α− −− hB, ⇐i where −
+                                                    −s→
+                                                                       −−−→
+                                                                      reach(s) , {σsσ0 | σ ∈
+                                                           −−−−→
+Σ ∗ ∧ σ0 ∈ Σ ∗∞ } and α s (sP ) , (∃ω ∈ Ω : sP (ω) ∈ reach(s)) as well as hΩ  ℘ (Σ +∞ ),
+      γhs, s0 i
+˙ ←
+⊆i  −−−
+      −−−−−   −− hB, ⇐i where − −−→
+                               succ(s, s0 ) , {σss0 σ0 | σ ∈ Σ ∗ ∧ σ0 ∈ Σ ∗∞ } and αhs, s0 i (sP ) ,
+      α−    −→
+       hs, s0 i
+                         −−−→
+(∃ω ∈ Ω : sP (ω) ∈ succ(s, s0 )). The property that a state s ∈ Σ is definitely reached is
+ 3
+   The valuation EJeKs of a pure expression e in state s does not depend on ω when the expression e is
+   not random (i.e. does not use any random variable and/or statement).
+ 4
+   The valuation EJbKs of a pure condition b in state s does not depend on ω when the condition b is
+   not random.
+reach(s) , α s (S +∞p JPK) which has probability Pr s , Pr(reach(s)). The property that a tran-
+sition hs, s0 i ∈ Σ 2 is definitely chosen is succ(s, s0 ) , αhs, s0 i (S +∞
+                                                                          p JPK) which has probability
+Prhs, s0 i , Pr(succ(s, s )). We have Pr s = s0 ∈Σ Prhs, s0 i . The probability attached to a tran-
+                           0                    P
+sition hs, s0 i ∈ Σ 2 is the probability of choosing this transition knowing that execution has
+reached state s which is the conditional probability Prhs, s0 i|s , Pr(succ(s, s0 ) | reach(s)) =
+Prhs, s0 i
+           when state s is reachable. In practice, this conditional probability can often be esti-
+    Pr s
+mated by statistical profiling. This probabilistic transition system is the abstract probabilistic
+semantics of probabilistic programs that exhibit discrete probabilistic choices considered in
+many papers such as [11,13,15,23].                                                              t
+                                                                                                u
+Example 10 (Trace to control flow graph abstraction). Continuing Ex. 7 and 9, consider the
+case of states which are pairs hc, mi of a control state c ∈ Γ and a memory state m ∈ M
+                                                              γG
+where Γ is finite. Consider the abstraction h℘ (Σ × Σ) , ⊆i ←
+                                                            −−−
+                                                              − −− h℘ (Γ × Γ) , ⊆i of states hc,
+                                                               −→
+                                                              α−    G
+
+mi by their control state c, αG (S ) , {hc, c0 i | ∃m, m0 ∈ M : hhc, mi, hc0 , m0 ii ∈ S }. The
+control flow graph (CFG) abstraction αG ◦ ατ collects control transitions along traces of T .
+Similar to Ex. 9, the probability attached to an arc hc, c0 i ∈ Γ 2 is the probability of choosing
+this arc knowing that control has reached c which is the conditional probability Prhc, c0 i|c ,
+Pr(succ(c, c0 ) | reach(c)) when c is reachable. Compilers construct over-approximations of
+this CFG syntactically (not taking e.g. conditionals hence code unreachability into account)
+and often unsoundly (e.g. considering equiprobability of branches or using profiling).           t
+                                                                                                 u
+Ex. 11 below shows that instead of the trace semantics of Ex. 7 we could have considered as
+well any denotational, predicate transformer, or axiomatic semantics in the abstract interpre-
+tation hierarchy of semantics [4].
+Example 11 (Probabilistic abstract semantics). Let hΩ, E, µi be a probability space and
+   ˙
+lfp F p JPK where F p : C p −→ C p be the probabilistic concrete fixpoint semantics based
+on the classical concrete semantics lfp Fω where hC, i is a cpo and Fω : C −→ C
+                                                            γ
+for all ω ∈ Ω. Consider the classical abstraction hC, i ←−−−
+                                                            −−− hA, vi. Let lfpv̇ F ]p where
+                                                            α→
+F ]p : A p −→ A p be the probabilistic abstract fixpoint semantics based on the classical
+sound abstract semantics lfp Fω  γ(lfpv Fω] ) where hA, vi is a cpo and Fω] : A −→ A.
+Then lfp F p ˙ γP (lfpv̇ F ]p ) so that the probabilistic lifting of a sound classical abstraction is
+        ˙
+
+sound in the sense that in scenario ω, the abstract semantics is (lfpv̇ F ]p )(ω) = lfpv Fω] .       t
+                                                                                                     u
+In practice, the simple abstractions considered in Ex. 11 are not powerful enough, in partic-
+ular because Ω is in general infinite and needs further abstractions and we want to consider
+more general probabilistic properties as defined in next Sect. 5.
+
+5          Probabilistic concrete collecting semantics
+The concrete/abstract semantics domains introduced here are summarized in Fig. 2.
+5.1        Definition
+Concrete properties of programs are elements of the
+                                                   usual concrete domain: the powerset of
+the program semantics domain, denoted by ℘ D p = ℘ (Ω  D). The logical implication
+order is ⊆.
+Definition 4 (Probabilistic concrete collecting semantics). Under the conditions
+                                                                                  of Def. 1,
+the probabilistic concrete property domain is the complete lattice h℘ D p , ⊆, ∅, D p , ∪, ∩i.
+                 D                        semantics domain
+              ℘ (D)                       semantic property domain
+                 Dp      , Ω  D          probabilistic semantics domain
+                DVp      ⊆ Dp             downsized probabilistic semantic domain
+               
+             ℘ Dp        = ℘ (Ω  D) probabilistic property domain
+                            
+             ℘ DVp       ⊆ ℘ Dp      downsized probabilistic property domain
+              ℘ (D) p , Ω  ℘ (D) collecting semantics domain
+            ℘ (D)Vp ⊆ ℘ (D) p             downsized collecting semantic domain
+                  
+         ℘ ℘ (D)Vp                        properties of collecting semantics domain
+        I⊆˙ (℘ (D)Vp )                    downset properties of collecting semantics domain
+                
+       ℘ ℘ (D)Vp ≡¨                       probabilistic concrete collecting semantics domain
+                           Fig. 2. Concrete and abstract semantics domains
+
+The probabilistic collecting semantics of a program P is its strongest probabilistic property
+{S p JPK} [6].                                                                             t
+                                                                                           u
+                                               
+The probabilistic concrete property domain ℘ D p allows us to express any particular prob-
+abilistic property.
+Example 12 (Probability of a program property). The probabilistic property of verifying a
+non-probabilistic property Γ ∈ ℘ (D) with probability at least 0.7 is:
+          n                            o     (             Z                         )
+    Φ = sP ∈ D p Pr(sP ∈ Γ) ≥ 0.7 = sP ∈ D p                   χΓ (sP (ω))dµ(ω) ≥ 0.7 . u
+                                                                                        t
+                                                                 Ω
+                                                     
+The probabilistic concrete property domain ℘ D p also makes it possible to express program
+properties that are specifically probabilistic, as illustrated by the following examples 13 and
+14.
+Example 13 (Game gain expectation). Assume a gambling program P allows the owner to
+win or lose some money at the end of its execution. The win or loss amount for a specific
+program semantics is given by a measurable function κ : D  Z, Z having the σ-algebra
+℘ (Z). Then it is straightforward to define the property that a probabilistic program is on
+expectation a winning strategy:
+              n                          o     (           Z                      )
+      Φ0 = sP ∈ D p E(κ ◦ sP ) > 0 =             sP ∈ D p     κ(sP (ω))dµ(ω) > 0 .        t
+                                                                                          u
+                                                                  Ω
+
+Example 14 (Probabilistic temporal logics). The probabilistic µ-calculus of [22] or the linear-
+time probabilistic temporal logic of [12] describe probabilistic properties of execution traces.
+So their semantics can be described by (abstractions of) elements of ℘ (Ω  Σ ∞ ).            t
+                                                                                              u
+Of course, we basically have no effective way to automatically compute an integral on an
+arbitrary space Ω. This is not a problem since Def. 4 is a concrete semantics which is not
+required to be computable nor decidable in any way. This undecidability problem will be
+tackled by considering abstract semantics.
+5.2   Downsizing the concrete collecting domain
+Allowing semantics to be any measurable function ensures a good expressivity but may
+be too precise. It is often preferable not to distinguish between similar situations. Indeed,
+making concrete semantics too verbose makes abstractions less precise, because abstract
+transformers take meaningless concrete semantics into account. It will become clearer when
+we design abstract transformers in Sect. 6.3.
+Example 15. In the case of Ex. 4 of the non-biased coin above, swapping the values of
+S p JPK(ω1 ) and S p JPK(ω2 ) is impactless: both objects have exactly the same behavior. What
+changes is that the scenarios do not have the same meaning in both cases: in the first case ωi
+stands for the situation when x = i whereas it stands for the situation when x = 3 − i in the
+other one.                                                                                  t
+                                                                                            u
+     To overcome this issue, we simply abstract away similar situations by restricting the
+concrete domain to the relevant semantics. It is not possible to define relevant formally as
+it depends on the specific instance of the framework. Therefore, we assume that there exists
+a sanity checker: it is a characteristic function V : D p −→ {0, 1} that decides whether a
+semantics in D p is valid, i.e. is actually of interest. The sanity checker V defines the corre-
+sponding set DVp , {sP ∈ D p | V(sP ) = 1}.
+                                                                               
+     Thus, the valid/real concrete semantics domain is ℘ DVp instead of ℘ D p . Actually,
+D p is a particular DVp with V accepting everything.
+                                                     0                                        0
+     This process of downsizing a domain ℘ DVp to a domain ℘ DVp when DVp ⊆ DVp
+(i.e. V is more restrictive than V 0 ) is a simple abstraction where the abstraction αV,V 0 (S ) ,
+                                     0
+{sP ∈ S | V(sP ) = 1} for S ⊆ DVp simply forgets every semantics that is not in DVp . It is a
+Galois connection:
+                                  0             γV,V 0      
+                              h℘ DVp , ⊆i ←   −−−−−−−→
+                                                  α−
+                                                       −−− h℘ DVp , ⊆i .
+                                                     −−→
+                                                       0
+                                                   V,V
+                                                                    
+Thus, for any sanity checker V, ℘ DVp is an abstraction of ℘ D p . The more restrictive is
+the sanity checker, the more precise the subsequent abstractions will be (see the abstraction
+of transformers in Sect. 6.3).
+
+6     Probabilistic abstract semantics
+We explore here three directions to abstract the probabilistic concrete collecting semantics
+of Sect. 5. The first one (I) in Sect. 6.1 is to abstract on the semantics side, i.e. abstract D
+(this is where it is possible to plug existing non-probabilistic analyses). The second (II) in
+Sect. 6.2 is to abstract the scenario space Ω by losing some precision on the probabilistic
+part of the semantics. Finally, the third axis (III) in Sect. 6.3 is to abstract the measurable
+functions representing the semantics by their distributions.
+    It is a comprehensive description of the way to lift any non-probabilistic analysis to
+the probabilistic setting. For instance, we can then obtain information such as “x ∈ [1, 4]
+with probability 0.7” instead of “x is always in [1, 4]” which may not be provable without
+probabilistic hypotheses.
+
+6.1   (I) Abstracting the semantics
+                                                         γ
+Given a classical abstract interpretation h℘ (D), ⊆i ←−−−
+                                                        −−− hA, vi such as the interval abstrac-
+                                                        α→
+tion, we now describe a way to lift any such non-probabilistic analysis    tothe probabilistic
+setting. The probabilistic properties considered in Sect. 5 belong to ℘ DVp ⊆ ℘ (Ω  D)
+where classical properties ℘ (D) on  which
+                                             to apply classical abstractions do not appear ex-
+plicitly. So we have to abstract ℘ D p into a probabilistic collecting semantics domain in
+                                       V
+
+which classical properties ℘ (D) appear explicitly.
+An inadequate solution An immediate solution is to take the classical collecting semantics
+on each scenario, leading to measurable functions in the set ℘ (D) p , Ω  ℘ (D) where
+the σ-algebra taken on ℘ (D) is the powerset of the one on D. The natural logical order
+between these objects is the pointwise order
+                               ∀s, s0 ∈ ℘ (D)Vp , s ≤ s0 iff s ⊆˙ s0 .
+Indeed, ≤ means that a probabilistic semantic property is more precise than another one if it
+is the case on every scenario.
+     However, the problem is now that we cannot reason on ℘ (D) p , Ω  ℘ (D) in classi-
+cal logical terms with the logical implication ⊆ because elements are not sets but functions.
+And there is no simple order that works with further abstractions.
+Probabilistic collecting    semantics
+                                        So, to express properties of these objects, as above, we
+turn to the powerset ℘ ℘ (D) p = ℘ (Ω  ℘ (D)), where the implication order is the inclu-
+sion order ⊆ on the sets. This leads to the consideration of properties of the pointwise col-
+lecting semantics so that we can manipulate properties of semantic properties. For example,
+the strongest property of a program semantics S p JPK ∈ D p = Ω  D is λ ω . {S p JPKω} .
+                                                                                      
+It is interesting to note that while this step is implicit in the non-probabilistic case5 (see
+Sect. 6.2), it is essential in the probabilistic setting.
+     The concrete collecting domain may have to be downsized as in Sect. 5.2 by consider-
+ing ℘ (D)Vp which is the restriction of ℘ (D) p to functions that are coherent with V in the
+straightforward sense, i.e. any concretization verifies V.
+     The correspondence between the downsized probabilistic property domain and the prop-
+erties of the collecting semantics domain is given by the easily proven Galois connection
+                                               γD                 
+                                h℘ DVp , ⊆i ←  −−−
+                                                 − −− h℘ ℘ (D)Vp , ⊆i
+                                                  −→
+                                                 α−
+                                                 D                         
+where αD and γD are defined for all S ∈ ℘ DVp and T ∈ ℘ ℘ (D)Vp as:
+αD (S ) , tP ∈ ℘ (D)Vp ∃sP ∈ S : ∀ω ∈ Ω : tP (ω) = {sP (ω)} = λ ω ∈ Ω . {sP (ω)} sP ∈ S
+           n                                                            o n                         o
+           n                                                    o
+γD (T ) , sP ∈ DVp ∃tP ∈ T : ∀ω ∈ Ω : sP (ω) ∈ tP (ω) .
+     And actually, the only question we are interested           in
+                                                                    is to know whether a collecting
+semantics C ∈ ℘ (D) p satisfies a property S ∈ ℘ ℘ (D) p or any more precise property, that
+                         V                                       V
+                             n
+is C ∈ ↓ S where ↓ S , s0 ∈ ℘ (D)Vp            ∃s ∈ S , s0 ⊆˙ s is the downward closed set of S (or
+                                                                                                  
+downset) for ⊆.  ˙ It shows that the properties of interest are downward closed sets I⊆˙ ℘ (D)Vp
+              
+in ℘ ℘ (D)Vp themselves ordered by ⊆.
+                                                                          
+     The correspondence between h℘ ℘ (D)Vp , ⊆i and hI⊆˙ ℘ (D)Vp , ⊆i is a straightforward
+                                         γ↓                 
+Galois connection h℘ ℘ (D)Vp , ⊆i ←     −−−−−
+                                            −
+                                            →
+                                           α↓
+                                             −− hI⊆˙ ℘ (D)Vp , ⊆i defined by α↓ (S ) , ↓ S = {s0 ∈
+℘ (D)Vp | ∃s ∈ S , s0 ⊆˙ s}, and accordingly γ↓ (I) , {s | ∀s0 ∈ ℘ (D)Vp : (s0 ⊆˙ s) =⇒ s0 ∈ I}.
+The proof is left to the reader.
+     C ∈ ↓ S can also be expressed as ∀s ∈ C : ∃s0 ∈ S : s ⊆˙ s0 . This leads to define a
+pre-order ⊆¨ where the Hoare preorder v̈ is defined for any v̇ as follows
+                                      
+                   ∀S , S 0 ∈ ℘ ℘ (D)Vp , S v̈ S 0 iff ∀s ∈ S : ∃s0 ∈ S 0 : s v̇ s0 .
+ 5
+     When Ω = {•}, ℘ (Ω  D) is isomorphic to ℘ (D), so we essentially get ℘ (℘ (D)) which, in the
+                                                                         γ∪
+     classical case, is often abstracted into ℘ (D) by h℘ (℘ (D)) , ⊆i ←
+                                                                       −−− −− h℘ (D) , ⊆i where α∪ (P) , P
+                                                                          −→
+                                                                                                        S
+                                                                      ∪
+                                                                         −
+                                                                         α−
+     and γ∪ (Q) , ℘ (Q), which amounts to taking initial segments for the order ⊆. See Sect. 6.2 for more
+     details.
+To get a partial order, it is necessary to quotient by the associated equivalence relation S ≡¨
+S 0 , S v̈ S 0 ∧ S 0 v̈ S . In the rest of the paper, we denote by [S ]≡ , {S 0 | S 0 ≡ S } the
+equivalence class of the element S for the equivalence relation ≡, or simply [S ] when the
+relation ≡ is obvious from the context. 
+                                   γ̈I             
+    We have hI⊆˙ (℘ (D)Vp ), ⊆i −
+                                ←−
+                                 ←
+                                 −−−
+                                   −→−−− h℘ ℘ (D)Vp ≡¨ , ⊆i
+                                     −→                  ¨ meaning that the complete downset
+                                        α̈I           ⊆
+
+lattice of initial segments hI⊆˙ (℘ (D)Vp ), ⊆i is Galois-isomorphic to the complete lattice
+           
+h℘ ℘ (D)Vp ≡¨ ⊆ , ⊆i¨ where α̈I (I) , [I]≡¨ ⊆ and γ̈I ([S ]≡¨ ⊆ ) , {s | ∃s0 ∈ S : s ⊆˙ s0 }. The
+proof is left to the reader.
+                                       γ̈I              
+The two visions hI⊆˙ (℘ (D)Vp ), ⊆i −
+                                    ←−
+                                     ←
+                                     −−−
+                                       −→−−− h℘ ℘ (D)Vp ≡¨ , ⊆i
+                                         −→                       ¨ are equivalent, but we find the
+                                              α̈I
+ ¨
+“⊆-approach”  much more intuitive for the rest of this paper. It accounts to looking at sets of
+properties simply as “what may happen is over-approximated by these elements” instead of
+“everything that can happen is to be found in this set”.
+Example 16. Consider Ω and the interval property Γ = {λ ω . x ∈ [1, 10]} (i.e. the set of
+mesurable functions where for each scenario ω, x is in [1, 10]) where v is interval inclu-
+sion. Let the program semantics be S p JPKh = {λi ω . x ∈ [3, 3], λ ω . x ∈ [7, 7]}. The fact
+that program “P satisfies property Γ” is S p JPK v̈ [Γ], i.e. S p JPK v̈ Γ or equivalently
+∀s ∈ S p JPK : ∃s0 ∈ Γ : s v̇ s0 that is ∀s ∈ S p JPK : ∃s0 ∈ Γ : ∀ω ∈ Ω : s(ω) v s0 (ω)
+which holds since [3, 3] v [1, 10] and [7, 7] v [1, 10]. Note that we do not have the inclusion
+{S p JPK} ⊆ Γ, so the Hoare order is really what is meaningful for us.                        t
+                                                                                              u
+In particular, a set with only > is larger than any other one. The above explanations justify
+the following definition.
+
+Definition 5 (Probabilistic concrete collecting semantics domain). The probabilistic con-
+crete collecting semantics domain is
+                                             
+                                    h℘ ℘ (D)Vp ≡¨ , ⊆i
+                                                    ¨ .                                t
+                                                                                       u
+This will be the base domain for the abstractions we describe below, coming from the Galois
+connection
+                          γD                     γ↓ ◦ γ̈I            
+              h℘ DVp , ⊆i ←
+                          −−−
+                            −−−− h℘ ℘ (D)Vp , ⊆i ←
+                             −→ αD                 −−−
+                                                     −−
+                                                      −−
+                                                       −−−−  −− h℘ ℘ (D)Vp ≡¨ , ⊆i
+                                                            −→                  ¨
+                                                           α̈I ◦ α↓              ⊆
+
+such that lem. 2 below is satisfied.
+Lemma 2. Given a probabilistic property Φ ∈ ℘ (D)Vp , we have
+     α̈I ◦ α↓ ◦ αD (Φ) = λ ω . {sP (ω)} sP ∈ Φ
+                         hn                     oi
+                                                        .                                     t
+                                                                                              u
+                                                   ≡¨ ⊆
+Proof.        α̈I α↓ αD (Φ)
+                  ◦    ◦
+           n                                                      o
+= α̈I α↓ tP ∈ ℘ (D)Vp ∃s0P ∈ Φ : ∀ω ∈ Ω : tP (ω) = {s0P (ω)}
+       ◦                                                                Hdef. αD and ℘ (D)Vp I
+      n
+= α̈I sP ∈ ℘ (D)Vp       ∃tP ∈ ℘ (D)Vp : ∃s0P ∈ Φ : ∀ω ∈ Ω : tP (ω) = {s0P (ω)} ∧ ∀ω ∈ Ω :
+                    o
+  sP (ω) ⊆ tP (ω)                                                     Hdef. α↓ , ℘ (D)Vp and ⊆I
+                                                                                             ˙
+  hn                                                        oi
+= hn sP ∈ ℘o(D)n Vp ∃s0P ∈ Φ : ∀ω ∈ Ωoi: sP (ω) ⊆ {s0P (ω)}           Hset theory and def. α̈I I
+                                                              ≡¨ ⊆
+= λ ω . ∅ ∪ λ ω . {s0P (ω)} s0P ∈ Φ
+                                                    ≡¨ ⊆
+                                  Hsince sP (ω) ⊆ {s0P (ω)} implies sP (ω) = ∅ or sP (ω) = {s0P (ω)}I
+      λ ω . {s0P (ω)}
+    hn                          oi
+=                       s0P ∈ Φ                                                    Hdef. ≡¨ ⊆ .I   t
+                                                                                                   u
+                                 ≡¨ ⊆
+
+Example 17 (Probabilistic maximal trace collecting semantics). Continuing Ex. 7, the prob-
+abilistic maximal trace semantics is S +∞
+                                       p JPK ∈ Ω  D where D , ℘ (Σ
+                                                                              +∞
+                                                                                 ) so that
+the probabilistic maximal powertraces collecting semantics is S {{+∞}}
+                                                                p      JPK , α̈I ◦ α↓ ◦
+αD ({S +∞
+       p  JPK}) proving,  by Lem. 2, that
+                       JPK = λ ω . S +∞           ∈ ℘ Ω  ℘ ℘ Σ +∞
+                            hn                 oi
+              S {{+∞}}                                                      ≡¨ .
+                                                                       
+                p                     p JPK(ω)                                        t
+                                                                                      u
+                                                            ≡v
+
+Lemma 3. A probabilistic semantics sP ∈ D p satisfies a probabilistic property Φ ∈ ℘ (D)Vp
+                                                                  h i
+if and only if sP ∈ γD (Φ) if and only if α̈I ◦ α↓ ◦ αD ({sP }) ⊆¨ Φ   .                t
+                                                                                        u
+                                                                                        ≡¨ ⊆
+
+    The proof is straightforward from the definitions and is left to the reader.
+Example 18 (Probability of trace properties). Continuing Ex. 7, the probability that the trace
+semantics S +∞p JPK satisfies an observable property Φ ∈ F ⊆ ℘ (℘ (Σ
+                                                                          +∞
+                                                                             )) (such as determin-
+ism Φ = {{σ} | σ ∈ Σ }) is given, following Sect. 3, by the distribution S +∞
+                          +∞
+                                                                                   p JPK(µ) : F
+−→ [0, 1] such that S +∞                          +∞                          +∞
+                                                                   
+                        p            =    Pr   S         ∈ Φ  =  Pr    ∀ω : S           ∈Φ =
+                                                  p                       p
+                           JPK(µ)Φ                   JPK                         JPK(ω)
+Pr S p JPK(ω) ∈ {λ ω . Φ | Φ ⊆ Φ} = Pr S p JPK(ω) ∈ ↓{λ ω . Φ} which, by Lem. 3, is
+      +∞                                             +∞
+                                       
+                             0   0
+                                             i                                            i 
+    Pr α̈I ◦ α↓ ◦ αD ({sP }) ⊆¨ ↓{λ ω . Φ}            = Pr α̈I ◦ α↓ ◦ αD ({sP }) ⊆¨ λ ω . Φ
+                                h                                                 h
+                                               ≡¨ v                                           ≡¨ v
+    Z
+  =      χh      i (α̈I ◦ α↓ ◦ αD ◦ S +∞
+                                       p JPK(ω))dµ(ω).
+      Ω      λω.Φ                                                                                  t
+                                                                                                   u
+                   ≡¨
+                   v
+
+Semantics abstraction Now that we gained access to semantic properties, we can generalize
+h℘ (D) , ⊆i to any concrete domain hC, ≤i. We assume that we have a Galois connection with
+                                γ
+an abstract domain A: hC, ≤i ←−−−
+                                −−− hA, vi as mentioned above. However, it is required that
+                                α→
+C and A are measurable spaces (as before, their σ-algebra express observable behaviors),
+and that α and γ are measurable functions.
+    The semantics abstraction is now by composition. Thus, noting C p = Ω  C and
+A p = Ω  A, the concrete and abstract semantics domains are h℘ C p ≡≤ , ≤i           ¨ and
+                                                                                 
+    
+h℘ A p ≡v , v̈i.
+    The abstraction is defined by composition in terms of elements of C p and A p , and it
+is then lifted to powersets and equivalence classes to be coherent with the domains just
+mentioned. So, for sP ∈ C p , α ◦ sP ∈ A p and conversely, if tP ∈ A p , then γ ◦ tP ∈ C p . It
+defines the Galois connection
+                                         γ̈α      
+                          h℘ C p ≡¨ , ≤i
+                                       ¨ ←−−−
+                                            −− −− h℘ A p / ≡¨ v , v̈i
+                                              −→
+                                        ≤            α̈α
+pointwise where
+α̈α , λ [S ] . λ ω . α ◦ sP (ω)                            γ̈α , λ [T ] .
+              hn                             oi                              hn                                      oi
+                                    sP ∈ S                                        sP ∈ C p     ∃t ∈ T, sP ≤˙ γ ◦ t
+                                              ≡¨ v                                                                    ≡¨ ≤
+(it is easy to verify that these functions are well-defined, i.e. they do not depend on the
+representent picked for [S ] and [T ], and that they are properly measurable).
+Example 19 (Set of traces to traces abstraction). Continuing Ex. 7 and 17, consider the
+                                                                γ∪
+abstraction of sets of traces into traces h℘ (℘ (Σ +∞ )) , ⊆i ←
+                                                              −
+                                                              −−−−→
+                                                                α−
+                                                                   −− h℘ (Σ +∞ ) , ⊆i with α∪ (S ) ,
+                                                                  ∪
+   S and γ∪ (T ) = ℘ (T ) as first performed in most classical static analyses. The probabilistic
+S
+trace collecting semantics is
+   S {+∞} JPK , α̈α∪ (S {{+∞}} JPK) ∈ ℘ Ω  ℘ Σ +∞ ≡¨ ⊆
+                                                       
+      p                 p
+= α̈α∪ λ ω . S +∞
+        hn                     oi   
+                                                                        Hdef. S {{+∞}}
+               
+                   p JPK(ω) ≡¨                                                  p      JPK in Ex. 17I
+   n                            hn⊆                      
+= λ ω . α∪ (sP (ω)) sP ∈ λ ω . S +∞
+                                                   oi    o
+                                                                                           Hdef. α̈α∪ I
+                                        
+                                          p JPK(ω)             ≡¨ ⊆   ≡¨ ⊆
+   λ ω . α∪ S +∞
+ hn         n          ooi
+=               p JPK(ω)                                                                   Hdef. ≡¨ ⊆ I
+                            ≡¨ ⊆
+= λ ω . S +∞
+ hn                  oi
+          p   JPK(ω)                                                                Hdef. α∪ I      t
+                                                                                                    u
+                              ≡¨ ⊆
+
+Example 20 (Traces to reachability abstraction). Continuing Ex. 7, 17, and 19, consider the
+                                            γr
+reachability abstraction h℘ (Σ +∞ ) , ⊆i ←
+                                         −−−
+                                           −α− −− h℘ (Σ) , ⊆i such that αr (T ) , {s ∈ Σ | ∃σ, σ0 :
+                                             −r→
+σsσ ∈ T } collecting states along traces of T . Applying the above semantics abstraction, the
+     0
+
+probabilistic reachability semantics is
+
+   S rp JPK , α̈αr (S {+∞} JPK) ∈ ℘ Ω  ℘ Σ +∞ ≡¨
+                                                    
+                      p
+= α̈αr λ ω . S +∞
+         hn                  oi 
+                    p JPK(ω) ≡¨                                         Hdef. S {+∞}
+                                                                                 p   JPK in Ex. 19I
+   n                            ⊆
+                                                   oi o
+= λ ω . αr (sP (ω)) sP ∈ λ ω . S +∞
+                                 hn
+                                       p JPK(ω) ≡¨                                       Hdef. α̈αr I
+                                                        ⊆ ≡¨ ⊆
+= λ ω . αr S +∞
+   hn                       oi
+                  p JPK(ω) ≡¨                                                             Hdef. ≡¨ ⊆ I
+                                 ⊆
+
+= λ ω . {s ∈ Σ | ∃σ, σ0 : σsσ0 ∈ S +∞
+   hn                                               oi
+                                       p JPK(ω)}                                          Hdef. αr I
+                                                          ≡¨ ⊆
+
+The probabilistic reachability semantics is therefore the downward closed set of the function
+taking each scenario to the minimal reachability abstraction of its behavior.               t
+                                                                                            u
+
+Example 21 (Probability of invariance properties). Continuing the trace to reachability ab-
+straction example 20, the probability that a program invariant I ∈ ℘ (Σ) holds during execu-
+tion (assuming that the abstract property I is properly measurable) is
+
+S +∞
+  p JPK(µ)(γr (I))
+, Pr(S +∞
+       p JPK ∈ γr (I))                                             Hdef. 2 of property probabilityI
+=   Pr(α̈I ◦ α↓ ◦ αD (S +∞        ¨
+                                          
+                         p JPK) ⊆ {γr (I)} ≡¨ ⊆ )                                          HLem. 3I
+=   Pr(α̈αr ◦ α̈I ◦ α↓ ◦ αD (S +∞
+                                p JPK) ⊆ [{λ ω
+                                       ¨           . I}]≡¨ )
+                                                         ⊆
+                                                                        HGalois connexion αr , γr I
+=                         .
+    Pr(S p JPK ⊆¨ [{λ ω I}]≡¨ ⊆ )
+         r
+                                                                            Hdef. S rp JPK in Ex. 20.I
+Therefore we can define the invariant probability semantics Si JPK , λ I . Pr(S +∞    p JPK ∈
+γr (I)) = Pr(S rp JPK ⊆¨ [{λ ω . I}]). An axiomatic definition of the abstract semantics Si JPK
+can be calculated from the definition of S +∞p JPK in Ex. 7 using standard abstract interpreta-
+tion techniques. For example
+
+    Si JskipKI , Pr(S +∞
+                      p JskipK ∈ γr (I))                                            Hdef. Si JskipKI
+= Pr({ss | s ∈ Σ}
+               Z ∈ γr (I))                                                       Hdef. S +∞
+                                                                                         p JskipKI
+
+= Pr(s ∈ I) =          χI dµ                                                   Hdef. γr and Sect. 3I
+                   Ω
+
+    Si JC1 ;C2 KI , Pr(S +∞
+                         p JC 1 ;C 2 K ∈ γr (I))                                  Hdef. Si JC1 ;C2 KI
+=   Pr(S +∞           +∞
+         p JC 1 K # S p JC 2 K ∈ γr (I))                                        Hdef. S +∞
+                                                                                        p JC 1 ;C 2 KI
+=   Pr(S +∞                    +∞
+         p JC 1 K ∈ γr (I) ∧ S p JC 2 K ∈ γr (I))                                    Hdef. # and γr I
+=   Pr(S +∞                         +∞
+         p JC 1 K ∈ γr (I)) × Pr(S p JC 2 K ∈ γr (I))                          HProbability theoryI
+= Si JC1 KI × Si JC2 KI                                                                 Hdef. Si JCKI
+and similarly for other commands using fixpoint abstraction [6, Th. 7.1.0.4-(3)] for loops.
+                                                                                                    t
+                                                                                                    u
+The series of examples 7, 17, 19, 20, and 21 shows that the probabilistic abstract interpre-
+tation framework is compositional in that the abstraction of an abstraction is an abstraction.
+Sec. 6.2 below makes the link with classical static analysis approaches.
+6.2 (II) Abstracting the scenario space Ω
+Definition The scenario space Ω is chosen arbitrarily among all the measured spaces that
+could describe the random behavior at hand. Several Ω spaces could describe the same prob-
+abilistic system, or we might want to “group” several scenarios together because they look
+the same from the level of details we need.
+    Satisfyingly enough, it is possible to change the Ω space by a simple abstraction. Let Ω
+be a measurable space with a distribution µ, and Ω0 be a set. Suppose there exists a surjective
+mapping q : Ω  Ω0 , then it is possible to abstract a probabilistic semantics expressed
+over Ω by one over Ω0 .
+    First, we define the observable events on Ω0 as the smallest set making q measurable.
+We note A p (Ω) , Ω  A for the probabilistic semantics domain over Ω and hA, v, ti.
+Then                                       γΩ,Ω0              
+                       h℘ A p (Ω) ≡¨ , v̈i ←
+                                           −−−
+                                             −−
+                                              −−
+                                              α −−−−− h℘ A p (Ω0 ) ≡¨ , v̈i
+                                                 −→
+                                                  −→
+                                                  0
+                                                Ω,Ω
+
+where
+           γΩ,Ω0 , λ [S ] . sP ∈ A p ∃s0P ∈ S 0 : ∀ω ∈ Ω : sP (ω) v s0P (q(ω))
+                  h          n                                                oi
+                                                                                ≡¨ v
+
+           αΩ,Ω0 , λ [S 0 ] . λ ω0 ∈ Ω0 . tω∈q−1 ({ω0 }) s(ω) s ∈ S
+                  h           n                                     oi
+                                                                     ≡¨ v
+and it can be verified that these definitions do not depend on the chosen representants S and
+S 0.
+     The law µ0 on Ω0 is the image of the law µ by q, i.e. for all measurable sets X 0 ⊆
+Ω0 , µ0 (X 0 ) = µ(q−1 (X 0 )).
+Non-determinism as an abstraction Merging scenarios by using a surjective q that identi-
+fies their image amounts to forgetting the probabilistic information on them, and seeing them
+just as a “new scenario”. It means that when in the new compound scenario, the program can
+actually non-deterministically be in either one of the initial scenarios. That is why all their
+semantics are joined in the αΩ,Ω0 definition, and the probability of the new scenario is the
+sum of the probabilities of the source ones.
+     Thus, non-determinism is simply expressible in our framework by the Ω-abstraction. And
+while non-determinism is expressible between some scenarios, all the other probabilistic
+informations about the other scenarios are kept unchanged and used. Moreover, the non-
+determinism impacts as little as possible because the new compound scenario still behaves
+well with respect to the rest of the semantics.
+Classical abstract interpretation as an abstraction Along those lines, it is natural to find
+classical abstract interpretation as a limit Ω-abstraction: forgetting all probabilistic informa-
+tion in the semantics should give back the classical abstract interpretation framework.
+     It is exactly what happens if Ω0 is taken as a singleton Ω• = {•} with the trivial probability
+measure on it (in this case, the semantics describes anything that can happen as the join of
+all possible outcomes, without knowing what is the probability for each actual behavior). We
+call this abstraction the “safe  abstraction”.
+                                              γΩ,{•}              
+                        h℘ A p (Ω) ≡¨ v , v̈i ←
+                                              −−−
+                                                −−
+                                                 −−
+                                                 α −−
+                                                    −→−−− h℘ A p (Ω• ) ≡¨ , v̈i
+                                                     −→                   v
+                                                  Ω,{•}
+                                                                               
+where A p (Ω• ) , {•}  A is isomorphic to A, and so h℘ A p (Ω• ) ≡¨ v , v̈i is order-
+isomorphic to h℘ (A) ≡¨ v , v̈i.
+                        
+    In classical abstract interpretation, we are usually just interested in properties such as
+S JPK] v Q. It means that when we have a semantics that can be any element of QP ∈ ℘ (A),
+we say that the most precise abstract state describing it is tQP . It amounts to applying the
+following join-abstraction
+                                                    γt
+                                 h℘ (A) ≡¨ , v̈i ←
+                                                 −−−
+                                                   −−−−− hA, vi
+                                         
+                                                    −→
+                                                     −→  αt
+where
+                        αt , λ [S ] .              and γt , λ Q . [↓ Q]≡¨ .
+                                        G
+                                              Q
+                                        Q∈S
+    This Galois connection abstracts the probabilistic abstract interpretation framework back
+to the classical abstract interpretation framework, an abstraction which is not always express-
+ible in other more specific frameworks e.g. [24,26,25].
+6.3   (III) Abstracting probabilistic semantics by distributions
+Law-abstraction Starting from the abstract probabilistic semantics of Sect. 6.1
+                 S p JPK] ∈ A p , Ω  A, where hA, vi is a cpo,
+we have the semantic properties in the domain
+                                 ↓ S p JPK]
+                                h          i     
+                                              ∈ ℘ A p ≡¨ v .
+                                                  ≡¨ v
+In this semantics, the dependencies between scenarios and the associated abstract seman-
+tics have been preserved. But this is something that we may not desire for static analysis
+because it would lead to combinatorial explosion. One solution considered in Sect. 6.2 is
+to abstract the scenario space Ω. Another abstraction is to consider the distribution of the
+abstract semantics, that is, the function giving the probability of any observable abstract
+property. Remembering only the distribution from a measurable function is actually an ab-
+straction. Note that usual probabilistic analysis tools start actually from (abstractions of) this
+level of abstraction to build their analysis e.g. [1,3,13,15,21,28,29], lacking the insight and
+soundness justifications that we developed above.
+     The order between the laws should reflect the intuition we have on lattices and logi-
+cal implication. The information that we need from the distribution is actually restricted to
+downward closed sets because we want to answer questions like “What is Pr(S p JPK] v Q) ?”,
+which is given by the function λ Q . S p JPK] (µ)(↓ Q) (where ↓ is this time the classical down-
+ward operator in the lattice A).
+     Thus, we say that a law ν ∈ LA (LA denotes the set of probability laws on A, LA ⊆
+℘ (A) −→ [0, 1]) is more precise than another one ν0 if it puts more weight on the bottom of
+the abstract lattice A. That is, the logical order between laws on A is
+                           ν  ν0 ⇐⇒ ∀Q ∈ A : ν(↓ Q) ≥ ν0 (↓ Q)
+The idea behind this logical order is essential to the understanding of the whole approach. As
+usual, logical orders should reflect that smaller abstract properties imply greater ones. Here,
+the intuition on the order ν  ν0 is that ν assigns a higher probability than ν0 to more precise
+properties in hA, vi, so more precise properties have better chances to hold.
+     Classically, it is safe to approximate x ∈ [1, 10] by x ∈ [1, 20]. It is just less precise,
+because [1, 10] ⊆ [1, 20]. In the probabilistic case, the analogous situation would be “x ∈
+[1, 10] is true with probability one”, approximated by “x ∈ [1, 10] with probability 1/2 and
+x ∈ [1, 20] with probability 1/2”. Of course, the former situation is more precise than the
+second one, and this is reflected by the  order.
+     Formally, the  order checks that anywhere in the lattice, the most precise law is at least
+as precise as the other one, with at least as much probability.
+    It is interesting to note that as we mentioned before, if Ω is shrunk to a singleton Ω• , the
+only valid probabilities for properties are 0 and 1, and the  order boils down to v between
+abstract states and gives back the classical abstract interpretation framework.
+    The order  is then lifted to the powersets by using the Hoare order once again, with
+N, N 0 ⊆ LA
+                       N ¨ N 0 ⇐⇒ ∀ν ∈ N : ∃ν0 ∈ N 0 : ν  ν0 .
+    In fact, we take for LA a subset of the laws on A because some laws do not have a
+meaning for the semantics at hand. If a non-biased coin is tossed, it makes no sense to speak
+of having tails with probability 1/3. It is not a proper abstract semantics. To circumvent this
+issue, we restrict from now on LA to the elements l that have at least one corresponding
+function, i.e. a function in A p such that f (µ) = l.
+    We are now ready to define the Galois connection that unifies all of this
+                                              γL
+                             h℘ A p ≡¨ v , v̈i ←
+                                               −−− −− h℘ (LA ) ≡¨ , i
+                                                  −→                ¨
+                                                              
+                                                 −
+                                                 α−
+                                                  L              
+
+
+where αL , λ [S ]≡¨ v . {s(µ) | s ∈ S } ≡¨  and γL , λ [N]≡¨  . {s ∈ A p | s(µ) ∈ N} . As
+                                                                    h                i
+                                                                                        ≡¨ v
+usual, it is easily shown that these functions are well-defined regardless of the chosen repre-
+sentant of the equivalence classes.
+Example 22 (Probabilistic constant propagation). Consider the very simple probabilistic
+program P : x = 0 23 ⊕ x = 1 whose abstract probabilistic semantics is defined by Ω =
+{ω0 , ω1 } and the constant propagation lattice A , {⊥, >}∪Z ordered by ∀z ∈ Z : ⊥ @ z @ >
+as
+      S p JPK] (ω0 ) = 0,      µ({ω0 }) = 32 ,    S p JPK] (ω1 ) = 1,  µ({ω1 }) = 13 .
+The strongest probabilistic program property is
+            ↓ S p JPK]   = λ ω . ( ω = ω0 ? {⊥, 0} : {⊥} | ω = ω1 ? {⊥, 1} : {⊥} )
+           h           i   hn                                                     oi
+                     ≡¨                                                                               ≡¨
+                                   .                 .
+                 i  that e.g. [λ ω {⊥, 0}]≡¨ v̈ [λ ω {⊥, 0, >}]≡¨ since 0 v >. We have [{ν}]≡¨  =
+Thehorder v̈ is such
+               ]
+αL ↓ S p JPK        and ν ≺ ν as follows (assuming Z ⊆ (Z \ {0, 1}) ∪ {>})
+                               0
+       
+                ≡¨
+
+                            1
+
+                            T                     P     {⊥, Z} {⊥, 0, Z} {⊥, 1, Z} {⊥, 0, 1, Z}
+           0         2/3        1/3    0     ν(↓ P)            0             2
+                                                                             3
+                                                                                           1
+                                                                                           3      1
+          -1         0           1     2
+                                             ν (↓ P)
+                                              0
+                                                               0            0.5           0.2     1
+                            T                                                                              t
+                                                                                                           u
+
+Example 23. The final distribution of the constant and parity analysis of a simplified version
+P’ of the probabilistic program P of Ex. 6 is provided below
+                                                                            1
+
+                                                                            T
+                           x = 0 23 ⊕ x = 1;                        2/3
+                                                        2/3                       1/3      1/3
+                           if (x = 0) then             x = 0       y even        y odd    x = 1
+
+                             y = 2 14 ⊕ y = 4
+                                                        2/3                                1/3
+                           else                                                  x = 1    x = 1
+                                                      x = 0        x = 0
+                                                                                          y odd
+                             y = 1 51 ⊕ y = 3         y even       y odd         y even
+
+
+
+                                Program P’                                  T
+                                                                                                           t
+                                                                                                           u
+Example 24. Note that it is not a paradox to have in the abstract, for example :
+                     Pr (x ∈ [0, 10]) > Pr (x ∈ [0, 5]) + Pr (x ∈ [5, 10])
+Indeed the analysis may not have managed to infer the exact value of Pr (x ∈ [0, 5]) by lack
+of completeness, but only an under-estimation.                                             t
+                                                                                           u
+In practice, distributions need only to be considered for atoms of atomic lattices (x = 0,
+y even 23 ⊕ x = 1, y odd in Ex. 23) and more generally only for the join-irreducible
+elements. Further examples based on sets of probability distributions are given in [21].
+Law-abstraction transformers Along with the abstract domain that we just described, it is
+essential to construct the corresponding abstract transformers.
+    They are operators that take as input a (set of) semantic properties distribution and trans-
+form it according to their corresponding statement, over-approximating the concrete seman-
+tics of the statement.
+    Let us say that a statement S has a corresponding concrete transformer F S : D p −→ D p
+defined as F Sp (λ ω . Xω ) , λ ω . FωS (Xω ), following Sec. 4.2.
+    It follows from this definition that for any s ∈ DVp , the distribution of s is transformed by
+F S in the following way, where
+                               Z Φ ⊆ D                       Z
+           Pr F S (s) ∈ Φ =          χΦ FωS (s(ω)) dµ(ω) =          χ(FS )−1 (Φ) (s(ω))dµ(ω)   (1)
+                                                                     ω
+                                  Ω                              Ω
+i.e. to know the probability that a semantic property is verified after applying a transformer,
+we measure the probability of the scenarios leading to that property after the transformation.
+    In the general case, this integral cannot be simplified. In particular, it cannot be expressed
+generally as a function of the input distribution s only. As a consequence, there is no straight-
+forward way to go from a concrete transformer to an abstract one that transforms elements
+                   ¨ other than by using the classical formula: (F S )] = α ◦ F S ◦ γ where α and
+of h℘ (LA ) ≡¨  , i,
+            
+γ are the appropriate abstraction and concretization functions that link the abstract domain
+to the most concrete one.
+    In practice, one has to design the transformers by hand, making sure that they are over-
+approximations of the above mentioned optimal abstract transformers. Note that this is a
+process that was made silently in the related works, but taking them as axioms without prov-
+ing their soundness in respect to the concrete semantics (see e.g. Sect. 8.4 and 8.5).
+     We see here that the precision of the sanity checker V (see Sect. 5.2) is crucial to the
+precision of the abstract transformers. Indeed, the smaller the set F S ◦ γ, the more precise
+(F S )] is. It makes sense: if (F S )] has to be sound with respect to the “right” concrete seman-
+tics and some “useless” ones, it is less precise than if it just has to account for the right ones.
+That is why defining precise sanity checkers is so important to easily craft sound and precise
+abstract transformers.
+   But the issue is not as problematic as it may seem. Indeed, in the vast majority of cases,
+equation (1) can be further simplified to only depend upon the distribution of s.
+   When the transformer corresponds to a non-random statement, then by definition the
+operators Fω are all equal as seen
+                               Z in Ex.   8, and the equationZboils down to
+                                             
+          Pr F S (s) ∈ Φ =         χΦ F S (s(ω)) dµ(ω) =       χΦ (F S (ω))ds(µ)(ω)
+                                  Ω                              Ω
+where “ds(µ)(ω)” denotes that the integral is taken according to the probability measure of
+s. Thus the new distribution is now computed as a simple function of the distribution of s,
+an information that is kept in the abstract state in the h℘ (LA ) ≡¨  , i
+                                                                         ¨ domain.
+                                                                 
+    Of course, to apply to the h℘ (LA ) ≡¨  , i
+                                               ¨ domain, this process has to be lifted pointwise
+                                       
+to sets (and thus equivalence classes) — it is straighforward.
+
+Example 25. Suppose that x is a random integer variable in a fixed program, the statement
+x++ would have such an abstract transformer. Indeed, the action of the statement does not
+depend on the actual value of x. In any scenario, it increments the value of x by one. Eval-
+uating the above integral, we see that, for instance, the probability of x being 4 after the
+transformer is the probability of x being 3 before, which is exactly what we expect.       t
+                                                                                           u
+
+    As we just saw, it is far easier to define abstract transformers for non-random statements
+than for random ones. So how should we craft transformers for random statements?
+    First, let us note it is a good thing that non-random transformers are seamlessly lifted
+to the probabilistic case. It is certainly desirable. On the other hand, building the abstract
+transformers for random statements requires more knowledge because we have to create a
+function as precise as possible verifying the soundness equation, without formal indication
+on how to do it. It looks pretty normal after all, because handling probabilistic behaviors
+must necessarily imply more work at some point.
+    That being said, our experience is that in most practical instantiations of the frame-
+work, there will not be that many probabilistic constructs to find transformers for (typically,
+just calls to rand()-like functions). For these statements, the probabilistic behavior is well-
+known, and sound abstract transformers are pretty straightforward to build.
+
+7     Iterating in the abstract and branch prediction
+The goal of this section is to show how to instrumentalize all the theory that has been de-
+veloped so far to build a probabilistic static analyzer. Essentially, it boils down to building
+as precise abstract transformers as possible for classic programming languages constructs
+such as conditional and loops. Once this is done, it just remains to use classical abstract
+interpretation based fixpoint approximation through custom iteration schemes, e.g. [9].
+7.1   Conditionals
+Knowing the semantic properties distribution after a conditional requires to know as pre-
+cisely as possible the probability that the condition is actually true or false. It is intuitively
+clear: the more a branch is likely to be executed, the more it will have an impact on the final
+outcome.
+     Formally, assume that Q ∈ A, l s ∈ LA is the law of a semantics s ∈ DVp , S is the
+statement “if b then C1 else C2 ”, and assume that the probability that the condition b
+is true when evaluated is fixed and equal to pb , then for any Φ ∈ ℘ (A)
+
+  JSK(l s )(Φ) = Pr(JSK(s) ∈ Φ)                                            Hdef. distributionI
+                           
+= Pr JC1 K(s) ∈ Φ ∧ JbK(s) ∨ (JC2 K(s) ∈ Φ ∧ J¬bK(s))
+                                                       
+= Pr JC1 K(s) ∈ Φ ∧ JbK(s) + Pr JC2 K(s) ∈ Φ ∧ J¬bK(s)                   Hprobability theoryI
+                                                                    
+= pb × Pr JC1 K(s) ∈ Φ | JbK(s) + (1 − pb ) × Pr JC2 K(s) ∈ Φ | J¬bK(s) Hcond. prob., Sec.3I
+
+The abstract transformer of statement S depends heavily on pb . Unfortunately, it may be the
+case that the analysis cannot determine the exact value of pb . There can be two main reasons
+for that
+–Lack of precision: the evaluation of the condition may involve variables that we do not
+  have precise enough information about. Moreover, as we do not have always the optimal
+  abstract transfer functions, we are likely to lose precision along the way: the probability that
+  we know for a condition to be true is unfortunately just a minoration (because, for example,
+  the analyzer could show that the condition is met with probability only 0.5 instead of 0.7
+  by lack of completeness).
+–Measurability: the condition is not probabilistic, or we do not have the necessary proba-
+  bilistic setting to determine it (it may have been abstracted away by an Ω-abstraction from
+  Sect. 6.2). Indeed, the previous calculus is valid only if the events JbK(s) (b is true) and
+  J¬bK(s) (b is false) are observable. Otherwise, the value of pb is not even defined.
+    Whatever the cause of the uncertainty may be, we end up with pb being unknown in a
+set pb ∈ Pb ⊆ [0, 1]. At this point, the best is to separately analyze the branches of the condi-
+tional and compute P1 (Φ) = Pr JC1 K(s) ∈ Φ | JbK(s) and P2 (Φ) = Pr JC2 K(s) ∈ Φ | J¬bK(s) .
+                                                                                                 
+Then the set of possible outcome distributions is {l ∈ LA | ∃p ∈ Pb : ∀Φ ∈ ℘ (A) : l(Φ) =
+pP1 (Φ) + (1 − p)P2 (Φ)}.
+    In the same spirit, if P1 and/or P2 cannot be accurately determined, then their values
+belong to some subsets of [0, 1] that we try to compute as precisely as possible.
+    This process must then be lifted to sets (and then easily to equivalence classes) to acco-
+modate the abstract domain h℘ (LA ) ≡¨ , i. ¨
+                                        
+                                         
+
+
+7.2     Loops
+As usual, loops are even more difficult to analyze. It combines the issues of evaluating con-
+ditional probabilities with the need to evaluate the number and effects of iterating through
+the loop.
+    We describe here a few strategies to design abstract transformers for while loops. There
+are many others that could apply to more specific cases, but we will remain as general as
+possible to give a good overview. We assume we have the statement S: “while b do C”.
+The general case In the favorable case, the probability of entering the loop after i ≥ 0
+iterations is known, and we denote it by ploop (i). Following the same idea than in the case of
+the conditional, we have
+   JSK(l s )(Φ) = Pr(JSK(s) ∈ Φ)                                              Hdef. distributionI
+= Pr(JSK(s) ∈ Φ ∧ 0 iteration) + Pr(JSK(s) ∈ Φ ∧ ≥ 1 iterations)        HdichotomyI
+= Pr(JSK(s) ∈ Φ∧0 iteration)+Pr(JSK(s) ∈ Φ∧1 iterations)+Pr(JSK(s) ∈ Φ∧≥ 2 iterations)
+= ...                                                                             HdichotomyI
+   X
+=      Pr(JSK(s) ∈ Φ ∧ i iterations)           Hconverges because positive terms and sum ≤ 1I
+   i≥0
+   X
+=      ploop (i) × Pr(JSK(s) ∈ Φ | i iterations)                                 Hcond. prob.I
+      i≥0
+     The nice thing here is that the computation of the iterations is separate for each number
+of iterations. For i ≥ 0 iterations, the transformer of the loop is simply the composition of the
+conditional evaluation and the body execution i times. The second term that accounts for the
+probability that the loop actually does not terminate cannot be a priori eliminated, although
+it can sometimes be ruled out if the analysis does have more information on the context.
+     As in the conditional case, the crux of the matter is to obtain as good evaluations as
+possible for ploop (i) and the body transformer.
+Non-probabilistic loops If the truth of the condition b of the loop is not a measurable
+semantic property, then the analysis cannot determine what is the probability to enter the
+loop. Thus ploop (i) is only known to be anything in [0, 1], and the analysis has to contain the
+set of all corresponding possible probabilistic measures.
+    As usual, custom widening operators may have to be used to guarantee termination de-
+pending on the underlying abstract domain.
+An example of an ad-hoc loop transfer function We now present a particular case of a
+loop transformer that may apply in a variety of cases, as an example to show how to craft
+specific loop abstract transformers for specific situations.
+    Suppose that the analyzer knows that the loop always terminates and that ploop (i) de-
+creases as i increases, but that it cannot deduce from the body of the loop how it does so. In
+that case, the above equation is of no practical use. One way would be to go with the transfer
+function from 7.2 as it is sound, but it can be quite imprecise.
+    The approach we choose here is to unroll the loop for N > 0 iterations and over-
+approximate anything that can happen after. Reusing the above calculus, we have
+
+  JSK(l s )(Φ) = Pr(JSK(s) ∈ Φ)                                                         Hdef. distributionI
+  X
+=     ploop (i) × Pr(JSK(s) ∈ Φ | i iterations)                                       Hcond. proba. Sec.3I
+    i≥0
+    XN                                                    X
+=           ploop (i) × Pr(JSK(s) ∈ Φ | i iterations) +         ploop (i) × Pr(JSK(s) ∈ Φ | i iterations)
+      i=0                                                 i>N
+
+
+By hypothesis, for all i > N, ploop (i) ≤ ploop (N). So we deduce that
+                   X
+                        ploop (i) × Pr(JSK(s) ∈ Φ | i iterations) ≤ ploop (N)
+                         i>N
+    In that case, the transfer function for the first iterations is thus calculated by simply
+composing the body transfer function and the conditional N times, we note it lN . Then to
+take the second term into account, the set of resulting distributions is {l ∈ LA | ∀Φ ∈ ℘ (A) :
+|l(Φ) − lN (Φ)| ≤ ploop (N)}. The soundness is guaranteed by the above calculus.
+    Note that the transformer could be made more precise because the uncertainty applies
+only to properties that are impacted by the execution of the body, we do not take that into
+account in the above definition.
+    This approach can be made even more precise as N need not be fixed in advance: the
+loop can be iterated until the probability of going through it again is less than a specified
+cutoff ε > 0 (so that the source of imprecision ploop (N) is tightly bounded) ; and if it is not
+witnessed after a specified number of iterations Nmax , then the above mechanism is used.
+
+8      Related work: some well-known techniques as probabilistic
+       abstractions
+8.1     Markov chains/decision processes
+Markov chains are random discrete transitions systems with a finite or countable number of
+possible states such that the next state depends only on the current state and not on the past
+or the future. Assuming in Ex. 7 that S +∞
+                                        p JPK is a stationary stochastic process (all executions
+do terminate) on a countable state space Σ (for simplicity on the non-negative integers), the
+Markov chain with the transition matrix [succ(s, s0 )] s,s0 ∈Σ has the same steady-state behavior,
+and similar short-term statistics [20, Proposition A.1.1]. In case of non-stationarity (non-
+termination), alternatives are to add history (considering states in Σ 0 , Σ + ) or to define
+Prhs, s0 i , limn→∞ 1n Pr(S +∞                        +
+                            p JPK ∈ {σss σ | σs ∈ Σ ∧ s σ ∈ Σ
+                                         0 0               0 0     +∞
+                                                                      }}). So every process is
+(almost) Markov, which justifies this standard abstraction of probabilistic program semantics
+[22].
+8.2 Probabilistic model checking
+Probabilistic model checking [11] is often based on the Markov chain abstraction of Sect. 8.1.
+The fundamental notion of probabilistic reachability for Markov decision processes can be
+generalized to programs by considering the abstraction α(X) , λ s . Pr(S +∞    p JPK{s} ∩ γr (X) ,
+∅) of the maximal trace semantics similar to Ex. 20. It is further abstracted by the probability
+interval abstraction αm (X) , min{α(X)s | s ∈ Σ} and α M (X) , max{α(X)s | s ∈ Σ} which
+is computable for finite systems [3, Sect. 6], [10, Sect. 3], [11, Sect. 4], or their reduced
+product [29, Sect. 3], etc. However programs generally have an unbounded concrete seman-
+tics so a (traditional) finite abstraction is often too imprecise [8]. This is the main reason for
+considering infinitary abstractions in this paper.
+8.3 Quantitative abstraction
+[24,26] propose a formulation of abstract interpretation on Hilbert spaces for real or complex
+quantitative abstractions of distribution-based semantics which can be reformulated using
+abstraction (2) of traces (e.g. where states are sets of λ-terms and transitions are reductions
+of these λ-terms). However, they do not stick to the usual soundness notion [26, Sect.5.2]:
+they are interested in behaviors on expectations and the “strict” soundness that we enforced
+from the beginning has to be relaxed using more permissive concretization functions.
+8.4 Probabilistic strongest postcondition semantics
+Following Ex. 7, we let hΩ, E, µi be a probability space. The probabilistic semantics postu-
+lated in [14] is a distribution transformer abstracting the probabilistic maximal trace seman-
+tics S +∞
+       p JPK : Ω  Σ
+                          +∞
+                              .
+    Given a distribution δ ∈ LΣ of the initial states, the abstraction α s : (Ω  ℘ (Σ +∞ ))
+−→ (LΣ −→ LΣ ) of X ∈ ℘ (Σ +∞ ) is the distribution    of the final states, if any, so that
+                                .
+                                           X
+                       α s (λ ω X(ω))δs ,
+                                        0
+                                               δ(s) × Pr(∃σ : sσs0 ∈ X + )                  (2)
+                                           s∈Σ
+                                          +∞
+The abstract semantics is Ss JPK , α s (S p JPK). For example
+
+  α s (S +∞
+         p JskipK)δs = α s ({ss | s ∈ Σ})δs
+                     0                     0
+                                                                               Hdef. S +∞
+                                                                                       p JskipKI
+  X
+=      δ(s) × Pr(s = s0 ) = δ(s0 )                              Hdef. α s so that Ss JskipKδ = δI
+    s∈Σ
+
+  α s (S +∞ Jif c then A else BK)δs0
+  X p
+=      δ(s) × Pr(∃σ : sσs0 ∈ {sσ0 | EJcKs ∧ sσ0 ∈ S +∞   +       0             0
+                                                    p JAK } ∪ {sσ | EJ¬cKs ∧ sσ ∈
+    s∈Σ
+    S +∞   +
+      p JBK })
+                                                   Hdef. α s and S +∞
+                                                                   p Jif c then A else BKI
+    X
+=         δ(s) × (Pr(EJcKs) × Pr(∃σ : sσs0 ∈ S +∞   +
+                                               p JAK ) + (1 − Pr(EJcKs)) × Pr(∃σ : sσs ∈
+                                                                                      0
+
+    s∈Σ
+    +∞     +
+  S
+  X p JBK }))                                                          Hprobability lawI
+=     δ(s) × (c × Pr(∃σ : sσs ∈ S p JAK ) + (1 − c) × Pr(∃σ : sσs ∈ S p JBK+ ))
+                             0    +∞   +                         0    +∞
+
+    s∈Σ
+                                 Hby [14] implicitly assuming that Pr(EJcKs) = c where c ∈ R∗ I
+= c × α s (S +∞      0                   +∞
+             p JAK)δs + (1 − c) × α s (S p JBK)δs
+                                                  0
+                                                                                                Hdef. α s I
+
+proving that Ss Jif c then A else BK = c×Ss JAK+(1−c)×Ss JBK pointwise and similarly
+for other commands using fixpoint abstraction [6, Th. 7.1.0.4-(3)] for loops.
+    These theorems are, up to logical notations, the axioms postulated in [14]. The proba-
+bilistic strongest postcondition abstraction in equation (2) is frequently used as collecting
+semantics for forward static analysis e.g. [21] for Markov decision processes.
+8.5   Probabilistic weakest precondition semantics
+Whereas [14] is a forward abstraction as explained in Sect. 8.4, [15,23] is the corresponding
+backward abstraction providing probabilistic
+                                    X        weakest preconditions
+                        αw (X)δs ,      Pr(∃σ : sσs0 ∈ X + ) × δ(s0 )                     (3)
+                                         s0 ∈Σ
+The abstract semantics is Sw JPK , αw (S +∞
+                                         p JPK). For example
+
+
+  Sw JC1 ;C2 Kδ = αw (S +∞ p JC 1 ;C 2 K)δ                                           Hdef. Sw JPKI
+= λs.
+       X
+                                   +∞      +     +∞     +
+             Pr(∃σ : sσs ∈ S p JC1 K # S p JC2 K ) × δ(s )
+                            0                                  0
+                                                                     Hdef. αw and S +∞
+                                                                                     p JC 1 ;C 2 KI
+        0 ∈Σ
+       sX
+= λs.        Pr(∃σ0 , s00 , σ00 : sσ0 s00 ∈ S +∞      +   00 0    +∞      +
+                                              p JC 1 K ∧ s σs ∈ S p JC 2 K ) × δ(s )
+                                                                                  0
+
+        s0 ∈Σ
+                                                                Hdef. # with sσs0 = sσ0 s00 σs0 I
+                                                                                        
+= λs.
+        X                                        X
+                                +∞     +                                +∞     +
+                                                   Pr(∃σ : s σ s ∈ S p JC2 K ) × δ(s )
+                           0
+                                             
+                                                     00  0 00 00
+                                                                                         
+                                                                                      00 
+                Pr(∃σ : sσs ∈ S p JC1 K ) × 
+        s0 ∈Σ                                      s00 ∈Σ
+                                                                              Hconditional probababilityI
+= λ s . αw (S +∞            0.
+                                 X
+              p JC 1 K)(λ s          Pr(∃σ : s σ s
+                                            00     0   00 00
+                                                               ∈ S +∞      +
+                                                                   p JC 2 K ) × δ(s ))(s)
+                                                                                   00
+                                                                                               Hdef. αw I
+                                s00 ∈Σ
+= λs.   αw (S +∞
+              p  JC 1 K)(α w (S +∞
+                                p JC 2 K)(δ))(s)                                               Hdef. αw I
+= λ s . Sw JC1 K(Sw JC2 K(δ))(s)                                                            Hdef. Sw JCKI
+= Sw JC1 K ◦ Sw JC2 K(δ)                                                                         Hdef. ◦I
+
+which is the definition of Sw JC1 ;C2 K postulated in [15, Sect. 4]. The probabilistic choice
+C1 p ⊕ C2 requires additional hypotheses as in Sect. 8.1 while iteration is handled by fixpoint
+abstraction [6, Th. 7.1.0.4-(3)]. The probabilistic weakest precondition abstraction (3), or at
+least its discrete equivalent, is frequently used as collecting semantics for backward static
+analysis e.g. [22,29] for Markov decision processes and further abstracted by the probabilis-
+tic intervals of Sect. 8.2.
+
+9     Future work and conclusion
+We have introduced new principles of probabilistic abstract interpretation for designing prob-
+abilistic semantics and static analysis methods. The framework is very general, highly ex-
+pressive so as to set forth any probabilistic and computational situation. The framework sepa-
+rates probabilities (µ) from semantics (S p JPK) so the probabilistic and semantics abstractions
+are self-reliant. Their abstractions can each be fine-tuned independently by easy adaptation
+of standard proof and static analysis methods.
+    Future work includes the case of absence of a best abstraction, the study of relational law-
+abstractions, improvement of branch prediction, implementation and experiments. It will
+also be essential to develop precise widening operators and abstract transformers to keep
+enough precision during the fixpoint calculation.
+    Work supported in part by the CMACS NSF Expeditions in Computing award 0926166.
+References.
+ [1] Camporesi, F., Feret, J., Koeppl, H., Petrov, T.: Automatic reduction of stochastic rules-based models
+     in a nutshell. AIP, vol. 1281(2). Amer. Inst. of Physics (2010)
+ [2] Chadha, R., Viswanathan, M., Viswanathan, R.: Least upper bounds for probability measures and their
+     applications to abstractions. LNCS 5201, 264–278. Springer (2008)
+ [3] Coletta, A., Gori, R., Levi, F.: Approximating probabilistic behaviors of biological systems using ab-
+     stract interpretation. Springer 229(1), 165–182 (2009)
+ [4] Cousot, P.: Constructive design of a hierarchy of semantics of a transition system by abstract interpre-
+     tation. TCS277(1–2), 47–103 (2002)
+ [5] Cousot, P., Cousot, R.: Abstract interpretation: a unified lattice model for static analysis of programs
+     by construction or approximation of fixpoints. POPL. 238–252 (1977)
+ [6] Cousot, P., Cousot, R.: Systematic design of program analysis frameworks. POPL. 269–282 (1979)
+ [7] Cousot, P., Cousot, R.: Abstract interpretation frameworks. J. Logic and Comp. 2(4), 511–547 (1992)
+ [8] Cousot, P., Cousot, R.: Comparing the Galois connection and widening/narrowing approaches to ab-
+     stract interpretation. PLILP ’92. LNCS 631, 269–295. Springer (1992)
+ [9] Cousot, P., Cousot, R., Feret, J., Mauborgne, L., Miné, A., Rival, X.: Why does Astrée scale up? FMSD
+     35(3), 229–264 (2009)
+[10] D’Argenio, P., Jeannet, B., Jensen, H., Larsen, K.: Reduction and refinement strategies for probabilistic
+     analysis. PAPM-PROBMIV, LNCS 2399, 57–76. Springer (2002)
+[11] Forejt, V., Kwiatkowska, M., Norman, G., Parker, D.: Automated verification techniques for proba-
+     bilistic systems. SFM’11. LNCS 6659, 53–113. Springer(2011)
+[12] Hansson, H., Jonsson, B.: A logic for reasoning about time and reliability. FAC 6(5), 512–535 (1994)
+[13] Hehner, E.: Probabilistic predicative programming. MPC’2004. LNCS 3125, 169–185. Springer (2004)
+[14] Hehner, E.: A probability perspective. FAC 23(4), 391–419 (2011)
+[15] Katoen, J.P., McIver, A., Meinicke, L., Morgan, C.: Linear-invariant generation for probabilistic pro-
+     grams: Automated support for proof-based methods. SAS’2010. LNCS 6337, 390–406. Springer (2010)
+[16] Klenke, A.: Probability Theory: A Comprehensive Course. Springer (2007)
+[17] Kozen, D.: Semantics of probabilistic programs. JCSS22, 328–50 (1981)
+[18] Kwiatkowska, M., Norman, G., Parker, D.: Using probabilistic model checking in systems biology.
+     PER 35(4), 14–21 (2008)
+[19] McIver, A., Morgan, C.: Abstraction, Refinement and Proof for Probabilistic Systems. Springer (2005)
+[20] Meyn, S.: Control Techniques for Complex Networks. CUP(2007)
+[21] Monniaux, D.: Abstract interpretation of probabilistic semantics. SAS’2000. LNCS 1824, 322–339.
+     Springer (2000)
+[22] Monniaux, D.: Abstract interpretation of programs as Markov decision processes. SCP 58(1–2), 179–
+     205 (2005)
+[23] Morgan, C., McIver, A., Seidel, K., Sanders, J.: Probabilistic predicate transformers. TOPLAS 18(3),
+     325–353 (1996)
+[24] Di Pierro, A., Hankin, C., Wiklicky, H.: Probabilistic lambda-calculus and quantitative program analy-
+     sis. JLC 15(2), 159–179 (2005)
+[25] Di Pierro, A., Wiklicky, H.: Concurrent constraint programming: towards probabilistic abstract inter-
+     pretation. PPDP. 127–138. ACM (2000)
+[26] Di Pierro, A., Wiklicky, H.: Probabilistic abstract interpretation and statistical testing. PAPM-PROBMIV,
+     LNCS 2399, 57–76. Springer (2002)
+[27] Roy, P., Parker, D., Norman, G., de Alfaro, L.: Symbolic magnifying lens abstraction in Markov deci-
+     sion processes. QEST’2008. 103–112. IEEE (2008)
+[28] Smith, M.: Probabilistic abstract interpretation of imperative programs using truncated normal distri-
+     butions. Springer 220(3), 43–59 (2008)
+[29] Wachter, B., L.Zhang: Best probabilistic transformers. VMCAI. LNCS 5944, 362–379. Springer (2010)
+

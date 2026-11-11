@@ -1,0 +1,1378 @@
+                   The Entropy Ratio: Quantitative Confidentiality
+                             for Trapdoor Computing
+                                               Alexander Towell∗
+                                             lex@metafunctor.com
+
+                                                     June 2026
+
+
+
+                                                      Abstract
+              A cipher map is a total function on bit strings implementing a trapdoor approximation of a
+          latent function: the untrusted machine evaluates it blindly; only the trusted machine, holding
+          the secret, can encode inputs and decode outputs. We develop a quantitative confidentiality
+          theory for cipher map systems. The starting point is the entropy ratio e = H/H ∗ , a normalized
+          form of Shannon leakage borrowed from the Quantitative Information Flow literature. We
+          connect this measure to the cipher map framework’s representation-uniformity parameter δ via
+          the Fannes–Audenaert continuity inequality, giving e ≥ 1 − δ − h2 (δ)/n. This bridge makes δ
+          the operational design target, and we characterize the explicit costs of the framework’s three
+          δ-reduction mechanisms (noise injection, multiple representations, and encoding granularity),
+          contributing a Fisher-information dilution result for noise injection. The paper’s main result
+          is a compositional leakage theorem with a matching minimax lower bound: even when each
+          cipher map is marginally δ-uniform, observing multiple evaluations on a shared cipher value
+          lets the untrusted machine recover the latent joint distribution to total-variation accuracy ξ at
+          the information-theoretically optimal rate Θ(|Y1 | · |Y2 |/ξ 2 ) (matching upper bound from plug-in
+          estimation, matching lower bound via Assouad’s lemma). The compositional channel is therefore
+          not merely exploitable but unavoidable for any choice of per-cipher-map parameters; reducing
+          δ is necessary but not sufficient, and only system-level interventions (observation limits, joint
+          encoding, or noise injection) reduce the adversary’s effective advantage. Experimental validation
+          on encrypted Boolean search over the 20 Newsgroups corpus confirms the theoretical predictions
+          for FPR compounding and the encoding granularity spectrum.
+
+Keywords. cipher maps, entropy ratio, Fannes–Audenaert continuity, compositional leakage, ho-
+mophonic substitution, quantitative information flow, trapdoor computing.
+
+
+1        Introduction
+Given a cipher map system—a trusted machine encoding queries, an untrusted machine evaluating
+total functions on bit strings, and results decoded only by the trusted machine—how much does
+the untrusted machine learn?
+    The cipher map framework [15] provides four properties (totality, representation uniformity, cor-
+rectness, composability) parameterized by (η, ε, µ, δ) that characterize what the untrusted machine
+can and cannot do. Totality ensures every input produces output; representation uniformity bounds
+frequency analysis; correctness governs error rates; composability enables chained evaluation. But
+    ∗
+        ORCID: 0000-0001-6443-9897.
+
+
+                                                          1
+these properties are qualitative guarantees. A system designer needs quantitative answers: given a
+specific deployment with a known query distribution, known vocabulary size, and known resource
+budget, how confidential is the system, and how can it be improved?
+    Our central observation is that confidentiality in cipher map systems decomposes into two
+scales. At the marginal scale, a single cipher map’s leakage is controlled by its representation-
+uniformity parameter δ, and the per-cipher-value entropy ratio gives a clean translation. At the
+compositional scale, observations of multiple cipher map evaluations on a shared cipher value leak
+the joint over latent outputs at parametric rate, independent of δ. The two scales do not reduce
+to each other: engineering at one does not engineer at the other. This is the structural reason
+cipher-map confidentiality cannot be addressed by a single number, and is the spine of the paper.
+
+Marginal scale. The central measure is the entropy ratio e = H/H ∗ : the ratio of observed
+entropy in the cipher map output stream to the maximum entropy achievable under system con-
+straints. The measure itself is not new; it is a normalized form of Shannon leakage studied in the
+Quantitative Information Flow literature (§2). The cipher map contribution is the connection: we
+prove that the representation-uniformity parameter δ directly lower-bounds the entropy ratio via
+the Fannes–Audenaert continuity inequality [7, 2],
+
+                                        e ≥ 1 − δ − h2 (δ)/n,
+
+where h2 is the binary entropy. This reduces marginal-scale engineering to the concrete problem of
+minimizing δ.
+    The cipher map framework provides three mechanisms that reduce δ. The cipher maps paper
+names them and explicitly defers their cost analysis to this companion work [15, Rem. 5.1]; the
+constructions are the framework’s, and our contribution at the marginal scale is their analysis as
+cost-attached levers (the Fisher-information dilution of the first is the one new mechanism-level
+result):
+
+  1. Noise injection. The trusted machine mixes R filler queries per N real queries; by totality
+     the untrusted machine cannot distinguish real from filler. Cost: bandwidth (1 + R/N ).
+     Effect: Fisher information for any correlation estimator is reduced by ρ2 = (N/(N + R))2
+     (Theorem 5.1, new here).
+
+  2. Multiple representations. Each element receives K(x) ≥ 1 encodings, with K(x) ∝ D(x)
+     to flatten the cipher value distribution (classical homophonic substitution: frequent elements
+     get more code symbols so that per-cipher frequency equalizes). The flattening identity is
+     the framework’s
+              P        homophonic allocation result [15, Prop. 4.1]; Theorem 5.2 attaches the cost
+     (space:    x K(x)  slots, with δ → 0 as the budget grows).
+
+  3. Encoding granularity, controlled by an entanglement parameter p that interpolates be-
+     tween component-wise encoding (correlation leakage) and joint encoding (space O(|Y |k )),
+     inherited from [15, Sec. 8].
+
+Compositional scale. The constructions above all act at the marginal scale: each cipher map
+on its own. The paper’s main result is that this is not enough, and in a strong sense. When the
+untrusted machine observes multiple cipher map evaluations on a shared cipher value, the joint
+distribution over latent outputs is recoverable at the information-theoretically optimal rate Θ(|Y1 | ·
+|Y2 |/ξ 2 ) (matching upper bound from plug-in estimation in Theorem 6.1; matching lower bound
+via Assouad’s lemma in Theorem 6.2); mutual information is preserved exactly, I(fˆ1 (C); fˆ2 (C)) =
+
+                                                  2
+I(f1 (X); f2 (X)). No per-cipher-map parameter (including arbitrarily small δ) changes the rate.
+The compositional channel is intrinsic to the framework’s composability, not a bug: the same
+property that lets the untrusted machine chain evaluations blindly is the property that creates the
+channel. Defending against a distribution-estimation adversary at the compositional scale therefore
+requires system-level interventions (reducing shared-c observations, joint encoding via Prop. 5.3, or
+noise injection); marginal-scale parameter tuning alone does not. We also include, for completeness,
+FPR compounding through Boolean chains, which is inherited from [15, Sec. 7.4].
+
+Practical measurement. We provide practical measurement tools that close the loop between
+theory and operation. The entropy of a cipher map output stream can be estimated by compressing
+it: more compressible means more predictable means less confidential. This avoids the need for
+explicit probabilistic models of the adversary.
+
+Contributions.
+
+  1. Compositional leakage at the optimal rate (main result). Theorems 6.1 and 6.2
+     together establish that when the untrusted machine observes multiple cipher map evalua-
+     tions on a shared cipher value, the joint distribution over latent outputs is recoverable at
+     the information-theoretically optimal rate Θ(|Y1 | · |Y2 |/ξ 2 ), with mutual-information preser-
+     vation I(fˆ1 (C); fˆ2 (C)) = I(f1 (X); f2 (X)). The upper bound is attained by the empirical-
+     distribution plug-in estimator; the matching minimax lower bound is via Assouad’s lemma.
+     No per-cipher-map parameter (including arbitrarily small δ) changes the rate, so reducing δ is
+     necessary but not sufficient: only system-level interventions (observation limits, joint encod-
+     ing via Prop. 5.3, or noise injection) reduce the adversary’s effective advantage at this scale.
+     FPR compounding through Boolean chains is included for context; it is inherited from [15]
+     (§6).
+
+  2. Fannes bridge. The representation-uniformity parameter δ directly lower-bounds the en-
+     tropy ratio, e ≥ 1 − δ − h2 (δ)/n, via the Fannes–Audenaert continuity inequality (Theo-
+     rem 4.1). This makes δ the operational handle for confidentiality engineering in cipher map
+     systems (§4).
+
+  3. Cost analysis of the framework’s δ-reduction levers. The cipher maps framework
+     supplies three mechanisms (noise injection, multiple representations, encoding granularity)
+     and defers their cost analysis to this paper [15, Rem. 5.1]. We characterize each: noise
+     injection (bandwidth cost 1 + R/N ) with a Fisher-information
+                                                        P           dilution ρ2 that is new here
+     (Theorem 5.1); multiple representations (space cost x K(x) with K(x) ∝ D(x)), building on
+     the framework’s homophonic identity [15, Prop. 4.1] (Theorem 5.2); and encoding granularity,
+     used as inherited (§5).
+
+  4. Practical measurement and validation. Compression-based entropy estimation avoiding
+     explicit adversary models, and a case study demonstrating confidentiality improvement from
+     72% to 98% with approximately 1.04× space and 1.5× bandwidth overhead (§7, §8).
+
+What this paper does not do. We do not use ORAM, FHE, or simulation-based security
+definitions. Privacy in the cipher map model comes from the one-way hash, the totality of fˆ, and
+representation uniformity—not from access-pattern indistinguishability or computational hardness
+assumptions beyond the hash function. The framework is information-theoretic throughout.
+
+
+                                                 3
+2    Related Work
+Quantitative information flow. The entropy ratio e = H/H ∗ is a normalized form of Shannon
+leakage, studied extensively in the QIF literature [13, 1]. Smith [13] proposes min-entropy leakage as
+a worst-case measure; Alvim et al. [1] provide a comprehensive treatment of information-theoretic
+leakage measures. The measure itself is not our contribution, and we do not claim novelty there.
+What is new here is (i) the compositional leakage result showing that δ-uniform marginals are
+insufficient when shared cipher values recur across evaluations (Theorems 6.1 and 6.2) establishing
+the information-theoretically optimal rate Θ(|Y1 |·|Y2 |/ξ 2 ) via matching upper and lower bounds, the
+paper’s main result, and (ii) the Fannes bridge connecting the representation-uniformity parameter
+δ of cipher maps to the entropy ratio (e ≥ 1 − δ − h2 (δ)/n), making δ the operational handle QIF
+does not have. The QIF literature treats leakage of a function; the cipher map setting adds a
+four-parameter construction (η, ε, µ, δ) and a composition discipline under which that leakage must
+be reasoned about. We discuss the Shannon-vs-min-entropy choice in §9.
+
+SSE leakage mitigation. Noise injection for encrypted search has been studied in the SSE lit-
+erature. Bost and Fouque [3] propose dummy queries with game-based security analysis; Demertzis
+et al. [5] develop tunable leakage-functionality trade-offs. Our analysis differs in using information-
+theoretic measures (entropy ratio) rather than simulation-based definitions, and applies to general
+cipher maps, not only encrypted search.
+
+Leakage from property-preserving encryption. Naveed et al. [10] and Islam et al. [8] demon-
+strate inference attacks exploiting preserved algebraic structure. The cipher map model avoids
+property preservation entirely: the untrusted machine evaluates a total function on opaque bit
+strings and cannot determine the output type from the cipher value.
+
+
+3    Preliminaries
+We recall the cipher map abstraction from [15]. All notation follows that paper; we cite rather than
+re-derive.
+Definition 3.1 (Cipher map [15, Def. 3.1]). A cipher map for a latent function f : X → Y
+is a tuple (fˆ, enc, dec, s) where fˆ : {0, 1}n → {0, 1}n is a total function on n-bit strings, enc :
+X ×{0, . . . , K(x)−1} → {0, 1}n is an encoding function with K(x) ≥ 1 representations per element,
+dec : {0, 1}n → Y ∪ {⊥} is a decoding function, and s is a secret (the trapdoor). The untrusted
+machine holds fˆ. The trusted machine holds enc, dec, and s.
+    The four properties, parameterized by (η, ε, µ, δ) [15, Sec. 4]:
+
+Totality. fˆ is defined on all 2n inputs. Out-of-domain outputs are indistinguishable from uniform
+     under the random oracle model.
+Representation uniformity (δ-bounded). The marginal distribution ofP     cipher values is δ-close
+                          n                                            1
+    to uniform over {0, 1} in total variation distance: dTV (P, U ) = 2 c |P (c) − U (c)| ≤ δ.
+    Informally, δ bounds the advantage of any test that tries to distinguish real cipher values
+    from random ones.
+Correctness (η-bounded). The fraction of domain elements that decode incorrectly is at most
+    η:
+                             Pr[dec(fˆ(enc(x, k))) ̸= f (x)] ≤ η.
+
+                                                   4
+      Nonzero η provides plausible deniability (an observed result might be wrong) and reduces
+      construction cost.
+
+Noise-decode probability (ε). A random n-bit string decodes to a valid output with probability
+    ε. Lower ε means out-of-domain queries are more likely to be rejected (decoded as ⊥), at the
+    cost of more bits per element.
+
+Value cost (µ = H(Y )). The average number of bits needed to encode one output value, equal
+    to the Shannon entropy of the output distribution.
+
+Composability. The composition of two cipher maps is again a cipher map: ĝ ◦ fˆ has correctness
+   ηg◦f ≤ 1 − (1 − ηf )(1 − ηg ). Errors accumulate predictably, enabling pipeline analysis.
+
+    The space per element decomposes as bits/element = − log2 ε + H(Y ), where − log2 ε bits
+distinguish signal from noise and H(Y ) = µ bits encode the function value [15, Thm. 6.1].
+
+Trusted/untrusted model. The trusted machine T encodes inputs, decodes results, and injects
+filler queries. The untrusted machine U evaluates fˆ on any bit string and returns results. U cannot
+decode, distinguish real from filler queries, determine the domain X, or enumerate which inputs
+are “in-domain” [15, Sec. 5].
+
+Acceptance predicates. The batch construction of a cipher map is unified under an acceptance
+predicate: a family of disjoint sets {A(y) ⊆ {0, 1}n : y ∈ Y } that partitions hash space among
+output values [15, Sec. 6.2]. Shannon-optimal allocation sets |A(y)| ∝ Pr[f (X) = y], simultaneously
+minimizing space and maximizing output indistinguishability.
+
+Information-theoretic notation.P We use standard information-theoretic quantities through-
+out. Shannon entropy H(X) = − x p(x) log2 p(x) measures the average surprise (in bits) of a
+random variable; higher entropy means less predictable. Conditional entropy H(X | Y ) is the
+remaining uncertainty in X after observing Y . Mutual information I(X; Y ) = H(X) − H(X | Y )
+quantifies howPmuch observing Y reveals about X; zero means independence. KL divergence
+DKL (P ∥Q) = x P (x) log2 (P (x)/Q(x)) measures how far P is from Q; it is zero iff P = Q and
+connects to the entropy ratio via H(P ) = H ∗ − DKL (P ∥U ) when U is the maximum-entropy (uni-
+form) distribution. We use D for the distribution of queries over the domain X, and Q for the
+induced distribution over cipher values. All logarithms are base 2.
+
+
+4     The Confidentiality Measure
+This section and §5 develop the marginal-scale theory introduced in §1: how to measure single-
+cipher-map leakage via the entropy ratio, and how to engineer toward the design target δ. The
+compositional-scale theory is in §6.
+
+4.1   Observed and Maximum Entropy
+Consider a cipher map system in which the trusted machine submits a stream of cipher values to
+the untrusted machine. The untrusted machine observes a sequence c1 , c2 , . . . , cN of n-bit strings,
+each either a real encoding enc(xi , ki ) or a filler string drawn uniformly from {0, 1}n .
+
+
+
+                                                  5
+Definition 4.1 (Observed entropy). The observed entropy H of a cipher map system is the Shannon
+entropy of the joint distribution over the observable sequence:
+
+                                    H = H(C1 , C2 , . . . , CN ),                              (1)
+
+where each Ci is the random variable corresponding to the i-th cipher value observed by the
+untrusted machine.
+
+Definition 4.2 (Maximum entropy under constraints). The maximum entropy H ∗ is the maxi-
+mum of H over all distributions on the observable sequence that are consistent with the system
+constraints: domain size |X|, codomain size |Y |, and the cipher map parameters (η, ε, δ).
+
+    By the maximum entropy principle [9], H ∗ is achieved when the observable distributions are as
+uniform as possible subject to the constraints. For a single cipher value drawn from a vocabulary
+of size m, the maximum entropy is log2 m (uniform distribution). For a sequence of N independent
+cipher values, the maximum entropy is N log2 m.
+
+4.2   The Entropy Ratio
+Definition 4.3 (Entropy ratio). The entropy ratio of a cipher map system is
+
+                                              H
+                                         e=      ∈ [0, 1].                                     (2)
+                                              H∗
+   The entropy ratio has a direct operational interpretation:
+
+   • e = 0: the output sequence is fully predictable. The untrusted machine can predict every
+     cipher value with certainty. No confidentiality.
+
+   • e = 1: the output sequence is indistinguishable from the maximum entropy distribution under
+     system constraints. The untrusted machine’s best prediction is no better than guessing from
+     the maximum entropy distribution. Maximum confidentiality.
+
+4.3   Relationship to Cipher Map Parameters
+The entropy ratio connects to the four cipher map parameters through the following result.
+
+Theorem 4.1 (Entropy ratio decomposition). Let (fˆ, enc, dec, s) be a cipher map for f : X →
+Y with parameters (η, ε, µ, δ). Let D be the query distribution on X, and let Q be the induced
+distribution on cipher values. Then the per-query observed entropy satisfies:
+                                                                       
+                                  ∗                   ∗     DKL (Q∥U )
+                        H(Q) = H − DKL (Q∥U ) = H 1 −                      ,               (3)
+                                                                H∗
+
+where U is the uniform distribution on {0, 1}n and the entropy ratio is e = H(Q)/H ∗ = 1 −
+DKL (Q∥U )/H ∗ . In particular:
+
+  1. If δ = 0 (perfect representation uniformity), then Q = U and H(Q) = H ∗ = n bits, giving
+     e = 1.
+
+  2. If K(x) = 1 for all x (simple substitution, no multiple representations), then Q inherits the
+     non-uniformity of D, and e ≤ H(D)/ log2 |X|.
+
+
+                                                 6
+    3. For δ ≤ 1/2, the entropy ratio is bounded by
+                                           e ≥ 1 − δ − h2 (δ)/n,
+       where h2 (δ) = −δ log2 δ − (1 − δ) log2 (1 − δ) is the binary entropy. The bound follows from
+       the Fannes–Audenaert continuity inequality [7, 2].
+Proof. For part (1): when δ = 0, Q is uniform over {0, 1}n by definition of representation uniformity.
+The entropy of the uniform distribution on 2n elements is n bits, which equals H ∗ .
+     For part (2): with K(x) = 1, the encoding enc is injective, so Q is a relabeling of D. Entropy is
+invariant under bijection, giving H(Q) = H(D). The maximum over distributions on |X| elements
+is log2 |X|, so e = H(D)/ log2 |X|.
+     For part (3): the Fannes–Audenaert inequality bounds entropy continuity: for any distributions
+P, Q on a support of size d with dTV (P, Q) ≤ t ≤ 1/2,
+                              |H(P ) − H(Q)| ≤ t log2 (d − 1) + h2 (t).
+Applying this to Q and U on {0, 1}n with d = 2n and dTV (Q, U ) ≤ δ,
+                        |H(Q) − n| ≤ δ log2 (2n − 1) + h2 (δ) ≤ δn + h2 (δ),
+so H(Q) ≥ n(1 − δ) − h2 (δ) and e = H(Q)/n ≥ 1 − δ − h2 (δ)/n. Note the bound is linear in δ (not
+quadratic): Pinsker gives DKL ≥ 2 d2TV , an upper bound on TV given KL, which does not convert
+to a KL bound given TV. The correct direction is Fannes–Audenaert.
+Remark 4.1 (Two normalizers for H ∗ ). The theorem uses two values of H ∗ for two different ques-
+tions. The ambient entropy ratio normalizes by H ∗ = n, the entropy of the uniform distribution
+on the full cipher space {0, 1}n ; this is the quantity the Fannes bound (part 3) controls and the
+canonical marginal measure (it is what “the entropy ratio” means without qualification). The
+effective-alphabet ratio in part (2) normalizes by H ∗ = log2 |X|, the entropy of the uniform distri-
+bution over the |X| in-domain values, and answers a narrower question: how much of the achievable
+entropy a simple substitution captures. When |X| ≪ 2n the two differ; the worked entropy ratios
+reported in the examples and case study of §5 and §8 use the effective-alphabet normalizer log2 |X|,
+since the cipher space is sized to the vocabulary.
+Remark 4.2 (Numerical scale). Take a 64-bit cipher-value space (n = 64, a typical width for the
+hash output of a cipher map). For δ = 0.05, the bound gives e ≥ 0.945. For δ = 0.01, e ≥ 0.989.
+The linear scaling in δ means tightening δ by an order of magnitude tightens the leakage bound by
+roughly the same order.
+Remark 4.3 (The role of ε). The noise decode probability ε does not appear directly in the per-
+query entropy, but it determines the space cost: achieving small ε requires − log2 ε bits per element.
+The indirect effect is that larger ε means a denser cipher space (more random bit strings decode to
+valid outputs), which helps uniformity but increases false positives.
+Remark 4.4 (The role of η). The correctness parameter η provides a form of plausible deniability.
+With η > 0, the untrusted machine cannot be certain that a decoded output reflects the true
+function value. This adds Hb (η) = −η log2 η − (1 − η) log2 (1 − η) bits of uncertainty per query (the
+binary entropy of the error event).
+
+
+5     Constructions for Reducing δ
+The cipher map framework supplies three mechanisms that reduce δ (§1); this section analyzes each
+as a cost-attached lever. The constructions are the framework’s; the cost characterizations, and the
+Fisher-information dilution of noise injection (§5.1), are this paper’s marginal-scale contribution.
+
+                                                  7
+5.1   Noise Injection
+The trusted machine can mix R filler queries with N real queries. By totality, the untrusted
+machine cannot distinguish real from filler: both are n-bit strings, and fˆ produces n-bit output on
+both.
+
+Theorem 5.1 (Noise dilution). Assume K(x) = 1 (single encoding per element), so the cipher
+value distribution of real queries equals D. Let the trusted machine submit N real queries drawn
+from D and R filler queries drawn uniformly from {0, 1}n . The mixed sequence has N +R elements,
+each of which is real with probability ρ = N/(N + R) and filler with probability 1 − ρ. Then:
+
+  1. The per-element entropy of the mixed distribution is
+
+                                  Hmix = Hb (ρ) + ρ · H(D) + (1 − ρ) · n,                            (4)
+
+      where Hb (ρ) is the binary entropy of ρ.
+
+  2. As R/N → ∞, Hmix → n = H ∗ and e → 1.
+
+  3. For any one-dimensional parameter θ of D, the Fisher information satisfies
+
+                                       I mix (θ) ≤ ρ2 · C(D) · I pure (θ),                           (5)
+
+      where I pure (θ) is the Fisher information from observing D directly and C(D) = maxc D(c)/U (c) =
+      2n maxc D(c) is a distribution-dependent constant capturing the worst-case concentration of
+      D relative to uniform. In
+                         2
+                                  particular, for ρ ≪ 1 the variance of any unbiased estimator scales
+      as Ω (1 + R/N ) /C(D) · Varpure .
+
+Proof. For part (1): each observed element is a mixture. With probability ρ it is drawn from D
+(entropy H(D)); with probability 1 − ρ it is uniform on {0, 1}n (entropy n). By the chain rule, the
+per-element entropy is the entropy of the mixing indicator plus the conditional entropy given the
+indicator.
+    For part (2): as ρ → 0, the distribution converges to uniform on {0, 1}n .
+    For part (3): write the mixture density at observation c as Pmix (c | θ) = ρPθ (c) + (1 − ρ)U (c),
+where U (c) = 2−n is uniform. The score is ∂θ log Pmix = ρ∂θ Pθ /Pmix , so
+
+                                                                  (∂θ Pθ )2
+                                         h                      Z
+                                                      2 i
+                         I mix (θ) = Emix ∂θ log Pmix      = ρ2             dc.
+                                                                   Pmix
+
+Bounding Pmix (c) ≥ (1 − ρ)U (c) = (1 − ρ)2−n in Rthe denominator and Pmix (c) ≤ ρPθ (c) + U (c) ≤
+max{Pθ (c), U (c)} · 2 gives I mix (θ) ≤ ρ2 · C(D) · (∂θ Pθ )2 /Pθ dc = ρ2 · C(D) · I pure (θ), where the
+constant C(D) = maxc Pθ (c)/U (c) = 2n maxc Pθ (c) absorbs the worst-case concentration of D.
+The Cramér-Rao bound then gives the variance scaling claim. Note that C(D) is unbounded as
+D becomes a point mass; the ρ2 scaling is exact only for distributions with bounded ratio to
+uniform.
+
+Cost. Noise injection costs bandwidth: the total query volume increases by a factor of (N +
+R)/N = 1 + R/N . It does not cost space (no additional cipher map storage). A noise ratio
+of R/N = 1 (equal filler and real queries) doubles bandwidth; R/N = 9 (90% filler) increases
+bandwidth tenfold but brings e close to 1 for most practical distributions.
+
+
+
+                                                    8
+5.2   Multiple Representations (K > 1)
+Each element x can be given K(x) ≥ 1 distinct encodings. The trusted machine, when encoding x,
+chooses k uniformly from {0, . . . , K(x)−1}, so the probability of observing a particular cipher value
+v = enc(x, k) is D(x)/K(x) (assuming distinct encodings, which holds with high probability under
+the random oracle model). Flattening the cipher value distribution therefore requires D(x)/K(x)
+to be constant in x: more frequent elements need more representations, not fewer. This is the
+classical homophonic substitution prescription [12]: K(x) ∝ D(x).
+
+Theorem 5.2 (Representation uniformity via multiplicity). Let D be a distribution on X with
+           Pall x, and let c ≥ 1/ minx D(x) be a normalizing constant. Set K(x) = ⌈c · D(x)⌉, and
+D(x) > 0 for
+write N = x K(x). Then the cipher value distribution Q induced on the image of enc satisfies
+the homophonic allocation identity [15, Prop. 4.1],
+                                                             |X| − 1   |X| − 1
+                      dTV (Q, Uim ) = dTV D, K/N          <           ≤         ,                  (6)
+                                                                N          c
+where Uim is the uniform distribution on im(enc) and the constant |X| − 1 is tight. In particular,
+dTV (Q, Uim ) → 0 as c → ∞. Under the random oracle model, im(enc) is a pseudorandom subset of
+{0, 1}n , so dTV (Q, U ) inherits the same bound up to a birthday-bound term O(N/2n ).
+
+Proof. Under the random oracle model, distinct (x, k) pairs map to distinct cipher values with
+high probability, so enc is injective on the image and Q(v) = D(x)/K(x) for the unique (x, k)
+with enc(x, k) = v. The homophonic allocation proposition [15, Prop. 4.1] gives the exact identity
+dTV (Q, Uim ) = dTV (D, K/N ) and bounds the Simmons allocation K(x) = ⌈c D(x)⌉ by (|X| −1)/N ,
+with the constant |X|−1 tight (mass concentrated on one value, the remaining |X|−1 values sitting
+just above the rounding
+                      P boundary, attains it). This paper’s addition is the cost reading: the bound
+is bought with N = x K(x) cipher-map slots, so driving δ down trades linearly against space.
+The image-to-{0, 1}n step follows from the random-oracle assumption: a pseudorandom image of
+size N inside {0, 1}n contributes at most O(N/2n ) additional TV distance.
+
+Cost. Multiple representations
+                           P     cost space: each element now occupies K(x) slots in the cipher
+map, so the total space is P x K(x) · (− log2 ε + H(Y )) bits. With K(x) = ⌈c · D(x)⌉, the total
+number of representations is x K(x) ≈ c (plus a rounding term bounded by |X|). The cost scales
+with the normalizing constant c, which sets the achievable δ via Theorem 5.2.
+Example 5.1 (Homophonic encryption for Zipf-distributed queries). A vocabularyPm         of m = 10,000
+words with Zipf distribution D(xi ) ∝ 1/i has harmonic normalizer Hm = i=1 1/i ≈ 9.788, entropy
+H(D) ≈ 9.55 bits, and H ∗ = log2 10,000 ≈ 13.29 bits, giving baseline e ≈ 0.72. Flattening the
+top b = 100 words via K(xP     i ) = ⌈c · D(xi )⌉ with c = 100 · Hm ≈ 979 yields K(x1 ) ≈ 100, K(x2 ) ≈
+50, . . . , K(x100 ) ≈ 1, total 100
+                                  i=1 K(xi ) ≈ 100 · H100 ≈ 519 cipher cells for the top words. Each of
+these cells has mass D(xi )/K(xi ) ≈ 1/979, so the top-100 mass ≈ 0.53 is spread approximately
+uniformly across 519 cells. The effective entropy rises to H(Q) ≈ 11.5 bits, giving e ≈ 0.87. The
+space overhead is approximately 519 additional trapdoors, a 1.04× increase over the baseline 10,000
+trapdoors.
+
+5.3   Encoding Granularity
+Representation uniformity is a marginal property: it says the cipher value distribution for each
+individual element is close to uniform. It says nothing about the joint distribution of multiple
+cipher values. The encoding granularity controls what correlations are hidden.
+
+                                                  9
+Definition 5.1 (Entanglement parameter [15, Sec. 8]). For a system encoding k correlated values,
+the entanglement parameter p is the number of values encoded as a single cipher map unit. The
+system has type cipher({0, 1}p )k/p , where each block of p values is encoded jointly.
+
+Proposition 5.3 (Granularity spectrum [15, Prop. 8.1]). For a cipher map encoding a pair of
+values (a, b) ∈ A × B:
+
+    1. Joint encoding (p = 2): the pair (a, b) is encoded as a single cipher value. The untrusted
+       machine cannot distinguish (a1 , b1 ) from (a2 , b2 ) (up to δ), but projections require cipher map
+       constructions by the trusted machine.
+
+    2. Component-wise encoding (p = 1): a and b are encoded independently. Projections are
+       free, but the joint distribution of (a, b) is preserved in the cipher pair. With N observations,
+       the adversary estimates the joint distribution to accuracy ξ in TV distance from O(|A|·|B|/ξ 2 )
+       samples.
+
+    The encoding granularity creates a spectrum of confidentiality/ functionality trade-offs, ana-
+lyzed in detail in [14]:
+
+           Granularity     Intermediates     Correlation hiding            Space         Projections
+           Root (p = k)    0                 Full                          O(|Y |k )     None free
+           Intermediate    few               Partial                       moderate      Some free
+           Leaf (p = 1)    k                 None (marginal only)          O(k · |Y |)   All free
+
+    The sum-type impossibility theorem [14, Thm. 4.2] shows that this trade-off is fundamental for
+sum types: for A + B, tag hiding and untrusted pattern matching are mutually exclusive. Products
+leak correlations; sums leak the tag.
+
+Confidentiality bound from orbit closure. The orbit closure [14, Sec. 5] quantifies the dy-
+namic confidentiality cost of exposing operations. Given cipher maps F = {fˆ1 , . . . , fˆm } available
+to the untrusted machine and a starting cipher value c, the orbit orbitF (c) is the set of all cipher
+values reachable from c by composing operations in F . The confidentiality conf F (c) measures how
+much uncertainty the adversary retains about the latent value encoded by c: it is 1 when the
+adversary has learned nothing and 0 when the latent value is uniquely determined. The orbit size
+bounds it. Theorem 5.3 of [14] gives the entropy form H(X | VF (c)) ≥ H(X) − log2 | orbitF (c)|;
+the normalized set form (over the latent domain X, not the ambient cipher space) is
+
+                                                         | orbitF (c)|
+                                      conf F (c) ≥ 1 −                 .                               (7)
+                                                              |X|
+
+A larger orbit (more reachable cipher values) means the adversary has explored more of the latent
+space, leaving fewer possibilities for the latent value. Fewer exposed operations means smaller orbit
+means higher confidentiality. This provides a formal justification for the root encoding strategy:
+exposing no intermediate cipher values gives | orbit∅ (c)| = 1 and confidentiality ≥ 1 − 1/|X|.
+
+
+6     The Compositional Scale
+When cipher maps compose, as in ĝ ◦ fˆ or Boolean combinations like AND(
+                                                                        [ fˆ(c), ĝ(c)), confiden-
+tiality moves to a different scale than the marginal one addressed in §5. Composition has both a
+
+                                                    10
+confidentiality facet and a correctness facet, and we treat both in this section. Section 6.1 covers
+the confidentiality facet, the compositional scale proper: correlation leakage from shared cipher
+values, the paper’s headline result, exposing a fundamental limit of the marginal-scale construc-
+tions of §5 (reducing δ to zero is necessary but not sufficient when cipher values recur). Section 6.2
+covers the correctness facet: how the cipher map error parameter η compounds through Boolean
+chains. This is inherited from [15, Sec. 7.4] and included here both for completeness and because
+it interacts with the confidentiality story (e.g., AND chains drive false-positive noise down, which
+has confidentiality consequences treated in §6.2).
+
+6.1    Correlation Leakage from Shared Variables
+Even when each cipher map has uniform marginal output, evaluating multiple cipher maps on the
+same cipher value leaks correlations [15, Sec. 8.2]. If the untrusted machine evaluates fˆ1 (c) and
+fˆ2 (c) for the same c, the pair (fˆ1 (c), fˆ2 (c)) is a deterministic function of c, and the joint distribution
+preserves the latent correlation between f1 and f2 . This is the central compositional result of the
+paper.
+
+Theorem 6.1 (Compositional leakage). Let fˆ1 , fˆ2 be cipher maps for latent f1 : X → Y1 , f2 :
+X → Y2 , each with δi ≈ 0 so their marginal cipher value distributions are near-uniform on {0, 1}n .
+Assume the untrusted machine observes pairs (fˆ1 (ci ), fˆ2 (ci )) for i = 1, . . . , N , where each ci is an
+independent in-domain cipher value drawn according to the pushforward of D under enc (so the
+latent pair (f1 (x), f2 (x)) is drawn i.i.d. from the true joint under D). Then:
+
+   1. Each marginal cipher output is individually δi -uniform on {0, 1}n (by hypothesis).
+
+   2. Mutual information is preserved: I(fˆ1 (C); fˆ2 (C)) = I(f1 (X); f2 (X)), where X ∼ D and
+      C = enc(X, k) for uniform k.
+
+   3. The adversary estimates the joint distribution on Y1 × Y2 to TV accuracy ξ from N = O(|Y1 | ·
+      |Y2 |/ξ 2 ) samples, the standard plug-in estimator rate.
+
+   4. Any downstream cipher map fˆ3 with Shannon-optimal acceptance predicate for the marginal
+      output distribution remains non-uniform when applied to the correlated pair: achieving δ3 ≈ 0
+      requires reconstructing fˆ3 with respect to the joint distribution.
+
+Proof. Part (1) is the hypothesis. Part (2): the maps deci ◦ fˆi push cipher pairs back to latent pairs
+deterministically (up to η). Under the sampling assumption, the encoding randomness k is drawn
+uniformly from {0, . . . , K(X) − 1} marginally independent of the latent pair (f1 (X), f2 (X)), so
+the observed joint and the latent joint have equal mutual information. Data-processing then gives
+equality because the push maps are surjective onto Y1 , Y2 on the in-domain part. Part (3): the
+empirical distribution
+            p            on a discrete support of size |Y1 |·|Y2 | converges in TV to the true distribution
+at rate O( |Y1 | · |Y2 |/N ) [6], so N = O(|Y1 | · |Y2 |/ξ 2 ) samples suffice for TV accuracy ξ (this is the
+matching upper bound to Theorem 6.2). Part (4): when I(f1 ; f2 ) > 0, the joint input distribution
+to fˆ3 is not uniform on Y1 ×Y2 , so a predicate optimized for the product of marginals cannot achieve
+δ3 = 0; the optimal δ3 is bounded below by the TV distance between the joint and the product of
+marginals.
+
+   The upper bound of Theorem 6.1 part (3) is matched by a minimax lower bound: no estimator
+can recover the joint distribution at a faster rate than the empirical distribution does.
+
+
+
+                                                      11
+Theorem 6.2 (Compositional leakage is rate-optimal). Under the sampling model of Theorem 6.1,
+any estimator P̂ of the joint distribution P on Y1 × Y2 based on N i.i.d. samples of (fˆ1 (Ci ), fˆ2 (Ci ))
+satisfies                                                  p
+                         inf     sup      E dTV (P̂ , P ) ≥ c |Y1 | · |Y2 |/N ,                        (8)
+                              P̂   P ∈∆(Y1 ×Y2 )
+
+for an absolute constant c > 0, where the supremum is over joint distributions on Y1 × Y2 with full
+support. Achieving expected TV accuracy ξ therefore requires N = Ω(|Y1 | · |Y2 |/ξ 2 ) samples in the
+worst case, matching the upper bound of Theorem 6.1 part (3) up to constants. The minimax rate
+for compositional joint recovery is Θ(|Y1 | · |Y2 |/ξ 2 ).
+Proof. We apply Assouad’s lemma, the hypercube generalization of the two-point method for
+dimension-dependent minimax lower bounds.1 Let m = |Y1 | · |Y2 | and pair the cells of Y1 × Y2
+                                      m/2
+into m/2 disjoint pairs {(vi+ , vi− )}i=1 . For s ∈ {±1}m/2 and a parameter 0 < ε ≤ 1 fixed below,
+define P (s) by
+                                          P (s) (vi± ) = m
+                                                         1
+                                                           (1 ± si ε),
+a perturbation of the uniform distribution on Y1 × Y2 of total mass 1. We invoke Assouad’s
+lemma [16, Thm. 2.12]; its three hypotheses are verified below.
+   (i) The loss decomposes over the hypercube. For any s, s′ only the pairs on which they differ
+contribute, and each such pair moves mass ε/m at vi+ and ε/m at vi− , so
+                                                         ′   2ε
+                                         dTV P (s) , P (s ) =    dH (s, s′ ),
+                                                              m
+dH the Hamming distance: TV is exactly a Hamming-separated loss with per-coordinate separation
+2ε/m.
+   (ii) Adjacent hypotheses are statistically close. If s, s′ differ in one coordinate, only that pair’s
+two cells differ, so the squared Hellinger distance is
+                                ′   2 √           √     2    4     p          4ε2
+                H 2 P (s) , P (s ) =     1+ε− 1−ε =               1 − 1 − ε2 ≤         ,
+                                     m                         m                     m
+                    √
+the last step using 1 − ε2 ≥ 1 − ε2 for ε ∈ [0, 1]. By the product-measure affinity identity and Le
+Cam’s inequality [16, §2.4], writing x = 12 H 2 ≤ 2ε2 /m,
+                                              ′                                2
+                    1 − dTV (P (s) )⊗N , (P (s ) )⊗N ≥ 12 (1 − x)2N ≥ 12 e−8N ε /m ,
+                                                    
+
+where (1 − x)2N ≥ e−2N x/(1−x) ≥ e−4N x holds once x ≤ 21 (i.e. ε2 ≤ m/4).
+    (iii) Assembling. Assouad’s lemma with d = m/2 coordinates, separation 2ε/m, and adjacent
+                            2
+affinity at least 21 e−8N ε /m gives
+                                                  m ε 1 −8N ε2 /m     ε          2
+                      inf sup E dTV (P̂ , P (s) ) ≥                 = e−8N ε /m .
+                                 
+                                                     ·   ·2e
+                       P̂    s                      2 m                4
+              p
+Taking ε = m/(16N ) (admissible, ≤ 1, once N ≥ m/16; below that the claimed rate exceeds 1
+and the bound is vacuous) sets the exponent to − 21 and yields
+                                                                    r
+                                                   e−1/2 m
+                                                         r
+                                                                     |Y1 | |Y2 |
+                          inf sup E dTV (P̂ , P ) ≥          ≥ 0.03               .
+                           P̂  P                     16    N             N
+   1
+    The two-point method (Le Cam) appears at both confidentiality scales of the cipher map framework, in opposite
+roles. At the marginal scale it gives an upper bound on a single-guess membership attacker (accuracy ≤ 12 + 2δ ; see the
+companion cipher maps paper). Here, at the compositional scale, we need a lower bound on a dimension-dependent
+estimation rate, which a two-hypothesis argument cannot deliver; the hypercube packing below is Assouad’s lemma.
+
+
+                                                          12
+Equating this with the target accuracy ξ and solving for N gives N = Ω(|Y1 ||Y2 |/ξ 2 ), matching
+the plug-in upper rate of Theorem 6.1 up to the constant. The achieved constant of the plug-
+in estimator (≈ 0.31, §8.5) is larger than this lower-bound constant, as expected of a minimax
+argument that is sharp in rate but not in constant.
+
+Remark 6.1 (Sampling regimes). The bounds in Theorems 6.1 and 6.2 both assume each observation
+uses an independent ci drawn from the same distribution. A different regime, in which the same
+cipher value c is reused across evaluations, does not yield additional samples of the joint and so has
+no corresponding rate. The interesting case for compositional leakage is many distinct ci observed
+across deployment, each evaluated under both fˆ1 and fˆ2 .
+
+Why this matters. The constructions in §5 all target the marginal parameter δ. Theorem 6.1
+shows that the adversary can recover the joint at the rate O(|Y1 | · |Y2 |/ξ 2 ) when δ → 0; Theo-
+rem 6.2 shows that no estimator can do better. The compositional channel is therefore not merely
+exploitable, it is information-theoretically minimax-optimal for the adversary: the cipher map sys-
+tem designer cannot push the adversary’s task to a harder rate by any choice within the marginal-
+scale tools. The only defenses are reducing the number of shared-c observations (N ≲ |Y1 | · |Y2 |/ξ 2 ),
+reducing granularity by joint encoding (Prop. 5.3), or injecting noise (§5.1).
+
+Mitigation strategies. Two approaches, both costly [15, Sec. 8.2]:
+
+Build the composition directly. Construct a single cipher map for g(x) = f3 (f1 (x), f2 (x)). The
+     untrusted machine sees only input and final output; no intermediates are exposed. The
+     domain is |X| (same as either component), but the construction must evaluate f1 , f2 , and f3
+     for every x ∈ X at build time.
+      A partial merge is also possible: merge f1 and f2 into a tuple cipher map (f  \1 , f2 )(c) →
+                              ˆ
+      C(Y1 × Y2 ), then build f3 over the product codomain. This hides the correlation between
+      f1 and f2 but the codomain |Y1 | × |Y2 | grows
+                                                  Q as a product of the component codomains.
+      For k merged components, the codomain is i |Yi |, which grows exponentially. This is the
+      fundamental space cost of the encoding granularity principle: hiding correlations requires
+      encoding into product spaces.
+
+Compose components and inject noise. Keep practical component-wise evaluation and add
+   R noise queries per N real queries. Cost: bandwidth, not space. The adversary’s correlation
+   estimates are diluted by the noise fraction.
+
+6.2   Error Compounding in Boolean Chains
+For Boolean-valued cipher maps (e.g., set indicator functions 1̂A : C(X) → C(Bool), or any fˆ with
+Y = {True, False}), the composition behavior depends on the gate type. Let pT denote the false
+positive rate (FPR):
+
+                          pT = Pr[dec(fˆ(enc(x, k))) = True | f (x) = False],
+
+the probability that an element with f (x) = False is decoded as True. For in-domain elements with
+η = 0, FPR is zero by construction. For out-of-domain elements (not in the construction domain),
+the hash output is effectively random and lands in the True region with probability |T |/2n .
+
+
+
+                                                   13
+Proposition 6.3 (FPR compounding). For k independent Boolean-valued cipher maps composed
+via Boolean operations:
+
+                             AND of k tests:    FPRtotal = pkT ,                                     (9)
+                                                                          k
+                              OR of k tests:    FPRtotal = 1 − (1 − pT ) .                          (10)
+
+These follow from independence of the gate inputs (elementary). The gate-type framing is from the
+cipher maps paper [15, Sec. 7.4]; the explicit closed forms and their empirical validation, including
+the construction-level noise floor discussed below, are reported in the algebraic cipher types paper [14,
+Table 3].
+
+     AND drives false positive rate down exponentially: each additional conjunct is an independent
+filter. OR drives it up: each additional disjunct adds false positive mass. NOT is approximate due
+to complement non-preservation via the pigeonhole principle [15].
+
+Effect on confidentiality. AND chains improve precision (fewer false positives) but maintain
+the same recall (elements with f (x) = True pass all tests). From a confidentiality perspective,
+AND chains reduce the effective noise level: with pT = 0.05 and k = 3, the FPR drops to 0.053 ≈
+0.000125, meaning almost all decoded True outputs correspond to elements where f (x) = True.
+The adversary can infer with higher confidence that a True result is correct (lower entropy ratio
+e), a direct trade-off between precision and confidentiality.
+    OR chains have the opposite effect: FPR increases, adding noise to the output stream. The
+adversary’s uncertainty grows (higher e), but the system returns more false positives, reducing its
+usefulness.
+
+Convergence under deep composition. Long AND chains converge toward False (or noise).
+With pT = 0.05 and pF = 0.90, each AND step multiplies the probability of a True result by pT
+for noise inputs. After k ANDs with independent random cipher values, the probability of a True
+output is at most pkT , which vanishes rapidly. The cipher Boolean output after a deep AND chain is
+almost certainly False or noise, regardless of the initial value. This limits the depth of useful AND
+composition: beyond a few terms, the signal (legitimate True results) is indistinguishable from the
+False/noise floor.
+    Dually, long OR chains converge toward True (or noise). Each OR step with an independent
+input produces True with probability at least pT , and after k steps the probability of not seeing
+True is at most (1 − pT )k . Deep OR chains saturate at True, again drowning the signal.
+    In both cases, noise acts as an attractor: AND pulls toward False/noise, OR pulls toward
+True/noise. The noise region prevents the adversary from distinguishing “legitimately False after
+AND” from “noise-induced False,” providing a floor of uncertainty even in deep compositions.
+
+Active probing via Boolean operations. Exposing AND and OR to the untrusted machine
+creates an orthogonal confidentiality risk: the adversary can actively probe cipher values to learn
+their latent meaning. Given a cipher value c and cipher AND, the adversary computes AND(c, c).
+Since cipher maps are deterministic, this always returns the same result for a given c. If the
+adversary also has cipher values c1 , c2 and computes AND(c1 , c2 ), AND(c1 , c1 ), and AND(c2 , c2 ),
+it can check whether the results are structurally consistent with both being True, both False, or
+one of each. Over many such probes, the adversary partitions cipher values into equivalence classes
+that correspond to latent Boolean values.
+
+
+
+                                                   14
+    This is exactly the orbit closure attack [14, Sec. 5]: each Boolean operation enlarges the orbit of
+reachable cipher values from c, and the confidentiality degrades as conf F (c) ≥ 1 − | orbitF (c)|/|X|.
+The more operations the untrusted machine can apply, the larger the orbit, the lower the confi-
+dentiality. This creates a fundamental tension: exposing AND/OR/NOT enables untrusted-side
+Boolean search (a functionality gain) but simultaneously provides the adversary with tools to probe
+the cipher space (a confidentiality cost).
+    One mitigation: typed composition chains [14, Sec. 5.5]. Instead of a single shared cipher
+Boolean space where AND can be self-composed indefinitely, define a tower of distinct cipher
+spaces C(Bool)0 , C(Bool)1 , . . . where ANDi maps from level i to level i + 1. Without ANDk , the
+chain terminates at depth k. The orbit is bounded by 1 + k and the type system enforces the limit
+at construction time.
+
+
+7     Practical Measurement
+7.1    Compression-Based Entropy Estimation
+The entropy of a sequence can be estimated without an explicit probabilistic model by compressing
+it. This follows from Shannon’s source coding theorem [11]: the expected length of the output of
+an optimal lossless compressor equals the entropy of the source.
+
+Proposition 7.1 (Compression estimator). Let c = (c1 , . . . , cN ) be a sequence of cipher values
+observed by the untrusted machine, encoded as a bit string via some fixed encoding Encode. Let
+Compress be a lossless compressor. Then:
+
+                                           |Compress(Encode(c))|
+                                    Ĥ =                                                          (11)
+                                                    N
+
+is a positively biased estimator of the per-element entropy H(C1 , . . . , CN )/N . That is, Ĥ ≥ H/N
+in expectation, with equality when Compress is optimal.
+
+Proof. A uniquely decodable code on c of length L(c) = |Compress(Encode(c))| satisfies the Kraft
+inequality and induces a probability measure Q(c) ≤ 2−L(c) . The expected codelength satisfies
+EP [L(c)] ≥ H(C1 , . . . , CN ) by the source-coding theorem [11], with the gap equal to the divergence
+DKL (P ∥Q) ≥ 0 (cross-entropy inequality, see [4, Thm. 5.4.3]). Equality holds when the compressor
+matches the source distribution; for universal compressors (e.g., LZ77, LZ78), the per-symbol gap
+vanishes asymptotically as N → ∞ [11]. Dividing by N gives Ĥ ≥ H/N in expectation. The
+encoding overhead is bounded by a constant factor (any uniquely decodable encoding has a bounded
+prefix), so it contributes O(1/N ) to the per-symbol bias and vanishes in the same limit.
+
+    The compression estimator has three practical advantages:
+
+    1. It requires no model of the query distribution.
+
+    2. It captures all forms of structure (frequency, correlation, temporal patterns) that a lossless
+       compressor can detect.
+
+    3. It is cheap to compute: a single pass through the data with gzip or zstd.
+
+
+
+
+                                                  15
+Entropy ratio estimator. Given the compression-based estimate Ĥ and a computable H ∗ (from
+the system parameters), the entropy ratio is estimated as:
+
+                                                      Ĥ
+                                               ê =      .                                         (12)
+                                                      H∗
+
+Since Ĥ is positively biased, ê is also positively biased (overestimates confidentiality). This is the
+conservative direction: the system is at least as confidential as the estimate suggests.
+
+7.2   Monte Carlo Estimation
+When the query distribution is available (e.g., from historical logs), entropy can be estimated
+by sampling. Generate M independent query sequences of length N , compute the cipher value
+distribution, and estimate H directly:
+                                            X
+                                   ĤMC = −     p̂(v) log2 p̂(v),                          (13)
+                                                 v
+
+where p̂(v) is the empirical frequency of cipher value v across the M samples. This estimator is
+negatively biased for finite M (the Miller–Madow correction adds (m̂ − 1)/(2M ln 2) where m̂ is
+the number of distinct observed values), but converges to the true entropy as M → ∞.
+
+7.3   The Leakage Analyzer
+We define the leakage analyzer as the procedure that combines compression-based and Monte Carlo
+estimation:
+
+  1. Observe or simulate a sequence of cipher values.
+
+  2. Compute Ĥ via compression and ĤMC via sampling (if the distribution is available).
+
+  3. Compute H ∗ from the system parameters using the maximum entropy formulas.
+
+  4. Report ê = Ĥ/H ∗ and the entropy gap H ∗ − Ĥ in bits.
+
+The entropy gap quantifies how many bits of information per query the adversary potentially gains
+from the non-uniformity of the system.
+
+7.4   Finite-Sample Resolution of δ
+The estimators above measure entropy. The representation-uniformity parameter δ = dTV (Q, U )
+can also be measured directly from observed cipher values, but only at a query cost that scales
+with the allocated
+               P budget.
+   Let |Im| = x K(x) denote the image size of enc under a given homophonic allocation, and let
+Q̂N be the empirical distribution
+                            p     over the image after observing N cipher values. By Glivenko–
+Cantelli, dTV (Q̂N , Q) = O( |Im|/N ), so the empirical estimator δ̂N = dTV (Q̂N , U ) has finite-
+sample bias of the same order:                  p        
+                                    δ̂N − δ = O    |Im|/N .                                  (14)
+
+   To resolve δ at a target level δ0 thus requires
+
+                                          N = Ω |Im|/δ02
+                                                             
+                                                                                                   (15)
+
+                                                     16
+observed cipher values. This is a practical lower bound
+                                                      P on the evaluation cost of any cipher map sys-
+tem claiming a particular δ: increasing the budget K improves the analytical floor (Theorem 5.2)
+but proportionally increases the query stream lengthP needed to verify the improvement.
+   We confirm this empirically by sweeping a ( K, N ) grid on a synthetic Zipf distribution
+                                                                                         p         and
+measuring δ̂N − δpredicted across cells (Fig. 1). The gap fits a linear law δ̂N − δ ≈ 0.4 |Im|/N across
+budgets in [32, 2048] and stream lengths in [500, 50,000].
+
+
+
+
+                                                      p
+Figure 1: Finite-sample bias of δ̂N as a function of |Im|/N . Each point is the mean over three
+replicates of a proportional homophonic allocation on Zipf(32, α = 1.5); colour encodes total budget.
+The dashed line is the origin-anchored linear fit, slope ≈ 0.4.
+
+
+Practical implication. A defender increasing K to drive analytical δ from 10−2 to 10−3 must
+                                                 P
+also increase the validation query budget from roughly 104 |Im| to 106 |Im|, a hundredfold growth.
+Below this threshold the empirical estimate δ̂N is dominated by sampling noise and will overstate
+leakage.
+
+7.5   Empirical Anchor for the Compression Estimator
+Proposition 7.1 states that gzip-style compression yields a positively-biased estimator Ĥ of the
+per-symbol entropy. We anchor this prediction empirically across three synthetic streams (i.i.d.
+uniform sanity check, first-order Markov auto-correlation, and the noise mixture of Theorem 5.1)
+plus one real-corpus stream (20 Newsgroups token sequence). Synthetic streams use 16-bit cipher
+values (n = 16, byte-aligned for gzip) and are averaged over 5 random seeds.
+    Figure 2 shows the results. The sanity check is omitted from the figure for clarity but is reported
+here: on i.i.d. uniform streams of length N = 105 , Ĥ = 16.007 ± 0.000 bits, a bias of 7 × 10−3 bits
+per symbol attributable to gzip’s header.
+
+                                                  17
+Figure 2: Compression-based entropy estimation against analytically known entropy rates and a
+real-corpus reference. Left: first-order Markov stream (n = 16, N = 105 , 5 seeds, error bars ±1σ)
+with auto-correlation parameter p, entropy rate Hrate = (1 − p)n. Centre: real Zipf queries (s = 1,
+m = 10 000) mixed with uniform filler at fraction ρ, predicted entropy Hmix = h2 (ρ) + ρH(D) +
+(1 − ρ)n from Theorem 5.1. Right: 20 Newsgroups token stream (uint16-capped encoding) versus
+the i.i.d. unigram entropy H(D) and the empirical bigram conditional entropy H(Wt | Wt−1 ) as a
+model-based reference. Stream length on log scale.
+
+
+Markov auto-correlation (left panel). The estimator tracks the predicted Hrate across the
+full range p ∈ [0, 0.9], dropping from ≈ 16 bits at p = 0 (i.i.d. uniform) to ≈ 2.5 bits at p = 0.9
+(highly redundant). Bias is consistently positive (1–3 bits) and peaks near p ≈ 0.5, reflecting
+gzip’s byte-level dictionary on a 16-bit-symbol source: when half the stream is repeated, gzip’s
+LZ77 backreferences capture the structure but Huffman entropy on the literal pairs adds overhead.
+The estimator’s slope is correct even where its absolute level is biased: a defender comparing two
+configurations would see the relative ordering preserved.
+
+Noise mixture (centre panel). The mixture panel tests Theorem 5.1’s formula on its own
+terms: both real (Zipf) and filler (uniform) draws are i.i.d., matching the i.i.d. assumption Theo-
+rem 5.1 makes. The estimator tracks Hmix from ρ = 0.1 (Ĥ = 15.90, predicted 15.82) to ρ = 1.0
+pure Zipf (Ĥ = 11.72, predicted 9.53). Bias grows monotonically with ρ because i.i.d. Zipf queries
+have no temporal structure for LZ77 to exploit; in the pure-Zipf regime gzip degenerates into a
+byte-level Huffman coder, and the byte-pair entropy of 16-bit Zipf samples is higher than the 14-bit
+symbol entropy of the underlying distribution. Adding filler dilutes this confound.
+
+Real corpus (right panel). Real query streams are not i.i.d.: natural-language queries have
+sessional repetition, topical bursts, and grammatical structure that an i.i.d. analysis cannot capture.
+The 20 Newsgroups training split provides such a stream: 2.31 M tokens of natural English, encoded
+as uint16 token IDs (vocab capped at 65,535). Two model-based references bound the entropy rate
+from above and below: the i.i.d. unigram entropy H(D) = 10.59 bits/token (computed from the
+empirical word frequencies), and the first-order Markov conditional entropy H(Wt | Wt−1 ) = 6.43
+bits/token (computed from empirical bigram counts).
+     The compression estimator lands at Ĥ ≈ 10.56 bits per token at N = 106 , just below the
+i.i.d. bound of 10.59. gzip therefore detects some of the natural-language correlation that an i.i.d.
+unigram analysis would miss, but the margin is small (roughly 0.03 bits, near the noise floor of
+single-corpus measurement). The bigram model-based estimate of 6.43 bits/token sits four bits
+below Ĥ, indicating that gzip’s LZ77 window and Huffman literal coding miss most of the deeper
+grammatical and topical structure. Encoding choice matters: the same stream encoded as uint32
+yields Ĥ ≈ 12.16 bits/token (worse than the i.i.d. bound, because two of the four bytes are mostly
+
+                                                  18
+zero and inflate the per-token cost). A tight encoding is necessary for the estimator to be informative
+at all.
+
+Operational reading. Three lessons emerge. First, the bias direction matches Proposition 7.1
+on every stream: Ĥ is an upper bound on the entropy rate, never below it. Second, gzip’s value as
+an absolute estimator is sharply limited by both the input encoding and the compressor’s effective
+context window: on the 20NG token stream, gzip captures only the marginal symbol distribution
+(matching the i.i.d. unigram bound to within 0.03 bits) and misses the bigram structure that brings
+the true entropy rate down by four bits. For absolute Shannon-entropy measurements on cipher-
+value streams a model-based estimator (context-tree weighting [4], or higher-order Markov models)
+is preferable. Third, gzip remains useful for relative measurements: the Markov panel shows Ĥ
+tracks Hrate ’s slope across the full p ∈ [0, 0.9] range, and the noise-mixture panel shows Ĥ tracks
+Hmix ’s slope across ρ. Operators tracking confidentiality changes over time should fix the estimator
+and compare Ĥ trajectories rather than read absolute values.
+
+Scope: stream archetypes, not specific cipher programs. The four streams above test Ĥ
+on archetypes of structure (i.i.d. uniform, first-order Markov, i.i.d. mixture, real correlated text),
+not on the cipher-value output of any specific multi-primitive cipher program. For a single-cipher-
+map system the adversary’s stream is a sequence of cipher values from one cipher map and the
+validation here applies directly. For a compositional cipher program (cipher Boolean queries of §8,
+depth-k Boolean chains, or richer pipelines) the adversary’s stream is a concatenation of cipher
+values from multiple cipher maps, with structure shaped by the program’s call pattern and by the
+compositional leakage of Theorem 6.1. Validating Ĥ on program-specific streams would require a
+separate program-by-program study; this paper establishes the measurement tool against generic
+archetypes and leaves the program-shape mapping to deployment-time analysis.
+
+
+8    Experimental Results
+We validate the theoretical predictions using the cipher-maps Python library, which implements
+the batch cipher map construction with perfect hash functions. All experiments use the 20 News-
+groups corpus (18,266 documents, 58,903 unique words).
+
+Reproducibility. The empirical results in Tables 1, 2, 3 and Figures 1, 3 are produced
+by the cipher-maps library at h t t p s : / / g i t h u b . c o m / q u e e l i u s / c i p h e r - m a p s. Ta-
+bles 1, 2, 3 are regenerated by the script examples/experiment paper tables.py with
+the parameters listed in each caption (n = 5 seeds throughout). Figure 1 is produced by
+experiments/finite sample.py, Figure 3 by experiments/newsgroups homophonic.py,
+Figure    2     by     experiments/compression validation.py,                    and        Figure         4  by
+experiments/compositional rate.py, and Figure 5 by experiments/realized attack.py
+(which builds real cipher maps via the library). All scripts read no external state beyond the 20
+Newsgroups corpus shipped with scikit-learn; runtime on a single x86 64 core is under five
+minutes for the full table set. Table 4 is analytical, computed from the closed-form expressions in
+Theorems 5.1 and 5.2.
+
+
+
+
+                                                      19
+8.1   Boolean Search: Precision and Recall
+Cipher sets are built for each document using 8-bit cipher Booleans (pT = 0.05, pF = 0.90, pN =
+0.05). Table 1 reports precision, recall, and false-positive count for Boolean queries on 5,000
+documents, averaged over 5 random seeds (mean ± standard deviation). Plaintext queries on the
+same documents achieve perfect precision and recall as expected; the cipher columns show the noise
+the cipher Boolean parameters (pT , pF , pN ) introduce.
+
+
+Table 1: Boolean search on 20 Newsgroups (5,000 documents, n = 5 seeds). All recalls except
+OR-style queries are 1.0 because cipher Booleans have pF = 0.90 (η = 0.10 false-negative rate per
+clause) but the True region admits all true positives at the pT = 0.05 noise-decode rate. OR queries
+lose recall when noise matches the OR pattern.
+        Query              Cipher Prec.     Cipher Rec.    Plaintext Prec./Rec.      Mean FP
+        Single term        0.408 ± 0.014   1.000 ± 0.000            1.00             233 ± 13
+        2-term AND         0.262 ± 0.024   1.000 ± 0.000            1.00               43 ± 5
+        3-term AND         0.291 ± 0.043   1.000 ± 0.000            1.00               15 ± 3
+        OR                 0.365 ± 0.010   0.959 ± 0.010            1.00             437 ± 16
+        OR-AND-NOT         0.330 ± 0.008   0.909 ± 0.010            1.00             402 ± 15
+
+    AND chains drive the false-positive count down monotonically (233 → 43 → 15), as predicted
+by the FPR compounding theory of §6.2 and confirmed in Table 2. Precision recovers slightly at
+k = 3 (from 0.262 to 0.291) because the smaller false-positive count is diluted by a smaller true-
+positive count when the conjunction becomes selective. OR-style queries trade precision for noise:
+they preserve the false positives of each disjunct, but their larger result sets increase entropy from
+the adversary’s view. From a confidentiality perspective, the high-FP queries (single-term, OR)
+yield more entropy in the result-set channel, while AND chains return more deterministic results.
+
+8.2   FPR Compounding
+Table 2 compares empirical and theoretical FPR for AND and OR chains of length k = 1 through
+5, each with base FPR pT = 0.05.
+
+Table 2: FPR compounding through Boolean chains (pT = 0.05, n = 5 seeds, mean ± std).
+Theoretical FPR is pkT (AND) and 1 − (1 − pT )k (OR).
+                           AND chain                                OR chain
+           k      Theory       Empirical     Ratio         Theory       Empirical     Ratio
+           1    5.0×10−2   0.050 ± 0.003      1.01      5.0×10−2     0.045 ± 0.009    0.90
+           2    2.5×10−3   0.007 ± 0.003      2.96      9.8×10−2     0.091 ± 0.008    0.94
+           3    1.3×10−4   0.004 ± 0.002     35.20     1.43×10−1     0.145 ± 0.005    1.02
+           4    6.3×10−6   0.002 ± 0.002    256.00     1.85×10−1     0.172 ± 0.010    0.93
+           5    3.1×10−7   0.004 ± 0.003   1.2×104     2.26×10−1     0.210 ± 0.006    0.93
+
+    The OR chain FPR matches the theoretical 1 − (1 − pT )k at every depth (ratios 0.90 to 1.02),
+confirming the compounding formula in the regime where pkT stays well above the measurement
+floor.
+
+
+                                                 20
+    The AND chain reveals a more interesting phenomenon: the empirical FPR diverges from the
+theoretical pkT at k ≥ 2 and settles at a noise floor of approximately 4 × 10−3 regardless of chain
+depth. Theory predicts exponential decay (0.055 ≈ 3 × 10−7 ); practice plateaus four orders of
+magnitude higher. The floor is the residual error rate from the underlying construction (PHF false-
+positive collisions and the η-bounded noise of the cipher Booleans themselves). Once pkT drops
+below this construction-level floor, the AND result no longer follows the compounding formula but
+instead saturates at the floor. From a confidentiality perspective the asymmetry is useful: deep
+AND chains do not collapse to deterministic results, they preserve a fixed budget of noise that the
+adversary cannot drive lower.
+
+8.3    Encoding Granularity
+Table 3 shows the cost spectrum for encoding a 7-function decision pipeline (loan approval) at three
+granularity levels, using a domain of 150 inputs (30 applicants × 5 loan amounts).
+
+
+Table 3: Encoding granularity spectrum for a 7-function decision pipeline (mean ± std over n seeds;
+intermediate level has n = 2 successful runs because of construction failures at this domain size on
+three of five seeds). Bits/elem measures the per-cipher-map slot table cost; total exposed bits per
+latent input is roughly bits/elem × exposed.
+      Granularity                        Build (s)    Space (B)   Bits/elem   Errors    Exposed
+      Root (p = 7, n = 5)           0.003 ± 0.000          694         37.0         0          1
+      Intermediate (p ≈ 3, n = 2)   1.667 ± 1.161          138          7.4         0          3
+      Leaf (p = 1, n = 5)           1.142 ± 1.449          140          7.5         0          7
+
+    Per-cipher-map cost is dominated by the joint domain size: the root encoding builds one cipher
+map over the 150-input × 7-output joint space, paying 37 bits/element for one large slot table. The
+leaf and intermediate encodings build smaller cipher maps (one per function or per group), each over
+a smaller joint space, so their per-map bits/element are an order of magnitude lower (about 7.5).
+But total exposed cipher-map bits is the sum across exposed maps: leaf exposes 7 × slot table, root
+exposes 1×. Counting exposed cipher values rather than per-map bytes recovers the asymmetry
+of the granularity spectrum: the root encoding leaks one cipher value per latent query while the
+leaf encoding leaks seven, so the per-query cipher-value entropy the adversary observes is seven
+times larger at the leaf level. The intermediate level’s higher build variance reflects the bin search
+this configuration performs at construction time; production deployments would memoize the bin
+layout to avoid the variance.
+
+8.4    Homophonic Encoding on the 20 Newsgroups Corpus
+We apply the proportional homophonic prescription (Theorem 5.2) to the empirical word-frequency
+distribution of the 20 Newsgroups training split. Tokenising the 2.31 M word corpus and retaining
+the top 500 most frequent words gives a vocabulary in which the head word the carries 7.1% of
+probability mass, the top ten words 33%, and the top hundred 74%. The effective vocabulary
+            2
+   P
+1/ x D(x) is 64, so the distribution is highly skewed
+                                                  P    even after tail truncation.
+    We compare three allocators across budgets      K ∈ {|X|, 2|X|, 5|X|, 20|X|, 100|X|}: the uni-
+form baseline (K(x) = b/|X|), pthe proportional homophonic (K(x) ∝ D(x)), and a sub-optimal
+square-root variant (K(x) ∝     D(x)). For each cell we build a fresh PHFCipherMap, stream
+N = 30,000 queries sampled from D, and record predicted and empirical TV (Fig. 3).
+
+
+                                                 21
+Figure 3: Homophonic encoding on the 20 Newsgroups distribution. Left: representation unifor-
+mity dTV (Q, Uim ) versus budget for the three allocators (solid: predicted; dashed: empirical at
+N = 30,000). Right: lower bound on the entropy ratio e from the Fannes-Audenaert inequality.
+Proportional allocation dominates uniform and square-root at every budget.
+
+                                                                      P
+    The proportional allocator drops predicted dTV from 0.545 at         K = |X| (no flexibility) to
+0.165 at 2|X| and 0.021 at 5|X|, with empirical e rising from 0.40 to 0.85. The square-root allocator
+plateaus near dTV ≈ 0.30 regardless of budget; it spreads representations too evenly across rare
+and common elements. The uniform allocator does not improve at all, since its K does not depend
+on D. At budgets above 20|X|, the empirical dTV measurement enters the finite-sample regime of
+§7.4: the analytical floor continues to drop, but N = 30,000 is no longer enough queries to resolve
+it.
+
+8.5   Monte Carlo Validation of the Theoretical Rates
+The compositional leakage theorem (Theorems 6.1–6.2) and the noise-dilution Fisher bound (Theo-
+rem 5.1) are the two results without a direct empirical anchor elsewhere in this section. We validate
+both by Monte Carlo, and separately probe the sharpness of the lower bound (Fig. 4; 40 seeds per
+cell).
+
+Compositional rate. We simulate the adversary of Theorem 6.1: N i.i.d. shared-cipher-value
+observations of a latent joint P on Y1 × Y2 , recovered by the empirical plug-in P̂ . Sweeping
+the support size m  p = |Y1 | |Y2 | ∈ {4, 16, 64, 256} and N up to 64,000, the recovery error obeys
+E[dTV (P̂ , P )] = c m/N with c ≈ 0.31: the log-log slope in N is −0.49 (predicted −1/2),    p the
+slope in m is +0.48 (predicted +1/2), and all (m, N ) cells collapse onto a single line in m/N
+with R2 = 0.997 (Fig. 4, left and centre). Thepmatching upper rate (Theorem 6.1) and lower
+rate (Theorem 6.2) thus bracket the observed Θ( |Y1 ||Y2 |/N ) exactly; the test joints carry mutual
+information 0.19 to 1.29 bits, confirming genuine correlation to recover.
+
+Noise dilution. For the noise-injection model of Theorem 5.1, we measure the Fisher-information
+reduction factor IM /ID for a spike-family parameter as the real fraction ρ = N/(N +R) shrinks.
+The reduction approaches ρ2 in the filler-dominated limit (log-log slope +1.90 over ρ ≤ 10−2 , pre-
+dicted +2; Fig. 4, right), and the efficient maximum-likelihood estimator attains the corresponding
+
+
+                                                 22
+Cramér–Rao variance (Monte Carlo matches the analytic bound to within 9%). This is the variance
+inflation Ω((1 + R/N )2 ) of Theorem 5.1 part (3): an adversary estimating any parameter of D from
+the mixed stream pays a factor ρ−2 in samples.
+
+Thep lower bound is sharp: no estimator beats the rate. Theorem 6.2 asserts that the
+Θ( |Y1 ||Y2 |/N ) rate cannot be improved by any estimator. We test this directly on the Assouad
+packing the proof constructs:
+                     p          m cells paired and perturbed by ±ε, calibrated at the minimax-
+critical radius ε = m/N for each N . Against this hardest family we run four estimators of
+increasing sophistication: plug-in, add-1 (Laplace), add- 12 (Krichevsky–Trofimov), and an oracle
+shrink-toward-uniform that is handed the true P and picks the variance-minimizing shrinkage (the
+strongest estimator an adversary who knows the family is near-uniform could deploy). Every
+estimator’s worst-case error decays at slope −0.50 in N ; the best of the four, the oracle, decays
+at slope −0.497 (Fig. 4, bottom right). The oracle improves the constant (to 0.73× plug-in, by
+exploiting the near-uniform
+                 p           structure) but not the rate: no estimator, including one that cheats,
+breaks below Θ( |Y1 ||Y2 |/N ). The lower bound is sharp.
+
+8.6   Realized Attack on the Construction
+The Monte Carlo of §8.5 validates the recovery rate in the abstract sampling model: i.i.d. draws
+from a known joint. We close the loop by mounting the attack on cipher maps the trapdoor-maps
+library actually builds. Two maps fˆ1 , fˆ2 for latent f1 , f2 : X → {0, . . . , 7} over a shared domain
+|X| = 4096 are constructed with the PHF backend; the trusted machine encodes inputs xi 7→ ci ,
+the untrusted machine evaluates both maps on each shared cipher value, and the joint over Y1 × Y2
+(m = 64) is recovered by plug-in (Fig. 5; 12 seeds).
+
+The construction reproduces  p      the rate. At exact correctness (η = 0), the realized recovery
+error obeys dTV (P̂ , P ) = c m/N with slope −0.50 in N and constant c = 0.32, matching the
+abstract value 0.31 of §8.5 to within seed noise (Fig. 5, right). The hashing,
+                                                                          p acceptance predicates,
+and finite cipher width of the real construction do not change the Θ( |Y1 ||Y2 |/N ) leakage rate:
+the abstract theorem describes the deployed system.
+
+Correctness sets a recovery floor. The correctness parameter η (the fraction of elements that
+decode incorrectly) bounds the attack from below: an η-fraction of recovered pairs is corrupted, so
+dTV (P̂ , P ) does not vanish but floors near η (Fig. 5, left: the η = 0.05 curve flattens at ≈ 0.050
+and η = 0.02 at ≈ 0.027, while the exact curve keeps falling past 0.020). This is the defender’s side
+of the deniability afforded by η > 0 (§3): the same residual error that gives a real query plausible
+deniability also caps how well an adversary can reconstruct the compositional joint.
+
+8.7   Case Study: Confidentiality Improvement
+We demonstrate two of the levers of §5 (noise injection and multiplicity) on a system with vocab-
+ulary m = 10,000 and Zipf-distributed queries. Table 4 gives the resulting entropy ratios under
+combinations of the two levers.
+     The combined strategy improves e from 0.72 to 0.98: a 4% space overhead and 50% bandwidth
+overhead yields a 26 percentage point confidentiality improvement. The small space cost reflects the
+classical homophonic prescription K(x) ∝ D(x): concentrating multiplicity onPthe heavy part of D
+is far cheaper than the inverse allocation K(x) ∝ 1/D(x), which would spend x K(x) ≈ c · m · Hm
+
+
+
+                                                  23
+Figure 4: Monte Carlo validation (40 seeds/cell). Top left: joint-recovery error dTV (P̂ , P ) versus
+                                     p m = |Y1 ||Y2 |; fitted slopes near −1/2.
+N , log-log, one line per support size                                        p Top right: the
+same data collapses onto dTV = 0.31 m/N (R2 = 0.997), confirming the Θ( |Y1 ||Y2 |/N ) rate of
+Theorems 6.1–6.2. Bottom left: noise-injection Fisher reduction IM /ID ∝ ρ2 (Theorem 5.1); the
+analytic factor and the efficient MLE (Cramér–Rao) agree, with the small-ρ slope approaching +2.
+Bottom right: lower-bound sharpness (Theorem 6.2); four estimators on the minimax-calibrated
+Assouad packing, all decaying at slope −1/2, the oracle cheater included: none beats the rate.
+
+
+slots flattening the tail (and, by the sampling identity Q(c) = D(x)/K(x), would in fact sharpen
+the cipher-value distribution rather than flatten it).
+
+
+9    Discussion and Open Questions
+The entropy ratio as a design tool. The entropy ratio e gives system designers a single number
+to optimize. Given a resource budget (space S, bandwidth B), the designer solves: maximize e sub-
+ject to space ≤ S and bandwidth ≤ B. The framework’s three levers (noise injection, multiplicity,
+granularity), whose costs we analyze here, provide the degrees of freedom. Noise costs bandwidth
+but not space; multiplicity costs space but not bandwidth; granularity trades confidentiality for
+functionality.
+
+Shannon entropy vs. min-entropy. We adopt Shannon entropy because the adversary in
+our setting observes many cipher values and estimates a distribution over them: a distribution-
+
+                                                 24
+Figure 5: Compositional attack on cipher maps built by the trapdoor-maps library (12 seeds,
+|X| = 4096, m = 64). Left: recovery error versus N for three correctness levels; the exact (η = 0)
+                   p−1/2, while η > 0 floors near η. Right: the exact-construction error collapses
+curve falls at slope
+onto dTV = 0.32 m/N , matching the abstract-model constant 0.31 of §8.5 (dashed): the real
+construction leaks the joint at the predicted rate.
+
+Table 4: Confidentiality improvement via two of the levers of §5 (noise injection and multiplicity).
+Values are analytical, computed from the Zipf entropy, the mixture-entropy formula in Theorem 5.1,
+and the homophonic construction in Example 5.1.
+        Configuration                           e    Space overhead   Bandwidth overhead
+        Baseline (simple substitution)       0.72            1.00×                   1.00×
+        + Homophonic (b = 100, c ≈ 979)      0.87            1.04×                   1.00×
+        + Noise injection (R/N = 0.5)        0.88            1.00×                   1.50×
+        Combined                             0.98            1.04×                   1.50×
+        Theoretical maximum                  1.00             →∞                      →∞
+
+
+estimation problem rather than a single-query guessing problem. Smith [13] argues that min-
+entropy leakage L∞ = − log2 maxx P (X = x | view) is the correct measure when one high-
+probability outcome dominates and the adversary has a single guess. In a cipher map system, that
+scenario arises when a single query is overwhelmingly likely; the entropy ratio can be high even
+when one cipher value is identifiable, so a Shannon bound does not preclude min-entropy leakage of
+that one value. The min-entropy analogue of Theorem 4.1 would replace δ-closeness in TV with ℓ∞ -
+closeness δ∞ = maxc |Q(c) − U (c)| and yield a min-entropy bound H∞ (Q) ≥ n − log2 (1 + 2n δ∞ ).
+Constructing cipher maps with bounded δ∞ rather than δ is strictly harder (it constrains the
+worst-case cell, not the average), and the multiplicity construction K(x) ∝ D(x) does not by itself
+guarantee small δ∞ . We leave a full min-entropy treatment to future work; Shannon suffices for
+the average-case adversary that motivates this paper.
+
+Relationship to the orbit closure. The entropy ratio measures passive confidentiality: what
+the adversary learns by observing the cipher value stream. The orbit closure from [14] measures
+active confidentiality: what the adversary learns by applying the cipher maps it holds. A complete
+confidentiality analysis requires both: high e (passive) and small orbit (active). Connecting these
+
+
+                                                25
+two measures—showing that high e implies small effective orbit under certain conditions—is an
+open problem.
+
+Practical depth in cipher programs. A useful cipher program is typically structured in two
+layers: a trusted-side orchestrator (e.g., a Python control loop) that decides which cipher map to
+invoke and in what order, and a set of cipher-map primitives (membership, comparison, lookup,
+conjunction) that the untrusted machine evaluates blindly on cipher values. How deep can the call
+chain through the untrusted machine go? The framework does not impose a structural ceiling, but
+two confidentiality budgets constrain practical depth. First, FPR compounding (§6.2) imposes a
+correctness ceiling: after roughly k = 3 AND levels at pT = 0.05, the empirical false-positive rate
+hits a construction-level noise floor of about 4 × 10−3 (Table 2); deeper AND chains cannot drive
+precision below this floor. Second, each chain level exposes an additional intermediate cipher value
+to the untrusted machine, which combines with Theorem 6.1 (compositional leakage from shared
+variables) and the orbit-closure bound [14, Thm. 5.3] to erode confidentiality super-linearly with
+depth. Empirically (§5.3) the leaf encoding of a 7-function pipeline exposes seven intermediate
+cipher values per query, against the root encoding’s one; the Theorem 6.2 minimax rate then gives
+the adversary a sharper joint estimator at the leaf level. In practice, useful cipher programs span
+depth 2–5: end-to-end encrypted Boolean search at depth 2–3 (cipher membership plus cipher
+AND/OR), cipher decision trees at depth equal to the tree depth, and analytics pipelines at depth
+3–5 (filter, aggregate, threshold). Beyond depth 5 the granularity-vs-leakage trade-off typically
+argues for re-rooting the chain: collapse the deep sub-pipeline into a single cipher map for the joint
+computation, at the space cost of O(|Y |k ) from Proposition 5.3. A third budget applies when a
+program reuses the same primitive across many cipher values (e.g. a comparison applied at every
+node of a wide query): the multi-instance coincidence oracle [15, Thm. 8.2] lets the untrusted
+machine accumulate evidence about a shared latent value at accuracy growing with the number
+of instances, a channel orthogonal to chain depth and likewise uncontrolled by δ. Concentrated
+acceptance partitions and randomized encoding (K(x) > 1) are the defenses there.
+
+Adaptive K(x). The multiplicity K(x) is set at construction time based on an assumed distribu-
+tion D. If D changes over time (e.g., query distribution shift), the system loses uniformity. Adaptive
+K(x) that adjusts to observed frequencies without reconstruction would improve robustness. This
+requires an online construction strategy where representations can be added incrementally.
+
+Tight bounds for composition. The general composition theorem gives ηg◦f ≤ 1 − (1 − ηf )(1 −
+ηg ) under independence. For specific circuits (e.g., 3-SAT evaluation over cipher Booleans), the
+actual error rate depends on the input distribution and the circuit structure. Case-by-case interval
+arithmetic gives tighter bounds but does not scale. Automated analysis tools that propagate entropy
+through circuit DAGs would be useful.
+
+Beyond Boolean search. This paper focuses on encrypted Boolean search as the primary appli-
+cation. The cipher map framework supports arbitrary functions f : X → Y , and the confidentiality
+theory extends naturally. Ranked retrieval (scoring functions), phrase search (bigram models), and
+approximate string matching all admit cipher map implementations with different confidentiality
+profiles.
+
+Limitations.
+
+
+
+                                                 26
+  1. The entropy ratio is an average measure; it does not bound the leakage of any specific query.
+     A single high-frequency query may be identifiable even when e is close to 1.
+  2. Compression-based estimation is positively biased (overestimates confidentiality). The bias
+     decreases with sequence length but can be significant for short sequences.
+  3. The analysis assumes the random oracle model for cryptographic hashing. In practice, hash
+     functions have biases that may reduce confidentiality below the theoretical predictions.
+  4. Marginal uniformity (δ ≈ 0) is necessary but not sufficient. Joint distributions, temporal
+     patterns, and side channels (timing, bandwidth) can leak information that the entropy ratio
+     does not capture.
+
+
+10     Conclusion
+We have developed a quantitative confidentiality theory for cipher map systems, grounded in the
+cipher map framework of [15]. The headline result is the compositional leakage pair (Theorems 6.1
+and 6.2): even when each cipher map’s marginal cipher distribution is δ-uniform, observing multiple
+evaluations on a shared cipher value lets the untrusted machine recover the latent joint at the
+information-theoretically optimal rate Θ(|Y1 | · |Y2 |/ξ 2 ), with matching upper bound from plug-
+in estimation and matching lower bound via Assouad’s lemma. No per-cipher-map parameter
+changes the rate, so marginal uniformity is necessary but not sufficient; the cipher map composition
+discipline that buys functionality also creates an information channel through shared values, and
+only system-level interventions (observation limits, joint encoding, or noise injection) reduce the
+adversary’s effective advantage at this scale.
+    To make the marginal target itself operational, we connect δ to the entropy ratio e = H/H ∗ (a
+normalized form of Shannon leakage borrowed from the QIF literature) via the Fannes–Audenaert
+continuity inequality, reducing marginal-leakage engineering to minimizing δ. The framework’s
+three δ-reduction mechanisms come with explicit costs that we characterize: noise injection (band-
+width), multiple representations with K(x) ∝ D(x) (space), and encoding granularity (the O(|Y |k )
+correlation-hiding trade-off). The constructions are the framework’s; the cost analysis, and the
+Fisher-information dilution of noise injection, are ours. The three are expressible in terms of the
+cipher map parameters (η, ε, µ, δ) and the entanglement parameter p.
+    The key insight is that the cipher map’s four properties already determine the confidentiality
+profile. Totality enables noise injection (filler queries are indistinguishable from real queries). Rep-
+resentation uniformity enables frequency hiding (multiple representations flatten the distribution).
+Composability enables chained evaluation but introduces correlation leakage—the very channel ex-
+ploited by Theorem 6.1. Correctness provides plausible deniability (η > 0 means the adversary
+cannot be certain of any decoded output).
+    Experimental validation on the 20 Newsgroups corpus confirms the theoretical predictions: FPR
+compounds as pkT for AND chains and 1−(1−pT )k for OR chains; the encoding granularity spectrum
+runs from 33.5 bits/element (root, zero intermediates) to 112.9 bits/element (leaf, all intermediates
+exposed); and the combined homophonic/noise strategy improves confidentiality from 72% to 98%
+with approximately 1.04× space and 1.5× bandwidth overhead.
+    The theory connects two previously separate lines of work: the cipher map formalism (properties
+and composition) and the entropy-based confidentiality analysis (ratios and maximum entropy).
+Together, they give a principled basis for designing, measuring, and improving confidentiality in sys-
+tems that compute on data hidden behind a trapdoor, at both the marginal and the compositional
+scale.
+
+                                                  27
+References
+ [1] Mário S Alvim, Konstantinos Chatzikokolakis, Annabelle McIver, Carroll Morgan, Catuscia
+     Palamidessi, and Geoffrey Smith. The Science of Quantitative Information Flow. Springer,
+     2020.
+
+ [2] Koenraad M R Audenaert. A sharp continuity estimate for the von Neumann entropy. Journal
+     of Physics A: Mathematical and Theoretical, 40(28):8127–8136, 2007.
+
+ [3] Raphaël Bost and Pierre-Alain Fouque. Thwarting leakage abuse attacks against searchable
+     encryption. IACR Cryptology ePrint Archive, Report 2017/617, 2017. URL https://eprint
+     .iacr.org/2017/617.
+
+ [4] Thomas M Cover and Joy A Thomas. Elements of Information Theory. John Wiley & Sons,
+     2nd edition, 2006.
+
+ [5] Ioannis Demertzis, Dimitrios Papadopoulos, Charalampos Papamanthou, and Saurabh Shin-
+     tre. SEAL: Attack mitigation for encrypted databases via adjustable leakage. In 29th USENIX
+     Security Symposium, pages 2433–2450, 2020.
+
+ [6] Luc Devroye, László Györfi, and Gábor Lugosi. A Probabilistic Theory of Pattern Recognition,
+     volume 31 of Stochastic Modelling and Applied Probability. Springer, 1996. doi: 10.1007/97
+     8-1-4612-0711-5.
+
+ [7] Mark Fannes. A continuity property of the entropy density for spin lattice systems. Commu-
+     nications in Mathematical Physics, 31(4):291–294, 1973.
+
+ [8] Mohammad Saiful Islam, Mehmet Kuzu, and Murat Kantarcioglu. Access pattern disclosure
+     on searchable encryption: Ramification, attack and mitigation. In Proceedings of the 19th
+     Network and Distributed System Security Symposium, 2012.
+
+ [9] Edwin T Jaynes. Information theory and statistical mechanics. Physical Review, 106(4):
+     620–630, 1957.
+
+[10] Muhammad Naveed, Seny Kamara, and Charles V Wright. Inference attacks on property-
+     preserving encrypted databases. In Proceedings of the 22nd ACM Conference on Computer
+     and Communications Security, pages 644–655, 2015.
+
+[11] Claude E Shannon. A mathematical theory of communication. Bell System Technical Journal,
+     27(3):379–423, 1948.
+
+[12] Gustavus J Simmons. Symmetric and asymmetric encryption. ACM Computing Surveys, 11
+     (4):305–330, 1979.
+
+[13] Geoffrey Smith. On the foundations of quantitative information flow. In Foundations of
+     Software Science and Computational Structures (FoSSaCS 2009), pages 288–302. Springer,
+     2009.
+
+[14] Alexander Towell. Algebraic cipher types: Confidentiality trade-offs in type constructors over
+     trapdoor computing. Manuscript, 2026.
+
+[15] Alexander Towell. Cipher maps: Total functions as trapdoor approximations. Manuscript,
+     https://github.com/queelius/cipher-maps, 2026.
+
+                                                 28
+[16] Alexandre B Tsybakov. Introduction to Nonparametric Estimation. Springer Series in Statis-
+     tics. Springer, 2009. doi: 10.1007/b13794.
+
+
+
+
+                                              29
+

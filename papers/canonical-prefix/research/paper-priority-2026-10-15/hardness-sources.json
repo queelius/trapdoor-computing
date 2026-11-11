@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-15",
+  "scope": "Original decoding-hardness proof and matched input conversion",
+  "sources": [
+    {
+      "id": "bmt1978-original",
+      "title": "On the inherent intractability of certain coding problems",
+      "authors": [
+        "Elwyn R. Berlekamp",
+        "Robert J. McEliece",
+        "Henk C. A. van Tilborg"
+      ],
+      "year": 1978,
+      "doi": "10.1109/TIT.1978.1055873",
+      "venue": "IEEE Transactions on Information Theory",
+      "volume": 24,
+      "issue": 3,
+      "pages": "384–386",
+      "version": "Published institutional scan",
+      "primary_urls": [
+        "https://authors.library.caltech.edu/records/aw9vs-ann16",
+        "https://authors.library.caltech.edu/records/aw9vs-ann16/files/BERieeetit78.pdf?download=1"
+      ],
+      "accessed_on": "2026-10-15",
+      "reading_depth": "complete article, extracted text and visual verification of three pages",
+      "locations": [
+        "I: model and syndrome decoding, p.384",
+        "III.A: COSET WEIGHTS definition and complete 3-dimensional-matching reduction, p.385",
+        "III.B: exact SUBSPACE WEIGHTS reduction, pp.385–386",
+        "IV.1–2: full rank and generator/parity-check conversion, p.386",
+        "IV.3: minimum nonzero codeword weight explicitly left open, p.386"
+      ],
+      "relevance": "Establishes source NP-completeness and polynomial representation conversion used by graph-prefix approximation theorem. Does not state stopped-law synthesis or the biased-trie embedding.",
+      "local_copy": {
+        "path": "sources/hardness/bmt1978.pdf",
+        "bytes": 595700,
+        "sha256": "688ccd001e24c5af15a2a7b62f4134415379c43c3766969fad373b0913245e09"
+      }
+    }
+  ],
+  "search_log": [
+    {
+      "queries": [
+        "\"On the inherent intractability of certain coding problems\" pdf",
+        "Berlekamp McEliece van Tilborg 1978 384 386 original paper"
+      ],
+      "purpose": "Recover complete original proof rather than rely on later restatement",
+      "primary_results": [
+        "https://authors.library.caltech.edu/records/aw9vs-ann16",
+        "https://math.berkeley.edu/~berlek/research_interests/complexity.html"
+      ]
+    }
+  ],
+  "access_log": [
+    {
+      "url": "https://citeseerx.ist.psu.edu/document?doi=3ebea4d68e3149bd9e556d35066f91f5635735c1&repid=rep1&type=pdf",
+      "method": "web.open",
+      "result": "403; not read"
+    },
+    {
+      "url": "https://authors.library.caltech.edu/records/aw9vs-ann16/files/BERieeetit78.pdf?download=1",
+      "method": "web.click",
+      "result": "redirect inaccessible to web tool"
+    },
+    {
+      "url": "https://authors.library.caltech.edu/records/aw9vs-ann16/files/BERieeetit78.pdf?download=1",
+      "method": "requests.get, ordinary public download",
+      "result": "200; valid PDF saved"
+    }
+  ],
+  "conclusion": "Original-proof access gap closed. Hardness source matches; paper needs citation precision only. Historical novelty of the local embedding remains unclaimed."
+}

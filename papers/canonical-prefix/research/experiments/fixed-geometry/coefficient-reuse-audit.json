@@ -1,0 +1,34 @@
+{
+  "calculation_recipe": "For each actual192 mapper, union nonzero (start,mask) pairs from retained A parities, B differences and regenerated prefix_table(words). Assert exact set equality; XOR work is sum popcount(mask) over the union. Mask-set digests hash json.dumps(sorted(pairs),separators=(comma,colon)). No output counts consumed.",
+  "certificate_snapshot_sha256": "e3c3a00fccfe7e038d4b9ba505eb20fa450744330c7c57471cb9b1987ac927c9",
+  "extra_exact_zero_mask_entries": 258,
+  "records": [
+    {
+      "bitplane_xors_to_fill_nonzero_union": 440292,
+      "mapper": [
+        517903087452778646,
+        192,
+        "281f79f89f0121c31db2bea5d7151db246349b25f5901c114505c18bfaa50ba1",
+        "be92fa6f1ea982f0758851e830e3a9aee94ee357"
+      ],
+      "mask_set_sha256": "13c3415c2579edf8acf0ed1294adcd664b147a50e134cddc4ca27fb473e16e1f",
+      "nonzero_masks_each_method": 27831,
+      "same_nonzero_mask_set_all_three": true
+    },
+    {
+      "bitplane_xors_to_fill_nonzero_union": 478267,
+      "mapper": [
+        13930160852258120406,
+        192,
+        "281f79f89f0121c31db2bea5d7151db246349b25f5901c114505c18bfaa50ba1",
+        "be92fa6f1ea982f0758851e830e3a9aee94ee357"
+      ],
+      "mask_set_sha256": "db15a9af53141487eec23ddc7f3106795c86c883fa350d9021d0da576d8efef2",
+      "nonzero_masks_each_method": 29950,
+      "same_nonzero_mask_set_all_three": true
+    }
+  ],
+  "scope": "Exactly frozen original/fixed192 states; prospective coefficients only, no output counts.",
+  "total_bitplane_xors_each_method": 918559,
+  "total_nonzero_masks_each_method": 57781
+}

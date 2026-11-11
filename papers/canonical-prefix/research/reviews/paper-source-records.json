@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-14",
+  "baseline": "4655d2b",
+  "review": "2026-10-14-paper-prior-art.md",
+  "scope": "Bounded contribution triage for native decoded-law rebuilding and the canonical prefix-realization backup. No experiments or implementation work.",
+  "decision": {
+    "native_application_note": "CONDITIONAL; weaker standalone candidate because externally useful scope is not established by four selected fixtures and there is no measured computational advantage.",
+    "native_novel_theorem_or_algorithm": "NO-GO; explicit reduction to published Fourier expectation identities plus elementary TV inequalities.",
+    "canonical_prefix_note": "GO to prepare a compact application/theorem note in the existing explicit-witness, free-label, uniform-subspace scope. No literal primary-source equivalence was established; no acceptance or historical-first claim."
+  },
+  "sources": [
+    {
+      "id": "ribbon2026",
+      "title": "Ribbon: Fast Succinct Static Retrieval and Approximate Membership",
+      "authors": ["Martin Dietzfelbinger", "Peter C. Dillinger", "Lorenz Hübschle", "Peter Sanders", "Stefan Walzer"],
+      "version": "Journal of the ACM 73(1), Article 7; published 2026-02-13",
+      "doi": "10.1145/3785417",
+      "url": "https://publikationen.bibliothek.kit.edu/1000191446/177619178",
+      "metadata_url": "https://doi.org/10.1145/3785417",
+      "inspected": "Fresh abstract/introduction retrieval contract; section 1.5 random-fingerprint AMQ conversion; section 4 Algorithms 2-3 and zero-free-cell explanation; section 5.1 random-solution construction and expectation convention; section 5.4 Lemma 5.4 statement and proof. Other rank/complexity proofs not re-reviewed.",
+      "matched_assumptions": "Standard banded binary scalar-product retrieval with arbitrary programmed values and zero free cells.",
+      "distinction": "The homogeneous filter probability uses random free cells and construction averaging. It is not the conditional finite-query law of the pinned fixed-value artifact.",
+      "priority_assessment": "No contradiction of the published retrieval or filtering guarantees.",
+      "access": "Primary repository PDF text and publisher metadata accessible; no visual inspection."
+    },
+    {
+      "id": "random-band2019",
+      "title": "Efficient Gauss Elimination for Near-Quadratic Matrices with One Short Random Block per Row, with Applications",
+      "authors": ["Martin Dietzfelbinger", "Stefan Walzer"],
+      "version": "ESA 2019, LIPIcs 144, Article 39",
+      "doi": "10.4230/LIPIcs.ESA.2019.39",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol144-esa2019/LIPIcs.ESA.2019.39/LIPIcs.ESA.2019.39.pdf",
+      "inspected": "Fresh section 1.2 retrieval definition and scalar-product representation; retrieved section 3 scalar-product implementation paragraph. Matrix-rank proof not inspected in detail.",
+      "matched_assumptions": "Keys determine localized binary query rows; successful solving returns programmed values on member keys.",
+      "distinction": "The contract leaves nonmember replies unrestricted. It does not provide a uniform-span or rebuilding-stability guarantee.",
+      "access": "Publisher PDF text accessible; no visual inspection."
+    },
+    {
+      "id": "rb-okvs2023",
+      "title": "Near-Optimal Oblivious Key-Value Stores for Efficient PSI, PSU and Volume-Hiding Multi-Maps",
+      "authors": ["Alexander Bienstock", "Sarvar Patel", "Joon Young Seo", "Kevin Yeo"],
+      "version": "32nd USENIX Security Symposium, 2023",
+      "url": "https://www.usenix.org/system/files/usenixsecurity23-bienstock.pdf",
+      "inspected": "Fresh section 2.1 including Definitions 2-4; section 3.1 Algorithm 1 and the free-variable paragraph. Appendix proof previously inspected in native-law-source-records.json was not repeated in this review.",
+      "matched_assumptions": "Random-band linear encodings; an explicit nonmember random-decoding objective.",
+      "distinction": "Definitions sample programmed values uniformly, and encoding samples free variables. Conditioning on one zero-free fixed-value encoding is not covered.",
+      "access": "Primary USENIX PDF text accessible; no visual inspection."
+    },
+    {
+      "id": "fourier-growth2017",
+      "title": "Pseudorandomness and Fourier-Growth Bounds for Width-3 Branching Programs",
+      "authors": ["Thomas Steinke", "Salil Vadhan", "Andrew Wan"],
+      "version": "Theory of Computing 13(12), 1-50; published 2017-10-31",
+      "doi": "10.4086/toc.2017.v013a012",
+      "url": "https://theoryofcomputing.org/articles/v013a012/v013a012.pdf",
+      "metadata_url": "https://mirror.theoryofcomputing.org/articles/v013a012/",
+      "related_url": "https://eccc.weizmann.ac.il/report/2014/076/download",
+      "inspected": "Fresh published sections 2.4-2.6: general matrix-valued Fourier definition, Lemma 2.1 expectation/inversion, Fourier mass, and Lemma 2.3 spectral-mass/bias bound. Abstract/metadata also checked. Branching-program growth and generator construction proofs were not reviewed.",
+      "matched_assumptions": "Lemma 2.1 applies to arbitrary matrix-valued Boolean-domain functions, hence scalar before/after decoder-indicator differences.",
+      "distinction": "The project uses a mixture over starts and mask-specific signed masses. This is a termwise refinement of the same elementary bound, not an application of the paper's width-3 growth theorem.",
+      "local_inference": "Set F to the signed difference of event indicators; multiply conditional expectation identities by start masses, subtract the ideal reference, and apply triangle inequality/event characterization of TV. The resulting inequality is subset B.",
+      "priority_assessment": "Explicit published general method subsumes the proof step. The source does not claim Ribbon deletion experiments or the project's exact named certificate.",
+      "access": "Publisher PDF text and journal metadata accessible; no visual inspection."
+    },
+    {
+      "id": "small-bias1993",
+      "title": "Small-Bias Probability Spaces: Efficient Constructions and Applications",
+      "authors": ["Joseph Naor", "Moni Naor"],
+      "version": "Author manuscript associated with SIAM Journal on Computing 22(4), 1993",
+      "doi": "10.1137/0222053",
+      "url": "https://www.wisdom.weizmann.ac.il/~naor/PAPERS/bias.pdf",
+      "inspected": "Fresh section 2 definitions, Theorem 2.1 and displayed proof; section 4 Lemma 4.1 proof. No construction audit.",
+      "matched_assumptions": "Parity-energy bounds for finite binary distributions and pullback of characters under linear maps.",
+      "distinction": "Its distance convention is L1, twice the project's TV. It establishes no bound on the native mapper's actual parity biases.",
+      "access": "Author-hosted PDF text accessible; no visual inspection."
+    },
+    {
+      "id": "welsh-transversal-matroids1969",
+      "title": "Transversal Theory and Matroids",
+      "authors": ["Dominic J. A. Welsh"],
+      "version": "Canadian Journal of Mathematics 21 (1969), 1323-1330",
+      "doi": "10.4153/CJM-1969-145-0",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F01356CBECD75DDB09C199FBCF127380/S0008414X00042735a.pdf/transversal-theory-and-matroids.pdf",
+      "inspected": "Fresh section 2, p.1324, Rado statement and Perfect-attributed partial-rank corollary; section 3 quota-copy construction and section 4 repetition statements. Proofs beyond these passages not freshly audited.",
+      "matched_assumptions": "Selecting independent representatives from allowed fibers in a supplied linear matroid; exactly matches supplied-span feasibility after row completion.",
+      "distinction": "Does not construct a decoder-preserving linear map into another span or minimize the dimension of a realizing law.",
+      "priority_assessment": "Exact overlap with feasibility; no literal equivalence established for canonical realization.",
+      "access": "Publisher PDF text accessible; OCR rank inequalities checked against the preserved prior review; original Rado and Perfect papers not opened."
+    },
+    {
+      "id": "partition-enumerators2015",
+      "title": "Fourier-Reflexive Partitions and MacWilliams Identities for Additive Codes",
+      "authors": ["Heide Gluesing-Luerssen"],
+      "version": "Designs, Codes and Cryptography 75 (2015), 543-563; author preprint inspected",
+      "doi": "10.1007/s10623-014-9940-x",
+      "url": "https://arxiv.org/pdf/1304.1207",
+      "inspected": "Fresh section 2 Definition 2.1, equation (2.12), Theorem 2.4 and proof; selective section 3 reflexivity discussion and section 6 search context. Publication metadata inherited from research/sources.json, not newly publisher-verified.",
+      "matched_assumptions": "A binary subspace is an additive code, and decoded leaf counts are intersection counts for a partition.",
+      "distinction": "MacWilliams transforms concern code/dual enumerators under compatible partitions, not constructing an image generated by padded leaf words. Arbitrary unequal-prefix partitions cannot silently inherit reflexivity.",
+      "priority_assessment": "Objects and counting tools are established; no literal canonical-map or sharp minimum-realization theorem found in inspected statements.",
+      "access": "Primary arXiv PDF text accessible; no visual inspection."
+    },
+    {
+      "id": "ordered-codes2009",
+      "title": "Bounds on Ordered Codes and Orthogonal Arrays",
+      "authors": ["Alexander Barg", "Punarbasu Purkayastha"],
+      "version": "Moscow Mathematical Journal 9(2) (2009), 211-243; arXiv:cs/0702033v3 inspected",
+      "doi": "10.17323/1609-4514-2009-9-2-211-243",
+      "url": "https://arxiv.org/pdf/cs/0702033",
+      "inspected": "Fresh section 1-A definitions of ordered weight, left-adjusted projections, ordered orthogonal arrays, and code/array duality. Bounds and association-scheme proofs not reviewed.",
+      "matched_assumptions": "Initial-coordinate projections and equal fiber counts of linear maps.",
+      "distinction": "NRT coordinate shapes and uniform left-adjusted projections are not arbitrary unequal-depth labeled leaf partitions; inspected results do not construct a canonical-law-preserving image.",
+      "priority_assessment": "Prior algebraic context, not a literal match for the backup theorem.",
+      "access": "Primary arXiv PDF text accessible; publication metadata inherited from existing catalog. PDF includes a 2018 typesetting date despite 2009 arXiv version header; no version chronology inferred from it."
+    }
+  ],
+  "searches": [
+    "Ribbon retrieval non-member zero uniform 2026",
+    "banded retrieval rebuilding deletion output distribution Fourier",
+    "Ribbon stability retrieval filter",
+    "retrieval nonmember distribution linear system deletion",
+    "Ribbon retrieval deletion",
+    "retrieval nonmember uniform",
+    "retrieval query distribution band",
+    "small bias spectral norm fools Boolean functions",
+    "epsilon-biased Fourier L1 distributions functions theorem",
+    "coupling retrieval data structures",
+    "static retrieval rebuild distribution",
+    "Steinke Vadhan Wan Pseudorandomness Fourier Growth Bounds Width 3 Branching Programs 2017 theory computing lemma 2.3",
+    "prefix subspace canonical probability code",
+    "prefix tree linear map subspace",
+    "linear code canonical representatives prefix",
+    "decision tree subspace preserving linear",
+    "linear code prefix partition weight enumerator canonical codeword subspace",
+    "prefix linear code probability distribution",
+    "poset linear isometry extension hierarchical",
+    "Linear codes on posets with extension property arxiv",
+    "prefix linear canonical decoded subspace law"
+  ],
+  "search_limits": "Targeted search only. Many keyword results concerned unrelated ML retrieval, quantum coding, or poset metrics; absence of a matching hit is not novelty evidence. Primary text establishes an explicit generic Fourier reduction, but not a published replication of the native fixtures. No exact canonical realization equivalence was established.",
+  "additional_opened_but_not_relied_on": [
+    {
+      "url": "https://www.math.univ-paris13.fr/~carlet/book-fcts-Bool-vect-crypt-codes.pdf",
+      "limit": "Opened; section-level Fourier inspection belongs to fixed-geometry-source-records.json, not claimed fresh here."
+    },
+    {
+      "url": "https://arxiv.org/pdf/1304.2263",
+      "title": "Linear codes on posets with extension property",
+      "limit": "Opened after a search excerpt on ideal-extension/isometry orbits. No theorem-level comparison completed; not used to assert equivalence or non-equivalence."
+    }
+  ],
+  "local_material_read": [
+    "CLAUDE.md",
+    "research/publication-triage.md",
+    "research/dossiers/fixed-geometry.md",
+    "research/dossiers/native-law-deletion.md",
+    "research/dossiers/codec-construction.md",
+    "research/derivations/fixed-geometry-certificates.md",
+    "research/derivations/canonical-realizability.md",
+    "research/derivations/fixed-label-feasibility.md",
+    "research/reviews/2026-10-13-fixed-geometry-prior-art.md",
+    "research/reviews/2026-10-13-fixed-label-prior-art.md",
+    "research/reviews/fixed-geometry-source-records.json",
+    "research/reviews/native-law-source-records.json",
+    "research/reviews/fixed-label-source-records.json",
+    "research/sources.json (selected records only)"
+  ],
+  "validation": {
+    "new_experiments": 0,
+    "tests_run": false,
+    "coverage_claim": "None; prose/source review only.",
+    "preservation": "Only the two owned review outputs were written. Existing experiments, manuscripts, archives, source ledgers and derivations were preserved."
+  }
+}
