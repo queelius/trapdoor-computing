@@ -84,62 +84,20 @@ evaluate and return. Over time you see many tokens and many results, and
 you may keep every one of them and analyze them at leisure. The governing
 question of this book is simple to ask: \emph{how much do you learn?}
 
-The honest answer is that the right design leaves you with very little, and
-it is worth being precise about why, because the reasons are not one trick
-but four, each blocking a different line of attack.
+The answer depends on the joint observation model. The June draft claimed
+four unconditional protections from one-way hashing, totality, uniformity
+and approximation. Those implications are withdrawn. One-wayness alone
+does not exclude dictionary attacks or side information; totality removes
+an undefined-result signal but does not equate real and filler laws;
+marginal uniformity does not establish semantic secrecy; and an average
+error rate does not make every individual answer uncertain.
 
-\begin{itemize}
-\item \textbf{It cannot decode.} A token is the image of a value under a
-  one-way encoding keyed by a secret the untrusted machine does not hold.
-  It sees $c$, never the $x$ behind it, and inverting the encoding is the
-  hard direction of a one-way function. This is the most basic wall and the
-  one most easily taken for granted.
-\item \textbf{It cannot distinguish a real query from filler.} Because
-  $\fhat$ is total, the trusted machine can mix in random strings as decoy
-  queries, and they produce output exactly as real tokens do. Watch a
-  thousand tokens go by; if two hundred of them were decoys, nothing in the
-  stream marks which two hundred. There is no ``undefined input'' to give a
-  decoy away, and so no way to subtract the noise back out.
-\item \textbf{It cannot determine the domain, or which tokens encode the
-  same value.} Values are spread across many tokens, and the tokens are
-  arranged to be close to uniform, so the frequency analysis that breaks
-  deterministic encryption finds no purchase. The untrusted machine cannot
-  recover which inputs are in play, and it cannot tell two encodings of one
-  value from encodings of two different values; the heavy-hitter query and
-  the singleton look the same from where it sits.
-\item \textbf{It cannot be sure a result is correct.} A cipher map is
-  allowed a small error rate. An occasional wrong answer means that any
-  particular answer might be the wrong one, so even a result the untrusted
-  machine could somehow read would carry an irreducible ambiguity: it could
-  never say ``this membership answer is certainly yes'' rather than ``this
-  is one of the cases where the map erred.'' The error budget buys the
-  honest user plausible deniability.
-\end{itemize}
-
-These four are not accidents of one clever construction. Each is the
-consequence of a property that every cipher map has, and that we will name
-and measure in \Cref{part:abstraction}: \emph{totality} (every input
-produces output, so filler is indistinguishable from real),
-\emph{representation uniformity} (tokens are close to uniform, so frequency
-analysis fails), \emph{correctness} (a bounded error rate, which doubles as
-deniability), and \emph{composability} (the property that lets these maps
-be chained, which we will see is also the source of the subtlest leakage).
-The pairing is the point: each thing the adversary would like to do is
-foreclosed by a named, measurable feature, not by a hope that nobody has
-found the attack yet.
-
-What is left to the untrusted machine, then, is exactly a total function on
-opaque strings and a log of opaque strings it has evaluated. That is a
-remarkably uninformative thing to hold. It is not, however, an
-\emph{empty} thing to hold, and the difference between ``uninformative''
-and ``empty'' is where the real theory lives. The token stream does have a
-distribution; the lookup table does have structure; and a patient observer
-can, in principle, estimate things about them. The work of this book is to
-say precisely how much, and to give the designer the levers that drive that
-amount down. Pretending the leak is zero would be the same mistake the
-cryptographic literature has spent two decades correcting in encrypted
-search, where ``provably secure'' schemes fell to attacks that read exactly
-the residue the proofs declined to measure.
+The four properties remain useful descriptions of a construction: totality,
+representation uniformity, correctness and composability. Each operational
+privacy claim needs a separate argument for what the observer actually sees,
+including its tables, queries, intermediate outputs and auxiliary knowledge.
+The dated correction at the front of this book states the bounded scope of
+the current repair.
 
 \section{Measured, Not Negligible}
 \label{sec:measured-not-negligible}
@@ -166,23 +124,15 @@ the number. The tools are those of information theory, in the form the
 security community calls quantitative information flow: leakage is a
 quantity you compute, bound, and then engineer downward.
 
-The central measure is the \emph{entropy ratio} $e = H / H^{*}$: the
-entropy of the observed token distribution divided by the most it could
-be.\footnote{Here $H^{*} = \log_2 |\mathrm{im}(\enc)|$, the entropy of the
-uniform distribution over the tokens the construction actually populates,
-and the full theory, including how the parameter $\delta$ that controls
-$e$ is reduced and at what cost, is developed in
-\Cref{part:confidentiality}.} Read it as a fraction of the way to perfect:
-$e = 1$ means the observed stream is as featureless as uniform noise on its
-support, and the untrusted machine's best guess about any query is no
-better than blind chance; $e < 1$ means the stream carries structure, and
-the gap $1 - e$ is the part of an observer's uncertainty that the system
-has handed away. The numbers are operational. A system at $e = 0.72$ is
-leaking a real fraction of its query structure, enough that an observer
-with side information can start to rank guesses; pushed to $e = 0.94$ by
-the homophonic and noise levers of \Cref{part:confidentiality}, the residue is small
-enough that the same observer is reduced to near-guessing. The designer
-moves the number, and pays a stated price in space or bandwidth to do it.
+A descriptive measure is the \emph{entropy ratio} $e=H(Q)/\log_2N$, for a
+specified populated support of size $N\ge2$. It records marginal flatness;
+it is undefined for singleton support. $e=1$ means uniform traffic on that
+support, not that the observer's best guess about a semantic query is blind
+chance. The joint law of latent values, secret keys, exposed artifacts and
+observations determines that uncertainty. Chapter~\ref{ch:marginal-scale}
+gives the support-relative bound and a uniform-token example revealing the
+latent value exactly. Operational secrecy consequences of the June scalar
+interpretation are withdrawn.
 
 This is what we mean by confidentiality that is \emph{measured} rather than
 \emph{negligible}. It is not a stronger claim than the cryptographic one,

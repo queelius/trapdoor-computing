@@ -20,15 +20,10 @@ the parameter that measures it. Together they are the contract a
 construction must meet, and they are the book's definitions of record: the
 later parts measure, build, and compose against exactly these.
 
-The four properties also pay off a promise. \Cref{sec:untrusted-sees}
-listed four things the untrusted machine cannot do, decode a token,
-distinguish a real query from filler, recover the domain, or be sure a
-result is correct, and tied each to a property still to be defined. Each
-definition below supplies one of them, and the connection is drawn as it
-arrives. The parameters are introduced in the spine's canonical order
-$(\eta, \varepsilon, \mu, \delta)$, and where this chapter and the standalone
-papers differ on a definition, the chapter follows the reconciled spine and
-the divergence is logged for back-port.
+The June correspondence between these properties and four unconditional
+``cannot'' claims is withdrawn. These definitions describe constructions;
+they do not establish semantic secrecy without an observer analysis.
+The parameters retain the order $(\eta,\varepsilon,\mu,\delta)$.
 
 \section{Totality}
 \label{sec:totality-property}
@@ -45,20 +40,13 @@ of $\B^n$ under the random oracle model. Equivalently, every $c \in \B^n$
 yields $\fhat(c) \in \B^n$, with no distinguished ``undefined'' result.
 \end{definition}
 
-Two consequences follow, one for each party. For the trusted machine,
-totality is what makes the noise-decode probability $\varepsilon$ of
-\Cref{sec:totality-support} a usable knob: a uniformly random token decodes
-to a value rather than to $\bot$ with probability $\varepsilon$, and the
-construction sets $\varepsilon$ by how much of the token space it treats as
-meaningful. For the untrusted machine, totality is the first privacy
-guarantee. Because a real query $\enc(x, k)$ and a random filler string both
-produce $n$-bit answers, and nothing distinguishes the two at evaluation
-time, the untrusted machine cannot tell which strings in a query stream
-carry meaning. This is the first of the four cannots of
-\Cref{sec:untrusted-sees}, now a structural feature of $\fhat$ rather than a
-hope: in the watchlist of \Cref{ex:watchlist-numbers}, the trusted machine
-may pad its lookups with uniformly random $12$-bit strings, and since each
-returns an answer, the server cannot subtract the filler back out.
+Totality removes an explicit undefined-result signal. It does not imply
+that real and filler observations have equal laws: query distributions,
+output distributions and exposed artifacts may distinguish them. The uniform
+noise-output clause above is a separate random-oracle modeling assumption,
+not an equivalent formulation of totality. The noise-decode parameter
+$\varepsilon$ applies under the stated uniform-token experiment and must not
+be transferred silently to native nonmember queries.
 
 \section{Representation Uniformity}
 \label{sec:uniformity}
@@ -99,19 +87,11 @@ carry. The reference is \emph{not} the uniform distribution on the ambient
 space $\B^n$.
 \end{definition}
 
-The image-relative reference is the whole point of the definition, so it is
-worth saying why the ambient alternative fails. A cipher map's tokens
-occupy a vanishing fraction of $\B^n$, ten of $4096$ strings in
-\Cref{ex:watchlist-numbers}. Measured against uniform on all of $\B^n$, even
-a perfectly flattened $Q$ sits at total variation almost $1$ from the
-reference simply because it is supported on a sparse set, so an ambient
-$\delta$ would be near its maximum for every realizable construction and
-would distinguish nothing.\footnote{This is why \Cref{sec:totality-support}
-insisted on the distinction between the populated support and the ambient
-space: confidentiality is closeness to uniform \emph{on the support}.
-Measured ambiently the bound is unsatisfiable for any sparse image.}
-Confidentiality must be measured against the support the traffic actually
-lives on, and $\delta$ as defined is exactly that distance.
+A uniform law on a sparse image can be far from ambient uniformity.
+For support size $N$ in $\B^n$, this distance is $1-N/2^n$.
+The two reference laws answer different questions; this definition chooses
+the image-relative one. Its entropy bound must use $\log_2N$, and neither
+choice is a semantic-secrecy definition by itself.
 
 \paragraph{The construction principle.}
 Small $\delta$ is bought by \emph{multiple representations}. Assign
@@ -149,19 +129,11 @@ $\delta = \TV(D, K/N) = 0$. The most-queried value took the most tokens,
 the opposite of the inverted rule, and the traffic flattened completely.
 \end{example}
 
-This is the parameter the measurable-not-negligible thread of
-\Cref{sec:measured-not-negligible} becomes. Small $\delta$ is what lets the
-untrusted machine learn little about \emph{which} value a token encodes, and
-it is the lever the confidentiality theory turns into a quantitative leakage
-bound.\footnote{The bridge from $\delta$ to a confidentiality measure, the
-entropy ratio and its Fannes-type lower bound, is the subject of
-\Cref{part:confidentiality}.} It pays off the third of the four cannots: with
-$Q$ near uniform on the support, the token frequencies betray nothing about
-the domain. One honest limit, carried forward: $\delta$ bounds the
-\emph{marginal} distribution of tokens. It says nothing about joint
-distributions, so correlations between separately encoded values can still
-leak, a matter the encoding-granularity discussion of \Cref{part:algebra}
-takes up.
+Small $\delta$ controls marginal flatness. Chapter~\ref{ch:marginal-scale}
+relates it to support-relative token entropy, with singleton support treated
+separately. It does not imply that token frequencies or other observations
+reveal nothing about the latent domain. Semantic and joint observations
+require their own analysis.
 
 \section{Correctness}
 \label{sec:correctness}
@@ -196,14 +168,10 @@ the model, and why per-element errors compose tractably, are summarized in
 
 \begin{remark}[Approximation as privacy]
 \label{rem:deniability}
-A nonzero error rate is not only a cost; it also buys privacy, and this pays
-off the last of the four cannots of \Cref{sec:untrusted-sees}. When
-$\eta > 0$, an answer carries ambiguity: a reported membership might be a
-true hit or a cipher-map error, and nothing in the result distinguishes the
-two. With $\eta = 0$ the answer is exact and an adversary who learns it
-learns the truth; with $\eta > 0$ each answer is deniable. This is the dual
-of representation uniformity. Property 2 hides \emph{which} value was
-queried; a nonzero $\eta$ hides \emph{what the answer means}.
+An average error rate allows some outputs to be wrong; it does not make
+every output deniable. Errors may be concentrated on an observer-recognizable
+subset, while other outputs remain exact. Any privacy benefit of approximation
+must follow from the conditional observation law, not from $\eta>0$ alone.
 \end{remark}
 
 \section{Composability and the Composition Theorem}

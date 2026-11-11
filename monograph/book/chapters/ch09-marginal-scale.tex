@@ -10,18 +10,10 @@
 \chapter{The Marginal Scale}
 \label{ch:marginal-scale}
 
-\Cref{sec:measured-not-negligible} promised that confidentiality in this
-framework would be \emph{measured}, a number on a scale, not a negligible
-function in a security parameter. This chapter delivers the number. For a
-single cipher value, the leakage is captured by one quantity, the entropy
-ratio, and the representation-uniformity parameter $\delta$ of
-\Cref{def:uniformity} turns out to lower-bound it through a clean continuity
-inequality. The chapter is a summary: the results are the Entropy Ratio
-paper's, and the proofs live there; here they are stated, motivated, and
-made concrete, with pointers to the standalone work for the full
-arguments.\footnote{The marginal-scale theorems, with proofs, are in the
-companion \cite{towell2026maxconf}; this chapter paraphrases and cites rather
-than reproducing them.}
+This chapter measures marginal token flatness on a specified populated
+support. The ratio is not an operational secrecy measure: relating tokens
+to latent values requires their joint law and the observer's information.
+The November correction below replaces the June semantic interpretation.
 
 \section{The Entropy Ratio}
 \label{sec:entropy-ratio}
@@ -34,7 +26,7 @@ that ceiling the actual traffic reaches is the measure.
 
 \begin{definition}[Entropy ratio]
 \label{def:entropy-ratio}
-The \emph{entropy ratio} of a cipher map system is
+For $N=|\mathrm{im}(\enc)|\ge2$, the \emph{entropy ratio} is
 \[
   e \;=\; \frac{H(Q)}{H^{*}},
   \qquad H^{*} = \log_2 \lvert \mathrm{im}(\enc)\rvert,
@@ -44,17 +36,21 @@ populated support. Equivalently $e = 1 - D_{\mathrm{KL}}(Q \,\|\,
 U_{\mathrm{im}})/H^{*}$, where $U_{\mathrm{im}}$ is uniform on
 $\mathrm{im}(\enc)$. It satisfies $e \in [0, 1]$, with $e = 1$ exactly when
 $Q = U_{\mathrm{im}}$, the perfectly uniform, $\delta = 0$ case.
+For $N=1$, entropy and total variation are zero, but the ratio is
+undefined because its denominator is zero.
 \end{definition}
 
-The normalizer is the log-size of the populated support, $H^{*} =
-\log_2\lvert\mathrm{im}(\enc)\rvert$, not the ambient $n$, for the reason
-\Cref{def:uniformity} already gave: the traffic lives on the support, and
-measuring it against the ambient $\B^n$ would call every sparse construction
-maximally leaky and distinguish nothing. The entropy ratio is the
-quantitative form of the measured-not-negligible thread: $e$ near $1$ is a
-cipher map whose token stream is near-uniform and so leaks almost nothing
-about which value each token carries; $e$ small is a stream whose
-non-uniformity an adversary can read.
+The normalizer is the log-size of the specified support, not the ambient
+bit width. If $N<2^n$, uniformity on that support gives $H(Q)=\log_2N<n$.
+The reference set must be fixed explicitly: zero-demand representations may
+belong to an encoding image without having positive probability under the
+chosen query law.
+
+High entropy does not imply hidden meaning. For independent uniform bits
+$X,R$, the token $C=(X,R)$ is uniform on four strings, so $e=1$ and
+$\delta=0$, while $H(X\mid C)=0$. This example refutes the scalar implication,
+not every secret-keyed construction. Secret-conditioned laws, side
+information and repeated observations need separate analysis.
 
 \section{The Fannes Bridge}
 \label{sec:fannes-bridge}
@@ -65,42 +61,31 @@ the right inequality matters.
 
 \begin{proposition}[The Fannes bridge]
 \label{prop:fannes}
-For a cipher map with representation uniformity $\delta \le \tfrac12$,
+Let $Q$ be a distribution on a specified set of size $N\ge2$, and let
+$\delta=\TV(Q,U)$ for the uniform law $U$ on that same set. Then
 \[
-  e \;\geq\; 1 - \delta - \frac{h_2(\delta)}{H^{*}},
-  \qquad h_2(\delta) = -\delta\log_2\delta - (1-\delta)\log_2(1-\delta),
+ H(Q)\ge\log_2N-\delta\log_2(N-1)-h_2(\delta),
+ \qquad
+ e\ge1-\frac{\delta\log_2(N-1)+h_2(\delta)}{\log_2N}.
 \]
-which is \emph{linear} in $\delta$.
+In particular $e\ge1-\delta-h_2(\delta)/\log_2N$.
+Here $h_2$ is binary entropy, with $0\log_2 0=0$.
 \end{proposition}
 
-The inequality is the Fannes-Audenaert continuity bound, which controls how
-much the entropy of a distribution can change under a total-variation
-perturbation: two distributions within $\delta$ in total variation differ in
-entropy by at most a term linear in $\delta$ plus the binary-entropy
-correction $h_2(\delta)$. That is exactly what is needed to turn a bound on
-$\delta = \TV(Q, U_{\mathrm{im}})$ into a lower bound on $H(Q)$, hence on
-$e$. The tempting alternative, Pinsker's inequality, runs the wrong way: it
-lower-bounds Kullback-Leibler divergence given total variation, whereas the
-bridge needs an upper bound on the divergence to lower-bound the entropy.
-Pinsker would also give a bound quadratic in $\delta$; the correct
-Fannes-Audenaert bound is linear, and the linearity is what makes small
-$\delta$ buy proportional marginal confidentiality. This is the payoff of
-\Cref{def:uniformity}: the parameter that the homophonic machinery drives
-down is, through this bridge, a confidentiality guarantee.
+The Fannes--Audenaert continuity inequality compares entropies on a common
+finite alphabet. Since $H(U)=\log_2N$, subtracting its continuity bound
+gives the first inequality; $\log_2(N-1)\le\log_2N$ gives the looser form.
+The deficit contains a term linear in $\delta$ and a binary-entropy
+correction; the entire bound is not a linear function. It bounds token
+entropy, without identifying it with semantic uncertainty.
 
-\begin{remark}[The marginal single-guess bound, and a warning about names]
-\label{rem:le-cam-marginal}
-The entropy ratio bounds aggregate leakage; a complementary bound limits a
-single guess. A membership-inference attacker who sees one decoded output
-and guesses real-versus-filler is held, at a balanced prior, to accuracy at
-most $\tfrac12 + \tfrac\delta2$, an advantage of at most $\delta/2$. This is
-Le Cam's two-point lemma applied to the cipher-value marginals. The name is
-worth flagging, because Le Cam's two-point method reappears at the
-compositional scale of \Cref{ch:compositional-scale} in a completely
-different role, and the two must not be conflated: here it is a
-\emph{marginal} bound and an \emph{upper} bound on a single attacker's
-accuracy; there the relevant tool is Assouad's lemma, a \emph{lower} bound
-on a minimax estimation rate.
+\begin{remark}[A specified binary test]\label{rem:le-cam-marginal}
+For equal prior probabilities and observation laws $P_0,P_1$, optimal
+binary testing accuracy is $(1+\TV(P_0,P_1))/2$. Setting that distance to
+$\delta$ is justified only when these are the actual laws being compared.
+$\TV(Q,U_{\mathrm{im}})$ does not automatically equal the real-versus-filler
+test distance, especially if filler is drawn from the ambient bit space or
+the observer sees more than one token.
 \end{remark}
 
 \section{Three Levers for Delta}
@@ -138,7 +123,7 @@ which rises toward $H^{*}$ as $\rho \to 0$. This is the quantity the
 untrusted machine actually sees, and it is \emph{not} the source-plus-label
 sum $h_2(\rho) + \rho H(D) + (1-\rho) H^{*}$ that one might write down: that
 sum is the joint entropy of the token \emph{with} the real-or-filler label,
-a label the untrusted machine never observes, so it over-counts the leakage
+a label the untrusted machine never observes, so it over-counts the token entropy
 by the entropy of the hidden label and is only an upper bound. The cost is
 that filler consumes bandwidth, and that injected noise dilutes any
 signal an adversary could estimate by a factor $\rho^{2}$ in Fisher
@@ -154,8 +139,8 @@ $\sum_x K(x)$ tokens the support must hold.
 
 \paragraph{Granularity.}
 Encode several values as one unit, raising the entanglement $p$ of
-\Cref{rem:granularity}. This flattens the joint token distribution rather
-than the marginals, hiding correlations a component-wise encoding would leak,
+\Cref{rem:granularity}. This changes the joint token distribution rather
+than only the marginals, potentially changing observable correlations,
 at a space cost exponential in $p$. It is the lever that reaches past the
 marginal scale, which is exactly why its full payoff is compositional, the
 subject of the next chapter.
@@ -171,8 +156,7 @@ the magnitude.
 Take a populated support of four tokens, so $H^{*} = \log_2 4 = 2$ bits, and
 a skewed token distribution $Q = (0.5, 0.25, 0.15, 0.10)$. Its entropy is
 $H(Q) \approx 1.74$ bits, so the entropy ratio is $e \approx 1.74/2 \approx
-0.87$: the stream carries $87\%$ of the uniform ceiling, and the gap is what
-leaks. The total variation to uniform is $\delta = \TV(Q, U_{\mathrm{im}}) =
+0.87$: the stream carries $87\%$ of the uniform ceiling, and the gap measures marginal nonuniformity. The total variation to uniform is $\delta = \TV(Q, U_{\mathrm{im}}) =
 0.25$, and \Cref{prop:fannes} guarantees $e \ge 1 - 0.25 - h_2(0.25)/2
 \approx 0.34$, a conservative floor the actual $0.87$ clears comfortably.
 Applying multiplicity, $K \propto D$, splits the heavy tokens and flattens
@@ -202,6 +186,6 @@ $K(x)\propto D(x)$, not its inverse; the noise-injection entropy is the
 mixture entropy $H(\rho D + (1-\rho)U_{\mathrm{im}})$, not the source-plus-label
 sum; and the entropy ratio is normalized by $H^{*} =
 \log_2\lvert\mathrm{im}(\enc)\rvert$, image-relative, not by the ambient $n$.
-The single-guess bound of \Cref{rem:le-cam-marginal} is Le Cam's, in its
-marginal role; the next chapter takes up the compositional scale, where a
-different tool governs a rate that none of these marginal levers can move.
+The binary-testing qualification of \Cref{rem:le-cam-marginal} requires
+actual hypothesis-conditioned laws. The next chapter records why an ordinary
+histogram rate does not prove latent semantic recovery.

@@ -1,7 +1,9 @@
 # Trapdoor Computing: Computing on Opaque Encodings
 
 A research monograph consolidating the trapdoor-computing paper family into
-one coherent treatment, closing with a frontier of open problems. Scaffolded
+a draft treatment, closing with open problems. **Under substantive correctness
+repair; not release-ready.** See `book/frontmatter/correction.tex` (2026-11-11)
+and `../research_notes/Confidentiality correctness repair/README.md`. Scaffolded
 by `/bookwright:init` on 2026-06-10.
 
 ## Layout
@@ -15,10 +17,10 @@ monograph/
     references.bib      bibliography (per-paper .bib folded in during design)
     Makefile            cd book && make  (pdflatex + biber + pdflatex x2)
     CLAUDE.md           agent guidance: build, provenance, labels, banned phrases
-    frontmatter/        title page (+ preface, added later)
+    frontmatter/        title page, dated correction, preface
     parts/              part1..part6 (part dividers + chapter includes)
-    chapters/           chapter .tex (ch01-overview is the only stub so far)
-    appendices/         free under a venue page limit; folded standalone proofs
+    chapters/           fourteen populated chapter sources
+    appendices/         three appendices, including proof-status pointers
   notebooks/            Python + uv Jupyter notebooks, one per numeric chapter
   papers/               empty; source papers git-subtree-added here if desired
   docs/superpowers/
@@ -32,8 +34,9 @@ monograph/
 cd book && make
 ```
 
-The scaffold compiles end to end (six part dividers, a stub Overview
-chapter, a working biber bibliography).
+The populated manuscript uses pdflatex and Biber. Preserve historical tracked
+PDF/build products by building corrections in a temporary copy. Compilation
+does not establish mathematical correctness or release readiness.
 
 ## Six-part structure
 
@@ -48,16 +51,15 @@ See `book/CLAUDE.md` for the fold map (which paper feeds which part) and the
 provenance constraints, and `docs/superpowers/bookwright.config.yaml` for
 the machine-readable project config.
 
-## Next steps
+## Remaining work
 
-- `/bookwright:design master` to produce the chapter map and per-part plans.
-- `/bookwright:design part1` (and so on) to detail each part.
-- `/bookwright:write` to draft chapters once a part is planned.
+Complete the observer/dependency audit, integrated reproduction packet,
+citation/version verification and corrected-edition layout review before
+publication. The bounded correction pass withdraws unsupported claims; it
+does not supply a new privacy theory or certify every book proof.
 
-## Note
-
-The Entropy Ratio paper (`../papers/maximizing-confidentiality`) is a
-standalone CSF submission. Part IV summarizes its results with a pointer
-rather than re-proving them. The soul plugin should be installed so the
-voice hook fires on `.tex`/`.md` writes (it enforces the banned-phrase list
-described in `book/CLAUDE.md`).
+Entropy Ratio is an archived preprint with preparation history, not an
+established CSF publication or submission. Part IV now distinguishes
+marginal token entropy from semantic secrecy and known-cell estimation from
+unproved latent-partition recovery. Chapter 12 withdraws the native Ribbon
+uniform-span and arbitrary-query hiding inference.

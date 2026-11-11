@@ -1,7 +1,7 @@
 # Cipher Map Formalism
 
 **Date**: 2026-06-02 (reconciled with the paper family; supersedes the 2026-03-08 draft)
-**Status**: Canonical source of truth for shared definitions
+**Status**: Canonical definitions; confidentiality amendments dated 2026-11-11 take precedence over earlier claims
 **Prerequisite**: `DESIGN-trapdoor-reframing.md` (four properties, parameter decomposition)
 **Authentic source**: Four blog posts in `foundations/` (2023--2024)
 **Reconciliation report**: `cross-paper-consistency.md` (notation drift, bibkey fixes, measure conflations)
@@ -10,11 +10,13 @@ This document is the shared spine for the trapdoor-computing paper family. It gi
 
 ---
 
+> **2026-11-11 correction.** Distributional flatness, totality and reachability are structural properties, not standalone secrecy guarantees. Sections 4A and 5 now specify the missing observation model. Earlier paper attributions identify provenance, not proof certification. See [correction dossier](../research_notes/Confidentiality%20correctness%20repair/README.md), items C-13 through C-16, for proofs, counterexamples and unresolved dependencies.
+
 ## 1. The Cipher Map Abstraction
 
 ### 1.1 Setting
 
-Let $f : X \to Y$ be a **latent function** — a function whose domain, codomain, and mapping are known only to a trusted party. A **cipher map** is a concrete object that allows an untrusted party to *evaluate* an approximation of $f$ without learning $f$, $X$, or $Y$.
+Let $f : X \to Y$ be a **latent function** — a function whose domain, codomain, and mapping are known only to a trusted party. A **cipher map** is a concrete object that allows an untrusted party to *evaluate* an approximation of $f$ without receiving the trusted decoder. What it learns about $f$, $X$, or $Y$ requires a separate observer analysis.
 
 **Definition 1.1** (Cipher map).
 A cipher map for a latent function $f : X \to Y$ is a tuple $(\hat{f}, \mathrm{enc}, \mathrm{dec}, s)$ where:
@@ -506,221 +508,78 @@ $$d_{\mathrm{TV}}(P, Q) = \frac{1}{2} \sum_{\omega \in \Omega} |P(\omega) - Q(\o
 **Remark.** Max-divergence ($D_\infty$) would give a stronger guarantee (bounds the *ratio* of probabilities rather than the difference) but is harder to achieve. We use TV distance because the blog post constructions are designed around frequency equalization, which naturally yields TV bounds. Upgrading to $D_\infty$ is future work.
 
 
-### 4.2 The Encoding Granularity Principle
+### 4.2 Encoding granularity
 
-Representation uniformity ($\delta$-closeness to uniform) is defined *per cipher map*. What correlations it hides depends on **what is encoded as a unit**.
+The encoding unit is the latent type represented by one token. A pair may be represented by two component tokens or by one token for the product type. Property 2 describes the pooled distribution over that chosen unit's populated support.
 
-**Definition 4.2** (Encoding granularity).
-The *encoding granularity* of a cipher map $\hat{f}$ for $f : X \to Y$ is the type $X$. Representation uniformity applies to the distribution over encodings of individual elements of $X$.
+### 4.3 The granularity parameter $p$
 
-**The three granularity levels (by example).**
+For $k$ values, $p$ is the number encoded per block (with a final smaller block if needed). A full lookup table for $p$ values from an alphabet $Y$ can require $|Y|^p$ entries. Coarser blocks can remove directly visible component boundaries, but do not by themselves hide the components or their correlations. Compare the actual observation channels and all construction/storage costs.
 
-Consider encrypting a pair of Boolean values $(a, b)$ where $a$ and $b$ are correlated.
+### 4.4 Corrected granularity claim and limitations
 
-**Level 1: Component-wise encoding.** Encode $a$ and $b$ as separate cipher values: $(\mathrm{enc}_1(a, k_1), \mathrm{enc}_2(b, k_2))$.
+The former Proposition 4.1's inference from pooled uniformity to joint semantic hiding is withdrawn (C-13). Its marginal statement survives: Property 2 applies to the chosen encoding unit. For example, encoding uniform bits $(T,B)$ as $(T,B\oplus K)$ gives a uniform token while revealing $T$, even with a secret uniform key $K$.
 
-- Each component's marginal distribution is $\delta$-close to uniform.
-- **Joint correlations leak.** If $a$ and $b$ are correlated (e.g., $a = b$ always), the pair $(\mathrm{enc}_1(a, k_1), \mathrm{enc}_2(b, k_2))$ may reveal this correlation, because representation uniformity only bounds the marginal.
-- This is the limitation identified in the trapdoor boolean algebra appendix.
-
-**Level 2: Pair-wise encoding.** Encode $(a, b)$ as a single cipher value: $\mathrm{enc}((a,b), k)$.
-
-- The distribution over encodings of pairs is $\delta$-close to uniform over $\{0,1\}^n$.
-- **Joint correlations hidden.** An adversary sees a single opaque cipher value; it cannot determine whether the underlying pair is $(0,0)$, $(0,1)$, $(1,0)$, or $(1,1)$.
-- Cost: the domain is $X = \{0,1\}^2$ (4 elements) rather than $X = \{0,1\}$ (2 elements). Space per encoding grows.
-
-**Level 3: Whole-program encoding (ideal but impractical).** Encode the entire program state as a single cipher value.
-
-- All correlations hidden: the adversary sees one opaque bit string per computation step.
-- Cost: domain is the entire state space, which is typically exponential. Space and construction time are prohibitive.
-
-**The trade-off.** Coarser encoding granularity yields better privacy (more correlations hidden) but requires more space and construction time. The *ideal* cipher map encodes the entire program as a single value, but composition exists precisely because that is impractical — you compose smaller cipher maps and accept that intermediate correlations may leak.
-
-### 4.3 The Entanglement Parameter $p$
-
-The three granularity levels above are discrete. In practice, encoding granularity is a continuous parameter.
-
-**Definition 4.3** (Entanglement parameter).
-For a system encoding $k$ correlated Boolean values, the *entanglement parameter* $p$ is the number of values encoded as a single unit. The system has type:
-
-$$\mathrm{cipher}(\{0,1\}^p)^{k/p}$$
-
-where each block of $p$ bits is encoded jointly as one cipher value. (For non-Boolean types, replace $\{0,1\}^p$ with the appropriate product type.)
-
-**The spectrum.**
-
-| $p$ | Encoding | Privacy | Space per block |
-|-----|----------|---------|-----------------|
-| $1$ | Each bit independently | Marginal uniformity only; all correlations leak | $O(1)$ |
-| $2$ | Pairs (bigrams) | Pairwise correlations hidden; higher-order may leak | $O(|Y|^2)$ |
-| $p$ | $p$-tuples ($p$-grams) | $p$-wise correlations hidden | $O(|Y|^p)$ |
-| $k$ | Entire state as one value | All correlations hidden (ideal) | $O(|Y|^k)$ (prohibitive) |
-
-**Connection to bigram encoding.** The algebraic cipher types design notes identify this trade-off: "to hide correlations, $\mathrm{ob}(\{a,b\})$ should be sent as a bigram, rather than constructing $\mathrm{ob}(a) \cup \mathrm{ob}(b)$ from $\mathrm{ob}(a)$ and $\mathrm{ob}(b)$ on the untrusted machine." This is precisely $p = 2$ vs. $p = 1$.
-
-**Relationship to $\delta$.** The representation uniformity parameter $\delta$ should be understood as *relative to the encoding unit*. A system with $p = 1$ and $\delta = 0$ has perfect marginal uniformity but leaks all correlations. A system with $p = k$ and $\delta = 0$ has perfect joint uniformity. Formally, $\delta$ is a function of $p$: $\delta(p)$ bounds the TV distance from uniform for $p$-tuples. The privacy guarantee strengthens as $p$ increases, at exponential space cost.
-
-**Formal statement.**
-
-**Proposition 4.1** (Granularity and privacy).
-Let $\hat{f}$ be a cipher map for $f : X_1 \times X_2 \to Y$ with representation uniformity $\delta$. Then:
-1. The marginal distribution of $\mathrm{enc}((x_1, x_2), k)$ over random $(x_1, x_2) \sim D$ and random $k$ is $\delta$-close to uniform.
-2. This implies that the joint distribution of $(x_1, x_2)$ is hidden up to $\delta$.
-
-Now let $\hat{f}_1, \hat{f}_2$ be independent cipher maps for $f_1 : X_1 \to Y_1$ and $f_2 : X_2 \to Y_2$, each with representation uniformity $\delta$. Then:
-1. Each marginal cipher value is $\delta$-close to uniform.
-2. **But correlations between $x_1$ and $x_2$ are not hidden**, even when $\delta = 0$. An adversary observing multiple pairs $(\mathrm{enc}_1(x_1, k_1), \mathrm{enc}_2(x_2, k_2))$ can build joint frequency tables and detect correlations in $(x_1, x_2)$, because each $\mathrm{enc}_i$ is a deterministic function of $(x_i, k_i)$ — the correlation structure of $(x_1, x_2)$ under $D$ is preserved in the joint distribution of cipher value pairs.
-
-*Proof sketch.* Part 1 of each case follows from Property 2 applied to the respective cipher map. Part 2 of the component-wise case: representation uniformity bounds the *marginal* distribution of each cipher value, not the *joint*. Even with $\delta = 0$ (perfect marginal uniformity), an adversary observing $N$ independent draws of $(\mathrm{enc}_1(x_1), \mathrm{enc}_2(x_2))$ can estimate the joint distribution $\Pr[\mathrm{enc}_1 = c_1, \mathrm{enc}_2 = c_2]$ and recover the correlation structure of $(x_1, x_2)$. This is because: (a) $\mathrm{enc}_i$ is a deterministic function of $(x_i, k_i)$, so correlated inputs produce correlated cipher values; and (b) marginal uniformity is a single-observation property, not a multi-observation one. $\square$
-
-
-### 4.4 Honest Limitations
-
-1. **Marginal uniformity says nothing about joint distributions.** An adversary observing a sequence of $m$ cipher values from component-wise encoding can detect correlations even if each individual value looks uniform.
-
-2. **The blog post acknowledges this.** From the trapdoor boolean algebra appendix: "only marginal distribution uniform, not joint" and "sequence-based approach: space grows exponentially with sequence length."
-
-3. **Encoding granularity is a design choice, not a property of the formalism.** The cipher map abstraction supports any granularity; the user must choose based on the privacy/efficiency trade-off for their application.
-
-4. **Equality pattern leakage is fundamental.** Any deterministic encoding leaks the equality pattern of its inputs: observing $\mathrm{enc}(x_1, k_1) = \mathrm{enc}(x_2, k_2)$ reveals $x_1 = x_2$. Multiple representations ($K(x) > 1$) reduce but do not eliminate this — repeated queries with the same $(x, k)$ still match. Mitigation requires either re-randomizing $k$ on each use or accepting bounded equality leakage.
-
+Component-wise encoding may reveal joint frequencies, but recovery of a semantically labeled distribution requires identifiable labels/partitions and an observation model. Neither “all correlations leak” nor “all correlations are hidden” follows from the granularity parameter alone. Under one fixed exactly decodable encoding, equal tokens imply equal latent values; randomized representations can reduce repeated-token observations but need their own analysis.
 
 ---
 
-## 4A. Confidentiality Measures (Two Scales)
+## 4A. Distributional statistics and observer leakage (corrected 2026-11-11)
 
-The four properties (Section 1.3) characterize a cipher map structurally. This section fixes the quantitative confidentiality measures the papers build on. The central reconciliation point, due to the Entropy Ratio paper, is that **confidentiality lives at two scales that do not reduce to each other**, and each scale has its own measure. Conflating them (as the project `CLAUDE.md` Core Principle 7 did, by writing the entropy ratio as $H(X \mid \text{view})/H^*(X)$, a form that is neither measure below) produces statements that are individually plausible and jointly wrong. Engineering at one scale does not engineer at the other.
+A ciphertext's entropy and uncertainty about its latent value are different quantities. The four structural properties do not identify the latter. The distinctions below supersede the earlier blanket “two-scale” confidentiality guarantees.
 
-### 4A.1 The Marginal Scale
+### 4A.1 Image-relative entropy
 
-A single cipher map, observed on a stream of cipher values, leaks only through the non-uniformity of that stream. Two equivalent measures quantify this, both controlled by the representation-uniformity parameter $\delta$ (Property 2).
+Fix a declared support $I$ of size $N>1$, put $U_I=\mathrm{Uniform}(I)$, $d=\mathrm{TV}(Q,U_I)$, and $e=H(Q)/\log_2N$. Entropy continuity gives
 
-**Measure M1: the entropy ratio.** Let $Q$ be the induced cipher-value distribution (Property 2) and let $U = \mathrm{Uniform}(\{0,1\}^n)$. The per-query **entropy ratio** is
-$$e \;=\; \frac{H(Q)}{H^*}, \qquad H^* = n,$$
-the observed entropy of one cipher value normalized by its maximum $H^* = \log_2|\mathrm{Im}(\mathrm{enc})|$ bits (image-relative, matching Property 2; cf. C-11/BP-5). Equivalently $e = 1 - D_{\mathrm{KL}}(Q \,\|\, U_{\mathrm{im}})/H^*$, with $U_{\mathrm{im}}$ uniform on $\mathrm{Im}(\mathrm{enc})$. It satisfies $e \in [0,1]$, with $e = 1$ iff $Q = U_{\mathrm{im}}$ (perfect uniformity, $\delta = 0$).
+$$H(Q)\geq\log_2N-h_2(d)-d\log_2(N-1),$$
+$$e\geq1-d-h_2(d)/\log_2N.$$
 
-**Bridge to $\delta$ (Fannes--Audenaert).** For $\delta \leq 1/2$,
-$$e \;\geq\; 1 - \delta - \frac{h_2(\delta)}{H^*}, \qquad h_2(\delta) = -\delta\log_2\delta - (1-\delta)\log_2(1-\delta), \quad H^* = \log_2|\mathrm{Im}(\mathrm{enc})|.$$
-This is *linear* in $\delta$. (Pinsker runs the wrong way here: it lower-bounds KL given TV, not the reverse. Fannes--Audenaert is the correct continuity direction.) This bound is proven as Theorem 3.1 in the Entropy Ratio paper and restated as Proposition 5.1 in the Cipher Maps paper; the two agree.
+Here $d$ is the actual distance. Replacing it with an upper bound $\delta$ uses monotonicity only for $\delta\leq1-1/N$; $\delta\leq1/2$ suffices. For a larger bound use the universal lower bound zero. For $N=1$, entropy is zero and this ratio is undefined. If $I$ is a proper subset of $\{0,1\}^n$, image uniformity gives $H(Q)=\log_2N$, not $n$.
 
-**Measure M2: single-guess distinguishing accuracy (Le Cam, marginal).** A membership-inference attacker who observes a decoded output $\mathrm{dec}(\hat{f}(c))$ and guesses real-vs-filler is limited, at balanced prior, to accuracy
-$$\tfrac{1}{2} + \tfrac{\delta}{2},$$
-i.e. distinguishing advantage at most $\delta/2$. This is Le Cam's two-point lemma applied to the cipher-value marginals (Cipher Maps paper, Section 5.3, stated in prose, not a numbered theorem). **Scope caveat:** this bound is value-side only. An attacker exploiting *structure in the key universe* (e.g. $S = \{x : x \equiv 0 \bmod 7\} \subseteq \mathbb{Z}_N$) can exceed it; when the membership set is drawn at random the bound is tight.
+This is the classical entropy-continuity result, not a new secrecy theorem. Even $e=1$ does not bound $I(X;C)$: a uniform token can contain a visible semantic bit. The correction dossier gives a secret-keyed example.
 
-Both M1 and M2 are marginal: they see one cipher value at a time, and small $\delta$ controls them.
+### 4A.2 Declare the actual observation
 
-### 4A.2 The Compositional / Active Scale
+Specify the joint law of latent input $X$, secret $S$, encoding randomness $R$, released artifact $A$, and auxiliary information $Z$. Let $T$ contain received tokens, labeled queries and responses, equality results, and stopping behavior. Additional leakage is $I(X;T\mid A,Z)$; residual entropy is $H(X\mid A,Z,T)$. Fixed-artifact statements condition on $A=a$; build-averaged statements include its generation and all released information.
 
-When the untrusted machine can either (a) apply operations to a cipher value, or (b) observe several cipher maps on the same cipher value, it learns things that **no value of $\delta$ prevents**. This is not a flaw; it is the same composability (Property 4) that makes blind chained evaluation possible.
+For balanced binary hypotheses with observer laws $P_0,P_1$, optimal accuracy is $(1+\mathrm{TV}(P_0,P_1))/2$. The pooled distance $\mathrm{TV}(Q,U_I)$ is not automatically this hypothesis distance. Totality removes an undefined-output indicator; it does not equate real and filler laws.
 
-**Measure C1: orbit-closure residual entropy (active adversary).** Let $F = \{\hat{f}_1, \ldots, \hat{f}_k\}$ be the cipher maps available to the untrusted machine and let $\mathrm{orbit}_F(c) \subseteq \{0,1\}^n$ be the smallest set containing $c$ and closed under every $\hat{f}_i$. With the view defined as $\mathcal{V}_F(c) = \mathrm{orbit}_F(c)$,
-$$H(X \mid \mathcal{V}_F(c)) \;\geq\; H(X) - \log_2 |\mathrm{orbit}_F(c)|, \qquad \mathrm{conf}_F(c) \;\geq\; 1 - \frac{|\mathrm{orbit}_F(c)|}{|X|}.$$
-This is the confidentiality bound of the Algebraic Cipher Types paper (entropy form and set form). It is **active**: the leakage is governed by orbit size, which a typed-composition discipline bounds at design time (a depth-$k$ typed chain from $m$ inputs gives $|\mathrm{orbit}| \leq \sum_i N_i$, independent of the cipher-space sizes). Note this is conditional residual entropy of the *latent* $X$, an unnormalized quantity; it is **not** the entropy ratio $e$ of M1, and the two should never be equated.
+### 4A.3 The surviving transcript-support lemma
 
-**Measure C2: multi-instance coincidence (same $f$, independent seeds).** If the untrusted machine holds $t$ cipher maps $\hat{f}_1, \ldots, \hat{f}_t$ for the *same* latent $f$ under independent seeds, with public acceptance partitions $\{\alpha_i(y)\}$, the coincidence-oracle attacker reaches accuracy
-$$\mathrm{accuracy}(t) \;=\; 1 - \tfrac{1}{2}\sum_{y} \prod_{i=1}^{t} \alpha_i(y) \quad\xrightarrow{\text{homogeneous}}\quad 1 - \tfrac{1}{2}\sum_{y} \alpha(y)^t.$$
-This is Theorem 8.2 of the Cipher Maps paper. Concentrated (Huffman-style) acceptance partitions minimize the sum and so defend best at every $t$; the deployment defense when shared-$f$ composition is unavoidable is randomized encoding ($K(x) > 1$), not codec retuning.
+If for every $(a,z)$ the complete $T$ has at most $M(a,z)$ possible values conditional on $A=a,Z=z$, then
 
-**Measure C3: shared-variable joint recovery (different $f$, shared cipher value).** If the untrusted machine observes pairs $(\hat{f}_1(c_i), \hat{f}_2(c_i))$ for $f_1 : X \to Y_1$, $f_2 : X \to Y_2$ on shared in-domain cipher values, mutual information is preserved exactly,
-$$I(\hat{f}_1(C); \hat{f}_2(C)) = I(f_1(X); f_2(X)),$$
-and the joint distribution on $Y_1 \times Y_2$ is recoverable at the minimax-optimal rate $\Theta(|Y_1|\,|Y_2|/\xi^2)$ in TV accuracy $\xi$ (upper bound by plug-in estimation, matching lower bound by **Assouad's lemma** over a $2^{m/2}$ hypercube packing). This is the main result of the Entropy Ratio paper (its Theorems 5.1 and 5.2; the lower bound is Assouad, not Le Cam's two-point method, which cannot give a dimension-dependent rate, see §4A.3 and C-4/BP-6). **No per-cipher-map $\delta$ changes this rate.** The defenses are system-level: reduce observations, encode jointly (raise the entanglement $p$, Section 4.3), or inject noise.
+$$H(X\mid A,Z,T)\geq H(X\mid A,Z)-\mathbb E\log_2 M(A,Z).$$
 
-### 4A.3 Marginal Le Cam vs Compositional Assouad (Do Not Conflate)
+Proof: $I(X;T\mid A,Z)\leq H(T\mid A,Z)\leq\mathbb E\log_2M(A,Z)$.
 
-Two different minimax tools appear at the two scales, and an earlier framing wrongly filed both under the bare phrase "Le Cam". The marginal single-guess bound is Le Cam's two-point method (two hypotheses). The compositional minimax lower bound is **Assouad's lemma** (a $2^{m/2}$ hypercube packing summed over coordinates), which a two-hypothesis argument cannot reproduce, since the rate is dimension-dependent. Do not conflate:
+The size of the orbit in one execution is not the number of possible complete observations. The previous C1 entropy and candidate-set secrecy bounds are withdrawn. A four-bit input, secretly permuted, admits three exact uniform-preserving operations with every orbit of size at most two, yet the labeled equality responses reveal three bits. See C-14 for the written proof and exhaustive smaller witnesses. Reachable-set cardinality and typed reachability remain combinatorial objects; their secrecy implications require a valid transcript bound.
 
-| Use | Scale | Method | Role | Bound | Owner |
-|---|---|---|---|---|---|
-| M2 | marginal | Le Cam two-point | upper bound on a single-guess attacker | accuracy $\leq \tfrac12 + \tfrac\delta2$ | Cipher Maps Section 5.3 |
-| C3 | compositional | **Assouad's lemma** | lower bound on the joint-estimation minimax rate | $\mathbb{E}[\mathrm{TV}] \geq c\sqrt{|Y_1||Y_2|/N}$ | Entropy Ratio Theorem 5.2 |
+### 4A.4 Status of other companion-paper claims
 
-### 4A.4 Summary of Measures
+- **C2 coincidence:** retain the owning paper's explicit acceptance/independence model when using its formula. This correction does not audit that theorem, prove all codec optimality statements, or establish randomized encoding as a general deployment defense.
+- **C3 joint recovery:** ordinary multinomial estimation applies to observed, identifiable cells. Its classical worst-case TV risk is of order $\min(1,\sqrt{m/N})$ in the standard setting. Recovering an unknown semantic partition is a separate identifiability/learning problem; the general native semantic-recovery claim is unresolved.
+- **Native linear retrieval:** uniform coefficients on a declared subspace produce uniform output on its linear image. The actual query mapper need not produce that coefficient law. Stored-key correctness, logical span and low rank alone do not prove native nonmember hiding.
 
-| Measure | Scale | Quantity | Controlled by $\delta$? | Owner paper |
-|---|---|---|---|---|
-| M1 entropy ratio | marginal | $e = H(Q)/n \geq 1 - \delta - h_2(\delta)/n$ | yes | Entropy Ratio (Thm 3.1), Cipher Maps (Prop 5.1) |
-| M2 single-guess | marginal | accuracy $\leq \tfrac12 + \tfrac\delta2$ | yes | Cipher Maps (Section 5.3) |
-| C1 orbit closure | active | $H(X\mid\mathcal{V}_F) \geq H(X) - \log_2|\mathrm{orbit}_F(c)|$ | no | Algebraic Cipher Types |
-| C2 coincidence | compositional | $\mathrm{acc}(t) = 1 - \tfrac12\sum_y \alpha(y)^t$ | no | Cipher Maps (Thm 8.2) |
-| C3 joint recovery | compositional | minimax rate $\Theta(|Y_1||Y_2|/\xi^2)$ | no | Entropy Ratio (Thms 5.1, 5.2) |
-
-The single sentence to remember: **$\delta$ buys marginal confidentiality (M1, M2) and nothing at the compositional or active scale (C1, C2, C3).** That separation is the spine of the Entropy Ratio paper and the design rationale for typed composition (Algebraic Cipher Types) and rekeying (Cipher Rekeying).
+These are limitations within the intended quantitative trusted/untrusted model. No ORAM or simulation-based security assumption is imposed.
 
 ---
 
-## 5. The Trusted / Untrusted Machine Model
+## 5. The trusted/untrusted machine model
 
-This section formalizes the trust model that is implicit in the blog posts and made explicit in `DESIGN-trapdoor-reframing.md`. This is a new formalization extending the blog post ideas.
+The trusted machine holds the encoder, decoder and secret and can create real inputs and filler. The untrusted machine holds the released map and received bit strings, evaluates available operations and returns responses. Its auxiliary knowledge, table access and query resources must be declared using Section 4A.2.
 
-> **Provenance note.** The trusted/untrusted distinction is not in the blog posts. It is a formalization of the *implicit* model: the blog posts describe constructions where a "seed" (trapdoor) enables decoding, and without it, the hash output is opaque. This section makes that implicit model explicit.
+### 5.1 Structural guarantees
 
+Totality ensures an output for every admitted bit-string input. Correctness concerns decoding by the trusted machine, under the stated error assumptions. Composability permits chained evaluation when representation interfaces match. Representation uniformity controls a pooled distribution on a declared support. None alone proves that the observer cannot infer domain membership, latent values, function structure or correctness on particular inputs.
 
-### 5.1 Definitions
+### 5.2 Query and artifact information
 
-**Definition 5.1** (Trusted machine $T$).
-The trusted machine $T$ is a computational agent that holds:
-- The seed $s$ (trapdoor),
-- The encoding function $\mathrm{enc}$,
-- The decoding function $\mathrm{dec}$,
-- Knowledge of which queries are real vs. filler.
+The untrusted machine may observe input/output equality, repeated use, operation labels and released tables. Noise has its own law, which must be compared to the real-query law under the same observer. A fixed secret and a secret averaged over a prior are different probability models. The absence of a decoder is a restriction on supplied information, not a proof against inference or dictionary enumeration.
 
-$T$ can:
-- Encode plaintext values: $x \mapsto \mathrm{enc}(x, k)$ for chosen $k$.
-- Decode cipher results: $r \mapsto \mathrm{dec}(r)$.
-- Inject noise: generate random $c \gets \{0,1\}^n$ as filler queries.
-- Verify results: check $\mathrm{dec}(\hat{f}(\mathrm{enc}(x, k))) = f(x)$.
+### 5.3 What remains to establish
 
-**Definition 5.2** (Untrusted machine $U$).
-The untrusted machine $U$ is a computational agent that holds:
-- The cipher map $\hat{f}$ (a total function on bit strings),
-- A collection of cipher values (encodings + filler, indistinguishable to $U$).
-
-$U$ can:
-- Evaluate cipher maps: $c \mapsto \hat{f}(c)$ for any $c \in \{0,1\}^n$.
-- Return results to $T$.
-
-$U$ cannot:
-- Decode cipher values (does not hold $s$ or $\mathrm{dec}$).
-- Distinguish real encodings from filler (by Property 1, both produce $n$-bit outputs).
-- Determine the domain $X$ or function $f$ (by Property 2, cipher values are $\delta$-close to uniform).
-- Enumerate which inputs are "in-domain" (by totality, every input produces output).
-
-
-### 5.2 Information Flow
-
-```
-    T                                U
-    |                                |
-    |-- enc(x, k) + filler c_i ---->|     (cipher values, indistinguishable)
-    |                                |
-    |                         f-hat(c) for each c
-    |                                |
-    |<-- f-hat(enc(x,k)), f-hat(c_i)|     (cipher results, indistinguishable)
-    |                                |
-    dec(f-hat(enc(x,k))) = f(x)     |     (T decodes real results)
-    ignore f-hat(c_i)               |     (T discards filler results)
-```
-
-**What $U$ observes.** A sequence of $n$-bit strings as input, and a sequence of $n$-bit strings as output. Under the four properties:
-
-1. **Totality**: every input produces output; no "error" signals leak domain information.
-2. **Representation uniformity**: cipher values are $\delta$-close to uniform; frequency analysis is bounded by $\delta$.
-3. **Correctness**: irrelevant to $U$ (only $T$ decodes).
-4. **Composability**: $U$ can chain cipher maps without needing to decode intermediate results.
-
-
-### 5.3 What the Properties Guarantee Against $U$
-
-| Adversary capability | Prevented by | Mechanism |
-|----------------------|--------------|-----------|
-| Distinguish real from filler queries | Property 1 (totality) | All queries produce output; no "not found" signal |
-| Frequency analysis on cipher values | Property 2 (rep. uniformity) | Cipher values $\delta$-close to uniform |
-| Learn function values | Trapdoor (one-way hash) | Cannot invert $h$ without seed $s$ |
-| Enumerate domain $X$ | Property 1 + trapdoor | Cannot test membership (every input works); cannot invert hash |
-| Detect correlations between queries | **Not fully prevented** | Only marginal uniformity; joint correlations may leak (see §4.2) |
-
-The last row is the honest limitation: the four properties do not provide full correlation hiding unless the encoding granularity encompasses the correlated values.
-
+A construction-specific claim must identify the protected variable, observer data, query distribution and key/build law, then bound its leakage or inferential performance. This preserves the program's intended model while withdrawing the former unconditional “cannot” statements. A nonzero average error rate does not prevent an observer from recognizing some correct outputs.
 
 ### 5.4 What $T$ Can Do (Consequence of Holding the Trapdoor)
 
@@ -792,27 +651,15 @@ Items 1--5 below are retained from the original draft. Section 7 expands on item
 
 This section listed ideas identified across the ecosystem but not yet formalized. Several have since been formalized in the paper family; each such item is now marked **FORMALIZED** with a pointer to its owning paper. The remaining items are genuinely open. See the Paper Map (Section 8) for the full ownership table.
 
-### 7.1 Sum-Type Confidentiality Trade-Off (FORMALIZED)
+### 7.1 Sum-type trade-off (conditional)
 
-**Status: formalized** as the sum-type impossibility theorem in the Algebraic Cipher Types paper (tag hiding and untrusted pattern matching are mutually exclusive, with advantage bounded by $\delta$). The conjecture below was correct; the paper supplies the proof.
+A correct observable selector reveals the selected variant. It therefore conflicts with an independently required tag-hiding property. Pooled uniformity does not establish that property: the example in Section 4.4 exposes the tag with $\delta=0$. The constructor design remains useful; its privacy premises need to be explicit.
 
-Source: `.archive/algebraic_cipher_types-legacy/` (2019-2022 C++ notebook, archived 2026-04-29; formerly `papers/algebraic_cipher_types/`).
+Historical source: `.archive/algebraic_cipher_types-legacy/` (2019--2022 sketches). Do not edit those archived sources.
 
-For a sum type $X + Y$, there are two cipher constructions with incompatible guarantees:
+### 7.2 Orbit/closure leakage bounds (reopened 2026-11-11)
 
-- $\mathrm{OT}(X + Y)$: encode the tagged union as a single cipher value. This hides the tag (adversary cannot determine whether the value is from $X$ or $Y$) but breaks composability with functions typed over $\mathrm{OT}(X)$ or $\mathrm{OT}(Y)$ individually, because pattern matching on the tag requires the trapdoor.
-
-- $\mathrm{OT}(X) + \mathrm{OT}(Y)$: encode each branch separately and expose the tag. This preserves composability (functions on $\mathrm{OT}(X)$ apply directly to the left branch) but leaks the tag bit.
-
-This trade-off is structural: no construction can simultaneously hide the tag and support pattern matching without the trapdoor. A formal proof would show that any cipher type satisfying both properties implies a trapdoor inversion, contradicting the one-way assumption.
-
-### 7.2 Orbit/Closure Information Leak Bounds (FORMALIZED)
-
-**Status: formalized** as the confidentiality bound (Measure C1, Section 4A.2) in the Algebraic Cipher Types paper: $\mathrm{conf}_F(c) \geq 1 - |\mathrm{orbit}_F(c)|/|X|$, with proven monotonicity (more operations enlarge the orbit and lower confidentiality) and the typed-composition refinement that bounds orbit size at design time. The Cipher Rekeying paper extends it to cross-secret rekeying chains. The open problem below is closed.
-
-Source: `.archive/algebraic_cipher_types-legacy/` (archived 2026-04-29; formerly `papers/algebraic_cipher_types/`).
-
-Given a computational basis $F$ (a set of operations on cipher type $\mathrm{OT}(T)$), the *orbit closure* of a known cipher value $c$ under $F$ is the set of all cipher values reachable from $c$ by applying operations in $F$. Examples: $\mathrm{and}(x, \mathrm{not}(x)) = \mathrm{false}$ reveals $\mathrm{OT}(\mathrm{false})$; successor cascades from $\mathrm{OT}(0)$ reveal the entire integer type.
+Reachability is well-defined, but the former entropy and candidate-set privacy bounds are withdrawn by C-14. The conditional transcript-support lemma in Section 4A.3 is valid. Deriving useful bounds for actual typed operations remains open. Cross-secret rekeying also needs a joint key model; distinct identifiers do not imply independent keys (C-15).
 
 ### 7.3 Cipher Turing Machine (EXPLORED, THEN CUT)
 
@@ -878,13 +725,13 @@ How the paper family sits on this spine. Every paper imports the cipher-map tupl
 | Cipher type / space | $\mathsf{C}(X)$, $\mathsf{C}_s(X)$ | the image of $\mathrm{enc}$; sans-serif C |
 | Query distribution on $X$ | $D$ | prior the trusted machine encodes from |
 | Induced cipher-value distribution | $Q$ | what the untrusted machine observes |
-| Representation uniformity | $\delta = d_{\mathrm{TV}}(Q, \mathrm{Uniform}(\{0,1\}^n))$ | marginal only |
+| Representation uniformity | $\delta = d_{\mathrm{TV}}(Q, \mathrm{Uniform}(I))$, $I=\mathrm{Im}(\mathrm{enc})$ | pooled distribution only |
 | Correctness | $\eta$ | $\Pr[\mathrm{dec}(\hat f(\mathrm{enc}(x,k))) \neq f(x)] \leq \eta$ |
 | Noise-decode / space | $\varepsilon$ | $\Pr[\text{random bits decode}]$; space $-\log_2\varepsilon + H(Y)$ |
 | Value cost | $\mu = H(Y)$ | |
 | Multiplicity | $K(x) \geq 1$ | homophonic: $K(x) \propto D(x)$ |
 | Entanglement / granularity | $p$ | values encoded jointly per unit |
-| Entropy ratio (M1) | $e = H(Q)/n \in [0,1]$ | **not** $H(X\mid\text{view})/H^*(X)$ |
+| Entropy ratio (M1) | $e = H(Q)/\log_2|I|$, $|I|>1$ | **not** $H(X\mid\text{view})/H^*(X)$ |
 | Orbit closure (C1) | $\mathrm{orbit}_F(c)$, view $\mathcal{V}_F(c)$ | active-adversary reachable set |
 | Acceptance probability | $\alpha(y) = |A(y)|/2^n$ | $\varepsilon = \sum_y \alpha(y)$ |
 
@@ -898,36 +745,22 @@ For the *conventions* behind these symbols (the value / function / type notation
 
 Drafting the monograph (`monograph/`, 14 chapters) forced the whole program into one frame, and several statements that were scattered or implicit across the papers acquired a clean canonical form. They are promoted here so a paper can cite a single source. (This is the synthesis-engine payoff logged in `monograph/HARVEST.md`.)
 
-### 9.1 The Four Cannots (capability summary)
+### 9.1 Capability summary (amended 2026-11-11)
 
-Against the untrusted machine $U$, a cipher map guarantees four things $U$ cannot do, each blocked by a named property:
-
-1. **Cannot decode** a token to its latent value (one-way hash; only $T$ holds the trapdoor).
-2. **Cannot distinguish a real query from filler** (Totality, Property 1: every string answers).
-3. **Cannot determine the domain** or read which value a token carries (Representation Uniformity, Property 2: $Q$ is $\delta$-close to $U_{\mathrm{im}}$).
-4. **Cannot be sure a result is correct** (nonzero $\eta$, Property 3: an answer may be a true result or a cipher-map error, the deniability dual).
-
-Monograph Ch 1.2 (`sec:untrusted-sees`) is the canonical prose; cite this list rather than re-deriving it.
+The former “four cannots” list was not entailed by the structural properties. Use Section 5.1's structural guarantees and Section 4A's observation model instead. This amendment also applies when citing the earlier monograph or paradigm draft.
 
 ### 9.2 The Cipher Closure (unifying abstraction)
 
 A **cipher closure** is a procedure that captures a trapdoor secret and exposes an operation interface over bit strings, with the secret reachable only through that interface. Cipher values, cipher maps, and cipher data structures are all cipher closures, differing only in the interface exposed; rekeying is a closure that transforms another closure's captured secret. This subsumes the value / map / data-structure / secret distinctions under one object (monograph Ch 13, `def:cipher-closure`; cipher-closures paper). It is the cleanest statement of the code-data duality the program rests on.
 
-### 9.3 The Two-Scale Irreducibility (canonical statement)
+### 9.3 Distributional statistics and inference
 
-Confidentiality lives at two scales that do not reduce to each other. The **marginal** scale (a single token) is governed by $\delta$ through the entropy ratio $e = H(Q)/H^*$ and its Fannes-Audenaert lower bound. The **compositional** scale (several evaluations on shared tokens) is governed by the joint-recovery rate $\Theta(|Y_1||Y_2|/\xi^2)$, **which no per-cipher-map parameter, $\delta$ included, can move**. Reducing $\delta$ is necessary but not sufficient; the compositional channel is intrinsic to composability (totality plus Property 4 create it). Monograph Ch 10 (`rem:irreducibility`) is the canonical statement; the Entropy Ratio paper owns the theorems.
+Image-relative entropy measures representation flatness. Semantic leakage depends on the actual observer's joint law. The former universal joint-recovery rate and assertion that no representation parameter can affect it are withdrawn pending identifiable cells and a stated observation model (C-16).
 
-### 9.4 Two Ways to Hide Frequency
+### 9.4 Homophonic allocation and linear retrieval
 
-Frequency-hiding has two mechanisms, and they differ in cost structure:
-
-| Mechanism | How | Cost |
-|---|---|---|
-| Homophonic multiplicity | $K(x) \propto D(x)$ spreads frequent values over tokens | space; per-query for online defenses |
-| GF(2) codec | non-member output law fixed on the stored span | one-time build, a rank condition; **zero per-query** |
-
-The structural (codec) mechanism is the program's distinctive contribution against the 2024 tunable-leakage field, where every neighbor pays per query. Monograph Ch 12 (`tab:hiding`); codec and Entropy Ratio papers.
+Homophonic multiplicity spreads frequent values over representations. Linear retrieval maps a coefficient distribution into output words, then through a decoder. Uniform logical-span laws are conditional mathematical reference laws, not native query guarantees. The former claim of general frequency hiding at zero per-query cost, and the comparison that every alternative pays per query, are withdrawn. Compare the corrected codec successor under matched assumptions and count setup, storage, query and rebuilding costs.
 
 ### 9.5 Promoted Tables (available to reuse)
 
-Two monograph tables are canonical positioning artifacts the papers may reuse: the "what trapdoor computing is not" comparison (Ch 2, `tab:not`: ORAM / FHE / garbled circuits / SSE-PPE rows, by threat-model difference) and the type-constructor algebra (Ch 7, `tab:constructors`: which constructors lift through the trapdoor, product passing and sum hitting the impossibility).
+The following historical monograph tables require claim-level revalidation before reuse: the "what trapdoor computing is not" comparison (Ch 2, `tab:not`: ORAM / FHE / garbled circuits / SSE-PPE rows, by threat-model difference) and the type-constructor algebra (Ch 7, `tab:constructors`: which constructors lift through the trapdoor, product passing and sum hitting the impossibility).

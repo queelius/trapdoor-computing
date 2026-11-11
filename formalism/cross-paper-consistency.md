@@ -168,3 +168,13 @@ the spine and `cipher-maps`, both now applied:
   appears at both scales" framing was stale, predating the Entropy Ratio
   round-2 Assouad fix, and is superseded by the corrected §4A.3. Monograph
   `ch10` `rem:assouad-not-lecam` carries the canonical distinction.
+
+
+## 2026-11-11 correctness amendments (supersede earlier resolution claims)
+
+- **C-13:** The image-relative definition had not been propagated consistently into entropy displays/proofs. Use I=Im(enc), H*=log2|I| for |I|>1; singleton ratios are undefined. Marginal uniformity does not imply semantic secrecy or the real/filler hypothesis-distance bound. Corrected spine sections 4 and 5 supersede those implications.
+- **C-14:** The full-view orbit bound and candidate-set secrecy consequence are withdrawn. A realized orbit of size two can reveal three bits through labeled queries. The valid replacement bounds conditional entropy using the alphabet of complete observations, including labels and stopping behavior. Reachability counts themselves survive.
+- **C-15:** Distinct rekeying secrets need not be independent, and counting two observed tokens does not bound leakage to one bit. The XOR list also fails on repeated payloads [a,a,b]. These require changed constructions/assumptions and new proofs, not a wording fix.
+- **C-16:** Native Ribbon queries need not be uniform on the logical span; semantic recovery requires an identifiable partition beyond a multinomial estimation rate. Former zero-per-query generic hiding and universal joint-recovery claims are withdrawn.
+
+See `../research_notes/Confidentiality correctness repair/README.md` for proofs, probability models, finite witnesses, attribution and remaining gates. Active drafts receive explicit notices; historical/submitted PDFs remain unchanged. This is a bounded correction pass, not certification of every claim.

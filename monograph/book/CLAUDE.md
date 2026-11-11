@@ -25,9 +25,11 @@ make clean             # remove aux files
 make cleanall          # also remove the PDF
 ```
 
-`make` must exit clean before any chapter is considered done. The build is
-currently a scaffold: six empty parts plus one stub chapter
-(`chapters/ch01-overview.tex`), and it compiles end to end including biber.
+`make` must exit clean before any chapter is considered done. The source contains fourteen chapters, six parts and three appendices.
+Build corrected sources in a temporary copy when preserving historical
+tracked PDF/build products. A successful build is not mathematical release
+approval. Read `frontmatter/correction.tex` and the shared dossier
+`../../research_notes/Confidentiality correctness repair/README.md` first.
 
 ## Provenance constraint (CRITICAL - do not drift)
 
@@ -42,13 +44,14 @@ the WRONG model.
 - Confidentiality is measurable (quantitative information flow), not
   negligible (cryptographic reductions).
 - Two confidentiality scales, do not conflate them: the MARGINAL scale
-  (single cipher map, parameter delta, Fannes-Audenaert bound) and the
+  (token flatness on a specified support, not semantic secrecy) and the
   COMPOSITIONAL/ACTIVE scale (orbit closure, coincidence oracle, joint
   recovery). Spine section 4A is the authority.
 - Mathematical landmines that must not revert: Fannes (linear in delta),
   not Pinsker (quadratic); homophonic K(x) proportional to D(x), not
-  1/D(x); the orbit set-form denominator is |X|, not 2^n; the compositional
-  lower bound is Assouad, not Le Cam.
+  1/D(x); entropy normalization requires support size N >= 2 (undefined
+  for N = 1). No orbit-size bound on full labeled transcripts is established.
+  Ordinary histogram estimation does not establish latent partition recovery.
 
 ## Part map and fold sources
 
@@ -57,13 +60,16 @@ the WRONG model.
 | I  | The Paradigm | `foundations/`, spine sec 1-3 |
 | II | The Cipher Map Abstraction | `papers/cipher-maps`, spine sec 2-4 |
 | III| Algebra and Types | `papers/algebraic-cipher-types`, `foundations/trapdoor-boolean-algebra.md` |
-| IV | Confidentiality | `papers/maximizing-confidentiality` (SUMMARIZE only; published standalone at CSF), spine sec 4A |
+| IV | Confidentiality | `papers/maximizing-confidentiality` (draft/preprint; no established CSF publication), spine sec 4A |
 | V  | Constructions | `papers/codec-controlled-retrieval`, `cipher-rekeying`, `cipher-closures`, `cipher-program-construction`, `src/cipher-maps` |
 | VI | Frontiers | `.papermill/prior-art/2026-06-09-ecosystem-survey.md` |
 
-Part IV note: the Entropy Ratio paper is its own CSF submission. In the
-book, summarize its two-scale result and the compositional rate with a
-pointer to the standalone paper; do not re-prove Theorems 5.1/5.2 in full.
+Part IV note: Entropy Ratio has an archived preprint and preparation history;
+CSF submission or publication is not established by the checked records.
+Do not treat its latent-partition learning claim as proved. Native Ribbon
+uniform-span behavior and arbitrary-query hiding were withdrawn; use the
+fixed-build pushforward law in Chapter 12 and preserve the June draft as
+history. The current correction is bounded, not an audit of all proofs.
 
 ## Notation
 
@@ -106,8 +112,8 @@ the hook reports which phrase tripped it; just rephrase and rewrite.
 
 ## Workflow
 
-Scaffold by `/bookwright:init` (done). Next: `/bookwright:design master`
-to produce the chapter map and per-part plans under
-`docs/superpowers/plans/`, then `/bookwright:design part1` (etc.) to detail
-each part, then `/bookwright:write` to draft. Drafting agents read this
-file, the relevant plan, and prior chapters before writing.
+The book was scaffolded on 2026-06-10 and populated in June. Current work is
+correctness repair and release preparation, not initial chapter drafting.
+Read the dated frontmatter correction and preserve prior evidence. Remaining
+release blockers are tracked in the shared correction dossier and
+`../../research_notes/Confidentiality correctness repair/monograph-change-report.md`.

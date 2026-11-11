@@ -17,7 +17,8 @@ programs. The chapter folds three strands of the program, rekeying, cipher
 data structures, and program realization, around that one idea, and where
 each meets a limit, the limit is one the book has already proved. Control
 flow runs into the sum-type impossibility of \Cref{thm:sum-impossibility};
-sequential data leaks through the orbit closure of \Cref{thm:orbit-bound}.
+sequential data may leak through visible traversal behavior, which needs its
+own transcript analysis.
 The constructions are summarized from three companion drafts.
 
 \section{The Cipher Closure}
@@ -65,14 +66,15 @@ shape of an orbit under that map.
 
 \begin{remark}[Designed orbits leak length]
 \label{rem:designed-orbit}
-A structure encoded as an orbit pays the price \Cref{thm:orbit-bound} named.
-The untrusted machine traverses a designed-orbit list by applying the
-hash-chain map until the orbit closes, and the number of steps is the orbit
-size, which is the list's length. So a designed-orbit data structure leaks
-its length through exactly the orbit-closure channel of \Cref{ch:orbit-closure}:
-the active adversary that walks the structure learns how big it is, even
-though it never reads an element. Length is the residual the orbit bound
-predicted.
+If a traversal has distinct per-occurrence states and an observer-recognizable
+terminal condition, its visible stopping time can reveal length. Orbit size
+alone does not establish either condition or bound the full transcript.
+The companion draft's payload-only recurrence
+$k_{i+1}=k_i\oplus h(y_i)$ fails for repeated payloads: the sequence
+$[a,a,b]$, $b\ne a$, forces $k_2=k_0$, so a deterministic lookup at $k_2$
+returns $a$ again. This is cancellation for every hash, not a rare collision.
+A repair needs an explicit per-occurrence state design and a correctness
+argument; none is supplied by the orbit lemma.
 \end{remark}
 
 Code is data, in turn, because a cipher map is itself a point of a cipher
@@ -104,10 +106,15 @@ as the original did. Rekeying is then one instance of the closure principle,
 a closure that transforms the captured secret of another closure.
 \end{remark}
 
-The information-theoretic cost of rekeying, and the conditions under which it
-composes cleanly, are the rekeying paper's \cite{towell2026rekeying}; the
-point for this part is structural: the secret is cipher data like any other,
-and rotating it is a cipher map like any other.
+The finite translation construction is described in
+\cite{towell2026rekeying}. Its June chain-entropy guarantee is not endorsed
+here. Distinct secrets need not be independent: for uniform two-bit
+$X=(U,V)$, encodings $(U\oplus K,V)$ under distinct correlated one-bit masks
+$K$ and $K\oplus1$ both expose $V$. More generally the joint key, table and
+transcript law must be specified before bounding residual entropy; merely
+counting distinct secrets does not suffice. Retained tables and update
+history also belong to the observer's information. This pass does not prove
+a strengthened independent-key theorem.
 
 \section{Programs as Cipher-Map Compositions}
 \label{sec:programs}
@@ -135,8 +142,9 @@ choose a handler as a function of a hidden tag. By
 ciphered conditional faces exactly two options. It can \emph{expose} which
 branch ran, letting the untrusted machine read the tag and run only the taken
 branch, cheap but leaking the test; or it can \emph{hide} which branch ran,
-evaluating both branches and combining them by a fused eliminator so the
-untrusted machine never learns the tag, private but paying for both branches.
+evaluating both branches and combining them by a fused eliminator, paying
+for both branches. This avoids direct branch selection but does not itself
+prove secrecy of the entire transcript.
 There is no third option, because the theorem forbids it. The cost of
 oblivious control flow is the price of the sum-type wall.
 \end{remark}

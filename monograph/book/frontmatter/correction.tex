@@ -1,0 +1,56 @@
+\chapter*{Correction and Release Status: 11 November 2026}
+\addcontentsline{toc}{chapter}{Correction and Release Status}
+This is an unreleased research draft under substantive correction. The June
+2026 draft made confidentiality claims that do not follow from its stated
+assumptions. This note withdraws those consequences; it does not certify the
+remaining proofs or introduce a replacement privacy theory.
+
+The marginal entropy ratio describes flatness on a specified populated
+support, not semantic secrecy. For support size $N\ge2$, write
+$\delta=\TV(Q,U)$ and $e=H(Q)/\log_2N$. Then
+\[
+ H(Q)\ge \log_2N-\delta\log_2(N-1)-h_2(\delta).
+\]
+For $N=1$, $H(Q)=0$ and $\delta=0$, but the ratio is undefined ($0/0$).
+Even $e=1$ need not hide the latent value: for independent uniform bits
+$X,R$, the token $C=(X,R)$ is uniform and reveals $X$ exactly.
+
+The orbit-size bound on a full labeled active transcript is withdrawn.
+The surviving elementary statement is conditional: if the entire
+observation $V$, conditional on prior side information $Z=z$, has at most
+$M(z)$ possible transcripts, then
+\[
+ H(X\mid V,Z)\ge H(X\mid Z)-\mathbb E[\log_2 M(Z)].
+\]
+An orbit counts reachable tokens, not labeled sequences of operations,
+outputs, and equality tests. Chapter~\ref{ch:orbit-closure} gives a
+counterexample with two reachable tokens and three disclosed bits.
+
+The native Ribbon nonmember uniform-span law and its arbitrary-query
+frequency-hiding consequence are withdrawn. Chapter~\ref{ch:gf2-retrieval}
+states the fixed-build pushforward law; uniform span requires an additional
+coefficient-distribution assumption. The historical June codec paper is not
+an authority for native many-query hiding. Learning a latent semantic
+partition from shared cipher observations has not been proved or costed;
+Chapter~\ref{ch:compositional-scale} limits ordinary histogram estimation to
+observable or supplied cells.
+
+Rekeying, closures, type trade-offs, coincidence-oracle calculations, and
+program-level privacy consequences depend on observer and randomness
+assumptions requiring further review. Distinct secrets alone do not establish
+independent keys. The repeated-payload XOR list construction has a
+deterministic cancellation defect. No chapter-wide or book-wide proof audit
+is claimed. Earlier internal AI reviews predate these findings and do not
+establish external peer review. Entropy Ratio is not established as a
+CSF-published paper.
+
+The dated source assessment is \texttt{reports/Trapdoor publication
+assessment.md}; the shared proofs, witnesses, scope and remaining questions
+are in \texttt{research\_notes/Confidentiality correctness repair/README.md}
+in the source repository. Historical PDFs and submitted packages are
+preserved. A corrected public edition requires an integrated reproduction
+packet, dependency review, source/version pins, citation verification and
+rendered-layout review. This bounded pass supplies corrections, not release
+approval. Substantial AI assistance was used in preparing this correction;
+the written arguments and finite checks are distinct from formal verification
+and external human review.
