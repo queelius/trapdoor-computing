@@ -1,0 +1,210 @@
+{
+  "configuration": {
+    "enumeration_lengths": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "enumeration_state_bits": 2,
+    "enumeration_width": 1,
+    "randomness": "exhaustive enumeration",
+    "seed": null,
+    "table_order": "increasing numeric state"
+  },
+  "controls": {
+    "independent": {
+      "hypotheses": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "laws": [
+        {
+          "0,0": "1/4",
+          "0,1": "1/4",
+          "1,0": "1/4",
+          "1,1": "1/4"
+        },
+        {
+          "0,0": "1/4",
+          "0,1": "1/4",
+          "1,0": "1/4",
+          "1,1": "1/4"
+        }
+      ],
+      "tv": "0"
+    },
+    "shared": {
+      "hypotheses": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "laws": [
+        {
+          "0,0": "1/2",
+          "1,1": "1/2"
+        },
+        {
+          "0,1": "1/2",
+          "1,0": "1/2"
+        }
+      ],
+      "tv": "1"
+    }
+  },
+  "example": {
+    "artifact": {
+      "entries": [
+        {
+          "state": 2,
+          "successor": 7,
+          "token": 1
+        },
+        {
+          "state": 5,
+          "successor": 2,
+          "token": 2
+        },
+        {
+          "state": 7,
+          "successor": 0,
+          "token": 3
+        }
+      ],
+      "root": 5,
+      "state_bits": 3,
+      "width": 2
+    },
+    "decoded": [
+      1,
+      1,
+      2
+    ],
+    "labels": [
+      5,
+      2,
+      7
+    ],
+    "pads": [
+      3,
+      0,
+      1
+    ],
+    "payloads": [
+      1,
+      1,
+      2
+    ],
+    "secret_for_exposition": [
+      {
+        "state": 5,
+        "word": 3
+      },
+      {
+        "state": 2,
+        "word": 0
+      },
+      {
+        "state": 7,
+        "word": 1
+      }
+    ],
+    "traversal": [
+      {
+        "fields": {
+          "state": 5,
+          "successor": 2,
+          "token": 2
+        },
+        "query": 5,
+        "response": "Node"
+      },
+      {
+        "fields": {
+          "state": 2,
+          "successor": 7,
+          "token": 1
+        },
+        "query": 2,
+        "response": "Node"
+      },
+      {
+        "fields": {
+          "state": 7,
+          "successor": 0,
+          "token": 3
+        },
+        "query": 7,
+        "response": "Node"
+      },
+      {
+        "fields": {},
+        "query": 0,
+        "response": "End"
+      }
+    ]
+  },
+  "laws": [
+    {
+      "complete_observations": 1,
+      "conditional_probability": "1",
+      "equal_laws": true,
+      "length": 0,
+      "payload_words": 1,
+      "worlds": 1
+    },
+    {
+      "complete_observations": 6,
+      "conditional_probability": "1/6",
+      "equal_laws": true,
+      "length": 1,
+      "payload_words": 2,
+      "worlds": 12
+    },
+    {
+      "complete_observations": 24,
+      "conditional_probability": "1/24",
+      "equal_laws": true,
+      "length": 2,
+      "payload_words": 4,
+      "worlds": 96
+    },
+    {
+      "complete_observations": 48,
+      "conditional_probability": "1/48",
+      "equal_laws": true,
+      "length": 3,
+      "payload_words": 8,
+      "worlds": 384
+    }
+  ],
+  "original_failure": {
+    "exhaustive_starts_and_hash_values": 64,
+    "hash_a": 3,
+    "requested": [
+      "a",
+      "a",
+      "b"
+    ],
+    "start": 5,
+    "states": [
+      5,
+      6,
+      5
+    ],
+    "third_forced_payload": "a"
+  },
+  "total_worlds": 493
+}
