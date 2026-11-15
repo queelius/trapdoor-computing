@@ -10,9 +10,11 @@ The clean successor is now being developed separately in
 [`edition-2026-11-15/`](edition-2026-11-15/): *Finite Lookup Computation:
 Correctness, Representation Laws, and Observable Information*. It has a complete
 worked construction and scoped replacement arguments. Its independent
-mathematical review is recorded in [`revision-2026-11-15/`](revision-2026-11-15/);
-fresh-reader review, archival packaging and final release assessment remain
-pending. The fourteen-chapter sources below remain preserved as the longer
+mathematical and fresh-reader reviews are recorded in
+[`revision-2026-11-15/`](revision-2026-11-15/). The clean manuscript is ready for
+author review; the local archival packet, validation and release recommendation
+are indexed there. No publication or author approval is implied.
+The fourteen-chapter sources below remain preserved as the longer
 research draft, not the candidate release manuscript.
 
 ## Layout

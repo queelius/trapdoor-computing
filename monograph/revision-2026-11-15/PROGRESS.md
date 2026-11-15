@@ -85,3 +85,13 @@ paper-amendment validation files are not included in this checkpoint's changes.
 historical validation evidence are preserved. The old book is explicitly
 marked as the longer research draft; the new edition is the candidate release
 source. The goal does not authorize public release.
+
+## Reader and packaging checkpoint, 15 November 2026
+
+The previous turn was substantive progress (commit `1adf457`). Fresh-context fidelity and reader reviews are now complete at the scopes recorded in `reviews/reader-review.md`. The initial strict excerpt-fidelity failure is preserved with every disposition; two meaningful ambiguities were repaired. Both cold readers recovered the intended main idea and returned no lost-at locations. The structural outline also matched the intended reader journey. These are AI checks, not human review.
+
+The final clean manuscript is 10pages, with zero LaTeX warnings, undefined references/citations or overfull/underfull boxes. The final PDF, source hashes, logs, extracted text and rendered-page evidence are in `validation/final/`. The 10-page tutorial is author-review-ready; public approval and license remain the author's separate release decisions. The proposed archival packet is still undergoing its final extract-and-run gate at this source checkpoint.
+
+The publication decision now defers a publisher proposal and recommends considering one archival tutorial after author review. Rights remain reserved; no new license or public deposit is applied. `~/github/pubs` points at the permanent successor and keeps the original lifecycle event and in-preparation status. Its 24 records validate, generated views are current and 17 tests pass; unrelated overdue follow-ups were left untouched.
+
+Packaging review found and verified fixes for concurrent source mutation and stale success reports. All 8 source-side tooling tests pass, including 7 shipped runner checks. Next: freeze source, build the allowlisted archive, extract into a fresh directory, run every declared job and optional coverage, rebuild from that extracted source, record outcomes, commit the packet, and complete the requirement-level audit. No further research round is needed or authorized by this checkpoint.

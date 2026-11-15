@@ -36,7 +36,7 @@ audit, not a new cryptographic primitive or a claim of research priority.
 \noindent\textbf{Edition status.} Local author-review draft. Substantial
 AI-assisted analysis and writing; not human peer-reviewed. No submission or
 archival release is implied. Copyright 2026 Alexander Richard Towell.
-\tableofcontents
+\medskip
 
 \section{What the interface promises}
 \label{sec:interface}
@@ -142,7 +142,8 @@ and the next state. The trusted decoder obtains $x_i=c_i\oplus p_i$.
 \begin{proposition}[Traversal correctness]
 \label{prop:list}
 For every list, distinct nonzero occurrence states and arbitrary pads,
-root traversal produces exactly its $n$ payloads and then terminates.
+root traversal produces exactly $n$ payload tokens and then terminates;
+trusted decoding recovers the specified list.
 Repeated payloads do not change the statement.
 \end{proposition}
 \begin{proof}
@@ -249,7 +250,7 @@ interface. The following statement exposes both mathematical requirements.
 For stages $i=1,\ldots,m$, let $f_i:X_{i-1}\to X_i$ be the semantic
 functions and $F_i:B_{i-1}\to B_i$ their concrete evaluators. Let
 $d_i:B_i\to X_i\cup\{\bot\}$ be shared semantic interpretations at the
-interfaces. With initial semantic input $x_0$ and token $c_0$, set
+interfaces, with $d_m$ the trusted final decoder. With initial semantic input $x_0$ and token $c_0$, set
 $x_i=f_i(x_{i-1})$ and $c_i=F_i(c_{i-1})$. Initial encoding is assumed
 correct: $d_0(c_0)=x_0$. Probabilities can include build, input and
 representation randomness, provided the joint law is declared.
@@ -297,7 +298,8 @@ each value, while a standalone test sampled representations uniformly.
 Even preserving the ideal latent intermediate law is insufficient for the product
 formula. On four equally likely inputs, let two identity stages have
 disjoint singleton failure sets and produce an absorbing error token upon
-failure. Both standalone rates are $1/4$, but final failure is $1/2$, larger
+failure, meaning later stages preserve that error token. Both standalone
+rates are $1/4$, but final failure is $1/2$, larger
 than $1-(3/4)^2=7/16$. Conditional on the first stage succeeding, the
 second stage fails with probability $1/3$. Applying
 \cref{prop:composition} with $(1/4,1/3)$ gives the correct bound $1/2$.
@@ -307,7 +309,8 @@ outputs the ordinary one-bit encoding of its result, while the next expects
 the bit-complement encoding. Both can be exact under their own codecs and
 still give a wrong composed answer. The maps $d_i$ must therefore be shared,
 or an explicit conversion must be inserted and analyzed. If a stage's
-guarantee covers only its encoder image, upstream decoder correctness alone
+guarantee covers only its encoder image (the tokens that encoder can produce),
+upstream decoder correctness alone
 does not suffice: upstream outputs must lie in that admitted image, or the
 guarantee must be established for their actual conditional law.
 
@@ -455,7 +458,8 @@ side information, or analyzed as another inference problem.
 A compact lookup backend, such as Ribbon~\cite{dillinger2022ribbon}, changes
 storage and native query behavior; it does
 not change the need to state an actual law. For a fixed binary linear
-retrieval artifact, let $W$ be its matrix of physical output words. A query
+retrieval artifact, let $W$ be its matrix of stored output words. All matrix
+operations here are over $\Ftwo$, so addition is XOR. A query
 $q$ produces a coefficient vector $v(q)$ and raw output
 \[
  Y(q)=v(q)W.
@@ -606,6 +610,9 @@ symmetry proof. None of these runs measures native Ribbon behavior.
 The package README gives the exact folder layout, full reproduction
 commands, tool versions and the scope of code coverage.
 
+\begingroup
+\small
 \bibliographystyle{plain}
 \bibliography{references}
+\endgroup
 \end{document}

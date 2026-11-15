@@ -1,6 +1,6 @@
 # Finite Lookup Computation
 
-This is the clean successor tutorial being prepared from the fourteen-chapter
+This is the clean successor tutorial prepared from the fourteen-chapter
 *Trapdoor Computing: Computing on Opaque Encodings* draft. It is a local working
 edition, not a submitted, published, or peer-reviewed work. The historical book
 sources and validation PDFs remain preserved. This directory is the candidate
@@ -25,7 +25,13 @@ in `../revision-2026-11-15/`. The earlier correction witnesses remain in
 `../../research_notes/Confidentiality correctness repair/`. The worked construction
 and composition experiments are being reviewed before the edition is frozen.
 
-The current manuscript has not completed mathematical or fresh-reader review.
-Do not infer release readiness from a successful build. No publication license
-is granted by this preparation directory; retain the existing author's rights
-while publication-route and third-party terms are assessed.
+The manuscript has completed scoped independent AI mathematical/code and
+fresh-reader reviews. It is ready for author review, not human peer-reviewed
+or approved for public release. The final PDF is in
+`../revision-2026-11-15/validation/final/tutorial.pdf`. `publication/DECISION.md`
+recommends a short archival tutorial after author review and a rights decision,
+and defers a publisher proposal. The source pins, packet validation and final
+completion audit are recorded in the revision directory.
+
+No publication license is granted by this preparation directory. Read
+`publication/RIGHTS.md`; the existing rights position remains in place.

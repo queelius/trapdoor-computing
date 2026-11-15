@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "arithmetic": "Exact integer/rational comparisons; entropy displays compared with absolute tolerance 1e-12; only Python-version metadata omitted in one independent report",
+  "jobs": [
+    {
+      "name": "packet-tests",
+      "cwd": ".",
+      "arguments": [
+        "-m",
+        "unittest",
+        "-v",
+        "test_reproduce"
+      ]
+    },
+    {
+      "name": "closure-tests",
+      "cwd": "monograph/revision-2026-11-15/closures",
+      "arguments": [
+        "-m",
+        "unittest",
+        "discover",
+        "-v"
+      ]
+    },
+    {
+      "name": "composition-tests",
+      "cwd": "monograph/revision-2026-11-15/composition",
+      "arguments": [
+        "-m",
+        "unittest",
+        "discover",
+        "-v"
+      ]
+    },
+    {
+      "name": "historical-witness-tests",
+      "cwd": "research_notes/Confidentiality correctness repair",
+      "arguments": [
+        "-m",
+        "unittest",
+        "-v",
+        "test_witnesses"
+      ]
+    },
+    {
+      "name": "closure-laws",
+      "cwd": "monograph/revision-2026-11-15/closures",
+      "arguments": [
+        "reproduce.py"
+      ],
+      "expected": "monograph/revision-2026-11-15/closures/results/exact-results.json"
+    },
+    {
+      "name": "composition-laws",
+      "cwd": "monograph/revision-2026-11-15/composition",
+      "arguments": [
+        "exact.py"
+      ],
+      "expected": "monograph/revision-2026-11-15/composition/results.json"
+    },
+    {
+      "name": "independent-closure-observer",
+      "cwd": "monograph/revision-2026-11-15/reviews",
+      "arguments": [
+        "check_closures_observer.py"
+      ],
+      "expected": "monograph/revision-2026-11-15/reviews/closures-observer-results.json"
+    },
+    {
+      "name": "independent-composition-flatness",
+      "cwd": "monograph/revision-2026-11-15/reviews",
+      "arguments": [
+        "check_composition_flatness.py"
+      ],
+      "expected": "monograph/revision-2026-11-15/reviews/composition-flatness-results.json",
+      "ignore_top_level": [
+        "python"
+      ]
+    },
+    {
+      "name": "historical-witness-laws",
+      "cwd": "research_notes/Confidentiality correctness repair",
+      "arguments": [
+        "witnesses.py"
+      ],
+      "expected": "research_notes/Confidentiality correctness repair/results.json"
+    }
+  ]
+}
