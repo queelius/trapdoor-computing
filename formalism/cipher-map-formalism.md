@@ -12,6 +12,8 @@ This document is the shared spine for the trapdoor-computing paper family. It gi
 
 > **2026-11-11 correction.** Distributional flatness, totality and reachability are structural properties, not standalone secrecy guarantees. Sections 4A and 5 now specify the missing observation model. Earlier paper attributions identify provenance, not proof certification. See [correction dossier](../research_notes/Confidentiality%20correctness%20repair/README.md), items C-13 through C-16, for proofs, counterexamples and unresolved dependencies.
 
+> **2026-11-15 composition amendment.** Property 4 and Section 3 now require compatible semantic token classes and conditional execution-law error bounds. They supersede previous marginal-average and cross-element-independence arguments. The clean successor tutorial is `../monograph/edition-2026-11-15/`; the preserved longer book still contains unresolved claims catalogued in `../monograph/revision-2026-11-15/editorial/claim-inventory.json`. This scoped amendment does not certify the remaining construction or storage claims in this historical spine.
+
 ## 1. The Cipher Map Abstraction
 
 ### 1.1 Setting
@@ -113,17 +115,22 @@ $$\Pr_{x, k}\bigl[\mathrm{dec}(\hat{f}(\mathrm{enc}(x, k))) \neq f(x)\bigr] \leq
 
 **Correction (2026-11-15).** A positive average error allowance does not make every answer ambiguous and does not establish privacy. Some public input classes may be exact. Interpret correctness and representation flatness separately from observer leakage.
 
-#### Property 4: Composability
+#### Property 4: Compatible composition
 
-For cipher maps $\hat{f}$ and $\hat{g}$ with correctness parameters $\eta_f$ and $\eta_g$ respectively, the composition $\hat{g} \circ \hat{f}$ has correctness parameter:
-$$\eta_{g \circ f} \leq 1 - (1 - \eta_f)(1 - \eta_g) = \eta_f + \eta_g - \eta_f \cdot \eta_g$$
+Total token maps with matching token widths compose as total functions. Correctness of the composite requires a semantic interface and error bounds under the actual execution law.
 
-**Formally.** Let $\hat{f}$ be a cipher map for $f : X \to Y$ with parameter $\eta_f$, and $\hat{g}$ a cipher map for $g : Y \to Z$ with parameter $\eta_g$. Define $\hat{g} \circ \hat{f} : \{0,1\}^n \to \{0,1\}^n$ by $(\hat{g} \circ \hat{f})(c) = \hat{g}(\hat{f}(c))$. Then $\hat{g} \circ \hat{f}$ is a cipher map for $g \circ f$ with:
-$$\Pr_{x,k}\bigl[\mathrm{dec}_{g \circ f}((\hat{g} \circ \hat{f})(\mathrm{enc}(x,k))) \neq g(f(x))\bigr] \leq \eta_f + \eta_g - \eta_f \eta_g$$
+Let `f_i : X_(i-1) -> X_i` be latent functions, let `T_i` be the token after evaluating stage i, and put `x_i=f_i(x_(i-1))`. At each boundary specify disjoint classes `C_i(x)` of tokens representing x. These classes must be included in the input classes covered by the next stage's correctness contract; at the final boundary, membership in `C_m(x)` must imply that trusted decoding returns x. Require `T_0 in C_0(x_0)` almost surely. An exact codec adapter can establish this interface; an approximate adapter needs its own error budget.
 
-**Derivation.** See Section 3.
+For a declared joint law of input, encoding randomness and any build/runtime randomness, define `G_i` to mean that every stage through i has produced a token in the correct class, with `G_0` the sure event. For budgets `eta_i in [0,1]`, if, whenever `P(G_(i-1))>0`,
 
-**Noise behavior under composition.** If the input to a decoder is uniform on its declared bit space, its acceptance probability is the corresponding epsilon. Neither totality nor closure of the representation interface makes native composed outputs uniform. Their acceptance probabilities require their actual distributions.
+$$\Pr[T_i\notin C_i(x_i)\mid G_{i-1}]\leq\eta_i,$$
+
+then
+
+$$\Pr[\text{final decoded result is wrong}]
+\leq 1-\prod_{i=1}^{m}(1-\eta_i).$$
+
+The eta_i here are conditional execution budgets. Property 3's standalone uniform-average rates may be used only after proving that they bound these conditional probabilities. Equal bit width, independent seed names, or fresh representations alone do not establish that fact. The result bounds correctness; it makes no assertion about preservation of representation uniformity, native noise-output laws, or confidentiality.
 
 ### 1.4 Parameter Decomposition
 
@@ -156,13 +163,13 @@ The Bernoulli model is built on two axioms:
 
 2. **Conditional independence of block error rates (Axiom 2).** Conditioned on the error rate parameter $\eta$, the per-element error indicators are i.i.d. Bernoulli($\eta$).
 
-These axioms are what make cipher map composition *tractable*. Without them, a joint confusion matrix for $m$ elements in an $n$-th order model has $n(2^m - 1)$ free parameters, exponential in the number of elements.
+These axioms specify a factorized model across elements. They must be justified for a construction rather than inferred from the cipher-map interface. They do not imply the conditional execution bounds required in Section 3.
 
 **Theorem (Kronecker factorization, from `bernoulli_sets`).** Under Axioms 1 and 2, the joint confusion matrix for $m$ independent Bernoulli tests factors as the tensor product of per-element channels:
 $$C_{\text{joint}} = C_1 \otimes C_2 \otimes \cdots \otimes C_m$$
 where each $C_i$ is a $2 \times 2$ confusion matrix with at most 2 free parameters ($\eta_i, \varepsilon_i$). The total parameter count reduces from $n(2^m - 1)$ to at most $2m$.
 
-**Consequence for cipher maps.** This factorization is the reason that correctness composes multiplicatively: the probability that a chain of $m$ cipher maps is correct equals $\prod_{i=1}^m (1 - \eta_i)$, because each map's error is independent. Without element-wise independence, the composition theorem (§3) would require tracking exponentially many joint failure modes.
+**Consequence for cipher maps (corrected 2026-11-15).** Element-wise factorization controls the stated joint model across elements. It does not alone establish correctness of a chain evaluated on intermediate tokens. Section 3 uses stage-wise failure bounds conditional on every earlier stage being correct, together with compatible semantic token classes. Mutual independence of the relevant stage-success events is one sufficient special case. Downstream masking can make final error smaller than the probability of any stage error.
 
 ### 1A.2 Parameter Correspondence
 
@@ -173,7 +180,7 @@ The cipher map parameters are not independent inventions; they are the Bernoulli
 | $\eta$ (correctness) | $\beta$ (FNR) for batch constructions; the false negative rate of the Bernoulli set/map | `bernoulli_sets` |
 | $\varepsilon$ (noise decode) | $\alpha$ (FPR); the false positive rate governing space via $-\log_2 \alpha$ bits/element | `bernoulli_sets`, `bernoulli_entropy` |
 | $\mu = H(Y)$ (value cost) | Shannon entropy of the output distribution; the information-theoretic cost per element beyond the noise budget | `bernoulli_entropy`, `bernoulli_maps` |
-| $\eta_{\text{total}} = 1 - \prod(1-\eta_i)$ | Composition closure theorem for Bernoulli set operations | `bernoulli_composition` |
+| $\Pr[\text{final error}] \le 1 - \prod_i(1-\eta_i)$ | Conditional execution budgets and compatible token classes; see Section 3 | Elementary chain rule; local composition dossier |
 
 For batch constructions (HashSet, entropy map), $\eta$ IS the Bernoulli FNR ($\beta$): the fraction of in-domain elements whose hash does not land in the correct codeword region. The space formula $-\log_2 \varepsilon + H(Y)$ is derived in `bernoulli_entropy` as the information-theoretic lower bound and achieved by the Bernoulli hash function construction.
 
@@ -389,104 +396,54 @@ $$\Pr[\text{observe cipher value } c] \approx \Pr[\text{observe cipher value } c
 
 ---
 
-## 3. Composition Theorem
+## 3. Composition correctness
 
-This section derives the composition formula $\eta_{g \circ f} = 1 - (1-\eta_f)(1-\eta_g)$ from the noisy gates analysis in `noisy-gates.md`.
+The error of a chain can be bounded from stage-wise guarantees when each guarantee applies to the input law that actually reaches that stage. This is an application of the conditional-probability chain rule, not a consequence of totality alone. Use the compatible semantic classes and the joint probability experiment specified in Property 4.
 
+### 3.1 Conditional stage bound
 
-### 3.1 Warm-Up: The AND Gate (from `noisy-gates.md`)
+**Proposition.** Suppose the chain has compatible semantic token classes, a correct initial encoding, and budgets `eta_i in [0,1]` satisfying conditional stage failure bounds
 
-Consider two independent Bernoulli Boolean values $B_1, B_2$ with correctness probabilities $p_1, p_2$ (i.e., $\Pr[B_i = x_i] = p_i$ where $x_i$ is the latent value). The AND gate computes $\mathrm{AND}(B_1, B_2)$ as an approximation of $\mathrm{AND}(x_1, x_2)$.
+$$\Pr[T_i\notin C_i(x_i)\mid G_{i-1}]\leq\eta_i\qquad
+\text{whenever }\Pr[G_{i-1}]>0.$$
 
-**Case analysis.** The correctness of the output depends on the latent inputs:
+Then its final decoding error is at most `1-product_i(1-eta_i)`.
 
-| $x_1$ | $x_2$ | $\mathrm{AND}(x_1, x_2)$ | $\Pr[\text{output correct}]$ |
-|--------|--------|---------------------------|-------------------------------|
-| 1 | 1 | 1 | $p_1 p_2$ |
-| 1 | 0 | 0 | $1 - p_1(1 - p_2) = 1 - p_1 + p_1 p_2$ |
-| 0 | 1 | 0 | $1 - p_2(1 - p_1) = 1 - p_2 + p_1 p_2$ |
-| 0 | 0 | 0 | $1 - (1-p_1)(1-p_2) = p_1 + p_2 - p_1 p_2$ |
+**Proof.** The probability of a correct prefix obeys
 
-**Derivation of the (1,0) case.** When $x_1 = 1, x_2 = 0$: the correct output is 0. Output is wrong (1) only if $B_1 = 1$ (correct, prob $p_1$) AND $B_2 = 1$ (incorrect, prob $1 - p_2$). So $\Pr[\text{wrong}] = p_1(1 - p_2)$, giving $\Pr[\text{correct}] = 1 - p_1 + p_1 p_2$.
+$$\Pr[G_i]\geq(1-\eta_i)\Pr[G_{i-1}].$$
 
-The output is a **4th-order Bernoulli Boolean** — four distinct correctness probabilities despite bool having only two values. The order arises because four distinct input combinations each produce different correctness.
+This also holds when the prefix probability is zero. Inducting from `P(G_0)=1` gives `P(G_m)>=product_i(1-eta_i)`. Final decoding is correct on `G_m`, so taking complements proves the result.
 
-**Interval arithmetic.** Rather than tracking all four probabilities, bound them by a minimum-length interval:
-$$[\min_{\text{cases}} p_{\text{correct}},\ \max_{\text{cases}} p_{\text{correct}}]$$
+Mutual independence of the relevant stage-success events with the stated marginal bounds is a sufficient special case. Independence across different input elements is a different condition and does not establish the stage bounds for a chain. No independence assumption is needed once the conditional bounds are proved.
 
-For AND with $p_1, p_2 \in (0.5, 1)$:
-- Minimum: $p_1 p_2$ (case 1,1)
-- Maximum: $p_1 + p_2 - p_1 p_2$ (case 0,0)
+### 3.2 Why standalone average rates do not suffice
 
+For a fixed downstream map, the reference law in its standalone correctness experiment can differ from the law delivered by its predecessor. For example, take identity token codecs on `{0,1,2,3}`. Let the first map compute the constant zero exactly. Let the second approximate identity by sending 0 to 1 and fixing the other values. Its error under a uniform standalone input is 1/4, but the composition fails on every input. The product bound with those standalone rates would incorrectly predict error at most 1/4.
 
-### 3.2 From AND Gate to General Composition
+A fresh uniform representation conditional on a latent value does not make that latent value uniform. Conditioning on upstream correctness can also change the incoming law even when the ideal unconditioned intermediate law matches the standalone reference. The contract must therefore cover latent values, representation choices, relevant build state, and the conditioning used by the proof.
 
-The AND gate analysis treats $p_1, p_2$ as correctness of the *inputs*. For composition of cipher maps, the analogous setup is:
+One sufficient transfer rule is explicit distributional control. If the same bounded failure function has mean at most eta_i under reference law mu_i, and the actual incoming law conditional on a correct prefix is nu_i with `TV(nu_i,mu_i)<=delta_i`, then its conditional mean is at most `min(1,eta_i+delta_i)`. Insert these corrected budgets in the proposition. The laws must contain all state affecting the evaluation kernel; a token marginal alone may omit important correlations.
 
-- $\hat{f}$ maps cipher value $c$ to cipher value $\hat{f}(c)$, correct with probability $1 - \eta_f$.
-- $\hat{g}$ maps cipher value $\hat{f}(c)$ to cipher value $\hat{g}(\hat{f}(c))$, correct with probability $1 - \eta_g$ *given correct input*.
+Semantic compatibility is separate. Two identity tables on one-bit tokens can each be exact under their own codecs while their composition is always wrong: use `enc_1(x)=dec_1(x)=x`, but `enc_2(x)=dec_2(x)=1-x`. Correct composition needs agreement on what the shared tokens mean, or a verified adapter.
 
-**Theorem 3.1** (Composition correctness).
-Let $\hat{f}$ be a cipher map for $f : X \to Y$ with correctness $\eta_f$, and $\hat{g}$ be a cipher map for $g : Y \to Z$ with correctness $\eta_g$. Then $\hat{g} \circ \hat{f}$ is a cipher map for $g \circ f$ with correctness:
-$$\eta_{g \circ f} = 1 - (1 - \eta_f)(1 - \eta_g)$$
+### 3.3 Masking, equality, and a worked chain
 
-*Proof (upper bound).* The composition fails when either $\hat{f}$ or $\hat{g}$ (or both) produces an incorrect result. By a union bound:
-$$\Pr[\text{composition incorrect}] \leq \Pr[\hat{f} \text{ incorrect}] + \Pr[\hat{g} \text{ incorrect}] = \eta_f + \eta_g$$
+Every stage being correct is sufficient for final correctness, but need not be necessary. For actual conditional rates q_i, positive prefix probabilities give
 
-For a tighter bound, observe that the composition is correct when **both** maps are correct. If we assume:
-1. $\hat{f}$ and $\hat{g}$ use independent seeds, and
-2. $\hat{g}$'s correctness on $\hat{f}(c)$ is independent of whether $\hat{f}$ was correct (i.e., re-randomization: the encoding fed to $\hat{g}$ is a fresh random valid encoding of $f(x)$),
+$$\Pr[\text{final error}]
+=1-\prod_i(1-q_i)-M,$$
 
-then $\Pr[\text{both correct}] = (1 - \eta_f)(1 - \eta_g)$ and:
-$$\eta_{g \circ f} = 1 - (1 - \eta_f)(1 - \eta_g) = \eta_f + \eta_g - \eta_f \eta_g$$
-$\square$
+where `M` is the probability of final correctness after some earlier stage was incorrect. The product bound with advertised budgets is an equality only when its prefix-success bound is saturated and `M=0`. Two independent bit flips, each of probability 1/4, have any-error probability 7/16 but final error 3/8 because double flips cancel.
 
-**Remark on the independence assumption.** Condition 2 (re-randomization) deserves care. In practice, $\hat{f}$ produces a *specific* encoding of $f(x)$, not a uniformly random one. If $\hat{g}$'s correctness depends on *which* encoding it receives, the errors may be correlated. The formula $\eta_f + \eta_g - \eta_f \eta_g$ is therefore best understood as an upper bound under the weaker assumption that errors are positively correlated (i.e., failure of $\hat{f}$ does not decrease $\hat{g}$'s failure probability). For the exact error rate of a specific composition, the case-by-case analysis from §3.1 (interval arithmetic) gives tighter bounds.
+For a fully specified instructional example, encode a latent bit v as `(v,r_1,r_2,r_3,b)`, with independent uniform `r_i in {0,...,99}` and initial `b=0`. Each latent stage is identity. Stage i preserves v and the r's and sets b to one if it was already one or `r_i<a_i`, for `(a_1,a_2,a_3)=(1,2,1)`. The decoder returns v when b=0 and bottom otherwise. Extend unused fixed-width bit strings to a chosen bad token, making the tables total. Earlier success constrains only earlier r's, so each next r remains uniform. The stage budgets are `(0.01,0.02,0.01)` under the required conditional law, and the absorbing bad flag prevents masking. Thus
 
-**Connection to AND gate.** The AND gate in the noisy-gates analysis is a specific composition: $g = \mathrm{AND}$ applied to two Bernoulli inputs. The four cases in §3.1 decompose the error more finely than Theorem 3.1 because they condition on the latent input values. For specific circuits, use interval arithmetic to track $[\eta_{\min}, \eta_{\max}]$ through each gate rather than the worst-case formula.
+$$\Pr[\text{final error}]
+=1-(0.99)(0.98)(0.99)=0.039502.$$
 
+This example exposes v and its bad flag and is used solely to explain correctness accounting. It is not a confidentiality construction. A chain with these budgets in general has error **at most** 0.039502. Tables using `1-(1-eta)^m` should be labeled as error upper bounds unless equality assumptions are established.
 
-### 3.3 Composition Chains
-
-For a chain of $m$ cipher maps $\hat{f}_1, \ldots, \hat{f}_m$:
-$$\eta_{\text{total}} \leq 1 - \prod_{i=1}^{m} (1 - \eta_i)$$
-
-The relation is an **upper bound**, not an equality: "every stage correct" is sufficient but not necessary for the chain to be correct, since a stage error can be masked by a later stage mapping the corrupted token back to a correct value (cf. the cancellation noted in §3.2 and the noise behavior under Property 4). Equality holds only under the assumption that any stage error propagates to the output. (See `cross-paper-consistency.md`, item C-12.)
-
-If all $\eta_i = \eta$:
-$$\eta_{\text{total}} \leq 1 - (1 - \eta)^m \approx m\eta \quad \text{for small } \eta$$
-
-**Example.** A circuit of 100 cipher maps each with $\eta = 10^{-6}$:
-$$\eta_{\text{total}} \leq 1 - (1 - 10^{-6})^{100} \approx 10^{-4}$$
-
-**Interval refinement.** For tighter bounds on specific circuits, use the case-by-case analysis from §3.1 with interval arithmetic, tracking $[\eta_{\min}, \eta_{\max}]$ through each gate. This gives input-dependent bounds rather than worst-case.
-
-
-### 3.4 The Boolean Thread
-
-The AND gate analysis in §3.1 is not merely an illustrative example. It reveals the structural constraints on composition at the bit level, constraints that apply to all cipher map systems built on bitwise operations.
-
-**AND and OR are exact.** For Boolean cipher values encoded as bit positions in an $n$-bit string (the trapdoor boolean algebra construction), $F(A \cup B) = F(A) \mathbin{|} F(B)$ and $F(A) \mathbin{\&} F(B) \supseteq F(A \cap B)$. Union is exact because OR-ing bit vectors preserves all set bits from both operands. Intersection is approximate but only in one direction (spurious bits from cross-element collisions; never missing bits).
-
-**NOT is approximate, and this is structural.** The complement ${\sim}F(A)$ flips the bits of $F(A)$, but $F(A^\complement)$ is the OR of hashes of all elements *not* in $A$. By the pigeonhole principle, for any universe larger than $2^n$, every bit position has some element hashing to it, so $F(A^\complement) = 1^n$ while ${\sim}F(A) \neq 1^n$ in general. This is not an implementation deficiency; it is a consequence of compressing an infinite (or large) universe into $n$ bits. No finite-width bitwise construction can make NOT exact.
-
-**Consequence.** Any system that composes cipher maps through Boolean operations inherits the asymmetry: AND/OR chains accumulate error only through the composition theorem ($\eta_{\text{total}} \le 1 - \prod(1-\eta_i)$), while NOT introduces additional structural error that depends on the ratio $|A|/2^n$. Circuits with many NOT operations degrade faster than circuits with only AND/OR.
-
-
-### 3.5 Convergence of the Composition Formula
-
-The composition bound $\eta_{\text{total}} \le 1 - \prod_{i=1}^{m}(1 - \eta_i)$, with its multiplicative survival core $\prod_i (1-\eta_i)$, appears independently in four places across the two ecosystems:
-
-1. **`noisy-gates.md` (foundations).** Derived from the AND gate case analysis: $\Pr[\text{both correct}] = p_1 \cdot p_2$, giving $\eta = 1 - (1-\eta_1)(1-\eta_2)$ (§3.1 above).
-
-2. **`bernoulli_composition`.** Derived as the composition closure theorem for Bernoulli set operations: the probability that a chain of $m$ independent approximate tests all succeed is $\prod(1-\eta_i)$.
-
-3. **`bernoulli_maps`.** Derived for the function space $B_{X \to Y}$: composing Bernoulli maps $\hat{g} \circ \hat{f}$ with independent seeds yields the same multiplicative survival formula.
-
-4. **This document (§3.2, Theorem 3.1).** Derived from the union bound refined by independence.
-
-The four derivations use different starting points (case analysis, set-theoretic composition, function-space composition, probabilistic union bound) but arrive at the identical formula. This convergence is evidence that the result is not an artifact of any particular proof technique but a structural property of independent approximate computations. The underlying fact is elementary: for independent events $A_1, \ldots, A_m$, $\Pr[\bigcap A_i] = \prod \Pr[A_i]$.
-
+**Prior art.** The chain rule and union bound are elementary probability. See the MIT 6.S060 *Probability Review* (2021), sections 1.3-1.4, and Barthe et al., *A Program Logic for Union Bounds* (ICALP 2016), DOI `10.4230/LIPIcs.ICALP.2016.107`, for compositional correctness with explicit preconditions. Barthe et al., *A Program Logic for Probabilistic Programs* (ESOP 2018), also treats intermediate distributional assertions. These comparisons concern correctness reasoning; they do not introduce a different privacy definition into this framework.
 
 ---
 
@@ -621,7 +578,7 @@ $T$ holds the seed $s$ and therefore can:
 - [x] NOT corrected: degrades with set size, not improves (§2.3).
 - [x] Values-as-constant-functions unification noted (Remark after Definition 1.1).
 - [x] Bernoulli foundation section connects cipher map parameters to Bernoulli model (§1A).
-- [x] Kronecker factorization theorem stated with consequence for composition (§1A.1).
+- [x] Element-wise factorization distinguished from conditional stage correctness (§1A.1 and §3; 2026-11-15).
 - [x] Boolean thread: AND/OR exact, NOT approximate and structural (§3.4).
 - [x] Composition formula convergence across four independent derivations documented (§3.5).
 - [x] Unformalized frontier catalogs open problems with sources (§7).

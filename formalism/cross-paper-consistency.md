@@ -178,3 +178,11 @@ the spine and `cipher-maps`, both now applied:
 - **C-16:** Native Ribbon queries need not be uniform on the logical span; semantic recovery requires an identifiable partition beyond a multinomial estimation rate. Former zero-per-query generic hiding and universal joint-recovery claims are withdrawn.
 
 See `../research_notes/Confidentiality correctness repair/README.md` for proofs, probability models, finite witnesses, attribution and remaining gates. Active drafts receive explicit notices; historical/submitted PDFs remain unchanged. This is a bounded correction pass, not certification of every claim.
+
+
+## 2026-11-15 clean-edition dependency amendments
+
+- **C-17:** C-12's change from equality to inequality was insufficient. Property 3's uniform standalone rates do not imply execution-conditional stage bounds. The canonical Property 4 and Section 3 now state compatible semantic token classes, correct initialization, budgets in [0,1], and failure bounds conditional on previous success. Section 1A no longer infers this from independence across distinct elements. Equality additionally needs saturated bounds and no masking. See `../monograph/revision-2026-11-15/composition/` for two investigation rounds, proofs, finite counterexamples and exact checks.
+- **C-18:** The repeated-payload repair assigns distinct occurrence states and explicit successors. It reduces to ordinary linked storage. A separately stated independent-pad law hides payloads conditional on public length and allowed side information, paying linear trusted secret storage. It does not restore a keyed-hash secrecy theorem. See `../monograph/revision-2026-11-15/closures/`.
+
+The release candidate is a new self-contained tutorial in `../monograph/edition-2026-11-15/`. The fourteen-chapter book and paper submissions are preserved; their old body statements are not certified by this amendment. The 36-entry editorial ledger records remaining historical claims and proposed dispositions. Independent AI review and finite computation are distinct from human peer review and formal verification.

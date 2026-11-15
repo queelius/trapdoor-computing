@@ -18,7 +18,7 @@ This repo collects the authentic formalism and develops it into papers. The Bern
 
 ## Core Principles
 
-1. **Bernoulli Axiom**: Element-wise independence + conditional independence of block error rates collapse exponential error models to 2 parameters per element. This is why composition is tractable.
+1. **Bernoulli model**: Element-wise independence and conditional independence are modeling assumptions, not consequences of the interface. Independence across different elements does not establish correctness of successive stages; use the conditional execution-law hypotheses in canonical Section 3.
 2. **Space-Accuracy Duality**: bits/element = -log2(epsilon) + mu. Three independent derivations (bernoulli_entropy, bernoulli-hash-function, crypto-perf-hash) converge on this. -log2(epsilon) is the cost of hiding; mu = H(Y) is the cost of encoding values.
 3. **Composition requires assumptions**: eta_total <= 1 - prod(1 - eta_i) under the stated stage-wise conditional success bounds; independence is a sufficient special case. Downstream masking can make the inequality strict.
 4. **Totality** removes an undefined-output signal. It does not alone make real and filler laws equal or establish semantic privacy.
@@ -130,7 +130,7 @@ The Bernoulli model at `~/github/bernoulli/` provides the mathematical foundatio
 | `bernoulli_data_type/` | Type-theoretic generalization: Bool, sum, product types. Algebraic cipher types build on this. |
 | `bernoulli_classification_measures/` | PPV, accuracy, Youden's J. Measures for evaluating cipher map correctness. |
 
-**Key conceptual link**: A cipher map's correctness parameter eta IS the Bernoulli model's false negative rate (beta) for the hash-based construction. The Bernoulli composition theorem eta_total = 1 - (1-eta_f)(1-eta_g) from `bernoulli_composition/` is Property 4.
+**Key conceptual link**: A cipher map's correctness parameter eta IS the Bernoulli model's false negative rate (beta) for the hash-based construction. Property 4 uses eta_total <= 1 - product_i(1-eta_i) only for compatible semantic token classes and the conditional execution budgets in canonical Section 3. Standalone uniform-average rates do not automatically qualify.
 
 The Bernoulli side provides quantitative error theory. The trapdoor side adds cryptographic hiding (one-way hash, trusted/untrusted model, representation uniformity). Bernoulli without trapdoor is approximate computing; trapdoor without Bernoulli has no error model.
 
