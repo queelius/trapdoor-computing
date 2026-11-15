@@ -1,0 +1,61 @@
+Random free-variable filling is established in Ribbon and RB-OKVS
+\citep{DietzfelbingerEtAl2026Ribbon,BienstockEtAl2023RBOKVS}. It chooses free table words
+at construction and back-substitutes to satisfy the same member constraints. It
+changes solution selection rather than the decoder's class sizes. The experiment
+uses seeded \texttt{std::mt19937\_64}, a reproducible noncryptographic generator.
+Its chance-level accuracy in Table~\ref{tab:primary} concerns the frozen classifier;
+it is not a privacy guarantee or a bound on a better statistic or query strategy.
+
+\paragraph{The ideal joint law.}
+Let $A$ have rank $r$, let $C$ be consistent, and let columns of $N_A$ form a basis
+of $\ker A$. Independent uniform free words give
+\[
+ Z=Z_0+N_AR,\qquad AZ_0=C,
+\]
+where $R$ is an $(m-r)\times b$ matrix of independent fair bits. This samples uniformly
+from all solutions. For a fixed $t\times m$ query matrix $Q$ independent of $R$, put
+\begin{equation}\label{eq:quotient}
+ d_Q=\rank(QN_A)=\rank\begin{pmatrix}A\\Q\end{pmatrix}-\rank(A).
+\end{equation}
+The raw transcript is uniform on $QZ_0+\operatorname{im}(QN_A)^b$, an affine space
+with $b d_Q$ bits of entropy. This follows by applying $QN_A$ to each independent
+uniform column of $R$; the rank identity uses $\row(A)=(\ker A)^\perp$.
+If $d_Q=t$, all raw answers are independent uniform words, and decoding gives iid
+labels with law $\alpha$, independent of $C$. If $d_Q<t$, affine coset relations
+remain, and the decoder may hide or expose them. The ideal theorem does not certify
+the experiment's seeded filling as cryptographic randomness.
+
+For example, take $b=1$, $A=(1,1,0)$, $Q$ with rows $(1,0,0)$ and $(0,1,0)$,
+and a one-bit stored value $C$. Each query is individually outside $\row(A)$, so
+its answer is uniform under random filling. Their XOR equals $C$ and the pair
+distinguishes $C=0$ from $C=1$ perfectly. This is an algebraic counterexample, not
+an attack executed in our histogram workload. Under adaptivity, a sufficient condition
+for independent uniform next answers is a fresh query direction modulo the member
+rows and all earlier query rows along every raw-output transcript. It is not necessary
+for privacy: a repeated query can be a harmless dependency. At most $m-r$ such fresh
+directions exist. Arbitrary transcript hiding requires a more complete model.
+
+\paragraph{Measured costs.}
+Stored sizes are identical within every paired cost run: 1,116, 5,436 and 21,636 bytes
+at 1,000, 5,000 and 20,000 keys. This excludes temporary construction memory and allocator
+overhead. A serial CPU-pinned study alternates treatment order, retaining 24 warmups
+and 360 measured executions with five keysets per condition. The CPU is an AMD Ryzen
+5 7430U, with the recorded powersave governor and boost configuration. Median paired
+random/zero query-loop ratios range from 0.991 to 1.008. At 5,000 keys, the random
+research retrofit takes roughly 0.61 ms after a roughly 1.3 ms production build.
+Both timing arms reconstruct the matrix and serialize state; the loop includes
+decoding and histogram updates. These measurements describe the instrumented workflow,
+not an optimized builder or a universal zero-cost remedy. Five-keyset cost intervals
+are descriptive. Rank-deficient cost instances were retained, with matrices matched
+within each filling pair.
+
+\paragraph{Why codeword-suffix randomization is a different intervention.}
+For a fixed full-row-rank $A$, a deterministic linear zero-fill solver is $Z=BC$
+with $AB=I$. For prefixes \texttt{0}, \texttt{10}, \texttt{11}, changing a codeword's
+unused suffix never changes its most significant bit. Let $e$ select that bit.
+Then $Ce$ is fixed and $(aBC)e=aB(Ce)$ is unchanged for every fixed query $a$.
+Since label 0 is exactly the event that this bit is zero, all label-0 indicators
+remain unchanged. The artifact includes 32,768 exact toy equalities and cases where
+other labels change. This does not assert invariance of the full three-bin classifier,
+or cover value-dependent retries that change $A$. Nullspace filling changes the
+solution bits themselves and is not subject to this suffix-only obstruction.

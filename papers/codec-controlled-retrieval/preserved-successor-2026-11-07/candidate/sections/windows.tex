@@ -1,0 +1,44 @@
+Ribbon queries combine consecutive table rows within a short band. In the tested
+implementation the band width is $w=64$ and the first coefficient is forced to one.
+Let $x_i\in\F^k$ be the bits of row $i$ needed by the decoder; $k=2$ for the experiment.
+For a fixed start $s$, an independent reference sampler includes $x_s$ and selects
+each of the other $w-1$ rows with probability one half. Define
+\[
+ U_s=\operatorname{span}\{x_{s+1},\ldots,x_{s+w-1}\},
+ \qquad H_s=x_s+U_s.
+\]
+The affine coset $H_s$ records both the span of the tail and the compulsory first row.
+Rank two in a tail reaches all four bit pairs; a deficient tail reaches fewer, with
+the offset determining which ones.
+
+\begin{proposition}[Reference window law]\label{prop:window}
+For a fixed solved table, uniform starts and independent fair tail coefficients give
+\begin{equation}\label{eq:window}
+ P_{\mathrm{ref}}(v)=\frac{1}{m-w+1}
+ \sum_{s=0}^{m-w}\frac{|H_s\cap D^{-1}(v)|}{2^{\dim U_s}}.
+\end{equation}
+Here $D$ acts on the projected $k$-bit words.
+\end{proposition}
+\begin{proof}
+The linear map from the fair tail coefficients to $U_s$ has equal-size fibers.
+Translate its uniform output by $x_s$, count decoder preimages, and average over starts.
+\end{proof}
+
+Full rank in every tail is sufficient for the target law; it is not necessary, since
+deficient affine-window biases can cancel. This local property is different from
+solvability rank $\rank A$, global stored span $W$, or the number of stored values whose
+removal breaks that span (cogirth). Appendix~\ref{app:global} gives legal band systems
+with identical counts and cogirth but different output laws. Thus the codec formula
+and the local formula are compatible conditional statements about different sampling
+models. The latter identifies information the global span leaves out.
+
+\paragraph{The actual sampler needs its own evidence.}
+The implementation derives the start and coefficient word from the same 64-bit hash.
+It has at most $2^{64}$ start/word pairs; the uniform independent reference has
+$(m-w+1)2^{63}$. Their coefficient-space TV is therefore at least
+$\max\{0,1-2/(m-w+1)\}$ by considering the actual sampler's support. Decoding may
+erase that difference, so the bound does not imply large decoded TV. It also prevents
+justifying the reference by a small total-variation discrepancy between input samplers.
+
+Table~\ref{tab:models} summarizes the three models. The experiment evaluates actual
+decoded answers directly; the local law provides a separate explanatory diagnostic.

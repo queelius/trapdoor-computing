@@ -1,0 +1,65 @@
+The codec calculation separates two questions: which raw words can a table
+return, and how often does it return each one? The solver determines a space of
+possible words. Under a uniform-sampling assumption, counting within that space
+gives answer probabilities; the solver alone does not justify the assumption.
+
+All linear algebra is over $\F$, so addition is bitwise XOR. Let $A$ be the $n\times m$
+matrix of member-key constraints, $C$ the $n\times b$ matrix of stored codewords, and
+$Z$ the $m\times b$ stored solution. Construction solves $AZ=C$. A key determines a
+row $a\in\F^m$, and lookup returns the raw word $aZ$, followed by a fixed decoder
+$D:\F^b\to\mathcal V$. A complete prefix codec partitions every raw word among labels;
+its public target is
+\begin{equation}\label{eq:alpha}
+ \alpha(v)=|D^{-1}(v)|/2^b.
+\end{equation}
+This is the output law for a uniform raw word, not an assertion about a solved table.
+
+\begin{proposition}[Stored span and conditional codec law]\label{prop:geometry}
+Let a consistent Gaussian solver set all free words to zero and back-substitute.
+If $W=\row(C)$, then $\row(Z)=W$, and every lookup output belongs to $W$.
+If, additionally, a raw query output is uniform on $W$, its decoded law is
+\begin{equation}\label{eq:span}
+ P_{\mathrm{span}}(v)=|W\cap D^{-1}(v)|/|W|.
+\end{equation}
+For a prefix $c_v$ of length $\ell_v$ and the projection $\pi_{\ell_v}$ onto those
+leading bits, this becomes
+\begin{equation}\label{eq:prefix}
+ P_{\mathrm{span}}(v)=\ind\{c_v\in\pi_{\ell_v}(W)\}
+                  2^{-\dim\pi_{\ell_v}(W)}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Each solved word is a linear combination of right-hand-side words, so $\row(Z)\subseteq W$.
+Since $C=AZ$, the reverse inclusion also holds. A lookup is another linear combination.
+Under the additional uniformity premise, counting decoded preimages gives
+\eqref{eq:span}. The fibers of $\pi_{\ell_v}$ on $W$ are either empty or equally sized
+cosets of its kernel. Rank-nullity gives \eqref{eq:prefix}.
+\end{proof}
+
+For a complete balanced codec with $K=2^k$ labels given by the leading $k$ bits,
+the reference output is uniform on $\pi_k(W)$. It equals the target $1/K$ exactly
+when $\dim\pi_k(W)=k$. Rank specifies the number of hit labels and their mass;
+the image specifies their identities. For example, the rank-one images
+$\{00,10\}$ and $\{00,01\}$ give different label laws despite equal rank.
+For a skewed prefix codec, Equation~\eqref{eq:prefix} uses a different projection
+length for each class. There is no single $\log_2 K$ rank threshold for three labels.
+
+With a fixed canonical encoding, stored profiles that contain the same labels span
+the same $W$, independent of multiplicities. They therefore have the same
+\emph{conditional reference law}. This does not prove that the implemented sampler
+is uniform on $W$, or that any joint query law is profile-independent. Nor does the
+span proof show that nonmember outputs alone span $W$: its reverse inclusion uses
+member constraints. Randomized free filling can add directions outside $W$, so the
+zero-fill span identity must not be transferred to that different solver.
+
+For the experiment below, the canonical bytes $0,128,192$ span four words
+$\{0,64,128,192\}$. Their two leading bits cover $00,01,10,11$. Consequently uniform
+sampling on this small span already produces $\alpha=(1/2,1/4,1/4)$, although it is
+far from uniform over all 256 bytes. Both candidate stored profiles satisfy this same
+ideal criterion. Their empirical separation therefore probes the missing sampling
+and transcript assumptions, not a difference in the global codeword span.
+
+Uniform raw sampling is sufficient for these counting formulas, not necessary
+for the decoded target. Only the total probability assigned to each decoder class
+determines its output share; unequal raw-word probabilities within a class can
+leave that share unchanged.

@@ -43,6 +43,8 @@ Both strategies produce objects satisfying Definition 1.1. They differ in constr
 
 ### 1.2 Construction Layers
 
+> **2026-11-15 amendment:** Any semantic-hiding, grouping-impossibility, native uniform-noise or epsilon-acceptance consequence in this historical section is withdrawn unless separately established for the complete observation law. Section 4A and correction items C-13 through C-16 govern. Paper ownership entries describe provenance, not certification of withdrawn or unresolved claims.
+
 The four properties arise from three orthogonal type transformations. These were identified in earlier design work (algebraic cipher types, 2019) and provide the conceptual scaffolding for why each property exists.
 
 **Layer 1: Undefined injection** (`undef`).
@@ -77,14 +79,7 @@ A cipher map $(\hat{f}, \mathrm{enc}, \mathrm{dec}, s)$ for $f : X \to Y$ is cha
 
 #### Property 1: Totality
 
-$\hat{f}$ is defined on all $2^n$ inputs. For inputs $c \notin \mathrm{Im}(\mathrm{enc})$ (i.e., bit strings not encoding any $x \in X$), the output $\hat{f}(c)$ is computationally indistinguishable from a uniform random $n$-bit string under the random oracle model.
-
-**Formally.** For all $c \in \{0,1\}^n$:
-$$\hat{f}(c) \in \{0,1\}^n$$
-and for $c$ chosen uniformly at random from $\{0,1\}^n \setminus \mathrm{Im}(\mathrm{enc})$, the distribution of $\hat{f}(c)$ is uniform over $\{0,1\}^n$ under the random oracle model. (In the ROM, the hash output is truly uniform, not merely computationally indistinguishable from uniform.)
-
-**Consequence.** The untrusted machine cannot distinguish a real query $\mathrm{enc}(x, k)$ from a random filler string $c \gets \{0,1\}^n$, because both produce $n$-bit outputs.
-
+For every $c \in \{0,1\}^n$, $\hat f(c) \in \{0,1\}^n$ is defined. This removes an undefined-result indicator only. Uniform nonmember outputs, when assumed, are an additional construction-specific probability model; specify randomness over the oracle/build and query separately. A fixed artifact is deterministic, and equal output lengths do not make real and filler laws equal. See the corrected observation model in Section 4A.
 
 #### Property 2: Representation Uniformity ($\delta$-bounded)
 
@@ -116,8 +111,7 @@ $$\Pr_{x, k}\bigl[\mathrm{dec}(\hat{f}(\mathrm{enc}(x, k))) \neq f(x)\bigr] \leq
 - Once built, the failing elements are deterministic for a given seed — the same elements always fail.
 - $\eta$ only affects the trusted machine's guarantee. The untrusted machine never decodes.
 
-**Remark (Approximation as privacy).** Nonzero $\eta$ is not purely a construction cost — it also provides privacy. A false positive creates *plausible deniability*: the untrusted machine cannot distinguish "element is in the set" from "cipher map erred." With $\eta = 0$, the answer is deterministic and the adversary learns the exact truth. With $\eta > 0$, each answer carries ambiguity. This is the dual of representation uniformity: Property 2 hides *which* value was queried; nonzero $\eta$ hides *what the answer means*.
-
+**Correction (2026-11-15).** A positive average error allowance does not make every answer ambiguous and does not establish privacy. Some public input classes may be exact. Interpret correctness and representation flatness separately from observer leakage.
 
 #### Property 4: Composability
 
@@ -129,8 +123,7 @@ $$\Pr_{x,k}\bigl[\mathrm{dec}_{g \circ f}((\hat{g} \circ \hat{f})(\mathrm{enc}(x
 
 **Derivation.** See Section 3.
 
-**Noise behavior under composition.** Noise input to $\hat{f}$ produces random output (by totality). With probability $\varepsilon$, that random output happens to be a valid codeword for $\hat{g}$. We do not try to control noise output — the cipher map is just a hash. This is a feature: valid-looking outputs do not prove valid inputs.
-
+**Noise behavior under composition.** If the input to a decoder is uniform on its declared bit space, its acceptance probability is the corresponding epsilon. Neither totality nor closure of the representation interface makes native composed outputs uniform. Their acceptance probabilities require their actual distributions.
 
 ### 1.4 Parameter Decomposition
 
@@ -185,6 +178,8 @@ The cipher map parameters are not independent inventions; they are the Bernoulli
 For batch constructions (HashSet, entropy map), $\eta$ IS the Bernoulli FNR ($\beta$): the fraction of in-domain elements whose hash does not land in the correct codeword region. The space formula $-\log_2 \varepsilon + H(Y)$ is derived in `bernoulli_entropy` as the information-theoretic lower bound and achieved by the Bernoulli hash function construction.
 
 ### 1A.3 The Two Ecosystems
+
+> **2026-11-15 amendment:** Any semantic-hiding, grouping-impossibility, native uniform-noise or epsilon-acceptance consequence in this historical section is withdrawn unless separately established for the complete observation law. Section 4A and correction items C-13 through C-16 govern. Paper ownership entries describe provenance, not certification of withdrawn or unresolved claims.
 
 The Bernoulli model and trapdoor computing are complementary halves of a single framework:
 
@@ -296,6 +291,8 @@ Evaluation: compute $h(c \| s)$ and decode via prefix-free code.
 
 
 ### 2.3 Trapdoor Boolean Algebra (from `trapdoor-boolean-algebra.md`)
+
+> **2026-11-15 amendment:** Any semantic-hiding, grouping-impossibility, native uniform-noise or epsilon-acceptance consequence in this historical section is withdrawn unless separately established for the complete observation law. Section 4A and correction items C-13 through C-16 govern. Paper ownership entries describe provenance, not certification of withdrawn or unresolved claims.
 
 **Latent function.** Set operations over subsets of a string universe: $f : \mathcal{P}(X^*) \to \{0,1\}^n$ where $X^*$ is the free semigroup over alphabet $X$.
 
@@ -587,7 +584,7 @@ $T$ holds the seed $s$ and therefore can:
 1. **Encode any $x \in X$**: choose representation index $k$, compute $\mathrm{enc}(x, k)$.
 2. **Decode any cipher result**: compute $\mathrm{dec}(r)$, obtaining $f(x)$ or $\bot$.
 3. **Verify correctness**: check $\mathrm{dec}(\hat{f}(\mathrm{enc}(x, k))) = f(x)$.
-4. **Detect noise-to-signal events**: if $\mathrm{dec}(\hat{f}(c_{\text{filler}})) \neq \bot$, a random input happened to produce a decodable output (probability $\varepsilon$). $T$ knows which queries were filler and ignores these.
+4. **Detect noise-to-signal events**: if $\mathrm{dec}(\hat{f}(c_{\text{filler}})) \neq \bot$, a filler input produced a decodable output. The probability equals $\varepsilon$ only under the decoder's declared uniform-output experiment; native outputs require their actual law. $T$ knows which queries were filler and ignores these.
 5. **Reseed**: when leakage accumulates (e.g., $U$ observes enough queries to mount statistical attacks), $T$ can construct a new cipher map with a fresh seed $s'$.
 
 
@@ -679,6 +676,8 @@ The entanglement parameter $p$ (§4.3) is currently uniform: all $p$-tuples of v
 
 ### 7.5 Noise-to-Signal Under Composition
 
+> **2026-11-15 amendment:** Any semantic-hiding, grouping-impossibility, native uniform-noise or epsilon-acceptance consequence in this historical section is withdrawn unless separately established for the complete observation law. Section 4A and correction items C-13 through C-16 govern. Paper ownership entries describe provenance, not certification of withdrawn or unresolved claims.
+
 Through a chain of $m$ cipher maps, garbage input has probability $\varepsilon$ of landing in a valid codeword at each stage. The naive bound $1 - (1-\varepsilon)^m$ assumes independence across stages.
 
 **Open problem.** Determine the exact noise-to-signal probability when maps share structure (e.g., common hash family, overlapping codeword spaces). Characterize conditions under which garbage propagating through a chain accidentally produces a valid, decodable output at the end. This matters for the trusted machine's ability to distinguish real results from noise artifacts.
@@ -697,6 +696,8 @@ Both are computable in principle from the bit-occupation probability $(1 - 2^{-k
 ---
 
 ## 8. Paper Map
+
+> **2026-11-15 amendment:** Any semantic-hiding, grouping-impossibility, native uniform-noise or epsilon-acceptance consequence in this historical section is withdrawn unless separately established for the complete observation law. Section 4A and correction items C-13 through C-16 govern. Paper ownership entries describe provenance, not certification of withdrawn or unresolved claims.
 
 How the paper family sits on this spine. Every paper imports the cipher-map tuple (Definition 1.1) and the four properties (Section 1.3) by citation; none redefines them. Each paper then owns a distinct layer of the theory.
 

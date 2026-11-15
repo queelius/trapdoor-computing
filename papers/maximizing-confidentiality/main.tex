@@ -56,6 +56,32 @@
 \begin{document}
 
 \maketitle
+\begin{quote}
+\textbf{Correction and release status: 15 November 2026.}
+
+The entropy identity and its proof now use the same populated image. The semantic joint-recovery and rate-optimality claims are withdrawn as universal statements: estimating observed cells does not identify unknown semantic labels or partitions. A known-cell multinomial estimation result is not such an identification theorem. The orbit-based residual-entropy bound and real/filler inference from totality are also withdrawn.
+
+Let $X$ be the latent input, $S$ the secret, $R$ fresh randomness,
+$A$ the released artifacts, $Z$ auxiliary information, and $T$ the complete
+labeled observation (including equality outcomes and stopping behavior).
+Specify their joint law and use $H(X\mid A,Z,T)$ for residual uncertainty.
+Fixed-artifact and averaged-over-secret claims differ. If, conditional on
+every $(A=a,Z=z)$, the complete $T$ has at most $M(a,z)$ possible values,
+then
+\[
+H(X\mid A,Z,T)\geq H(X\mid A,Z)-\mathbb E[\log_2 M(A,Z)].
+\]
+A realized orbit is not that alphabet. For $|I|>1$, $H(Q)/\log_2|I|$
+measures flatness on populated support $I$; for $|I|=1$ it is undefined.
+These amendments do not certify the remaining manuscript. Unrevised
+claims below in the withdrawn categories are retained as draft history,
+not as established results.
+
+See the companion file \texttt{CORRECTIONS-2026-11-15.md} for the
+shared correction dossier and resumption instructions.
+\end{quote}
+\clearpage
+
 
 \begin{abstract}
 A cipher map is a total function on bit strings implementing a trapdoor
@@ -533,18 +559,12 @@ e = \frac{H}{H^*} \in [0, 1].
 \end{equation}
 \end{definition}
 
-The entropy ratio has a direct operational interpretation:
-
-\begin{itemize}
-\item $e = 0$: the output sequence is fully predictable.  The untrusted
-  machine can predict every cipher value with certainty.  No
-  confidentiality.
-
-\item $e = 1$: the output sequence is indistinguishable from the maximum
-  entropy distribution under system constraints.  The untrusted machine's
-  best prediction is no better than guessing from the maximum entropy
-  distribution.  Maximum confidentiality.
-\end{itemize}
+The ratio is defined only when $H^*>0$. On a singleton support,
+$H=H^*=0$ and the ratio is undefined. For the support-relative
+per-query measure below, $e=0$ means a point mass and $e=1$ means
+uniformity on the declared populated support. Neither endpoint by itself
+establishes semantic confidentiality: that requires the conditional
+uncertainty $H(X\mid A,Z,T)$ in the opening correction notice.
 
 \subsection{Relationship to Cipher Map Parameters}
 
@@ -556,20 +576,22 @@ following result.
 Let $(\fhat, \enc, \dec, s)$ be a cipher map for $f : X \to Y$ with
 parameters $(\eta, \varepsilon, \mu, \delta)$.  Let $D$ be the query
 distribution on $X$, and let $Q$ be the induced distribution on cipher
-values.  Then the per-query observed entropy satisfies:
+values on $I=\mathrm{im}(\enc)$, with $N=|I|>1$ and
+$H^*=\log_2N$. For $N=1$, $H(Q)=0$ and the ratio is undefined.
+Then the per-query observed entropy satisfies:
 \begin{equation}
 \label{eq:entropy-decomp}
 H(Q) = H^* - D_{\mathrm{KL}}(Q \| U)
       = H^* \!\left(1 - \frac{D_{\mathrm{KL}}(Q \| U)}{H^*}\right),
 \end{equation}
-where $U$ is the uniform distribution on $\B^n$ and the entropy ratio is
+where $U=U_I$ is uniform on the populated image $I$, and the entropy ratio is
 $e = H(Q)/H^* = 1 - D_{\mathrm{KL}}(Q \| U)/H^*$.  In particular:
 \begin{enumerate}
 \item If $\delta = 0$ (perfect representation uniformity), then
   $Q = U_{\mathrm{im}}$ and $H(Q) = H^* = \log_2|\mathrm{im}(\enc)|$,
   giving $e = 1$.
-\item If $K(x) = 1$ for all $x$ (simple substitution, no multiple
-  representations), then $\enc$ is injective, $\mathrm{im}(\enc)$ has
+\item If $K(x) = 1$ for all $x$ and $\enc$ is injective on $X$
+  (an explicit additional assumption), then $\mathrm{im}(\enc)$ has
   $|X|$ elements, and $Q$ is a relabeling of $D$, so
   $e = H(D) / \log_2 |X|$.
 \item For $\delta \leq 1/2$, the entropy ratio is bounded by
@@ -585,11 +607,11 @@ $e = H(Q)/H^* = 1 - D_{\mathrm{KL}}(Q \| U)/H^*$.  In particular:
 \end{theorem}
 
 \begin{proof}
-For part (1): when $\delta = 0$, $Q$ is uniform over $\B^n$ by
-definition of representation uniformity.  The entropy of the uniform
-distribution on $2^n$ elements is $n$ bits, which equals $H^*$.
+The identity follows from $D_{\mathrm{KL}}(Q\|U_I)=\log_2N-H(Q)$.
+For part (1), $\delta=0$ gives $Q=U_I$ and
+$H(Q)=\log_2N=H^*$; ambient uniformity on $\B^n$ is not assumed.
 
-For part (2): with $K(x) = 1$, the encoding $\enc$ is injective, so $Q$
+For part (2): by the explicit injectivity assumption, $Q$
 is a relabeling of $D$.  Entropy is invariant under bijection, giving
 $H(Q) = H(D)$.  The maximum over distributions on $|X|$ elements is
 $\log_2 |X|$, so $e = H(D) / \log_2 |X|$.
@@ -908,6 +930,8 @@ block of $p$ values is encoded jointly.
 
 \begin{proposition}[Granularity spectrum~{\cite[Prop.~8.1]{towell2026cipher}}]
 \label{prop:granularity}
+\par\noindent\textbf{Amendment (15 November 2026): Joint encoding alone does not prove semantic or tag hiding.}\par
+
 For a cipher map encoding a pair of values $(a, b) \in A \times B$:
 \begin{enumerate}
 \item \textbf{Joint encoding} ($p = 2$): the pair $(a, b)$ is encoded as
@@ -1007,6 +1031,8 @@ $f_2$.  This is the central compositional result of the paper.
 
 \begin{theorem}[Compositional leakage]
 \label{thm:comp-leakage}
+\par\noindent\textbf{Amendment (15 November 2026): The universal semantic recovery claim and assumed learnability of the output partition are withdrawn. Canonical labels need not be known to the observer; approximate decoding also requires explicit error terms.}\par
+
 Let $\fhat_1, \fhat_2$ be cipher maps for latent $f_1 : X \to Y_1$,
 $f_2 : X \to Y_2$, each with $\delta_i \approx 0$ so their marginal
 cipher value distributions are near-uniform on $\B^n$.  Assume the
@@ -1088,6 +1114,8 @@ distribution at a faster rate than the empirical distribution does.
 
 \begin{theorem}[Compositional leakage is rate-optimal]
 \label{thm:comp-leakage-lb}
+\par\noindent\textbf{Amendment (15 November 2026): Withdrawn as a universal semantic recovery theorem. Classical known-cell multinomial risk has scale min(1,sqrt(m/N)); the displayed untruncated bound and latent identification reduction require revision.}\par
+
 Under the sampling model of Theorem~\ref{thm:comp-leakage}, any
 estimator $\hat{P}$ of the joint distribution $P$ on $Y_1 \times Y_2$
 based on $N$ i.i.d.\ samples of $(\fhat_1(C_i), \fhat_2(C_i))$

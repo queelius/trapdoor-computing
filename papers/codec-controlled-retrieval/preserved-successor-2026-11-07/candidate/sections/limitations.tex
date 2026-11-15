@@ -1,0 +1,33 @@
+\paragraph{Controls and conditions where the rule fails.}
+Same-profile controls compare artificial group IDs with the same stored-label
+counts and different assignments, as specified in Methods. At 100,000 queries they score 50\% except the zero-filled rare-minority control, at 43.75\%
+[32.81, 51.56]. A separate control draws labels directly from $\alpha$; it scores
+49.74\% [48.70, 50.78] at 100,000 samples. Its mean TV, 0.00175057, is close to the
+exact sampling expectation 0.001723326. This checks the scale of sampling noise,
+not an OKVS security experiment with uniform stored payloads.
+
+Exploratory tests use eight further keysets and four paired repetitions per condition.
+With 500 occurrences of each minority label, the unchanged rule scores only 51.56\%
+and nearly always predicts balanced (Fig.~\ref{fig:primary}B). At minority count 1
+it is correct on all tested instances; this does not imply zero population error.
+Keeping minority count 25, accuracy ranges from 59.38\% at 1,000 keys to 92.19\%
+at 20,000. Six label-to-codeword permutations range from 82.81\% to 93.75\%.
+They are correlated variants of one codec family. At slack 0.04, four profile builds
+are rank deficient and two pairs select different seeds across profiles, so that
+sweep does not isolate a causal effect of slack.
+
+\paragraph{An unresolved check of the explanation.}
+A post-primary comparison on 191 original first-attempt matrices tests formulas
+for the mean and second assignment moment of an output-bit sign. Both rare-minority residuals have pointwise
+intervals excluding zero; estimated query Monte Carlo error does not explain their
+size. A follow-up with 32,768 assignments on four fixed matrices agrees with exact
+finite-pool targets in aggregate, but tests a different quantity. It does not resolve
+the original discrepancy. A later diagnostic on the original matrices and query
+batches rules out the prediction-batch mismatch as its main numerical explanation,
+but leaves the original realization unusual and the second moment unresolved.
+Appendix~\ref{app:moments} reports the estimators, intervals
+and cross-checks. The primary classification counts remain directly verifiable. However, the original
+assignments are part of that primary cohort: their unexplained behavior limits
+confidence in treating the cohort as representative of ideal uniform reassignment
+or extrapolating its accuracy to fresh builds. Replay does not resolve that limit.
+

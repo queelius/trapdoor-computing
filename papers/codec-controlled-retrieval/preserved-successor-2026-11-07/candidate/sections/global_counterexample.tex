@@ -1,0 +1,29 @@
+This is a worst-case statement about legal odd-band systems, not an ensemble theorem
+for hash-generated Ribbon. Fix $w\ge3$ and $u\ge w$, put $n=2u$, $m=n+w$, and take
+$A=[I_n\mid0]$. Each member row is a legal width-$w$ odd band: its first coefficient
+is one and all others are zero. Zero fill gives $Z=(C,0^w)$. Compare binary assignments
+\[
+ C_{\mathrm{alt}}=(01)^u,\qquad C_{\mathrm{block}}=0^u1^u.
+\]
+Both contain $u$ zeros and $u$ ones, span $\F$, and have stored-value cogirth $u$:
+all $u$ nonzero rows of $C$ must be removed to lose rank.
+
+Under the independent window sampler there are $L=2u+1$ starts. For one-bit table
+rows $x_i$, the output character mean is
+\[
+ \beta=\frac{\#(0^w\text{ windows})-\#(10^{w-1}\text{ windows})}{L}.
+\]
+A tail containing a one gives a fair output; an all-zero tail leaves the first bit
+as the output, proving the formula. In the alternating assignment no interior tail
+is all zero. The suffix contributes one window of each displayed type, which cancel.
+The block assignment adds $u-w+1$ all-zero windows in its leading run. Hence
+\[
+ \Pr_{\mathrm{alt}}(0)=\tfrac12,\qquad
+ \Pr_{\mathrm{block}}(0)=\tfrac12+\frac{u-w+1}{2(2u+1)}.
+\]
+The output-law TV tends to $1/4$ as $u$ grows at fixed $w$, while the counts and
+cogirth diverge. Thus increasing those invariants alone cannot certify exact local
+mixing or give a universal deviation bound tending to zero. Such conclusions require
+geometry or probabilistic assumptions about matrices and assignments. This construction
+does not claim that the implementation's coupled
+hash sampler or row-allocation policy typically produces these matrices.

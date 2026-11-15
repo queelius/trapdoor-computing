@@ -33,6 +33,32 @@
 
 \begin{document}
 \maketitle
+\begin{quote}
+\textbf{Correction and release status: 15 November 2026.}
+
+The marginal, compositional and active quantities below do not yet form a proved semantic security calculus. The orbit entropy bound, real/filler inference from pooled uniformity, and universal semantic joint-recovery rate are withdrawn. The composition proposition's corresponding confidentiality implications are unsupported; correctness and reachability claims retain their own explicit assumptions. A common observer experiment and valid confidentiality composition proof are still required.
+
+Let $X$ be the latent input, $S$ the secret, $R$ fresh randomness,
+$A$ the released artifacts, $Z$ auxiliary information, and $T$ the complete
+labeled observation (including equality outcomes and stopping behavior).
+Specify their joint law and use $H(X\mid A,Z,T)$ for residual uncertainty.
+Fixed-artifact and averaged-over-secret claims differ. If, conditional on
+every $(A=a,Z=z)$, the complete $T$ has at most $M(a,z)$ possible values,
+then
+\[
+H(X\mid A,Z,T)\geq H(X\mid A,Z)-\mathbb E[\log_2 M(A,Z)].
+\]
+A realized orbit is not that alphabet. For $|I|>1$, $H(Q)/\log_2|I|$
+measures flatness on populated support $I$; for $|I|=1$ it is undefined.
+These amendments do not certify the remaining manuscript. Unrevised
+claims below in the withdrawn categories are retained as draft history,
+not as established results.
+
+See the companion file \texttt{CORRECTIONS-2026-11-15.md} for the
+shared correction dossier and resumption instructions.
+\end{quote}
+\clearpage
+
 
 \begin{abstract}
 Trapdoor computing lets an untrusted machine evaluate opaque bit strings
@@ -265,6 +291,8 @@ tuple of \Cref{def:confidentiality} does.
 
 \begin{proposition}[Composition of the security tuple]
 \label{prop:composition}
+\par\noindent\textbf{Amendment (15 November 2026): The semantic confidentiality implications are withdrawn. Marginal flatness and typed reachability do not by themselves compose into residual semantic uncertainty.}\par
+
 Let $\fhat_m \circ \cdots \circ \fhat_1$ be a chain of cipher maps, stage $i$
 with correctness $\eta_i$ and marginal parameter $\delta_i$, forming a cipher map
 for the composite latent function. Three of the four components of its security

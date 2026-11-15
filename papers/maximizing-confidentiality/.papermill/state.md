@@ -105,3 +105,8 @@ Writing plan saved to .papermill/drafts/2026-04-01/writing-plan.md.
 ## Overview
 
 13-page paper developing quantitative confidentiality theory for cipher map systems. Defines confidentiality as the entropy ratio e = H/H* in [0,1]. Connects e to the four cipher map parameters (eta, epsilon, delta, mu). Identifies three levers for improving confidentiality: noise injection (trades bandwidth), multiple representations (trades space), encoding granularity (trades functionality). Analyzes confidentiality under composition (FPR compounding, correlation leakage). Provides practical measurement via compression-based entropy estimation. Validates on 20 Newsgroups corpus with three experiments.
+
+
+## Correction amendment: 15 November 2026
+
+Earlier readiness claims and orbit/tag/chain/universal semantic-recovery implications are superseded by [CORRECTIONS-2026-11-15.md](../CORRECTIONS-2026-11-15.md). Read that notice and the shared correction dossier before resuming. The manuscript is not publication-ready; the dated amendment is a bounded repair, not a complete correctness certification.

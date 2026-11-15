@@ -34,16 +34,14 @@ $\fhat$ answers every string.
 \begin{definition}[Totality, Property 1]
 \label{def:totality}
 A cipher map $(\fhat, \enc, \dec, s)$ is \emph{total}: $\fhat$ is defined on
-all of $\B^n$, and for a token $c \notin \mathrm{im}(\enc)$, that is, a
-string encoding no input, the output $\fhat(c)$ is a uniform random element
-of $\B^n$ under the random oracle model. Equivalently, every $c \in \B^n$
+all of $\B^n$. Equivalently, every $c \in \B^n$
 yields $\fhat(c) \in \B^n$, with no distinguished ``undefined'' result.
 \end{definition}
 
 Totality removes an explicit undefined-result signal. It does not imply
 that real and filler observations have equal laws: query distributions,
 output distributions and exposed artifacts may distinguish them. The uniform
-noise-output clause above is a separate random-oracle modeling assumption,
+noise-output law used in some constructions is a separate random-oracle modeling assumption,
 not an equivalent formulation of totality. The noise-decode parameter
 $\varepsilon$ applies under the stated uniform-token experiment and must not
 be transferred silently to native nonmember queries.

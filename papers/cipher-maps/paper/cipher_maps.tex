@@ -51,6 +51,32 @@
 \begin{document}
 
 \maketitle
+\begin{quote}
+\textbf{Correction and release status: 15 November 2026.}
+
+The support-relative entropy definition and continuity proof are corrected below. The earlier operational inference from pooled uniformity to real/filler indistinguishability, domain privacy or semantic recovery bounds is withdrawn. Orbit and rekeying-chain confidentiality implications, joint-encoding tag hiding, and universal semantic joint recovery remain unproved; the previous codec/native-uniform-span inference must not be reused.
+
+Let $X$ be the latent input, $S$ the secret, $R$ fresh randomness,
+$A$ the released artifacts, $Z$ auxiliary information, and $T$ the complete
+labeled observation (including equality outcomes and stopping behavior).
+Specify their joint law and use $H(X\mid A,Z,T)$ for residual uncertainty.
+Fixed-artifact and averaged-over-secret claims differ. If, conditional on
+every $(A=a,Z=z)$, the complete $T$ has at most $M(a,z)$ possible values,
+then
+\[
+H(X\mid A,Z,T)\geq H(X\mid A,Z)-\mathbb E[\log_2 M(A,Z)].
+\]
+A realized orbit is not that alphabet. For $|I|>1$, $H(Q)/\log_2|I|$
+measures flatness on populated support $I$; for $|I|=1$ it is undefined.
+These amendments do not certify the remaining manuscript. Unrevised
+claims below in the withdrawn categories are retained as draft history,
+not as established results.
+
+See the companion file \texttt{CORRECTIONS-2026-11-15.md} for the
+shared correction dossier and resumption instructions.
+\end{quote}
+\clearpage
+
 
 \begin{abstract}
 Outsourcing function evaluation to an untrusted machine typically
@@ -65,9 +91,9 @@ tradition~\cite{smith2009foundations,alvim2012measuring}: rather than
 achieving negligible leakage in a security parameter, they bound
 observable leakage by measurable parameters $\delta$ (representation
 uniformity), $\varepsilon$ (noise-decode probability), and $\eta$
-(correctness), with the entropy ratio serving as the security measure
-(bounded here via the Fannes--Audenaert inequality, and developed as a
-confidentiality measure in companion work~\cite{towell2026maxconf}).  The
+(correctness). The entropy ratio measures marginal flatness on the
+populated support and is bounded here by entropy continuity; semantic
+confidentiality requires a separate observer analysis.  The
 construction reduces to a single design choice: an \emph{acceptance
 predicate} that partitions hash space among output values.  Acceptance
 predicates trace a frontier between expected codeword length $L$ and
@@ -168,15 +194,13 @@ Cipher maps belong to the \emph{quantitative information flow}
 tradition~\cite{smith2009foundations,alvim2012measuring} and the broader
 parameterized-leakage program initiated by entropic
 security~\cite{dodis2005entropic}.  The defining commitment is that
-security is \emph{measurable rather than negligible}: an untrusted
-evaluator's residual uncertainty about the latent function is reported as
-a continuous quantity (the \emph{entropy ratio} $e = H(Q)/n$ where $Q$
-is the cipher value distribution observed by the untrusted evaluator
-and $n$ is the cipher value space dimension), bounded below by the
-cipher map's representation-uniformity parameter $\delta$ via the
-Fannes--Audenaert continuity inequality
-(Proposition~\ref{prop:confidentiality}); the entropy ratio is developed
-as a confidentiality measure in companion work~\cite{towell2026maxconf}.  This puts
+the intended security objective is quantitative residual uncertainty.
+The proved scalar bound here concerns marginal flatness
+$e=H(Q)/\log_2|I|$ on populated support $I$, with $|I|>1$.
+It does not itself measure uncertainty about the latent function
+(Proposition~\ref{prop:confidentiality}).
+
+This puts
 cipher maps in a different design space from oblivious
 RAM~\cite{goldreich1996software} (hides access patterns at polylog
 overhead), fully homomorphic encryption~\cite{gentry2009fully} (preserves
@@ -500,9 +524,9 @@ random from $\{0,1\}^n \setminus \im(\enc)$, the distribution of $\fhat(c)$
 is uniform over $\{0,1\}^n$ under the random oracle model.
 \end{definition}
 
-Totality ensures that the untrusted machine cannot distinguish a real query
-$\enc(x, k)$ from a random filler string $c \gets \{0,1\}^n$, because both
-produce $n$-bit outputs.  If out-of-domain queries returned an error or
+Totality makes both a real query $\enc(x,k)$ and a filler string
+$c\gets\{0,1\}^n$ produce outputs. Equal output lengths do not imply
+equal output distributions or real/filler indistinguishability.  If out-of-domain queries returned an error or
 $\bot$, the untrusted machine could identify real queries by observing which
 inputs produce valid output.
 
@@ -772,8 +796,8 @@ $T$ can:
 \begin{definition}[Untrusted machine $U$]
 \label{def:untrusted}
 The untrusted machine $U$ holds: the cipher map $\fhat$ (a total function
-on bit strings) and a collection of cipher values (encodings plus filler,
-indistinguishable to $U$).
+on bit strings) and a collection of cipher values (encodings plus filler).
+Indistinguishability of those two sources is not assumed by totality.
 
 $U$ can:
 \begin{enumerate}
@@ -795,169 +819,89 @@ a quantitative leakage measure rather than as a binary security event.
 We adopt the \emph{entropy ratio} of the companion entropy ratio
 paper~\cite[\S 4]{towell2026maxconf}.
 
-\begin{definition}[Entropy ratio]
+\begin{definition}[Support-relative entropy ratio; corrected 15 November 2026]
 \label{def:entropy-ratio}
-Let $Q$ denote the distribution of cipher values that $U$ observes
-(the marginal of the trace's input column).  The \emph{entropy ratio}
-of $U$'s view is
+Let $Q$ be the observed cipher-value marginal on the declared populated
+support $I=\im(\enc)$, with $N=|I|>1$. Define
 \[
-e(\fhat, \tau) \;=\; H(Q) \,/\, n,
+e(\fhat,\tau)=\frac{H(Q)}{\log_2 N}.
 \]
-where $H(Q)$ is the Shannon entropy of $Q$ and $n$ is the cipher value
-space dimension (so the maximum-entropy reference is the uniform
-distribution on $\B^n$, with entropy $n$ bits).  The entropy ratio
-satisfies $0 \leq e \leq 1$: $e = 1$ corresponds to a uniformly
-distributed cipher value stream (no marginal leakage from the cipher
-value distribution alone), and $e \to 0$ corresponds to a degenerate
-stream concentrated on few values.
+Then $0\leq e\leq1$, and $e=1$ means uniformity on $I$.
+For $N=1$, $H(Q)=0$ and the ratio is undefined.
+This is marginal flatness, not residual semantic uncertainty.
 \end{definition}
 
-This normalized form of Shannon leakage is standard in the quantitative
-information flow tradition~\cite{smith2009foundations,alvim2012measuring}
-and the entropic security literature~\cite{dodis2005entropic}.  We use
-Shannon entropy rather than min-entropy because the relevant adversary
-goal in this paper is \emph{average-case} information recovery from
-many cipher value observations (where Shannon entropy gives the
-information-theoretic ceiling on the adversary's expected gain),
-not single-try guessing (where min-entropy is more natural).  Settings
-where min-entropy is preferred (one-shot key recovery, cryptographic
-guessing games) are treated in the companion
-work~\cite[\S 4]{towell2026maxconf}.
-
-We record only the bridge to the cipher map parameters here; formal
-definitions, decomposition into multiple components, and discussion of
-when this measure suffices versus when other QIF measures (min-entropy
-leakage, $g$-leakage) apply, all appear
-in~\cite[\S 4]{towell2026maxconf}.
-
-\begin{proposition}[Confidentiality bound for cipher maps]
+\begin{proposition}[Support-relative entropy bound]
 \label{prop:confidentiality}
-Let $(\fhat, \enc, \dec, s)$ be a cipher map with
-representation-uniformity parameter $\delta \leq 1/2$ over an $n$-bit
-cipher value space (Property~2).  Then the entropy ratio of $U$'s view
-satisfies
-\begin{equation}
-\label{eq:fannes-bridge}
-e(\fhat, \tau) \;\geq\; 1 - \delta - h_2(\delta) / n,
+Let $d=\TV(Q,U_I)$ be the actual distance to uniform on $I$, where
+$N=|I|>1$. Then
+\[
+H(Q)\geq\log_2 N-h_2(d)-d\log_2(N-1).
+\]
+If Property~2 supplies $d\leq\delta\leq1/2$, then
+\begin{equation}\label{eq:fannes-bridge}
+e(\fhat,\tau)\geq1-\delta-\frac{h_2(\delta)}{\log_2 N}.
 \end{equation}
-where $h_2(\delta) = -\delta \log_2 \delta - (1 - \delta) \log_2(1 - \delta)$
-is the binary entropy.  The condition $\delta \leq 1/2$ is the standard
-applicability range of the Fannes--Audenaert continuity inequality; for
-$\delta > 1/2$ the bound is trivial ($e \geq 0$).
+Substitution of an upper bound for $d$ is valid on the increasing
+branch $0\leq\delta\leq1-1/N$; outside that branch use the universal
+bound $H(Q)\geq0$.
 \end{proposition}
 
 \begin{proof}
-Property~2 gives $\TV(Q, \mathrm{Uniform}) \leq \delta$ where $Q$ is the
-cipher value distribution induced by $\enc$ on the $\B^n$ ambient space.
-Applying the Fannes--Audenaert continuity inequality with reference
-distribution $\mathrm{Uniform}(\B^n)$ (entropy $n$), and using
-$\log_2(2^n - 1) \le n$, gives
-$H(Q) \geq n(1 - \delta) - h_2(\delta)$, and dividing by $n$ yields
-\eqref{eq:fannes-bridge}.  The tightness of this bound is analyzed in
-\cite[Theorem~4.1, part~3]{towell2026maxconf}.  The bound applies
-specifically to the cipher value marginal; downstream bounds on what
-$U$ can learn about the latent function $f$ or the latent input $X$
-follow by data-processing arguments
-(\S\ref{subsec:operational}).
+Couple $Y\sim Q$ and $W\sim U_I$ with mismatch probability $d$.
+Conditional on $Y$ and a mismatch, $W$ has at most $N-1$ alternatives.
+Thus $H(W\mid Y)\leq h_2(d)+d\log_2(N-1)$ and
+$H(W)\leq H(Y)+H(W\mid Y)$, proving the first inequality.
+Monotonicity on $[0,1-1/N]$ permits replacing $d$ by $\delta$;
+dividing by $\log_2 N$ and using $\log_2(N-1)\leq\log_2 N$
+gives \eqref{eq:fannes-bridge}. This is the classical entropy-continuity
+bound, not a semantic leakage theorem. Uniformity on a proper image
+has entropy $\log_2 N$, not the ambient bit length $n$.
 \end{proof}
 
 \begin{remark}[The role of $\delta$]
 \label{rem:delta-role}
-Proposition~\ref{prop:confidentiality} reduces confidentiality engineering
-for cipher maps to the concrete problem of minimizing $\delta$.  Three
-mechanisms reduce $\delta$, each with explicit costs analyzed in the
-companion work: noise injection (bandwidth cost), multiple representations
-$K(x) > 1$ (storage cost; Simmons homophonic prescription), and joint
-encoding granularity (storage cost growing as $|Y|^k$).  We discuss the
-multiplicity mechanism in \S\ref{subsec:granularity}; the others are out
-of scope for this paper.
+Reducing $\delta$ improves marginal flatness on the declared support.
+It does not alone bound information about a latent input, secret,
+or function. Such a bound requires a joint law and an observation model.
 \end{remark}
 
 \subsection{Operational Consequences}
 \label{subsec:operational}
 
-From the bound \eqref{eq:fannes-bridge} together with the four properties,
-several operational consequences follow that may be more familiar to
-readers expecting binary security claims.  These are not separate
-security guarantees; they are concrete restatements of the entropy ratio
-bound under specific adversary goals.
+\textbf{Correction, 15 November 2026.}
+The previous operational claims and guarantee table are withdrawn.
+Totality removes an undefined-output signal; it does not establish
+equality of real and filler laws. Pooled marginal uniformity does not
+bound domain identification, function-value leakage, or decoding cost.
+For independent uniform bits $B,K,J$, the encoding
+$\enc_K(J,B)=(J,B\mathbin{\mathrm{XOR}}K)$ is uniform but reveals $J$.
 
-\begin{enumerate}
-\item \emph{Decoding requires the trapdoor.}  Recovering $\dec$ from
-    $\fhat$ requires inverting the cryptographic hash $h$ used in the
-    construction (\S\ref{sec:batch}).  Under the random oracle model
-    (Preliminaries, \S\ref{sec:abstraction}), this is computationally
-    infeasible.
-\item \emph{Real and filler queries are $\delta$-equivocal in
-    distribution (Properties~1 and 2 together).}  Both are observed as
-    $n$-bit cipher values, and the cipher value distribution is
-    $\delta$-close to uniform by Property~2.  Consequently, no
-    statistical test distinguishes real from filler with advantage
-    exceeding $\delta/2$ (Le Cam's two-point
-    lemma~\cite{lecam1986asymptotic} applied to the cipher value
-    marginals; we report $\delta$ as a conservative upper bound
-    throughout to match the total-variation normalization).  The same
-    Le Cam bound applies at the decoded-value level
-    (\S\ref{subsec:eval-codec-security}), where it limits any
-    membership-inference attacker observing $\dec(\fhat(c))$ to
-    accuracy $1/2 + \delta/2$ at balanced class prior.
-\item \emph{Domain identification is bounded by~$\delta$ (Property~2).}
-    For any binary discrimination question $U$ poses (e.g., ``is this
-    cipher value a real domain element or noise?''), $U$'s advantage
-    over random guessing is at most $\delta$, by the data-processing
-    inequality applied to Property~2's TV bound.  Aggregated over $N$
-    independent observations, $U$'s advantage on a recovery game grows
-    no faster than the entropy ratio bound of
-    Proposition~\ref{prop:confidentiality} permits.
-\item \emph{Function-value leakage is bounded by the entropy ratio.}
-    For any function $g(f)$ that $U$ wishes to extract, $U$'s
-    information gain (mutual information between the trace and
-    $g(f)$) is bounded above by $n(1 - e(\fhat, \tau))$ bits, by the
-    data-processing inequality applied to
-    Proposition~\ref{prop:confidentiality}.  Translating this bit
-    bound into a guessing-advantage bound depends on the prior over
-    $g(f)$ and is treated for specific adversary games
-    in~\cite[\S 5--6]{towell2026maxconf}.
-\end{enumerate}
+Declare latent input $X$, secret $S$, fresh randomness $R$, released
+artifacts $A$ (including operation tables), auxiliary information $Z$,
+and the complete labeled transcript $T$, including equality outcomes
+and stopping behavior. The additional leakage is $I(X;T\mid A,Z)$;
+residual uncertainty is $H(X\mid A,Z,T)$. A fixed-artifact statement
+conditions on $A=a$; averaging over builds is a different claim.
 
-\paragraph{Protocol.}
-The information flow is:
-\begin{enumerate}
-\item $T$ encodes inputs: $\enc(x_1, k_1), \ldots, \enc(x_m, k_m)$.
-\item $T$ generates filler: $c_1, \ldots, c_r \gets \{0,1\}^n$.
-\item $T$ sends all cipher values (real plus filler, shuffled) to $U$.
-\item $U$ evaluates $\fhat$ on each cipher value and returns results.
-\item $T$ decodes the results it cares about and discards filler results.
-\end{enumerate}
+For balanced binary hypotheses, optimal classification accuracy is
+$(1+\TV(P_0,P_1))/2$, where $P_0,P_1$ are the laws of the actual
+observer data under those hypotheses. Property~2's pooled distance to
+$U_I$ is not that distance. Repeated-query and decoded-value claims
+require their own conditional laws.
 
 \begin{table}[ht]
 \centering
-\caption{Quantitative confidentiality bounds against $U$ (honest-but-curious).
-The entropy ratio $e$ is the unifying measure;
-Proposition~\ref{prop:confidentiality} ties it to $\delta$ via the
-Fannes--Audenaert continuity inequality.}
+\caption{Scope of the corrected marginal bound.}
 \label{tab:guarantees}
-\begin{tabular}{@{}lll@{}}
-\toprule
-Adversary goal & Bound & Mechanism \\
-\midrule
-Distinguish real from filler & $\TV \leq \delta$ & Totality + Property~2 \\
-Frequency-analyze cipher values & $\TV \leq \delta$ & Property~2 (uniformity) \\
-Recover plaintext value $f(x)$ & $1 - e$ advantage & Prop.~\ref{prop:confidentiality} via $\delta$ \\
-Test membership $x \in X$ & $\delta$-bounded & Totality + Property~2 \\
-Detect cross-query correlations & \textbf{Not bounded} & Marginal uniformity only (\S\ref{subsec:comp-leakage}) \\
-\bottomrule
+\begin{tabular}{@{}ll@{}}\toprule
+Quantity & Status \\\midrule
+Entropy on declared support & Equation~\eqref{eq:fannes-bridge} \\
+Real/filler classification & Requires $P_0,P_1$ of the observer data \\
+Semantic residual entropy & Requires $H(X\mid A,Z,T)$ analysis \\
+Full transcript leakage & Not bounded by pooled uniformity \\\bottomrule
 \end{tabular}
 \end{table}
-
-Table~\ref{tab:guarantees} collects these bounds against the
-honest-but-curious $U$.  Its last row is the honest limitation:
-marginal $\delta$-uniformity per cipher map does not bound joint
-correlations across multiple cipher maps sharing inputs.  The compositional leakage analysis in
-\S\ref{subsec:comp-leakage} treats this case; the encoding granularity
-parameter $p$ controls the trade-off between space and joint correlation
-hiding.
-
 
 %% ============================================================
 \section{The Batch Construction}
@@ -1728,6 +1672,8 @@ is encoded jointly.
 
 \begin{proposition}[Granularity and privacy]
 \label{prop:granularity}
+\par\noindent\textbf{Amendment (15 November 2026): The semantic hiding consequences are withdrawn; granularity alone does not prove them.}\par
+
 Let $\fhat$ be a cipher map for $f : X_1 \times X_2 \to Y$ with
 representation uniformity $\delta$.  Then the marginal distribution of
 $\enc((x_1, x_2), k)$ over random $(x_1, x_2) \sim D$ and random $k$ is
@@ -2047,6 +1993,8 @@ $c_i = \enc_i(x, k_i)$ for a candidate input $x$:
 
 \begin{proposition}[Randomized-encoding defense, two threat models]
 \label{prop:rand-encoding}
+\par\noindent\textbf{Amendment (15 November 2026): Any general confidentiality inference requires a new observer analysis; the historical codec assumptions are not validated here.}\par
+
 Let $\fhat_1, \ldots, \fhat_t$ be cipher maps for $f$ under
 randomized encoding with multiplicity $K(x) \geq 1$ (each $\enc_i$
 samples $k_i$ uniformly from $\{0, \ldots, K(x) - 1\}$ at every
@@ -2249,52 +2197,17 @@ information-theoretically optimal space with tunable correctness; online
 enables incremental construction and algebraic composition at the cost of
 space exponential in set size.
 
-\subsection{Bounded Composition as a Security Feature}
+\subsection{Bounded Composition and Unresolved Leakage}
 \label{subsec:bounded-composition}
-
-A cipher map composition $\cipherS{g}{s} \circ \cipherS{f}{s}$ stays
-within the cipher space $\cipherS{\cdot}{s}$ indefinitely: there is no
-construction-imposed limit on chain length under a single secret.  But
-when secrets are rotated to mitigate accumulating leakage, a different
-picture emerges.  The companion cipher rekeying
-paper~\cite{towell2026rekeying} introduces a rekeying functor
-$r_{s_i \to s_{i+1}} : \cipherS{X}{s_i} \to \cipherS{X}{s_{i+1}}$,
-which transports cipher values across secret boundaries while preserving
-latent meaning.  An $n$-step rekeying chain
-\[
-\cipherS{X}{s_0} \xrightarrow{r_{s_0 \to s_1}}
-\cipherS{X}{s_1} \xrightarrow{r_{s_1 \to s_2}}
-\cdots \xrightarrow{r_{s_{n-1} \to s_n}}
-\cipherS{X}{s_n}
-\]
-admits the bound $H(X \mid \mathcal{V}) \geq H(X) - \log_2(n+1)$
-where $\mathcal{V}$ is the adversary's view of all intermediate cipher
-values~\cite[Thm.~7.1]{towell2026rekeying}: each rekeying step costs at
-most one bit of latent entropy.
-
-This couples a security guarantee to a complexity restriction.  The
-trusted machine's pre-provisioned set of rekeying maps determines an
-upper bound on chain length: programs whose composition depth depends
-on input size cannot be expressed unless the trusted machine refreshes
-the rekeying budget on demand.  In particular, the framework as
-described here is not Turing-complete: it captures bounded-depth
-straight-line composition (the typical $n = 2$ to $5$ regime of
-encrypted search, classification cascades, or fixed-depth circuits) but
-not unbounded recursion or input-dependent loops.
-
-We frame this as a feature rather than a limitation.  Sub-Turing
-computation models have a long history in security
-contexts---capability machines bound resource use, total functional
-languages exclude non-termination, structurally recursive type theories
-exclude unbounded fixpoints---each trading expressivity for static
-guarantees.  Cipher rekeying provides the analogous trade in the
-information-theoretic setting: chain length $n$ is the explicit
-expressivity budget, and $\log_2(n+1)$ is the explicit confidentiality
-cost.  An adversary that wants more leakage must pay for it in chain
-length, which the trusted machine controls.  The expressivity envelope
-is exactly the kind of computation typical encrypted-search and
-encrypted-inference workloads need; programs that need more are
-out of scope by design.
+Finite rekeying tables can constrain available transitions. The former
+claim $H(X\mid\mathcal V)\geq H(X)-\log_2(n+1)$ for an $n$-step
+chain is withdrawn: distinct secret identifiers do not imply independent
+keys, and counting tokens does not count complete transcripts.
+A two-bit correlated-key example in the dated correction dossier reveals
+all of $X$ from one translated pair. It does not settle an independently
+sampled-key model. Resource and reachability bounds remain separate
+from confidentiality bounds; deleting a trusted table cannot erase an
+observer's retained copy.
 
 \subsection{Open Questions}
 

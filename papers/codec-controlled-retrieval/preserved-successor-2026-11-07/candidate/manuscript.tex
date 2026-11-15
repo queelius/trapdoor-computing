@@ -1,0 +1,115 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{microtype,amsmath,amssymb,amsthm,booktabs,graphicx,flafter}
+\usepackage{newtxtext,newtxmath,ragged2e}
+\microtypesetup{protrusion=false}
+\usepackage[mathlines]{lineno}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor,xurl}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\usepackage{fancyhdr}
+\newtheorem{proposition}{Proposition}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\row}{row}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\thepage}
+\fancyhead[L]{\small PeerJ Computer Science: submission manuscript}
+\fancyhead[R]{\small 7 November 2026}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\hypersetup{pdftitle={Codec-controlled retrieval: conditional output laws and fixed-build profile leakage},pdfauthor={Alexander Richard Towell},pdfsubject={A corrected empirical study of nonmember output profiles}}
+\title{Codec-controlled retrieval:\\conditional output laws and\\fixed-build profile leakage}
+\author{Alexander Richard Towell\\Southern Illinois University Edwardsville\\
+\small Edwardsville, Illinois, United States\\
+\small \href{mailto:lex@metafunctor.com}{\texttt{lex@metafunctor.com}}\\
+\small ORCID: 0000-0001-6443-9897}
+\date{7 November 2026}
+\begin{document}
+\maketitle
+\RaggedRight
+\linenumbers
+\begin{abstract}
+A retrieval structure must return the assigned values for stored keys, but may
+return any value for absent keys. We ask whether many absent-key answers from one
+fixed structure reveal the frequencies of its stored labels. In the tested ribbon
+implementation, a linear solver sets freely chosen table words to zero, and a public
+decoder maps raw answers to three labels. On 5,000 keys, a classifier distinguishes
+nearly equal counts of those labels from counts of 4,950/25/25, using only decoded
+answer counts. Frozen after
+a pilot, it correctly classifies 335/384 tables in a separate evaluation after
+100,000 nonmember queries per table: 87.24\%, with a 95\% bootstrap interval of
+84.11--90.10\%. Resampling uses the 24 separately seeded keysets, not the 384 tables.
+
+The stored-label frequencies, the decoder's target probabilities and the answer
+probabilities of one built table are different quantities. Under a stated uniform-sampling
+assumption, counting the possible raw words assigned to each label predicts the
+output law. Neither correct member answers nor knowing which words the table can
+represent justifies that assumption. Uniformity is sufficient, not necessary, for
+the target probabilities. Nor do one-answer averages
+establish privacy for repeated queries. A local-window formula describes possible
+answer biases under independent query coefficients. It provides a diagnostic,
+not a proved law for the implemented hash sampler. Established random filling of
+the free table words reduces this classifier's observed accuracy to 50.00\%
+without additional stored bytes, but does not establish general privacy.
+
+The contribution is a reproducible implementation study and a corrected account
+of the assumptions behind codec control, not a new security primitive or a break
+of oblivious key-value-store guarantees. The rule fails to transfer to some changed
+profiles. An unresolved discrepancy between predicted and observed means and
+second moments of an output-bit sign over stored-label reassignments limits
+generalization beyond the measured cohort.
+\end{abstract}
+
+\section{Introduction}
+\input{sections/introduction.tex}\par
+
+\section{Framework and theoretical background}
+\subsection{Profiles, decoder target and observer access}\label{sec:setup}
+\input{sections/setup.tex}\par
+\subsection{What codec control actually establishes}\label{sec:geometry}
+\input{sections/geometry.tex}\par
+
+
+\subsection{Why one fixed build changes the privacy question}\label{sec:transcripts}
+\input{sections/transcripts.tex}\par
+
+\subsection{From global spans to local query windows}\label{sec:windows}
+\input{sections/windows.tex}\par
+\input{sections/sampling_models.tex}\par
+
+\section{Materials and Methods}\label{sec:experiment}
+\input{sections/protocol.tex}\par
+\subsection{AI-assisted research and manuscript preparation}\label{sec:ai}
+\input{sections/ai_methods.tex}\par
+
+\section{Results}\label{sec:results}
+\input{sections/primary.tex}\par
+\input{sections/local_results.tex}\par
+\input{sections/limitations.tex}\par
+
+\subsection{Established mitigation and its limits}\label{sec:mitigation}
+\input{sections/mitigation.tex}\par
+
+\section{Discussion}\label{sec:discussion}
+\input{sections/discussion.tex}\par
+\section{Conclusions}\label{sec:conclusions}
+\input{sections/conclusions.tex}\par
+\label{maintextend}
+
+\section*{Author responsibility and availability}
+\input{sections/disclosure.tex}\par
+\bibliographystyle{plainnat}\bibliography{references}
+\par\bigskip
+\appendix
+\section{Why global multiplicity and cogirth do not certify local mixing}\label{app:global}
+\input{sections/global_counterexample.tex}\par
+\section{The unresolved assignment-moment check}\label{app:moments}
+\input{sections/moment_formula.tex}\par
+\input{sections/moment_details.tex}\par
+\end{document}

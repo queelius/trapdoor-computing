@@ -1,0 +1,57 @@
+Static retrieval stores a value for each key in a fixed set. Queries to stored keys
+must return the assigned value; queries to other keys may return an arbitrary value.
+This relaxed contract enables compact data structures such as Ribbon
+\citep{DietzfelbingerEtAl2026Ribbon}. It also leaves a distributional question open:
+if an observer repeatedly queries absent keys, what can those answers reveal about
+the values stored in one particular structure?
+
+A public decoding rule maps raw bit strings to the labels returned to the observer.
+For example, leading patterns \texttt{0}, \texttt{10} and \texttt{11} can name three
+labels. Uniform raw bits would then produce those labels with probabilities
+$(1/2,1/4,1/4)$, regardless of their frequencies among stored keys. We call the
+encoding and decoding rules a \emph{codec}. The counting argument describes what
+the codec does to uniform inputs; retrieval correctness alone does not supply
+those inputs.
+
+Ribbon retrieval solves linear constraints to represent the stored values. Some
+words of the solution can be chosen freely. In the zero-filled implementation
+studied here, the solver sets those words to zero before solving for the others.
+A query combines a short window of solution words, with its window and combining
+coefficients derived from a hash. Those choices determine the actual answers to
+absent keys. A statement about all possible stored words therefore need not
+describe how a query samples them.
+
+Repeated queries introduce a second distinction: the observer sees many answers
+from the same table, not one answer from each of many rebuilt tables. A bias specific
+to that table can become visible in its answer counts even when a single answer,
+averaged over builds, has the intended distribution. Section~\ref{sec:transcripts}
+uses a coin example to show why neither that one-answer average nor a comparison
+with rebuild variation establishes privacy for repeated queries.
+
+We connect these distinctions to one implementation test. The conditional codec
+formulas assume equal probabilities for the distinct words obtainable by bitwise
+XOR of stored words. This set of possible words is their \emph{span}. Counting
+their decoder-relevant bits then gives label probabilities; the formula itself
+does not establish the equal-probability assumption. A separate local-window model describes what independent
+query coefficients would produce. We then measure the actual hash-based queries
+with a classifier whose decision rule was fixed before evaluation on new keysets.
+Finally, we test the established remedy of randomly filling the free words and
+separate its ideal linear-algebra guarantee from the classifier's observed performance.
+The same codec, table equation and observation model connect these parts.
+
+The central empirical result is a two-candidate profile test on zero-filled
+ribbon retrieval in the Lapidary C++ research library. At 100,000 nonmember queries per build, the frozen rule classifies
+335/384 instances correctly across 24 separately seeded keysets. Random filling yields
+192/384 for that rule. The query budget is substantial, the workload synthetic, and
+no deployed-system impact is demonstrated. The result does not recover arbitrary
+histograms or individual records. It establishes a reproducible limitation of a
+specific profile-hiding interpretation, with controls and a local diagnostic.
+
+This article is a corrected successor to an earlier codec manuscript
+\citep{Towell2026CodecManuscript}. Its conditional algebra remains useful; its inference
+from one-answer behavior and rebuild variation to many-query hiding is withdrawn here.
+The contribution is the empirical connection and precise boundary, not a new claim
+that linear dependencies exist or that free variables can be randomized. Both are
+established in Ribbon and random-band oblivious key-value stores
+\citep{DietzfelbingerEtAl2026Ribbon,BienstockEtAl2023RBOKVS}.
+

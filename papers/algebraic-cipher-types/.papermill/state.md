@@ -343,3 +343,8 @@ After the second multi-agent review:
   in src/cipher-maps. Revisit only if partial filtering is later measured.
   Headline result remains the sum-type impossibility (Thm 4.2), positioned
   as one of three constructor costs inside the algebra.
+
+
+## Correction amendment: 15 November 2026
+
+Earlier readiness claims and orbit/tag/chain/universal semantic-recovery implications are superseded by [CORRECTIONS-2026-11-15.md](../CORRECTIONS-2026-11-15.md). Read that notice and the shared correction dossier before resuming. The manuscript is not publication-ready; the dated amendment is a bounded repair, not a complete correctness certification.

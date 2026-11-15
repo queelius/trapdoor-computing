@@ -1,0 +1,1718 @@
+Codec-controlled retrieval:
+conditional output laws and
+fixed-build profile leakage
+Alexander Richard Towell
+Southern Illinois University Edwardsville
+Edwardsville, Illinois, United States
+lex@metafunctor.com
+ORCID: 0000-0001-6443-9897
+
+7 November 2026
+
+1
+
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+
+Abstract
+A retrieval structure must return the assigned values for stored keys, but may return any
+value for absent keys. We ask whether many absent-key answers from one fixed structure
+reveal the frequencies of its stored labels. In the tested ribbon implementation, a linear solver
+sets freely chosen table words to zero, and a public decoder maps raw answers to three labels.
+On 5,000 keys, a classifier distinguishes nearly equal counts of those labels from counts of
+4,950/25/25, using only decoded answer counts. Frozen after a pilot, it correctly classifies
+335/384 tables in a separate evaluation after 100,000 nonmember queries per table: 87.24%,
+with a 95% bootstrap interval of 84.11–90.10%. Resampling uses the 24 separately seeded
+keysets, not the 384 tables.
+The stored-label frequencies, the decoder’s target probabilities and the answer probabilities of one built table are different quantities. Under a stated uniform-sampling assumption,
+counting the possible raw words assigned to each label predicts the output law. Neither correct member answers nor knowing which words the table can represent justifies that assumption. Uniformity is sufficient, not necessary, for the target probabilities. Nor do one-answer
+averages establish privacy for repeated queries. A local-window formula describes possible
+answer biases under independent query coefficients. It provides a diagnostic, not a proved law
+for the implemented hash sampler. Established random filling of the free table words reduces
+this classifier’s observed accuracy to 50.00% without additional stored bytes, but does not
+establish general privacy.
+The contribution is a reproducible implementation study and a corrected account of the
+assumptions behind codec control, not a new security primitive or a break of oblivious keyvalue-store guarantees. The rule fails to transfer to some changed profiles. An unresolved
+discrepancy between predicted and observed means and second moments of an output-bit
+sign over stored-label reassignments limits generalization beyond the measured cohort.
+
+1
+
+PeerJ Computer Science: submission manuscript
+
+26
+
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+
+1
+
+7 November 2026
+
+Introduction
+
+Static retrieval stores a value for each key in a fixed set. Queries to stored keys must return the
+assigned value; queries to other keys may return an arbitrary value. This relaxed contract enables
+compact data structures such as Ribbon [2]. It also leaves a distributional question open: if an
+observer repeatedly queries absent keys, what can those answers reveal about the values stored in
+one particular structure?
+A public decoding rule maps raw bit strings to the labels returned to the observer. For example,
+leading patterns 0, 10 and 11 can name three labels. Uniform raw bits would then produce those
+labels with probabilities (1/2, 1/4, 1/4), regardless of their frequencies among stored keys. We
+call the encoding and decoding rules a codec. The counting argument describes what the codec
+does to uniform inputs; retrieval correctness alone does not supply those inputs.
+Ribbon retrieval solves linear constraints to represent the stored values. Some words of the solution can be chosen freely. In the zero-filled implementation studied here, the solver sets those
+words to zero before solving for the others. A query combines a short window of solution words,
+with its window and combining coefficients derived from a hash. Those choices determine the
+actual answers to absent keys. A statement about all possible stored words therefore need not
+describe how a query samples them.
+Repeated queries introduce a second distinction: the observer sees many answers from the same
+table, not one answer from each of many rebuilt tables. A bias specific to that table can become
+visible in its answer counts even when a single answer, averaged over builds, has the intended
+distribution. Section 2.3 uses a coin example to show why neither that one-answer average nor a
+comparison with rebuild variation establishes privacy for repeated queries.
+We connect these distinctions to one implementation test. The conditional codec formulas assume equal probabilities for the distinct words obtainable by bitwise XOR of stored words. This
+set of possible words is their span. Counting their decoder-relevant bits then gives label probabilities; the formula itself does not establish the equal-probability assumption. A separate localwindow model describes what independent query coefficients would produce. We then measure
+the actual hash-based queries with a classifier whose decision rule was fixed before evaluation
+on new keysets. Finally, we test the established remedy of randomly filling the free words and
+separate its ideal linear-algebra guarantee from the classifier’s observed performance. The same
+codec, table equation and observation model connect these parts.
+The central empirical result is a two-candidate profile test on zero-filled ribbon retrieval in the
+Lapidary C++ research library. At 100,000 nonmember queries per build, the frozen rule classifies 335/384 instances correctly across 24 separately seeded keysets. Random filling yields
+192/384 for that rule. The query budget is substantial, the workload synthetic, and no deployedsystem impact is demonstrated. The result does not recover arbitrary histograms or individual
+records. It establishes a reproducible limitation of a specific profile-hiding interpretation, with
+controls and a local diagnostic.
+This article is a corrected successor to an earlier codec manuscript [6]. Its conditional algebra
+remains useful; its inference from one-answer behavior and rebuild variation to many-query
+hiding is withdrawn here. The contribution is the empirical connection and precise boundary,
+not a new claim that linear dependencies exist or that free variables can be randomized. Both are
+established in Ribbon and random-band oblivious key-value stores [1, 2].
+
+2
+
+PeerJ Computer Science: submission manuscript
+
+7 November 2026
+
+69
+
+2
+
+Framework and theoretical background
+
+70
+
+2.1
+
+Profiles, decoder target and observer access
+
+71
+72
+73
+74
+75
+
+Three different frequency distributions. The public codec maps byte values to labels 0, 1 and
+2 using leading-bit prefixes 0, 10 and 11. Uniform random bytes would therefore decode with
+probabilities 𝛼 = (1/2, 1/4, 1/4): half the bytes start with 0. This is the decoder target, not the
+distribution of labels stored in the table. The primary experiment uses the two stored profiles in
+Table 1 on the same 5,000 keys.
+Table 1: Stored counts and the public decoder target are different quantities. Only the two high
+bits of a returned byte affect its label.
+Decoder prefix
+Canonical stored byte
+Balanced stored profile
+Rare-minority stored profile
+Target share for uniform bytes, 𝛼
+
+76
+77
+78
+79
+
+Label 0
+
+Label 1
+
+Label 2
+
+0
+0
+1,667
+4,950
+1/2
+
+10
+128
+1,667
+25
+1/4
+
+11
+192
+1,666
+25
+1/4
+
+Both profiles contain all three labels and their stored words span the same two-dimensional binary space. The artifact calls the rare-minority profile thin. The third distribution is the realized
+output law: the label probabilities under the query sampler for one fixed built table. It need not
+equal either stored profile or the target 𝛼.
+
+86
+
+What the observer knows and sees. The two candidates are equally likely. The observer
+knows their counts, the codec, table size, construction parameters and synthetic workload family.
+It receives only decoded label counts from nonmember queries to a single build. State, seeds,
+ranks, timings and diagnostic measurements are excluded. Query identities are not features of
+the classifier, and the experiment does not use adaptive queries. Member keys have the prefix
+stored_; query keys have unseen_, ensuring disjointness. Duplicate numeric suffixes are rejected; no member answers are supplied to the observer.
+
+87
+
+2.2
+
+80
+81
+82
+83
+84
+85
+
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+
+What codec control actually establishes
+
+The codec calculation separates two questions: which raw words can a table return, and how
+often does it return each one? The solver determines a space of possible words. Under a uniformsampling assumption, counting within that space gives answer probabilities; the solver alone does
+not justify the assumption.
+All linear algebra is over F2 , so addition is bitwise XOR. Let 𝐴 be the 𝑛 × 𝑚 matrix of member-key
+constraints, 𝐶 the 𝑛 × 𝑏 matrix of stored codewords, and 𝑍 the 𝑚 × 𝑏 stored solution. Construction
+solves 𝐴𝑍 = 𝐶. A key determines a row 𝑎 ∈ F2𝑚 , and lookup returns the raw word 𝑎𝑍, followed
+by a fixed decoder 𝐷 : F2𝑏 → V. A complete prefix codec partitions every raw word among
+labels; its public target is
+𝛼(𝑣) = |𝐷 −1 (𝑣)|/2𝑏 .
+(1)
+3
+
+PeerJ Computer Science: submission manuscript
+
+98
+
+7 November 2026
+
+This is the output law for a uniform raw word, not an assertion about a solved table.
+
+101
+
+Proposition 1 (Stored span and conditional codec law). Let a consistent Gaussian solver set all
+free words to zero and back-substitute. If 𝑊 = row(𝐶), then row(𝑍) = 𝑊, and every lookup
+output belongs to 𝑊. If, additionally, a raw query output is uniform on 𝑊, its decoded law is
+
+102
+
+𝑃span (𝑣) = |𝑊 ∩ 𝐷 −1 (𝑣)|/|𝑊 |.
+
+99
+100
+
+103
+
+For a prefix 𝑐 𝑣 of length ℓ𝑣 and the projection 𝜋ℓ𝑣 onto those leading bits, this becomes
+𝑃span (𝑣) = 1{𝑐 𝑣 ∈ 𝜋ℓ𝑣 (𝑊)}2− dim 𝜋ℓ𝑣 (𝑊) .
+
+104
+
+105
+106
+107
+108
+
+(2)
+
+(3)
+
+Proof. Each solved word is a linear combination of right-hand-side words, so row(𝑍) ⊆ 𝑊.
+Since 𝐶 = 𝐴𝑍, the reverse inclusion also holds. A lookup is another linear combination. Under
+the additional uniformity premise, counting decoded preimages gives (2). The fibers of 𝜋ℓ𝑣 on 𝑊
+are either empty or equally sized cosets of its kernel. Rank-nullity gives (3).
+□
+
+129
+
+For a complete balanced codec with 𝐾 = 2 𝑘 labels given by the leading 𝑘 bits, the reference
+output is uniform on 𝜋 𝑘 (𝑊). It equals the target 1/𝐾 exactly when dim 𝜋 𝑘 (𝑊) = 𝑘. Rank specifies the number of hit labels and their mass; the image specifies their identities. For example, the
+rank-one images {00, 10} and {00, 01} give different label laws despite equal rank. For a skewed
+prefix codec, Equation (3) uses a different projection length for each class. There is no single
+log2 𝐾 rank threshold for three labels.
+With a fixed canonical encoding, stored profiles that contain the same labels span the same 𝑊,
+independent of multiplicities. They therefore have the same conditional reference law. This does
+not prove that the implemented sampler is uniform on 𝑊, or that any joint query law is profileindependent. Nor does the span proof show that nonmember outputs alone span 𝑊: its reverse
+inclusion uses member constraints. Randomized free filling can add directions outside 𝑊, so the
+zero-fill span identity must not be transferred to that different solver.
+For the experiment below, the canonical bytes 0, 128, 192 span four words {0, 64, 128, 192}.
+Their two leading bits cover 00, 01, 10, 11. Consequently uniform sampling on this small span
+already produces 𝛼 = (1/2, 1/4, 1/4), although it is far from uniform over all 256 bytes. Both
+candidate stored profiles satisfy this same ideal criterion. Their empirical separation therefore
+probes the missing sampling and transcript assumptions, not a difference in the global codeword
+span.
+Uniform raw sampling is sufficient for these counting formulas, not necessary for the decoded
+target. Only the total probability assigned to each decoder class determines its output share;
+unequal raw-word probabilities within a class can leave that share unchanged.
+
+130
+
+2.3
+
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+
+131
+132
+133
+134
+135
+
+Why one fixed build changes the privacy question
+
+Fix the stored keyset and a common distribution on keys known to be nonmembers. Let B be
+a complete realized build: the solution matrix 𝑍, hash seed, and all other parameters needed
+to determine lookup. Let 𝑃B be its decoded output law under this key distribution. In an ideal
+experiment with independent key draws, answers are independent conditional on B. Repeated
+keys cause no problem: each answer is a deterministic function of its independently drawn key.
+4
+
+PeerJ Computer Science: submission manuscript
+
+136
+137
+
+But the experiment first draws a build, then keeps it fixed. Under profile ℎ ∈ {0, 1}, the outputonly transcript law is
+⊗𝑞
+
+𝑇ℎ,𝑞 = EB|ℎ [𝑃B ],
+
+138
+
+139
+140
+141
+
+142
+143
+144
+145
+146
+147
+148
+
+149
+150
+151
+
+152
+153
+154
+155
+156
+
+7 November 2026
+
+generally not (EB|ℎ 𝑃B ) ⊗𝑞 .
+
+(4)
+
+For equally likely hypotheses and one observed output, optimal advantage in the convention
+2 Pr(correct) − 1 is total variation between the two output laws. For 𝑞 observations it is the TV
+between the two transcript laws instead.
+A worked counterexample. Service A always chooses a fair coin at construction. Service
+B chooses a coin with heads probability 0.4 or 0.6, equally likely, once at construction. Each
+subsequent query flips that chosen coin. One answer is fair under both services. The mean TV
+between an A build and a B build is 0.1. The mean TV between two independent B builds is
+also 0.1: half the pairs coincide and half differ by 0.2. Nevertheless, with sufficiently many flips,
+| 𝑝b−0.5| > 0.05 distinguishes B from A with error tending to zero. The A-to-A distance is zero; the
+example specifically refutes using the noisier profile’s rebuild baseline as a ceiling on inference.
+Proposition 2 (What long output-only transcripts identify). For a finite decoded alphabet,
+let M ℎ be the distribution of 𝑃B under profile ℎ. In the conditionally iid experiment of (4),
+TV(𝑇0,𝑞 , 𝑇1,𝑞 ) is nondecreasing in 𝑞 and converges to TV(M0 , M1 ).
+Proof. Truncation of a transcript cannot increase TV. Sampling an infinite iid sequence from its
+law is a channel, giving an upper bound by TV(M0 , M1 ). The empirical frequencies recover that
+law almost surely, giving the reverse bound for infinite sequences. Finite-prefix TV converges to
+infinite-sequence TV by 𝐿 1 convergence of the conditional signed density under the sum of the
+two sequence measures. This proves the stated limit.
+□
+
+166
+
+The coin services are explanatory, not fitted ribbon ensembles. The experiment asks whether a
+simple statistic estimates a persistent, profile-related difference between actual builds. Its query
+keys are distinct and pseudorandom, rather than ideal iid draws. Under ideal uniform 64-bit sampling, the with/without-replacement coupling error is at most 𝑞(𝑞 − 1)/265 , about 2.71 · 10−10 at
+𝑞 = 100,000; this does not prove that the experimental generator or hash behaves as independent
+randomness.
+The classifier discards query identities. An observer who retains them or selects queries adaptively can have a richer view. Proposition 2 is not an upper bound for that view. A full adaptive
+guarantee requires conditional joint-law reasoning, not equal unconditional marginals or a small
+per-answer TV estimate.
+
+167
+
+2.4
+
+157
+158
+159
+160
+161
+162
+163
+164
+165
+
+168
+169
+170
+171
+
+172
+
+From global spans to local query windows
+
+Ribbon queries combine consecutive table rows within a short band. In the tested implementation
+the band width is 𝑤 = 64 and the first coefficient is forced to one. Let 𝑥𝑖 ∈ F2𝑘 be the bits of row
+𝑖 needed by the decoder; 𝑘 = 2 for the experiment. For a fixed start 𝑠, an independent reference
+sampler includes 𝑥 𝑠 and selects each of the other 𝑤 − 1 rows with probability one half. Define
+𝑈𝑠 = span{𝑥 𝑠+1 , . . . , 𝑥 𝑠+𝑤−1 },
+5
+
+𝐻 𝑠 = 𝑥 𝑠 + 𝑈𝑠 .
+
+PeerJ Computer Science: submission manuscript
+
+173
+174
+175
+
+176
+177
+
+The affine coset 𝐻𝑠 records both the span of the tail and the compulsory first row. Rank two in
+a tail reaches all four bit pairs; a deficient tail reaches fewer, with the offset determining which
+ones.
+Proposition 3 (Reference window law). For a fixed solved table, uniform starts and independent
+fair tail coefficients give
+𝑚−𝑤
+∑︁ |𝐻𝑠 ∩ 𝐷 −1 (𝑣)|
+1
+𝑃ref (𝑣) =
+.
+𝑚 − 𝑤 + 1 𝑠=0
+2dim 𝑈𝑠
+
+178
+
+179
+
+180
+181
+
+182
+183
+184
+185
+186
+187
+
+188
+189
+190
+191
+192
+193
+194
+195
+
+7 November 2026
+
+(5)
+
+Here 𝐷 acts on the projected 𝑘-bit words.
+Proof. The linear map from the fair tail coefficients to 𝑈𝑠 has equal-size fibers. Translate its
+uniform output by 𝑥 𝑠 , count decoder preimages, and average over starts.
+
+□
+
+Full rank in every tail is sufficient for the target law; it is not necessary, since deficient affinewindow biases can cancel. This local property is different from solvability rank rank 𝐴, global
+stored span 𝑊, or the number of stored values whose removal breaks that span (cogirth). Appendix A gives legal band systems with identical counts and cogirth but different output laws.
+Thus the codec formula and the local formula are compatible conditional statements about different sampling models. The latter identifies information the global span leaves out.
+The actual sampler needs its own evidence. The implementation derives the start and coefficient word from the same 64-bit hash. It has at most 264 start/word pairs; the uniform independent reference has (𝑚 − 𝑤 + 1)263 . Their coefficient-space TV is therefore at least max{0, 1 −
+2/(𝑚 − 𝑤 + 1)} by considering the actual sampler’s support. Decoding may erase that difference,
+so the bound does not imply large decoded TV. It also prevents justifying the reference by a small
+total-variation discrepancy between input samplers.
+Table 2 summarizes the three models. The experiment evaluates actual decoded answers directly;
+the local law provides a separate explanatory diagnostic.
+Table 2: Three output models used for different purposes. Conditional formulas for the first two
+do not establish either premise for the implemented sampler.
+Model
+
+Sampling premise
+
+What it establishes
+
+Global span
+
+A raw word is uniform on the stored
+codeword span 𝑊
+Uniform band start; independent fair
+tail coefficients; first coefficient fixed to
+one
+One hash derives both start and coefficients; distinct seeded nonmember keys
+
+Decoder-preimage counts give the law
+(Proposition 1).
+An affine-coset average gives the law
+of one query to a fixed table (Proposition 3).
+Accuracy is measured from actual
+decoded answers. Reference-law
+agreement is a diagnostic, not a
+proved sampler equivalence.
+
+Local window reference
+Implemented hash
+
+6
+
+PeerJ Computer Science: submission manuscript
+
+7 November 2026
+
+196
+
+3
+
+Materials and Methods
+
+197
+
+3.1
+
+Study sequence and fixed decision rule
+
+198
+199
+200
+201
+202
+
+The experiment tests whether output counts identify which of the two stored profiles in Table 1
+produced a build. All stages use the same three labels; Table 3 separates threshold development from the primary evaluation. Sample sizes were fixed design choices in the retained local
+records; no prospective power or precision calculation is claimed. Exploratory and diagnostic
+results are not pooled into the primary endpoint.
+Table 3: Study sequence. A profile instance is one built table. Counts in the first three rows
+concern zero filling; the primary row counts each filling method separately.
+Stage
+
+Size
+
+Purpose
+
+Pilot training
+
+32 instances on one fixed
+keyset
+32 instances, same keyset
+
+First 16 paired repetitions per profile select
+thresholds.
+Remaining 16 paired repetitions per profile; no
+threshold refit.
+128 paired repetitions per profile; unchanged
+rule, separate from primary study.
+Frozen primary endpoint: zero-fill accuracy at
+100,000 queries. Other budgets and random-fill
+comparison retained.
+Probe size, minority count, codeword permutation and slack with the same rule.
+
+Pilot holdout
+Confirmation pilot
+Primary evaluation
+
+Exploratory transfer
+
+203
+
+204
+
+256 instances, one new
+keyset
+24 new keysets; 8 paired
+repetitions each; 384 instances per fill
+8 further keysets; 4 paired
+repetitions per condition
+
+b𝑞 (𝑣) be the fraction equal to label 𝑣. The score is
+For 𝑞 answers, let 𝑃
+b𝑞 , 𝛼) = 1
+𝑑 𝑞 = TV( 𝑃
+2
+
+2
+∑︁
+
+b𝑞 (𝑣) − 𝛼(𝑣)|.
+|𝑃
+
+𝑣=0
+205
+206
+207
+208
+209
+210
+211
+212
+213
+214
+215
+
+The pilot used keys stored_0 through stored_4999. At each budget, candidate thresholds were
+0, 1, and midpoints between consecutive distinct training scores. The smallest candidate attaining
+the most training correct classifications was selected; in fact, each maximum was unique. Training hits were 25/32, 28/32 and 30/32 at 5,000, 20,000 and 100,000 queries; the same-keyset pilot
+holdout gave 20/32, 23/32 and 26/32. The separate confirmation pilot yielded 224/256 at 100,000
+queries. Neither pilot contributes to the primary counts.
+The rule predicts rare-minority for 𝑑 𝑞 > 𝜏𝑞 and balanced otherwise, including equality. Thresholds are approximately 0.0118, 0.006875 and 0.00424 at the three budgets. Reported predictions
+retain the archived NumPy binary64 evaluation order and full thresholds, rather than recomputing
+against rounded decimals.1 Query budgets are nested prefixes of each 100,000-key sequence. No
+rank, reference distribution, timing or query-identity feature enters the rule.
+1 The function histogram_tv in analyze.py and thresholds in results/primary_summary.json specify
+
+the computation. Exact rational TV with strict comparison to the displayed decimals changes random-fill counts to
+197/384 at 5,000 and 191/384 at 100,000; other primary counts are unchanged. The original computational result is
+retained, and both conventions remain near chance.
+
+7
+
+PeerJ Computer Science: submission manuscript
+
+7 November 2026
+
+220
+
+The retained protocol and logs record freezing before primary evaluation, and the run manifest
+fixes all jobs before execution. This is local provenance, not external preregistration or independently certified pre-outcome timing. Pilot data reproduce the thresholds; execution records
+identify the analysis source. The primary cohort has since been examined and cannot serve as
+unseen confirmation for a newly tuned rule.
+
+221
+
+3.2
+
+216
+217
+218
+219
+
+Generation, pairing and build acceptance
+
+248
+
+The C++23 library base is Lapidary revision df273bcb2a7dbe5d400be34ec5b01100cd612988;
+archived research sources have separate hashes. The primary parameters are 5,000 keys, band
+width 64 and slack 0.08, giving 5,400 solution rows. The workflow for each keyset is: generate
+keys, assign each profile’s fixed label counts, solve a matrix, apply the chosen filling method,
+verify every member, then query and count decoded answers.
+For the primary and subsequent harness studies, build and key/assignment generation use
+seeded std::mt19937_64, not a cryptographic generator. SHA-256 of a tagged, serialized job identity supplies named 64-bit seeds for keys, assignment, matrix selection,
+queries and free filling. The exact tag, serialization and seeds are preserved in study.py
+and results/primary_manifest.json (Data S1). Key seeds depend on the keyset; other
+streams also depend on the repetition. Distinct 64-bit numeric suffixes become decimal key
+strings in the disjoint stored_ and unseen_ namespaces. Duplicate suffixes are rejected. A
+descending Fisher–Yates shuffle with rejection-sampled integer draws assigns the fixed label
+counts to keys. The earlier pilots instead used std::shuffle; their preserved sources specify
+that procedure.
+Within a repetition, both profiles and both fills share key, assignment, matrix, query and fill seeds.
+Thus profiles share the shuffle schedule, not independently drawn label placements; filling treatments query the same keys. Only random filling uses the fill stream. Distinct stream names separate seed-derivation inputs but do not prove statistical independence of generator outputs. The
+exploratory conditions also share streams, so parameter variants are correlated.
+Matrix selection tries up to 50 hash seeds, drawn successively from the requested matrix-seed
+generator. The production builder accepts the first solved table that passes all-member verification; it does not explicitly require full row rank. Consistent rank-deficient systems can be
+accepted, and verification can make selection depend on stored values. Random filling uses the
+accepted matrix and randomizes its free words, followed by back-substitution. Failed jobs remain in the records and make an analysis group incomplete; no failed job is silently replaced or
+dropped.
+
+249
+
+3.3
+
+222
+223
+224
+225
+226
+227
+228
+229
+230
+231
+232
+233
+234
+235
+236
+237
+238
+239
+240
+241
+242
+243
+244
+245
+246
+247
+
+250
+251
+252
+253
+254
+255
+
+Experimental unit and uncertainty
+
+Each of 24 separately seeded keysets has eight paired repetitions. Two profiles give 16 classification indicators per keyset and 384 per fill; two fills give 768 records. The resampling unit is
+the keyset, preserving within-keyset profile, repetition and fill dependencies. The intended workload estimand is accuracy of this fixed rule on keysets, assignments and builds generated by the
+specified synthetic procedure. Treating the 24 keysets as independent workload replicates is a
+sampling assumption, not a consequence proved by seed hashing.
+
+8
+
+PeerJ Computer Science: submission manuscript
+
+7 November 2026
+
+263
+
+For each fill and budget, we average the 16 correctness indicators within each keyset, then average
+the 24 keyset means. Equal profile counts make this both ordinary and balanced accuracy. Percentile intervals use 20,000 bootstrap samples of 24 whole keysets with replacement, NumPy’s
+default linear 2.5/97.5 percentiles and generator seed equal to the query budget. Paired randomminus-zero differences use seed 20261013. The analysis environment records NumPy 2.2.6.
+Queries and individual builds are never separately bootstrapped. Intervals condition on the fitted
+rule and do not include pilot-selection uncertainty. They are descriptive workload estimates, not
+distribution-free guarantees for fresh builds, all workloads or all attackers.
+
+264
+
+3.4
+
+256
+257
+258
+259
+260
+261
+262
+
+Controls and explanatory diagnostics
+
+286
+
+Same-profile controls assign two artificial group IDs to builds with identical stored counts, retaining equal group sizes and the frozen classification rule. The group ID enters only the assignment
+seed, giving different assignments with paired matrix/query streams; it is the prediction target,
+not a stored label. These controls test whether the score separates nominal groups without a true
+profile contrast. Each stored-profile/fill condition uses eight keysets, four repetitions and two
+group IDs: 64 records, with eight indicators per whole-keyset bootstrap cluster. There are 256
+such control executions across two profiles and two fills. Their bootstrap uses the query budget as
+seed.
+A second control bypasses retrieval and draws multinomial count increments directly from 𝛼
+with NumPy’s default generator. It checks sampling-noise scale. Its 384 records form 24 synthetic seed groups with eight repetitions and two artificial IDs each; these are not actual keysets.
+Budgets remain nested. Its interval resamples the 24 seed-group means 20,000 times with seed
+20261013.
+Local diagnostics compute Equation (5) exactly for each solved table and compare it with its
+finite-query histogram. They are not inputs to the classifier. A post-primary assignment-moment
+diagnostic uses the full-rank first-attempt matrices of 191 of the 192 primary keyset/repetition
+pairs and the original assignments. It excludes only the deficient first attempt at keyset 21, repetition 4; the primary accuracy analysis retains that repetition’s successfully retried build. Diagnostic predictions use 50,000 marginal queries and 50,000 query pairs; observed means use the
+original 100,000-query batches. Appendix B states the conditional estimands, follow-ups and
+unresolved residual. These checks cannot certify the generator ensemble merely by replaying
+observed counts.
+
+287
+
+3.5
+
+265
+266
+267
+268
+269
+270
+271
+272
+273
+274
+275
+276
+277
+278
+279
+280
+281
+282
+283
+284
+285
+
+288
+289
+290
+291
+292
+293
+294
+295
+296
+
+AI-assisted research and manuscript preparation
+
+Alexander Richard Towell developed the underlying research and software over an extended
+period. This integrated article builds on that work. The recent fixed-build leakage investigation
+and publication preparation involved substantive AI-agent assistance.
+OpenAI Codex (https://learn.chatgpt.com/docs/codex/cli) agents were used to
+carry out and document this bounded computational study: hypothesis and experiment design,
+mathematical arguments and counterexample search, C++/Python implementation, execution,
+statistical analysis, literature checks, deterministic figure code, drafting and independent agent
+reviews. Earlier publication preparation also used separate theory, methods and unaided-reader
+reviews to check reporting and claim boundaries. These uses extend well beyond copyediting.
+9
+
+PeerJ Computer Science: submission manuscript
+
+7 November 2026
+
+332
+
+Towell directed this recent phase through research goals, constraints and publication preferences,
+and reviewed drafts. Agents are not authors, and their checks are distinct from human technical
+validation and journal peer review.
+A subsequent local-record audit recovered six original goal inputs and metadata from eighteen Codex log snapshots. Recorded model labels include gpt-6-astra, gpt-6-luna and
+gpt-6.1-sol; recorded session CLI versions include 0.162.1 and 0.163.0. These are local configuration identifiers, not attestations of immutable backend builds. Data S3 supplies the
+goal inputs with identified redactions of local paths and personal context, a methods account,
+source hashes and an index of agent tasks. Original snapshots are retained privately. Fifty-one
+agent task or feedback bodies are opaque in the inspected records, one record is unreadable, and
+this selection is not a complete interaction archive. The earlier parent manuscript’s complete AI
+history has not been recovered. Missing wording and backend identifiers have not been invented.
+Figure 1 is a deterministic rendering of archived observations using agent-written plotting code;
+it contains no synthetic measurements. Agent verification and review do not substitute for the
+human author’s responsibility for the work.
+The 5 November 2026 disclosure and readability revision also used Codex and the researchcommunication instruction plugin (https://github.com/queelius/writing-style, cached
+source identifier b4cd0a9ddc55). The plugin supplies writing and fidelity-check guidance; it
+is not a separate generative model. These records do not establish an exact client version or immutable model build for this revision. The earlier recorded CLI versions must not be interpreted
+as verified versions for every later interaction. That pass changed reporting and exposition, not
+the experimental code, data, decision rule or formal results.
+Separate fresh-context communication checks on 5 November ran through Codex CLI 0.166.0,
+as reported by the executable used for those checks. That client version does not identify their
+backend model or the client used for the main revision session. These checks assess exposition
+and fidelity, not new scientific validation.
+A further audit on 7 November used separate Codex agents to check proofs and recompute
+archived numerical summaries, and the same plugin’s blind-reader workflow to examine exposition. Those blind reads used Anthropic Claude Code (https://code.claude.com/docs
+/en/overview), CLI 2.1.319, with the runner-reported model identifier claude-opus-5-5.
+Each reader received only a filled review prompt in a fresh session. This identifier is not an attestation of an immutable backend build. The audit clarified a sufficient sampling condition
+and diagnostic sample counts without changing the propositions, frozen scorer or research data.
+Communication-review prompts and responses, scientific audit reports and resolutions are retained separately from the historical Data S3 archive. These are author-side AI checks, not journal peer review or independent experimental replication.
+
+333
+
+4
+
+297
+298
+299
+300
+301
+302
+303
+304
+305
+306
+307
+308
+309
+310
+311
+312
+313
+314
+315
+316
+317
+318
+319
+320
+321
+322
+323
+324
+325
+326
+327
+328
+329
+330
+331
+
+334
+335
+336
+337
+
+Results
+
+The frozen rule correctly classifies 335 of 384 zero-filled instances at 100,000 queries, or 87.24%
+(Table 4). It identifies 98.96% of balanced and 75.52% of rare-minority instances. Random
+filling gives 192/384 correct, 50.00%, with 380/384 predictions balanced: the class recalls are
+190/192 for balanced and 2/192 for rare-minority. The paired random-minus-zero difference is
+
+10
+
+PeerJ Computer Science: submission manuscript
+
+338
+339
+
+7 November 2026
+
+−37.24 percentage points, with 95% interval [−40.36, −33.85]. Figure 1 separates the primary
+query-budget result from an exploratory condition in which the same rule fails to transfer.
+Table 4: Held-out accuracy of the frozen binary64 rule. Brackets give 95% whole-keyset bootstrap intervals in percent. Each cell uses 384 instances from the same 24 keysets; the query
+budgets are nested. An uninformed constant guess scores 50%.
+Queries per build
+
+Zero filling
+
+Random filling
+
+5,000
+
+66.93% [61.98, 71.61] 51.04% [46.61, 55.21]
+257/384 correct
+196/384 correct
+20,000 79.43% [75.78, 83.07] 51.30% [49.22, 53.39]
+305/384 correct
+197/384 correct
+100,000 87.24% [84.11, 90.10] 50.00% [48.96, 51.04]
+335/384 correct
+192/384 correct
+340
+341
+342
+343
+344
+
+345
+346
+347
+348
+349
+350
+
+All 2,944 records across primary, sensitivity and same-profile control studies pass all-member
+retrieval checks. Every final primary constraint matrix has row rank 5,000. One paired primary
+repetition required a retry, affecting four fill/profile records; both profiles ultimately used the
+same seed. These observations do not establish value-independent matrix selection in general.
+Correct member answers and full global rank coexist with the measured profile inference.
+Local geometry as a diagnostic. Table 5 averages each diagnostic over the 192 zero-filled
+builds per profile (24 keysets times eight repetitions). The reference is computed exactly from
+each solved table; the empirical output distribution uses 100,000 actual queries. The rareminority builds have more deficient tails and greater output bias. This supports the diagnostic’s
+relevance, without proving that the two samplers have the same decoded law. Histogram-toreference distance includes query noise and does not bound the unknown true law difference.
+Table 5: Primary zero-fill diagnostics, averaged across 192 builds per profile. TV is a probability
+distance, not a percentage. A deficient tail has projected rank below two. These quantities were
+not classifier features.
+
+351
+352
+353
+354
+355
+
+Mean per-build quantity
+
+Balanced
+
+Rare-minority
+
+Reference-to-target TV
+Histogram-to-target TV
+Histogram-to-reference TV
+Fraction of deficient tails
+
+0.0000403
+0.00174375
+0.00174114
+0.0206%
+
+0.0128952
+0.01336042
+0.00180537
+4.3710%
+
+Controls and conditions where the rule fails. Same-profile controls compare artificial
+group IDs with the same stored-label counts and different assignments, as specified in Methods.
+At 100,000 queries they score 50% except the zero-filled rare-minority control, at 43.75%
+[32.81, 51.56]. A separate control draws labels directly from 𝛼; it scores 49.74% [48.70, 50.78]
+at 100,000 samples. Its mean TV, 0.00175057, is close to the exact sampling expectation
+11
+
+PeerJ Computer Science: submission manuscript
+
+7 November 2026
+
+Figure 1: More queries improve this attack, but transfer is limited. (A) Primary study: 384
+instances per fill, clustered in 24 held-out keysets. (B) Exploratory study: 64 instances per condition/fill, clustered in eight further keysets, at 100,000 queries. Each minority label has the stated
+count out of 5,000; at 500 the zero-fill rule scores 51.56%. Panel B’s count-25 point is a separate
+cohort, not a repeat of panel A. Bars are 95% whole-keyset bootstrap intervals; the dashed line is
+the 50% constant-guess baseline. Lines guide the eye between measured conditions. Random-fill
+results concern this frozen rule only. The plot was rendered deterministically from archived data
+using code written with OpenAI Codex; its exact historical model version is unavailable.
+356
+357
+358
+359
+360
+361
+362
+363
+364
+365
+
+366
+367
+368
+369
+370
+371
+372
+373
+374
+375
+
+0.001723326. This checks the scale of sampling noise, not an OKVS security experiment with
+uniform stored payloads.
+Exploratory tests use eight further keysets and four paired repetitions per condition. With 500
+occurrences of each minority label, the unchanged rule scores only 51.56% and nearly always
+predicts balanced (Fig. 1B). At minority count 1 it is correct on all tested instances; this does
+not imply zero population error. Keeping minority count 25, accuracy ranges from 59.38% at
+1,000 keys to 92.19% at 20,000. Six label-to-codeword permutations range from 82.81% to
+93.75%. They are correlated variants of one codec family. At slack 0.04, four profile builds are
+rank deficient and two pairs select different seeds across profiles, so that sweep does not isolate a
+causal effect of slack.
+An unresolved check of the explanation. A post-primary comparison on 191 original firstattempt matrices tests formulas for the mean and second assignment moment of an output-bit
+sign. Both rare-minority residuals have pointwise intervals excluding zero; estimated query
+Monte Carlo error does not explain their size. A follow-up with 32,768 assignments on four fixed
+matrices agrees with exact finite-pool targets in aggregate, but tests a different quantity. It does
+not resolve the original discrepancy. A later diagnostic on the original matrices and query batches
+rules out the prediction-batch mismatch as its main numerical explanation, but leaves the original
+realization unusual and the second moment unresolved. Appendix B reports the estimators, intervals and cross-checks. The primary classification counts remain directly verifiable. However, the
+original assignments are part of that primary cohort: their unexplained behavior limits confidence
+12
+
+PeerJ Computer Science: submission manuscript
+
+7 November 2026
+
+377
+
+in treating the cohort as representative of ideal uniform reassignment or extrapolating its accuracy
+to fresh builds. Replay does not resolve that limit.
+
+378
+
+4.1
+
+376
+
+379
+380
+381
+382
+383
+384
+
+385
+386
+
+387
+
+388
+389
+
+390
+
+391
+392
+393
+394
+395
+396
+397
+398
+399
+400
+401
+402
+403
+404
+
+405
+406
+407
+408
+409
+410
+411
+412
+
+Established mitigation and its limits
+
+Random free-variable filling is established in Ribbon and RB-OKVS [1, 2]. It chooses free
+table words at construction and back-substitutes to satisfy the same member constraints. It
+changes solution selection rather than the decoder’s class sizes. The experiment uses seeded
+std::mt19937_64, a reproducible noncryptographic generator. Its chance-level accuracy in Table 4 concerns the frozen classifier; it is not a privacy guarantee or a bound on a better statistic or
+query strategy.
+The ideal joint law. Let 𝐴 have rank 𝑟, let 𝐶 be consistent, and let columns of 𝑁 𝐴 form a basis
+of ker 𝐴. Independent uniform free words give
+𝑍 = 𝑍0 + 𝑁 𝐴 𝑅,
+
+𝐴𝑍0 = 𝐶,
+
+where 𝑅 is an (𝑚−𝑟)×𝑏 matrix of independent fair bits. This samples uniformly from all solutions.
+For a fixed 𝑡 × 𝑚 query matrix 𝑄 independent of 𝑅, put
+ 
+𝐴
+𝑑𝑄 = rank(𝑄𝑁 𝐴 ) = rank
+− rank( 𝐴).
+(6)
+𝑄
+The raw transcript is uniform on 𝑄𝑍0 + im(𝑄𝑁 𝐴 ) 𝑏 , an affine space with 𝑏𝑑𝑄 bits of entropy.
+This follows by applying 𝑄𝑁 𝐴 to each independent uniform column of 𝑅; the rank identity uses
+row( 𝐴) = (ker 𝐴) ⊥ . If 𝑑𝑄 = 𝑡, all raw answers are independent uniform words, and decoding
+gives iid labels with law 𝛼, independent of 𝐶. If 𝑑𝑄 < 𝑡, affine coset relations remain, and the
+decoder may hide or expose them. The ideal theorem does not certify the experiment’s seeded
+filling as cryptographic randomness.
+For example, take 𝑏 = 1, 𝐴 = (1, 1, 0), 𝑄 with rows (1, 0, 0) and (0, 1, 0), and a one-bit stored
+value 𝐶. Each query is individually outside row( 𝐴), so its answer is uniform under random filling. Their XOR equals 𝐶 and the pair distinguishes 𝐶 = 0 from 𝐶 = 1 perfectly. This is an
+algebraic counterexample, not an attack executed in our histogram workload. Under adaptivity, a
+sufficient condition for independent uniform next answers is a fresh query direction modulo the
+member rows and all earlier query rows along every raw-output transcript. It is not necessary for
+privacy: a repeated query can be a harmless dependency. At most 𝑚 − 𝑟 such fresh directions exist.
+Arbitrary transcript hiding requires a more complete model.
+Measured costs. Stored sizes are identical within every paired cost run: 1,116, 5,436 and
+21,636 bytes at 1,000, 5,000 and 20,000 keys. This excludes temporary construction memory
+and allocator overhead. A serial CPU-pinned study alternates treatment order, retaining 24
+warmups and 360 measured executions with five keysets per condition. The CPU is an AMD
+Ryzen 5 7430U, with the recorded powersave governor and boost configuration. Median paired
+random/zero query-loop ratios range from 0.991 to 1.008. At 5,000 keys, the random research
+retrofit takes roughly 0.61 ms after a roughly 1.3 ms production build. Both timing arms reconstruct the matrix and serialize state; the loop includes decoding and histogram updates. These
+13
+
+PeerJ Computer Science: submission manuscript
+
+413
+414
+415
+
+7 November 2026
+
+measurements describe the instrumented workflow, not an optimized builder or a universal zerocost remedy. Five-keyset cost intervals are descriptive. Rank-deficient cost instances were retained, with matrices matched within each filling pair.
+
+423
+
+Why codeword-suffix randomization is a different intervention. For a fixed full-row-rank 𝐴,
+a deterministic linear zero-fill solver is 𝑍 = 𝐵𝐶 with 𝐴𝐵 = 𝐼. For prefixes 0, 10, 11, changing
+a codeword’s unused suffix never changes its most significant bit. Let 𝑒 select that bit. Then 𝐶𝑒
+is fixed and (𝑎𝐵𝐶)𝑒 = 𝑎𝐵(𝐶𝑒) is unchanged for every fixed query 𝑎. Since label 0 is exactly the
+event that this bit is zero, all label-0 indicators remain unchanged. The artifact includes 32,768
+exact toy equalities and cases where other labels change. This does not assert invariance of the
+full three-bin classifier, or cover value-dependent retries that change 𝐴. Nullspace filling changes
+the solution bits themselves and is not subject to this suffix-only obstruction.
+
+424
+
+5
+
+416
+417
+418
+419
+420
+421
+422
+
+425
+426
+427
+428
+429
+430
+431
+432
+433
+434
+435
+436
+437
+438
+
+439
+440
+441
+442
+443
+444
+445
+446
+447
+
+448
+449
+450
+
+Discussion
+
+What prior work already covers. Ribbon’s homogeneous-filter analysis already connects nonmember constraint dependence to false positives and uses randomized free variables; an all-zero
+solution is an explicit failure case [2, Sections 5.1 and 5.4]. Our local diagnostic describes the
+realized solution through a chosen decoder, while the empirical question compares two nonhomogeneous profiles using repeated output counts. Neither dependencies nor the remedy originate
+here.
+RB-OKVS separates correctness for arbitrary values from obliviousness and random-decoding
+guarantees with uniformly sampled values [1, Definitions 3–4 and Appendix A.2]. Its wholeencoding guarantee, under its assumptions, also protects computations of query transcripts. Our
+canonical biased-label, zero-filled setting is outside that model; the result is not a break of RBOKVS. Representation prerequisites also matter in repeated private membership queries [7].
+Protocols for oblivious key-value retrieval support arbitrary values using masking and interaction
+[3]; that is a different access and trust model from this unmasked static table. We do not claim the
+first observation of structured-value leakage or the first treatment of repeated use.
+Relationship to companion models. Two related manuscripts by the same author provide additional context. The Bernoulli-map manuscript develops a per-input-independent approximation
+model and its compositional algebra [4]. The cipher-map manuscript studies acceptance partitions, homophonic allocation and nonmember output laws; it explicitly cautions that marginal
+uniformity does not control joint distributions [5]. Those abstractions and that general caution
+are not new here. This article examines the concrete gap between such distributional premises
+and repeated queries to one zero-filled ribbon build, using the archived profile-inference experiment, conditional window analysis and an established mitigation. It does not inherit a transcriptsecurity guarantee from either companion model.
+The contribution and its boundary. The useful finding is a concrete, held-out distinction
+between two stored profiles that share the same global codec geometry, together with a buildspecific local diagnostic and measured response to an established mitigation. The conditional
+14
+
+PeerJ Computer Science: submission manuscript
+
+7 November 2026
+
+463
+
+codec formulas explain why ideal support control was tempting; the transcript counterexample
+identifies the logical error; the experiment shows that the gap matters in one real implementation.
+These pieces form one argument. Combining them does not make the underlying linear algebra
+or random filling novel.
+The evidence covers one implementation, band width and three-class codec family, synthetic key
+strings, shuffled exact counts, and noncryptographic pseudorandomness. Permutations are correlated variants, not unrelated codec families. Failed minority transfer and retry selection prevent
+a universal parameter claim. The unresolved assignment-moment residual limits explanatory
+validation and extrapolation to fresh builds even though the observed classification counts are
+directly verifiable. No empirical measurement here bounds the optimal attacker or arbitrary adaptive transcripts, and no realistic deployment or query-rate feasibility study has been supplied. The
+literature audit found no exact matching experiment, but two recent adjacent preprints were not
+available in full; no exhaustive priority claim is made.
+
+464
+
+6
+
+451
+452
+453
+454
+455
+456
+457
+458
+459
+460
+461
+462
+
+Conclusions
+
+472
+
+Correct member retrieval, the intended decoder shares, full constraint rank and stable global
+value span are insufficient evidence for profile privacy. Evaluate the output law of a fixed build
+under the actual observer’s access, separate training from evaluation at the independent-unit
+level, and analyze joint effects of any randomness. Random free filling is a useful baseline and
+suppresses this frozen rule in the reported workload. A stronger privacy claim requires explicit
+cryptographic randomness, query assumptions and a proof or evidence covering the proposed
+adversary. The present study supports that narrower engineering conclusion without requiring a
+new primitive.
+
+473
+
+Author responsibility and availability
+
+465
+466
+467
+468
+469
+470
+471
+
+474
+475
+476
+477
+
+478
+479
+480
+481
+482
+483
+484
+485
+486
+487
+
+Human responsibility. The author confirms the originality and accuracy of the content, has
+checked the applicable AI-tool terms for suitability for publication, and takes responsibility for
+the integrity of the article, including its references. Section 3.5 describes substantive AI assistance, recorded tool identifiers and provenance gaps.
+Data, code and reproducibility. Data S1, Supplemental_Data_S1.zip, preserves the
+original protocols, pilot, seeds, raw records, code, tests and manifests. The primary records are
+results/primary.jsonl; results/primary_summary.json holds the frozen scorer’s
+output. Data S2, Supplemental_Data_S2.zip, preserves the bounded follow-up, including the original-cohort diagnostic in Appendix B. The supplement guide explains extraction,
+source builds and reproduction; historical absolute-path job commands must be relocated. Neither archive is a claimed public deposit or DOI. The retained publication-preparation records include an evidence map, analysis-reproduction receipts, independent agent reviews and manuscript
+sources. This revision does not change scientific code, the original classifier or experimental observations. Recomputing summaries checks analysis reproduction; source replay checks selected
+
+15
+
+PeerJ Computer Science: submission manuscript
+
+488
+489
+
+7 November 2026
+
+implementations. Neither is an independent replication of the study on new data. Historical test
+and coverage reports remain explicitly labeled in the verification record.
+
+496
+
+Relationship to earlier manuscripts. This article integrates conditional codec geometry from
+the earlier manuscript [6] with the leakage study and its technical note. It replaces the earlier
+inference from one-answer behavior and rebuild variation to many-query profile hiding. The
+Bernoulli-map and cipher-map manuscripts [4, 5] supply related abstractions; the present contribution is the fixed-build implementation study and its connection to the conditional models, not
+the general observation that marginal laws leave joint behavior unspecified. The earlier security
+interpretation is withdrawn.
+
+497
+
+References
+
+490
+491
+492
+493
+494
+495
+
+498
+499
+500
+501
+
+502
+503
+504
+505
+
+506
+507
+508
+509
+
+510
+511
+
+512
+513
+
+514
+515
+516
+
+517
+518
+519
+520
+521
+
+[1] Alexander Bienstock, Sarvar Patel, Joon Young Seo, and Kevin Yeo. Near-optimal oblivious
+key-value stores for efficient PSI, PSU and volume-hiding multi-maps. In 32nd USENIX
+Security Symposium, pages 301–318. USENIX Association, 2023. URL https://www.usen
+ix.org/conference/usenixsecurity23/presentation/bienstock.
+[2] Martin Dietzfelbinger, Peter C. Dillinger, Lorenz Hübschle, Peter Sanders, and Stefan Walzer.
+Ribbon: Fast succinct static retrieval and approximate membership. Journal of the ACM, 73
+(1):7:1–7:45, 2026. doi: 10.1145/3785417. URL https://publikationen.bibliothek.k
+it.edu/1000191446.
+[3] Meng Hao, Weiran Liu, Liqiang Peng, Hongwei Li, Cong Zhang, Hanxiao Chen, and Tianwei
+Zhang. Unbalanced Circuit-PSI from oblivious key-value retrieval. In 33rd USENIX Security
+Symposium, pages 6435–6451. USENIX Association, 2024. URL https://www.usenix.o
+rg/conference/usenixsecurity24/presentation/hao-meng-unbalanced.
+[4] Alexander Richard Towell. The algebra of the random approximate map model, 2026. Related
+working manuscript, version inspected October 2026.
+[5] Alexander Richard Towell. Cipher maps: Total functions as trapdoor approximations, 2026.
+Related working manuscript, version inspected October 2026.
+[6] Alexander Richard Towell. Codec-controlled retrieval: Structural frequency-hiding from the
+non-member channel of XOR retrieval, 2026. Earlier manuscript, June 2026 version; corrected
+in the present article.
+[7] Jelle Vos, Sikha Pentyala, Steven Golob, Ricardo Maia, Dean Kelley, Zekeriya Erkin, Martine
+De Cock, and Anderson Nascimento. Privacy-preserving membership queries for federated
+anomaly detection. Proceedings on Privacy Enhancing Technologies, 2024(3):186–201, 2024.
+doi: 10.56553/popets-2024-0074. URL https://crysp.petsymposium.org/popets/20
+24/popets-2024-0074.pdf.
+
+16
+
+PeerJ Computer Science: submission manuscript
+
+522
+
+A
+
+523
+
+524
+525
+526
+527
+
+Why global multiplicity and cogirth do not certify local
+mixing
+
+This is a worst-case statement about legal odd-band systems, not an ensemble theorem for hashgenerated Ribbon. Fix 𝑤 ≥ 3 and 𝑢 ≥ 𝑤, put 𝑛 = 2𝑢, 𝑚 = 𝑛 + 𝑤, and take 𝐴 = [𝐼𝑛 | 0]. Each
+member row is a legal width-𝑤 odd band: its first coefficient is one and all others are zero. Zero
+fill gives 𝑍 = (𝐶, 0𝑤 ). Compare binary assignments
+𝐶alt = (01) 𝑢 ,
+
+528
+
+529
+530
+531
+532
+
+535
+536
+537
+
+𝐶block = 0𝑢 1𝑢 .
+
+Both contain 𝑢 zeros and 𝑢 ones, span F2 , and have stored-value cogirth 𝑢: all 𝑢 nonzero rows of
+𝐶 must be removed to lose rank.
+Under the independent window sampler there are 𝐿 = 2𝑢 + 1 starts. For one-bit table rows 𝑥𝑖 , the
+output character mean is
+𝛽=
+
+533
+
+534
+
+7 November 2026
+
+#(0𝑤 windows) − #(10𝑤−1 windows)
+.
+𝐿
+
+A tail containing a one gives a fair output; an all-zero tail leaves the first bit as the output, proving
+the formula. In the alternating assignment no interior tail is all zero. The suffix contributes one
+window of each displayed type, which cancel. The block assignment adds 𝑢 − 𝑤 + 1 all-zero
+windows in its leading run. Hence
+Pr (0) = 12 ,
+
+538
+
+alt
+
+Pr (0) = 12 +
+
+block
+
+𝑢−𝑤+1
+.
+2(2𝑢 + 1)
+
+543
+
+The output-law TV tends to 1/4 as 𝑢 grows at fixed 𝑤, while the counts and cogirth diverge. Thus
+increasing those invariants alone cannot certify exact local mixing or give a universal deviation
+bound tending to zero. Such conclusions require geometry or probabilistic assumptions about
+matrices and assignments. This construction does not claim that the implementation’s coupled
+hash sampler or row-allocation policy typically produces these matrices.
+
+544
+
+B
+
+539
+540
+541
+542
+
+545
+546
+547
+548
+549
+
+550
+
+The unresolved assignment-moment check
+
+The explanatory check uses a different exact description that does apply to any specified query
+law independent of the stored assignment. Fix full-row-rank 𝐴 and the deterministic linear zerofill right inverse 𝐵, so 𝐴𝐵 = 𝐼𝑛 and 𝑍 = 𝐵𝐶. A query row 𝑎 has influence 𝜆(𝑎) = 𝑎𝐵 ∈ F2𝑛 . For a
+fixed nonzero output character, let ℎ stored rows have sign −1 and 𝑛 − ℎ have sign +1, uniformly
+permuted. If a query selects 𝑡 stored rows through 𝜆, its expected parity is
+
+
+Í
+𝑗 ℎ 𝑛−ℎ
+𝑗 (−1) 𝑗 𝑡− 𝑗
+𝐹𝑛,ℎ (𝑡) =
+.
+𝑛
+𝑡
+
+551
+552
+
+553
+
+This is the parity expectation of a hypergeometric count. With 𝛽(𝐶) the query-mean character for
+one assignment and independent queries 𝑎, 𝑎′ from the specified law,
+E𝐶 𝛽 = E𝑎 𝐹𝑛,ℎ (|𝜆(𝑎)|),
+
+E𝐶 𝛽2 = E𝑎,𝑎′ 𝐹𝑛,ℎ (|𝜆(𝑎) + 𝜆(𝑎′)|).
+17
+
+PeerJ Computer Science: submission manuscript
+
+554
+555
+556
+557
+558
+559
+560
+561
+562
+563
+564
+565
+566
+567
+568
+569
+570
+571
+572
+573
+574
+575
+576
+577
+578
+579
+580
+581
+582
+583
+
+584
+585
+586
+587
+588
+589
+590
+591
+
+592
+
+7 November 2026
+
+The second identity follows because repeated selected indices cancel in a product of parities.
+These are conditional identities, not predictions from 𝑛 and minority frequency alone. Sampled query spectra introduce additional uncertainty. Value-dependent retries or conditioning on
+consistency of a rank-deficient system can change the assignment law and invalidate this conditioning. The following unresolved comparison must therefore remain separate from the directly
+observed classification result.
+A post-primary study asks whether exact formulas predict the mean and squared mean of an
+output-bit sign across random stored-label assignments to a fixed matrix. The sign is +1 when
+the most significant output bit is zero and −1 when it is one (called character 2 in the artifact).
+Write 𝛽 for its per-build query mean. The comparison uses 191 full-rank, first-attempt matrices
+from the primary study, with their original assignments and observed query batches. The deficient first attempt at keyset 21, repetition 4 is retained in the artifact and excluded from this
+diagnostic; its successfully retried build remains in the primary accuracy. Predictions use a
+different batch of 50,000 marginal queries and 50,000 query pairs. Intervals resample keysets
+with pooled accepted-matrix weighting: one keyset has seven retained repetitions and the others
+eight. Residuals are observed minus predicted. For the rare-minority profile, the mean residual is 0.003480 [0.000117, 0.007031] and the second-moment residual is 0.000299 [0.0000257,
+0.000596]. These pointwise 95% paired whole-keyset bootstrap intervals exclude zero. The 𝛽2
+estimate subtracts iid finite-query noise, an approximation for distinct pseudorandom keys; estimated query Monte Carlo error does not explain the residuals’ size.
+A follow-up fixes four matrices and finite pools of 1,024 queries, then evaluates 32,768 fresh
+assignments (4,096 per matrix and stored profile) against exact finite-pool targets, including all
+ordered query pairs and their diagonals. Here the pointwise 95% normal intervals quantify assignment uncertainty conditional on the fixed matrices and pools. All twelve pooled intervals
+include zero residual; these cover two profiles, three nonzero output characters and two moments.
+One of 48 per-matrix intervals excludes zero. Production cross-checks verify 240,000 member
+and 49,152 query values. This supports conditional consistency of formulas and code, but tests
+a different target quantity. It does not resolve the original discrepancy or validate a general law
+across builds. The observed classification counts stand separately from that incomplete explanatory check.
+Diagnostic on the original cohort. A subsequent diagnostic retained all 191 original matrices and their original 100,000-query batches. For the sign that is +1 on decoded label 0 and −1
+otherwise, the exact uniform-reassignment expectation on those batches changed the rare-profile
+first-moment prediction by only 0.0000147, leaving a residual of 0.0034652. This reference averages uniformly over fixed-count label assignments, not over generator seeds. For 𝑀 = 191
+matrices, let 𝜇𝑖 be that matrix’s exact conditional expectation and 𝑦𝑖𝑟 its observed sign mean for
+fresh assignment 𝑟, with 𝑅 = 256. One conditional cohort takes assignment index 𝑟 across all
+matrices:
+𝑀
+𝑅
+∑︁
+∑︁
+−1
+−1
+Δ𝑟 = 𝑀
+(𝑦𝑖𝑟 − 𝜇𝑖 ),
+Δ=𝑅
+Δ𝑟 .
+𝑖=1
+
+593
+594
+595
+
+𝑟=1
+
+The original residual uses the original assignment at each matrix instead. Extremeness compares |Δ𝑟 | with the absolute original residual. For the pooled interval, first average over all 𝑅
+assignments within each matrix; resample the 24 keysets 20,000 times, keeping every matrix
+18
+
+PeerJ Computer Science: submission manuscript
+
+596
+597
+598
+599
+600
+601
+602
+603
+604
+605
+606
+607
+608
+609
+610
+611
+612
+
+7 November 2026
+
+and assignment in each selected keyset, and divide the summed residuals by the number of included matrices. This preserves the seven- versus eight-matrix cluster sizes. The linear percentile
+convention and seed are specified in Data S2’s cohort_study.py and frozen manifest. The
+pooled residual Δ was 0.0001662, with a descriptive 95% whole-keyset bootstrap interval of
+[−0.0000244, 0.0003436]. None of the 256 conditional cohort replicates was as far from that
+reference expectation as the original realization. The smoothed rank fraction is 1/257; under an
+independent-replicate Monte Carlo idealization, the 95% binomial interval for the conditional
+exceedance probability is [0, 0.01431]. These post hoc, generator-specific summaries are not
+a confirmatory 𝑝-value or proof of zero tail probability; deterministic seed derivation does not
+prove independence or exact uniform reassignment.
+This diagnostic rules out the different prediction-query batch as the main numerical explanation
+and confirms exact replay of the original counts. It does not establish why the original assignment realization is unusual, resolve the second-moment residual, or validate a general law across
+builds. The same noncryptographic generator family is used throughout. Intervals containing
+zero are not equivalence tests. The protocol, description erratum, raw outputs and independent
+agent checks are provided in Data S2. This qualification does not strengthen the article’s central
+claim.
+
+19
+
+

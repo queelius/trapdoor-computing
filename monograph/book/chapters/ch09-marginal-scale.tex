@@ -103,7 +103,7 @@ currency (\Cref{tab:levers}).
 \toprule
 Lever & Mechanism & Cost \\
 \midrule
-Noise injection & mix in filler queries, fraction $1-\rho$ & bandwidth; signal diluted by $\rho^2$ \\
+Noise injection & mix in filler queries, fraction $1-\rho$ & bandwidth \\
 Multiplicity & $K(x) \propto D(x)$ encodings per value & space, $\sum_x K(x)$ tokens \\
 Granularity & encode tuples jointly (entanglement $p$) & space $O(\lvert Y\rvert^{p})$ \\
 \bottomrule
@@ -112,22 +112,32 @@ Granularity & encode tuples jointly (entanglement $p$) & space $O(\lvert Y\rvert
 
 \paragraph{Noise injection.}
 Pad the query stream with filler drawn uniformly from $\mathrm{im}(\enc)$, so
-that a real query (from $D$) appears with probability $\rho$ and filler with
+that a real token (with law $Q$ induced by $D$) appears with probability $\rho$ and filler with
 probability $1 - \rho$. The observed token distribution is then the mixture
-$\rho D + (1 - \rho) U_{\mathrm{im}}$, and its entropy is the entropy of that
+$\rho Q + (1 - \rho) U_{\mathrm{im}}$, and its entropy is the entropy of that
 mixture,
 \[
-  H_{\mathrm{mix}} = H\bigl(\rho D + (1 - \rho) U_{\mathrm{im}}\bigr),
+  H_{\mathrm{mix}} = H\bigl(\rho Q + (1 - \rho) U_{\mathrm{im}}\bigr),
 \]
 which rises toward $H^{*}$ as $\rho \to 0$. This is the quantity the
 untrusted machine actually sees, and it is \emph{not} the source-plus-label
-sum $h_2(\rho) + \rho H(D) + (1-\rho) H^{*}$ that one might write down: that
+sum $h_2(\rho) + \rho H(Q) + (1-\rho) H^{*}$ that one might write down: that
 sum is the joint entropy of the token \emph{with} the real-or-filler label,
 a label the untrusted machine never observes, so it over-counts the token entropy
-by the entropy of the hidden label and is only an upper bound. The cost is
-that filler consumes bandwidth, and that injected noise dilutes any
-signal an adversary could estimate by a factor $\rho^{2}$ in Fisher
-information, slowing estimation rather than stopping it.
+by $H(B\mid C)$, the conditional entropy of the hidden real/filler label $B$ given the observed token $C$, and is only an upper bound. The cost is
+that filler consumes bandwidth. For a differentiable finite family
+$Q_\theta$ and parameter-independent filler $U$, the mixture's Fisher
+information is
+\[
+ J_\rho(\theta)=\rho^2\sum_c
+ \frac{(\partial_\theta Q_\theta(c))^2}
+ {\rho Q_\theta(c)+(1-\rho)U(c)}.
+\]
+This is generally not $\rho^2 J_1(\theta)$: the denominator changes.
+The formula assumes a scalar parameter and positive denominators;
+fixed positive filler on a finite alphabet gives an $O(\rho^2)$
+small-$\rho$ regime when the derivatives are finite. It is not a
+universal dilution factor for every observation or parameter model.
 
 \paragraph{Multiplicity.}
 Assign each value $K(x) \propto D(x)$ encodings, the homophonic prescription
@@ -168,7 +178,7 @@ workload, the Entropy Ratio paper drives $e$ from about $0.72$ on the raw
 construction to about $0.94$ under homophonic multiplicity combined with
 noise injection, at roughly $1.05\times$ the space and $1.5\times$ the
 bandwidth.\footnote{The case-study figures, computed with the mixture entropy
-$H(\rho D + (1-\rho)U_{\mathrm{im}})$ above and verified numerically, are
+$H(\rho Q + (1-\rho)U_{\mathrm{im}})$ above and verified numerically, are
 Table 4 of \cite{towell2026maxconf}.} The marginal scale, in other words, is
 not only measurable but tunable: a designer can buy a known increase in
 entropy ratio for a known price in space and bandwidth.
@@ -180,10 +190,9 @@ The entropy ratio, the Fannes bridge, and the three reduction constructions
 are the Entropy Ratio paper's, summarized here under this part's
 state-and-point posture; the proofs are in \cite{towell2026maxconf}. Four of
 the book's mathematical landmines are carried in this chapter and are worth
-recording as such: the bridge is Fannes-Audenaert and \emph{linear} in
-$\delta$, not Pinsker and quadratic; the homophonic prescription is
+recording as such: the bridge is Fannes-Audenaert, with a binary-entropy term and a term proportional to $\delta$, not a quadratic Pinsker bound; the homophonic prescription is
 $K(x)\propto D(x)$, not its inverse; the noise-injection entropy is the
-mixture entropy $H(\rho D + (1-\rho)U_{\mathrm{im}})$, not the source-plus-label
+mixture entropy $H(\rho Q + (1-\rho)U_{\mathrm{im}})$, not the source-plus-label
 sum; and the entropy ratio is normalized by $H^{*} =
 \log_2\lvert\mathrm{im}(\enc)\rvert$, image-relative, not by the ambient $n$.
 The binary-testing qualification of \Cref{rem:le-cam-marginal} requires

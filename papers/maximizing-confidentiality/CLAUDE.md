@@ -118,3 +118,8 @@ The two **active** images are `img/finite_sample_gap.png` and `img/newsgroups_ho
 This paper sits inside the `trapdoor-computing/` monorepo. The parent `CLAUDE.md` covers the broader provenance: the cipher-maps formalism source of truth (`foundations/`, `formalism/`), the trusted/untrusted model, and the explicit rule against drifting toward ORAM/FHE/simulation-based formalisms. If a session involves cross-paper reasoning or you encounter mentions of "oblivious computing" (the old name), read it.
 
 There is also a sibling paper at `../adaptive-trapdoor/` (idea-stage scaffold, no draft yet) that addresses confidentiality maintenance under distributional drift. It builds on this paper as background.
+
+
+## Correction amendment: 15 November 2026
+
+Earlier readiness claims and orbit/tag/chain/universal semantic-recovery implications are superseded by [CORRECTIONS-2026-11-15.md](CORRECTIONS-2026-11-15.md). Read that notice and the shared correction dossier before resuming. The manuscript is not publication-ready; the dated amendment is a bounded repair, not a complete correctness certification.

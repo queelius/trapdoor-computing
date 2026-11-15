@@ -346,3 +346,8 @@ The formula is correct in both files; the empirical numbers are
 correct in both files; only the defender-vs-attacker direction reading
 is reversed in both files. Fixing one without the other will leave a
 visible inconsistency.
+
+
+## Correction amendment: 15 November 2026
+
+Earlier readiness claims and orbit/tag/chain/universal semantic-recovery implications are superseded by [CORRECTIONS-2026-11-15.md](../CORRECTIONS-2026-11-15.md). Read that notice and the shared correction dossier before resuming. The manuscript is not publication-ready; the dated amendment is a bounded repair, not a complete correctness certification.

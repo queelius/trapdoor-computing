@@ -42,6 +42,32 @@ Code--Data Duality in Trapdoor Computing}
 
 \begin{document}
 \maketitle
+\begin{quote}
+\textbf{Correction and release status: 15 November 2026.}
+
+The inherited orbit entropy bound and per-element list-confidentiality claim are withdrawn. The XOR recurrence $k_{i+1}=k_i\mathbin{\mathrm{XOR}}h(y_i)$ cannot realize every list: $[a,a,b]$ with $b\ne a$ forces $k_2=k_0$, hence a deterministic map returns $a$ again. This is cancellation for every hash, not a collision event. Per-occurrence representations require a new construction and analysis; premature sentinel termination is not realization of the requested list.
+
+Let $X$ be the latent input, $S$ the secret, $R$ fresh randomness,
+$A$ the released artifacts, $Z$ auxiliary information, and $T$ the complete
+labeled observation (including equality outcomes and stopping behavior).
+Specify their joint law and use $H(X\mid A,Z,T)$ for residual uncertainty.
+Fixed-artifact and averaged-over-secret claims differ. If, conditional on
+every $(A=a,Z=z)$, the complete $T$ has at most $M(a,z)$ possible values,
+then
+\[
+H(X\mid A,Z,T)\geq H(X\mid A,Z)-\mathbb E[\log_2 M(A,Z)].
+\]
+A realized orbit is not that alphabet. For $|I|>1$, $H(Q)/\log_2|I|$
+measures flatness on populated support $I$; for $|I|=1$ it is undefined.
+These amendments do not certify the remaining manuscript. Unrevised
+claims below in the withdrawn categories are retained as draft history,
+not as established results.
+
+See the companion file \texttt{CORRECTIONS-2026-11-15.md} for the
+shared correction dossier and resumption instructions.
+\end{quote}
+\clearpage
+
 
 \begin{abstract}
 A cipher value is opaque data; a cipher map is opaque code. We show
@@ -257,6 +283,8 @@ and $c$, not on the latent function or the trapdoor.
 
 \begin{theorem}[Orbit-closure bound~{\cite[Thm.~5.3]{towell2026algebraic}}]
 \label{thm:orbit-bound}
+\par\noindent\textbf{Amendment (15 November 2026): Withdrawn; a realized orbit does not bound the alphabet of complete labeled observations.}\par
+
 Let $X$ be the latent value encoded by $c$, drawn from the trusted
 machine's input distribution, and let the untrusted machine's
 observation after probing $c$ with $F$ be a random variable supported
@@ -510,6 +538,8 @@ structure is a cipher map} literally true and not merely a slogan.
 %% ====================================================================
 \section{Designed Orbits: Data Structures via Hash Chains}
 \label{sec:designed-orbits}
+\par\noindent\textbf{Amendment (15 November 2026): The general list-realization claim in this section is withdrawn: [a,a,b] with b different from a forces the repeated key k2=k0.}\par
+
 %% ====================================================================
 
 Where algebraic-cipher-types reads an orbit as a \emph{leakage}
@@ -712,6 +742,8 @@ the position of \Cref{thm:orbit-bound} with the operation set $F =
 
 \begin{proposition}[Per-element confidentiality of an orbit list]
 \label{prop:per-element}
+\par\noindent\textbf{Amendment (15 November 2026): Withdrawn; neither the general XOR list realization nor its inherited orbit confidentiality bound is valid as stated.}\par
+
 Let $X_i$ be the latent value of the $i$-th element, drawn from the
 trusted machine's per-element input distribution, and let the
 untrusted machine's observation be the reached orbit of size $L+1$.
