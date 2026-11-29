@@ -21,7 +21,7 @@ thesis:
   refined: 2026-06-03
 
 prior_art:
-  last_survey: null
+  last_survey: 2026-06-04
   key_references:
     - "abelson1996sicp: SICP closures-as-data, homoiconicity"
     - "landin1964mechanical: Landin SECD, closures as captured environments"
@@ -31,6 +31,7 @@ prior_art:
     - "wang2014oblivious: oblivious data structures (contrast: access-pattern hiding vs structure-as-cipher-map)"
     - "goldreich1996software: ORAM (contrast)"
   gaps: "Need: homoiconicity / reflection literature beyond SICP; functional data structures (Okasaki); oblivious data structure successors; possibly a hash-chain / authenticated-data-structure reference for the XOR-orbit construction. Confirm wang2014oblivious author list and venue before submission."
+  survey_notes_2026_06_04: "Review-time survey (literature-context.md). Core construction (data structure as the orbit of a single function under a payload-accumulating XOR hash chain, info-theoretic per-element leakage by orbit size) is NOVEL against surveyed work. wang2014oblivious metadata CONFIRMED correct. Recommended defensive citations: authenticated data structures (Naor-Nissim 1998, Tamassia 2003) to distinguish integrity-linking from confidentiality-orbiting; hash-chain fractal traversal (Jakobsson ISIT 2002, Coppersmith-Jakobsson FC 2002) for the checkpoint optimization. Suggestion-level: SSE/STE leakage-function tradition (Curtmola 2006, Cash 2014, Chase-Kamara 2010); g-leakage citation (Alvim et al. CSF 2012)."
 
 experiments: []
 
@@ -42,7 +43,32 @@ venue:
     - "TCC (Theory of Cryptography Conference)"
     - "IACR ePrint (technical report)"
 
-review_history: []
+review_history:
+  - date: 2026-06-04
+    type: multi-agent
+    recommendation: minor-revision
+    findings:
+      critical: 0
+      major: 3
+      minor: 8
+      suggestions: 5
+    location: .papermill/reviews/2026-06-04/
+    summary: >-
+      Strong honest first draft; genuine contribution (designed orbits + code-data
+      duality over a secret), proved core correct, conjecture honestly scoped,
+      positioning fair, builds clean. Three majors, all addressable without new
+      research: (MAJ-1) collision handling as written ("reposition the sentinel")
+      truncates fixed-payload data, fix is to re-seed the starting key (the paper's
+      own O(L^2 2^-n) bound supplies the existence argument); (MAJ-2) iterator
+      advance stated two non-equivalent ways (line 526 broken order vs line 542
+      correct order); (MAJ-3) wrong cross-reference, cipher Boolean cited as
+      [Sec.~7.1]{towell2026algebraic} but it is Def 6.1 / Sec 6.1 (Sec 7 is
+      Discussion). All other 13 external cross-references verified correct against
+      sibling-paper .aux files. Minors: per-element-budget justification, untrusted
+      termination under-specified, n symbol collision, list-vs-map example label,
+      internal Cref at line 590 points to def:orbit not the list construction,
+      missing authenticated-data-structure distinction, un-credited checkpoint
+      traversal technique.
 
 related_papers:
   - path: ~/github/trapdoor-computing/papers/cipher-maps
@@ -113,6 +139,41 @@ constructions. Builds clean (exit 0, 0 LaTeX errors, 0 undefined refs,
 0 provenance leaks (no notebook/.hpp/class-name/filesystem references),
 0 forbidden crypto macros, information-theoretic model throughout.
 
+### Multi-agent review (2026-06-04)
+
+Reviewed in `.papermill/reviews/2026-06-04/` (unified `review.md` +
+seven specialist reports + literature-context.md). Recommendation:
+**minor-revision**. 0 critical, 3 major, 8 minor, 5 suggestions; 0
+disagreements among specialists. Every cross-reference checked against
+sibling-paper `.aux` ground truth. The three majors to address before
+the next pass:
+
+1. **MAJ-1 (methodology/logic): collision handling truncates data.**
+   §5 lines 559-571 / §6 767-780. "Reposition the sentinel" to dodge a
+   key-sequence self-collision drops the payloads after the collision
+   (payloads are fixed inputs; the key sequence is determined). Fix:
+   re-seed the starting key (and per-element representation indices) so
+   the induced prefix k_0..k_L is repetition-free; exists w.h.p. by the
+   paper's own O(L^2 2^-n) bound. Restores the "clean chain of length L"
+   the leakage analysis needs.
+2. **MAJ-2 (logic/prose): iterator advance stated two ways.** Line 526
+   `h ^= h(y); y = f-hat(h)` (broken order) vs line 542
+   `y <- f-hat(k); k <- k ^ h(y)` (correct, matches the recurrence).
+   Fix line 526 to `y = f-hat(h); h ^= h(y)`.
+3. **MAJ-3 (citation): wrong cross-reference.** Line 350 cites cipher
+   Boolean as `[Sec.~7.1]{towell2026algebraic}`; it is **Def 6.1 / §6.1**
+   (§7 is Discussion). Change to `[Def.~6.1]`.
+
+Plus minors (per-element-budget justification clause, untrusted-side
+sentinel detection, n symbol collision in Prop 6.1, list-vs-map example
+label in §4, internal `\Cref{def:orbit}` at line 590 should point to the
+list construction, authenticated-data-structure distinction in §9,
+credit the checkpoint = fractal-traversal technique) and suggestions
+(right-size the dispatch-pattern claim, SSE/STE leakage-function
+neighbour, g-leakage citation, two-level map leakage note, acknowledge
+the ROM ingredient in Scope). Build, provenance, novelty, and
+positioning all came back clean.
+
 ### Drafting pass (2026-06-03)
 
 Expanded the skeleton end to end. Section construction and the
@@ -154,20 +215,20 @@ cited by the rekeying paper).
 
 ## Next Actions
 
-1. Slim cipher-rekeying: remove the dispatch pattern and the heavy
-   cipher-data-structure material; keep only the lightweight
-   "closures over a secret" framing rekeying needs; demote its
-   contribution 1 to point here.
-2. Draft §5 (designed orbits) in full from FUTURE-RESEARCH idea 2:
-   the list construction, two-level maps, indexed vectors, the
-   single-map-many-structures point.
-3. Draft §6 (leakage): prove the length / order / per-element bounds.
-4. Draft §7 (code is data): restate the cipher exponential identity
-   and make the two-directions-one-carrier point precise.
-5. Prior-art survey: homoiconicity/reflection, oblivious + functional
-   data structures; confirm wang2014oblivious metadata.
-6. Decide title and directory final name (cipher-closures vs
-   designed-orbits); register the canonical bibkey for self-citation.
+1. Address the three review majors (MAJ-1 collision/re-seed, MAJ-2
+   iterator-advance ordering, MAJ-3 cipher-Boolean cross-reference).
+   See `.papermill/reviews/2026-06-04/review.md`.
+2. Sweep the eight minors (notably the line-590 internal `\Cref`, the
+   `n` symbol collision in Prop 6.1, untrusted-side sentinel detection,
+   and the authenticated-data-structure distinction in §9).
+3. Slim cipher-rekeying: confirm the dispatch/data-structure material is
+   fully removed there and its contribution 1 points here (the deferral
+   text is already present; verify after MAJ edits land).
+4. Prior-art: add the recommended defensive citations (Naor-Nissim,
+   Tamassia; Jakobsson, Coppersmith-Jakobsson) and decide on the
+   suggestion-level ones (SSE/STE; g-leakage).
+5. Decide venue; once chosen, run the venue class/style/page-limit pass
+   (format-validator flagged this as deferred while target is null).
 
 ## Provenance
 

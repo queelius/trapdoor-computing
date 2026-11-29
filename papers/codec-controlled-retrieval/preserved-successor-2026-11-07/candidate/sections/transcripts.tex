@@ -1,0 +1,52 @@
+Fix the stored keyset and a common distribution on keys known to be nonmembers.
+Let $\mathcal B$ be a complete realized build: the solution matrix $Z$, hash seed,
+and all other parameters needed to determine lookup. Let $P_{\mathcal B}$ be its
+decoded output law under this key distribution. In an ideal experiment with independent
+key draws, answers are independent conditional on $\mathcal B$. Repeated keys cause
+no problem: each answer is a deterministic
+function of its independently drawn key. But the experiment first draws a build, then
+keeps it fixed. Under profile $h\in\{0,1\}$, the output-only transcript law is
+\begin{equation}\label{eq:mixture}
+ T_{h,q}=\E_{\mathcal B\mid h}[P_{\mathcal B}^{\otimes q}],
+ \qquad\text{generally not }(\E_{\mathcal B\mid h}P_{\mathcal B})^{\otimes q}.
+\end{equation}
+For equally likely hypotheses and one observed output, optimal advantage in the
+convention $2\Pr(\text{correct})-1$ is total variation between the two output laws.
+For $q$ observations it is the TV between the two transcript laws instead.
+
+\paragraph{A worked counterexample.}
+Service A always chooses a fair coin at construction. Service B chooses a coin with
+heads probability 0.4 or 0.6, equally likely, once at construction. Each subsequent
+query flips that chosen coin. One answer is fair under both services. The mean TV
+between an A build and a B build is 0.1. The mean TV between two independent B
+builds is also 0.1: half the pairs coincide and half differ by 0.2. Nevertheless,
+with sufficiently many flips, $|\widehat p-0.5|>0.05$ distinguishes B from A with
+error tending to zero. The A-to-A distance is zero; the example specifically refutes
+using the noisier profile's rebuild baseline as a ceiling on inference.
+
+\begin{proposition}[What long output-only transcripts identify]\label{prop:mixture}
+For a finite decoded alphabet, let $\mathcal M_h$ be the distribution of $P_{\mathcal B}$ under
+profile $h$. In the conditionally iid experiment of \eqref{eq:mixture},
+$\TV(T_{0,q},T_{1,q})$ is nondecreasing in $q$ and converges to
+$\TV(\mathcal M_0,\mathcal M_1)$.
+\end{proposition}
+\begin{proof}
+Truncation of a transcript cannot increase TV. Sampling an infinite iid sequence from
+its law is a channel, giving an upper bound by $\TV(\mathcal M_0,\mathcal M_1)$.
+The empirical frequencies recover that law almost surely, giving the reverse bound
+for infinite sequences. Finite-prefix TV converges to infinite-sequence TV by
+$L^1$ convergence of the conditional signed density under the sum of the two sequence
+measures. This proves the stated limit.
+\end{proof}
+
+The coin services are explanatory, not fitted ribbon ensembles. The experiment asks
+whether a simple statistic estimates a persistent, profile-related difference between
+actual builds. Its query keys are distinct and pseudorandom, rather than ideal iid
+draws. Under ideal uniform 64-bit sampling, the with/without-replacement coupling
+error is at most $q(q-1)/2^{65}$, about $2.71\cdot10^{-10}$ at $q=100{,}000$; this does
+not prove that the experimental generator or hash behaves as independent randomness.
+
+The classifier discards query identities. An observer who retains them or selects
+queries adaptively can have a richer view. Proposition~\ref{prop:mixture} is not an
+upper bound for that view. A full adaptive guarantee requires conditional joint-law
+reasoning, not equal unconditional marginals or a small per-answer TV estimate.

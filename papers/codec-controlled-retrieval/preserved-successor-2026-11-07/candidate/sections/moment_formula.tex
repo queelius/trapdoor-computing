@@ -1,0 +1,22 @@
+The explanatory check uses a different exact description that does apply to any
+specified query law independent of the stored assignment. Fix full-row-rank $A$ and
+the deterministic linear zero-fill right inverse $B$, so $AB=I_n$ and $Z=BC$.
+A query row $a$ has influence $\lambda(a)=aB\in\F^n$. For a fixed nonzero output
+character, let $h$ stored rows have sign $-1$ and $n-h$ have sign $+1$, uniformly
+permuted. If a query selects $t$ stored rows through $\lambda$, its expected parity is
+\[
+ F_{n,h}(t)=\frac{\sum_j(-1)^j\binom hj\binom{n-h}{t-j}}{\binom nt}.
+\]
+This is the parity expectation of a hypergeometric count. With $\beta(C)$ the
+query-mean character for one assignment and independent queries $a,a'$ from the
+specified law,
+\[
+ \E_C\beta=\E_a F_{n,h}(|\lambda(a)|),\qquad
+ \E_C\beta^2=\E_{a,a'}F_{n,h}(|\lambda(a)+\lambda(a')|).
+\]
+The second identity follows because repeated selected indices cancel in a product
+of parities. These are conditional identities, not predictions from $n$ and minority
+frequency alone. Sampled query spectra introduce additional uncertainty. Value-dependent
+retries or conditioning on consistency of a rank-deficient system can change the
+assignment law and invalidate this conditioning. The following unresolved comparison
+must therefore remain separate from the directly observed classification result.

@@ -1,0 +1,84 @@
+% Chapter 14: Open Problems and the Next Program
+% DEFINES: ch:open-problems; sec:internal-frontiers, sec:field-arrives,
+%   sec:next-program, sec:closing, sec:ch14-notes; tab:directions
+% REFERENCES (backward): thm:orbit-bound, rem:active-vs-marginal,
+%   thm:not-approximate, rem:control-flow, thm:joint-recovery, tab:hiding,
+%   sec:measured-not-negligible
+% This is the book's closing chapter: a roadmap, not new results.
+
+\chapter{Open Problems and the Next Program}
+\label{ch:open-problems}
+
+A book that builds a framework owes a closing account of what the framework
+does not yet do. This chapter is that account, and it is deliberately a
+roadmap rather than a results chapter: it collects the problems the
+preceding parts left open, places the framework in the field that has grown
+up around it, and sketches the next program of original research. The thread
+that started in \Cref{sec:measured-not-negligible}, that confidentiality
+should be measured rather than assumed negligible, ends here as a research
+agenda.
+
+\section{The Internal Frontiers}
+\label{sec:internal-frontiers}
+
+The sharpest open problems are the ones the framework raises about itself.
+Several were flagged in place as the chapters passed them.
+
+The first task is to repair the observation model, not to tighten an
+established orbit-size bound. \Cref{thm:orbit-bound} now bounds an explicitly
+specified transcript alphabet; the full-view orbit inference is withdrawn.
+Latent semantic partition learning in \Cref{thm:joint-recovery} remains
+unproved. Native query laws must be checked against fixed builds, as in
+\Cref{thm:span-output}. Repeated-payload list correctness, key correlations,
+retained tables and recognizable stopping conditions also require resolution.
+These are correctness and release blockers, not merely optional extensions.
+
+\section{The Field Arrives}
+\label{sec:field-arrives}
+
+The framework should be compared with searchable encryption, quantitative
+information flow, probabilistic data structures and private inference using
+matched observer models and costs. The June survey is a starting point for
+that comparison, not a verification of novelty or external validation.
+Claims that the field has converged on this program or that its strongest
+privacy theorems are established are not endorsed by this correction.
+
+\section{The Next Program}
+\label{sec:next-program}
+
+A bounded next goal is a reproducible, corrected tutorial edition. Its
+value can be synthesis and explicit construction limits without a claim of
+foundational novelty. Native linear retrieval should be studied under its
+actual query and build law, not promoted from a rank calculation to a
+universal privacy result.
+
+\begin{table}[t]\centering
+\caption{Tasks before a corrected research release.}\label{tab:directions}
+\begin{tabular}{@{}p{.35\textwidth}p{.53\textwidth}@{}}\toprule
+Task & Required evidence \\\midrule
+Full-view analysis & specified joint observer/key/artifact experiment \\
+Semantic recovery & proved partition identification, or an explicit limitation \\
+Native retrieval & fixed-build query-law tests and versioned controls \\
+Construction dependencies & repeated-value correctness and key-correlation audit \\
+Release packet & pinned source, reproduction, licenses and verified citations \\\bottomrule
+\end{tabular}\end{table}
+Adaptive multiplicity under drift remains a possible subsequent experiment.
+Its retained-encoding storage cost and update observations must be charged
+before claiming a privacy improvement or a novel contribution.
+
+\section{A Closing Word}
+\label{sec:closing}
+
+Cipher maps organize total computation on encoded values and several
+useful construction questions. Marginal flatness, correctness and semantic
+secrecy remain distinct. A designer needs a supported bound for the actual
+observer, including its repeated observations, rather than a scalar proxy.
+The present draft records those limits while preserving the program's
+trusted/untrusted quantitative-information setting.
+
+\section{Notes and Provenance}\label{sec:ch14-notes}
+The June roadmap depended on native structural frequency hiding and a
+full-view orbit bound that this revision withdraws. This revised agenda
+makes no theorem, novelty or publication-readiness claim. The dated
+frontmatter correction and shared dossier identify the bounded repair and
+the dependencies still awaiting review.

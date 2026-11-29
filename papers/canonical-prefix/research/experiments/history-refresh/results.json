@@ -1,0 +1,6299 @@
+{
+  "assumptions": {
+    "arithmetic": "Joint masses and posteriors are exact rational strings; mutual information uses floating point.",
+    "epochs": [
+      "C0=(X+K0,R0)",
+      "C1=(aX+K1,R1)"
+    ],
+    "field": {
+      "element_encoding": "binary coefficients; a is 2",
+      "order": 4,
+      "polynomial_binary": "0b111"
+    },
+    "keys": "Each distinct key group is independently uniform on GF(4).",
+    "observation": "Only the selected ciphertext/randomizer pairs and fixed regime are public.",
+    "randomizers": "R0 and R1 are independent uniform bits, independent of X and keys.",
+    "scope": "Finite exact channel regression; no adaptive, stateful, or general rekeying-security claim.",
+    "secret": "X is uniform on GF(4), independent of keys and randomizers."
+  },
+  "experiments": [
+    {
+      "cases": 64,
+      "channels": [
+        {
+          "joint_records": [
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            }
+          ],
+          "mutual_information_bits": 0.0,
+          "posterior_guessing": "1/4",
+          "prior_guessing": "1/4",
+          "scope": "epoch_0"
+        },
+        {
+          "joint_records": [
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            }
+          ],
+          "mutual_information_bits": 0.0,
+          "posterior_guessing": "1/4",
+          "prior_guessing": "1/4",
+          "scope": "epoch_1"
+        },
+        {
+          "joint_records": [
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 0
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 0
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 0
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 0
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 0
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 0
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 0
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 0
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 0
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 0
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 0
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 0
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 0
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 0
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 0
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 0
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 1
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 1
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 1
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 1
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 1
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 1
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 1
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 1
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 1
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 1
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 1
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 1
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 1
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 1
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 1
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 1
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 2
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 2
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 2
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 2
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 2
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 2
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 2
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 2
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 2
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 2
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 2
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 2
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 2
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 2
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 2
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 2
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 3
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 3
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 3
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 3
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 3
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 3
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 3
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 3
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 3
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 3
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 3
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 3
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 3
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 3
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1",
+              "secret": 3
+            },
+            {
+              "mass": "1/64",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1",
+              "secret": 3
+            }
+          ],
+          "mutual_information_bits": 2.0,
+          "posterior_guessing": "1",
+          "prior_guessing": "1/4",
+          "scope": "joint"
+        }
+      ],
+      "key_groups": [
+        0,
+        0
+      ],
+      "key_regime": "shared"
+    },
+    {
+      "cases": 256,
+      "channels": [
+        {
+          "joint_records": [
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            }
+          ],
+          "mutual_information_bits": 0.0,
+          "posterior_guessing": "1/4",
+          "prior_guessing": "1/4",
+          "scope": "epoch_0"
+        },
+        {
+          "joint_records": [
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/32",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            }
+          ],
+          "mutual_information_bits": 0.0,
+          "posterior_guessing": "1/4",
+          "prior_guessing": "1/4",
+          "scope": "epoch_1"
+        },
+        {
+          "joint_records": [
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 0
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 1
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 2
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 1,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 3,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 0
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 0
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            },
+            {
+              "mass": "1/256",
+              "observation": [
+                {
+                  "ciphertext": 0,
+                  "randomizer": 1
+                },
+                {
+                  "ciphertext": 2,
+                  "randomizer": 1
+                }
+              ],
+              "posterior": "1/4",
+              "secret": 3
+            }
+          ],
+          "mutual_information_bits": 0.0,
+          "posterior_guessing": "1/4",
+          "prior_guessing": "1/4",
+          "scope": "joint"
+        }
+      ],
+      "key_groups": [
+        0,
+        1
+      ],
+      "key_regime": "independent"
+    }
+  ],
+  "schema_version": 1,
+  "study": "history-refresh"
+}

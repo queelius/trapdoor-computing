@@ -1,0 +1,807 @@
+                       MITSUBISHI ELECTRIC RESEARCH LABORATORIES
+                                     http://www.merl.com
+
+
+
+
+                   Multiset-Partition Distribution Matching
+                Fehenberger, T.; Millar, D.S.; Koike-Akino, T.; Kojima, K.; Parsons, K.
+                                       TR2018-168        December 27, 2018
+
+
+
+
+                                              Abstract
+    Distribution matching is a fixed-length invertible mapping from a uniformly distributed bit
+    sequence to shaped amplitudes and plays an important role in the probabilistic amplitude
+    shaping framework. With conventional constant composition distribution matching (CCDM),
+    all output sequences have identical composition. In this paper, we propose multisetpartition
+    distribution matching (MPDM) where the composition is constant over all output sequences.
+    When considering the desired distribution as a multiset, MPDM corresponds to partitioning
+    this multiset into equal-size subsets. We show that MPDM allows to address more output
+    sequences and thus has lower rate loss than CCDM in all nontrivial cases. By imposing some
+    constraints on the partitioning, a constructive MPDM algorithm is proposed which comprises
+    two parts. A variable-length prefixof the binary data word determines the composition to be
+    used, and the remainder of the input word is mapped with a conventional CCDM algorithm,
+    such as arithmetic coding, according to the chosen composition. Simulations of 64-ary quadra-
+    ture amplitude modulation over the additive white Gaussian noise channel demonstrate that
+    the block-length saving of MPDM over CCDM for a fixed gap to capacity is approximately a
+    factor of2.5 to 5 at medium to high signal-to-noise ratios (SNRs).
+
+      IEEE Transactions on Communications
+
+
+
+
+This work may not be copied or reproduced in whole or in part for any commercial purpose. Permission to copy in
+whole or in part without payment of fee is granted for nonprofit educational and research purposes provided that all
+such whole or partial copies include the following: a notice that such copying is by permission of Mitsubishi Electric
+Research Laboratories, Inc.; an acknowledgment of the authors and individual contributions to the work; and all
+applicable portions of the copyright notice. Copying, reproduction, or republishing for any other purpose shall require
+a license with payment of fee to Mitsubishi Electric Research Laboratories, Inc. All rights reserved.
+
+                         Copyright c Mitsubishi Electric Research Laboratories, Inc., 2018
+                                 201 Broadway, Cambridge, Massachusetts 02139
+T. FEHENBERGER et al.: MULTISET-PARTITION DISTRIBUTION MATCHING                                                                                               1
+
+
+
+
+                  Multiset-Partition Distribution Matching
+         Tobias Fehenberger, Member, IEEE, David S. Millar, Member, IEEE, Toshiaki Koike-Akino, Senior
+         Member, IEEE, Keisuke Kojima, Senior Member, IEEE, and Kieran Parsons, Senior Member, IEEE
+
+
+
+   Abstract—Distribution matching is a fixed-length invertible                    Various techniques have been devised to integrate prob-
+mapping from a uniformly distributed bit sequence to shaped                    abilistic shaping into a coded modulation system (see [8,
+amplitudes and plays an important role in the probabilis-                      Sec. II] for a review). Recently, probabilistic amplitude shap-
+tic amplitude shaping framework. With conventional constant-
+composition distribution matching (CCDM), all output sequences                 ing (PAS) [8] has been proposed in which the shaping blocks
+have identical composition. In this paper, we propose multiset-                are placed outside the forward error correction (FEC) encoder
+partition distribution matching (MPDM) where the composition                   and decoder (see Fig. 1). This reverse-concatenation principle
+is constant over all output sequences. When considering the                    allows a seamless integration into existing BICM systems
+desired distribution as a multiset, MPDM corresponds to parti-                 that, for complexity reasons, typically employ binary FEC
+tioning this multiset into equal-size subsets. We show that MPDM
+allows to address more output sequences and thus has lower                     and avoid demapper-decoder iterations. Since its proposal,
+rate loss than CCDM in all nontrivial cases. By imposing some                  PAS has attracted a lot of attention, particularly in fiber-
+constraints on the partitioning, a constructive MPDM algorithm                 optic communications [9]–[13]. We focus on PAS as shaping
+is proposed which comprises two parts. A variable-length prefix                framework in this paper.
+of the binary data word determines the composition to be used,
+                                                                                  An integral subsystem of a PAS system is the mapping
+and the remainder of the input word is mapped with a conven-
+tional CCDM algorithm, such as arithmetic coding, according                    function from the uniformly distributed data bits to shaped
+to the chosen composition. Simulations of 64-ary quadrature                    amplitudes and its inverse mapping. In [8, Sec. V], constant-
+amplitude modulation over the additive white Gaussian noise                    composition distribution matching (CCDM) is employed.1 In
+channel demonstrate that the block-length saving of MPDM over                  simplified terms, CCDM is a fixed-length invertible operation
+CCDM for a fixed gap to capacity is approximately a factor of
+                                                                               that maps a block of Bernoulli- 12 distributed data bits to
+2.5 to 5 at medium to high signal-to-noise ratios (SNRs).
+                                                                               a sequence of shaped amplitudes [14]. Under the constant-
+  Index Terms—Distribution Matching, Probabilistic Amplitude                   composition principle, each output sequence must have an
+Shaping, Coded Modulation.
+                                                                               identical empirical distribution. The design of distribution
+                                                                               matchers that allow to approach channel capacity is closely
+                          I. I NTRODUCTION                                     related to homophonic coding, see the recent review [15] for
+                                                                               details.
+   The combination of high-order modulation, such as quadra-                      Although the principle is straightforward, designing
+ture amplitude modulation (QAM), and strong binary codes                       CCDMs suitable for real-time processing is challenging,
+(such as turbo-codes [1] or low-density parity-check (LDPC)                    largely for the following two reasons. Any finite-length DM
+codes [2]) that operate within a fraction of a decibel (dB) of                 fundamentally suffers from a rate loss that increases with
+the additive white Gaussian noise (AWGN) channel capacity                      decreasing length. Hence, it would be beneficial to have
+[3] have become standardized in many digital communica-                        CCDM block lengths of 500 shaped output symbols or more,
+tion systems. Bit-interleaved coded modulation (BICM) has                      as can be seen from, e.g., [14, Fig. 2]. The most widely used
+achieved near universal adoption, due to its low complexity                    algorithm for implementing CCDM is arithmetic coding [14,
+and close-to-optimal performance [4]. Most coded modulation                    Sec. IV], which is an inherently sequential algorithm. The
+systems employ uniform signaling where each constellation                      combination of sequential mapping and long block lengths
+point is sent with equal probability. A method to further in-                  currently makes a real-time implementation of CCDM a
+crease the information rates is to employ constellation shaping,               highly challenging task, particularly in the context of optical
+which gives signal-to-noise-ratio (SNR) improvements of up to                  fiber communications where symbol rates may be 30 GBaud
+1.53 dB for the AWGN channel [5, Sec. 4.1.3] [6, Sec. IV-B]                    or more. Hence, improved CCDM algorithms with reduced
+[7, Sec. IV-B]. In general, there are two flavors to constellation             serialism must be devised, or architectures must be sought
+shaping, which are geometric shaping (with equiprobable                        that allow to reduce the block length at equal performance.
+symbols drawn from an irregularly spaced constellation), and                   This paper is devoted to the latter.
+probabilistic shaping (non-uniformly distributed symbols with
+                                                                                  In this work, we examine distribution matching techniques
+a regular constellation). We focus on probabilistic shaping in
+                                                                               for which the constant-composition property of conventional
+this paper.
+                                                                               CCDM is lifted. Non-constant-composition DMs are based
+  T. Fehenberger was with Mitsubishi Electric Research Laboratories and        on the principle that the ensemble average over all output
+Technical University of Munich. He is now with the Signal Processing Sys-      sequences must have the desired composition, as opposed to
+tems Group, Eindhoven University of Technology (TU/e), The Netherlands.        the CCDM principle that every output has identical com-
+E-mail: tobias.fehenberger@ieee.org.
+  D. S. Millar, T. Koike-Akino, K. Kojima and K. Parsons are with Mitsubishi
+Electric Research Laboratories. E-mails: millar@merl.com; koike@merl.com;        1 Note that PAS is not restricted to the use of algebraic distribution matchers
+kojima@merl.com; parsons@merl.com.                                             (DMs) such as CCDM.
+T. FEHENBERGER et al.: MULTISET-PARTITION DISTRIBUTION MATCHING                                                                                              2
+
+
+
+position. While the removal of this constraint enables large                                                                  B1
+gains over CCDM in the range of block lengths where brute-             U                  Ã    Binary             FEC         ..                  X
+                                                                               DM                                               .      Mod
+force computation or numerical optimization are feasible, these                                Labeling          Encoding
+techniques are impossible in the block-length regime where                                                                    Bm
+low absolute rate loss is achievable. For example, a DM
+                                                                                                                                                     Channel
+with a sequence length of merely 10 symbols and 1.5 bits
+of entropy for 4 shaped amplitudes will select 215 sequences
+from a possible 220 . Due to the scaling of this combinatorial         Û      Inv.              Inv.              FEC          ..
+                                                                                               Labeling          Decoding        .   Demod
+problem, it is clear that we need to have a constructive                       DM                                                                  Y
+algorithm for efficiently generating non-constant-composition
+                                                                      Fig. 1. Diagram of the probabilistic amplitude shaping (PAS) building blocks.
+distribution matchers.                                                This paper studies finite-length distribution matchers (DMs) (gray boxes) that
+   We propose multiset-partition distribution matching                implement an invertible mapping function from the uniform data bits U to
+(MPDM), which forms output sequences that are equal-length            the shaped amplitudes Â. On the receiver side, an inverse DM undoes this
+                                                                      operation such that U = Û in the case of error-free FEC output. The PAS
+partitionings of a multiset with the desired distribution. In the     logic of combining shaped amplitudes with uniform sign bits is explained in
+binary-partitioning case, for example, we consider sequences          detail in [8, Sec. IV].
+which pairwise follow the target distribution. This set of
+sequences will have the set of CCDM sequences as a subset,
+                                                                      only since variable-length DMs have practical disadvantages
+and is therefore a generalization of CCDM. We demonstrate
+                                                                      such as varying buffer sizes. For finite-length DM, the target
+numerically that MPDM requires significantly shorter block
+                                                                      distribution P A must be quantized to P Ã such that the number
+lengths than CCDM at a particular rate loss, which facilitates
+                                                                      of occurrences of each amplitude is integer. Following [14],
+realization in hardware.
+                                                                      [22], this quantization is carried out to minimize informational
+   MPDM can be viewed as a well-balanced combination of
+                                                                      divergence between P A and P Ã. The resulting amplitudes Ã
+multiple CCDM instances that each have the same alphabet
+                                                                      have the probability mass function (PMF) P Ã, also referred
+size as the target distribution. It is thus fundamentally different
+                                                                      to as type [23, Sec. 11.1], [24, Sec. II], on the alphabet
+from bit-level distribution matching [16], [17] where the target
+                                                                      A = {a1, . . . , a | A | }.
+distribution is factorized such that parallel CCDMs can be
+                                                                         Consider a DM output sequence x n = {x1, x2, . . . , xn } of
+used for the constituent binary distributions. Our approach,
+                                                                      length n where each element x j with j ∈ {1, . . . , n} is chosen
+in contrast, is more general in that the alphabet size per
+                                                                      from A according to P Ã. The number of occurrences n (ai )
+CCDM remains unchanged. MPDM is thus compatible to
+                                                                      of an amplitude ai in the sequence x n is
+the aforementioned bit-level distribution matching, and also
+benefits from low-complexity CCDM implementations, such                   n (ai ) = { j : x j = ai } , j ∈ 1, . . . , n, i ∈ 1, . . . , |A|, (1)
+as those proposed in [18]–[21].                                                             Í|A |
+                                                                      and we have i=1               n (ai ) = n. In the following, we write ni
+   In order to simplify the implementation of MPDM, two
+                                                                      instead of n (ai ) to indicate the number of occurrences of the
+constraints on the choice of sequences are imposed. Firstly,
+                                                                      i th amplitude ai . We call the ordered set of occurrences C =
+pairwise partitioning is deployed where each constituent com-
+                                                                      {n1, . . . , n | A | } a composition, which has the type P Ã. We say
+position (and thus shaped-amplitude sequence) has a com-
+                                                                      that a sequence has composition C if (1) corresponds to C.
+plement such that their average has the desired composition.
+                                                                      The set of unique permutations of x n for a given C is referred
+By further requiring the number of sequences of a particular
+                                                                      to as type class [23, Sec. 11.1], and its size is the multinomial
+composition to be a power of 2, MPDM with a binary-tree
+                                                                      coefficient [23, Eq. (11.17)]
+structure is enabled. Hence, MPDM can be implemented by                                                                
+splitting the binary data word into a prefix that selects the                                            n                              n!
+                                                                                 M(C) =                                   =                               . (2)
+composition, and a payload that is mapped onto a symbol                                         n1, n2, . . . , n | A |     n1 ! n2 ! · . . . · n | A | !
+sequence in the conventional CCDM fashion. In this paper,
+we focus on implementation aspects and performance com-               B. Constant Composition Distribution Matching (CCDM)
+parisons of distribution matchers. A numerical analysis finds            In the CCDM approach [14], each of the 2k out-
+that pairwise tree-based MPDM achieves significantly lower            put sequences x n is of type P Ã, and we denote the
+rate loss and thus better AWGN performance than conventional          single typical CCDM output composition as Ctyp =
+CCDM. To the best of our knowledge, the proposed MPDM is              {nP Ã(a1 ), . . . , nP Ã(a | A | )}. The constant-composition mapping
+the first distribution matcher that lifts the constant-composition    of a uniform input sequence to a sequence that has Ctyp is
+principle for a fixed alphabet size.                                  denoted as fccdm (Ctyp ) and can, for example, be carried out
+                                                                      via arithmetic coding [14, Sec. IV]. The number of input bits
+    II. F UNDAMENTALS OF D ISTRIBUTION M ATCHING                      for CCDM of a particular Ctyp is given by
+                                                                                                                      
+A. Distribution Matching and Notation                                                               k = log2 M Ctyp ,                     (3)
+   A DM is an injective mapping from a sequence of length k           where b·c denotes rounding down to the closest integer. From
+of uniformly distributed data bits U to n shaped amplitudes.          (3), we can compute the finite-length rate loss [16, Eq. (4)]
+Its integration in the PAS framework is shown in Fig. 1.                                                 k
+We consider fixed-length block-wise distribution matching                                  Rloss = H Ã − ,                       (4)
+                                                                                                            n
+T. FEHENBERGER et al.: MULTISET-PARTITION DISTRIBUTION MATCHING                                                                                             3
+
+
+
+where H (·) denotes entropy in bits. The rate loss vanishes                                  Ctyp                       C1                        C2
+
+
+
+
+                                                                                n (ai )
+
+
+
+
+                                                                                                          n (ai )
+
+
+
+
+                                                                                                                                    n (ai )
+for large n [14, Eq. (23)], which means that an infinite-length
+CCDM can achieve the target rate without any rate loss. For
+distribution matching with fixed n and C, it is desirable to
+make k as large as possible to in order to minimize the
+rate loss. In the following, we introduce a new class of                                  a1 a2 a3 a4               a 1 a2 a3 a4              a1 a2 a3 a4
+distribution matcher that has a significantly smaller rate loss
+                                                                                Fig. 2. Illustration of non-constant composition for | A | = 4. Combining one
+than a conventional CCDM.                                                       sequence that has C1 and one that has C2 gives the target composition Ctyp .
+
+   III. M ULTISET-PARTITION D ISTRIBUTION M ATCHING                                                                                         
+A. Principle                                                                    for CCDM with n = 10, which gives the entropy H Ã =
+                                                                                1.85 bits. The total number of distinct sequences which have
+   MPDM is based on the observation that every possible                         this composition is M Ctyp = 12600. This determines the rate
+DM output sequence x n is not necessarily of type P Ã (or                      of the binary distribution matcher to be log2 (b12600c 2 )/10 =
+equivalently has the composition C) in order to achieve on                      1.3 bits per symbol. By (4), we have a rate loss Rloss of
+average the target distribution. As the input bits U are uni-                   1.85−1.3 = 0.55 bits for CCDM. By combining one sequence
+formly distributed and a DM establishes an injective mapping,                   that has C1 = {4, 2, 3, 1} and one of C2 = {4, 4, 1, 1}, the
+it is by the law of large numbers sufficient if the ensemble                    average behavior remains that of the original composition Ctyp .
+average of all output sequences has the target composition.2                    The number of distinct sequences with C1 and C2 are M(C1 ) =
+Thus, a general MPDM uses those output sequences whose                          12600 and M(C2 ) = 6300, respectively. If, in addition to Ctyp ,
+compositions Cl satisfy                                                         these two compositions are used, c1 = c2 = 6300 additional
+                     Í Ncomp                                                    sequences can each be generated such that (5) is fulfilled.
+                             cl · Cl !
+                       Í Ncomp
+                       l
+                                     = Ctyp,              (5)                   Hence, by considering all three compositions in Fig. 2, we
+                         l
+                                cl                                              may now use 12600 sequences from Ctyp ; 6300 sequences
+where l indexes the Ncomp possible compositions of the MPDM                     from C1 ; and 6300 from C2 — 25200 in total. This increases
+output sequences and cl is the number of occurrences of Cl                      the rate of the non-constant composition distribution matcher
+at the MPDM output, with 0 ≤ cl ≤ M(Cl ). The possible                          by 0.1 bit/symbol and reduces the rate loss from 0.55 bits to
+compositions Cl can be obtained by exhaustive search, and                       0.45 bits.
+the choice of cl depends on the partitioning constraints, see                      Suppose the number of input bits k and the DM output
+Sec. III-B for the binary (i.e., pairwise) case. The general                    length n is fixed. Then, the accumulated composition of all
+partitioning problem (5) states that the average type of all                    utilized output sequences is Cacc = 2k · Ctyp . The non-trivial
+sequences that are the output of a DM must be P Ã. The number                  problem is now to find the partitioning of Cacc into 2k integer
+of distinct compositions is given by                                            subsets while fulfilling (5) and obeying two constraints in the
+                                                                              subset selection: the sum of the integer elements in each subset
+                               n + |A| − 1                                      must be equal to n in order to have a fixed-length DM, and
+                    Ncomp =                  ,             (6)
+                                    n                                           each subset cannot occur more often than their multinomial
+which can be proven, for example, with the stars-and-bars                       coefficient M(C) (see (2)) such that an injective mapping
+technique [25, Sec. II-5].                                                      function is established.
+   MPDM can also be viewed in the context of the energy                            Example 2 (General MPDM): Consider a DM with k = 17,
+of an n-dimensional sphere [26]. In the CCDM approach, all                      n = 10, and P Ã = [0.4, 0.3, 0.2, 0.1]. We have Ctyp =
+output sequences are on the constant-energy surface of such a                   {4, 3, 2, 1}, and the accumulated composition is Cacc =
+sphere in the n-dimensional signal space, and, as pointed out                   {524288, 393216, 262144, 131072}. A general MPDM seeks to
+in [27, Sec. III-C], not all points on that surface are used. In                find those 217 out of the 220 possible DM output sequences
+contrast, MPDM combines spheres of different energy levels                      whose number of occurrences of each amplitude gives Cacc ,
+such that the target distribution P Ã is achieved at its output.3              i.e., that fulfills (5). By (6), there are Ncomp = 286 composi-
+As will be evaluated in detail in Sec. IV, this property gives                  tions for these sequences. The problem is equivalent to finding
+reduced rate loss compared to CCDM.                                             the non-unique integer sets (each of which corresponds to a
+   Example 1 (Non-Constant Composition): Figure 2 shows a                       particular C) that sum up to Cacc , given the constraints that
+set of figures demonstrating the concept of non-constant com-                   the sum over each set must be n = 10 and that each set occurs
+position. We have the typical composition Ctyp = {4, 3, 2, 1}                   at most M(C) times.
+                                                                                   Many partitioning problems are known to be NP-complete
+   2 This requires that many (possibly short) DM codewords constitute a FEC
+                                                                                [30, Sec. 3.1.5], yet algorithms giving approximate solutions
+codeword, which is assumed throughout this paper. A rigorous analysis of        with reasonable complexity are known for special cases [30,
+error exponents for variable-composition DM is an interesting open problem,
+in particular if there is a one-to-one correspondence between DM and FEC        Sec. 4.2]. While the exact complexity of the considered
+codewords.                                                                      constrained multiset partitioning problem is unknown to us,
+   3 This approach is different from indexing energy-bound sequences, as done
+                                                                                it also irrelevant since finding a solution does not lead to
+in [27]–[29]. MPDM uses only a subset of sequences, namely those that have
+a particular composition (and thus energy), which guarantees that the pre-      a constructive algorithm for MPDM design. In other words,
+defined target distribution is achieved for the average output sequence.        even if a solution to the partitioning problem could be found, it
+T. FEHENBERGER et al.: MULTISET-PARTITION DISTRIBUTION MATCHING                                                                                            4
+
+
+
+would remain a challenging task to establish an implementable                     implies that the total number of permutations for a pair
+mapping function between DM input and output sequences, in                        is governed by the constituent composition that has fewer
+particular if the DM dimensions prohibit the use of a lookup                      permutations. We denote the permutation count of a pair
+table. By imposing some structure onto the partitioning, a                        {Cl, C l } as
+construction of a MPDM device is made feasible at the                                              (               
+                                                                                                   2 · min M Cl , M C l , Cl , C l,
+expense of a slightly increased rate loss, as we will show next.                    M {Cl, C l } =                                     (8)
+                                                                                                     M Ctyp ,                 Cl = C l,
+B. Pairwise MPDM
+                                                                                  where the first case corresponds to non-degenerate pairs and
+   To facilitate the implementation of MPDM, we simplify                          the latter case is the degenerate CCDM “pair”. For a pairwise
+the general partitioning problem (5) by considering pairwise                      MPDM with Npairs distinguishable pairs {Cl, C l } that satisfy
+typical sequences only. Note that other structured partitioning                   (7), the total number of permutations is
+schemes, for instance into triples or quadruples, are also
+possible.4 In this pairwise case, we require that for every                                                       Õ
+                                                                                                                  Npairs              
+composition Cl , a complementary composition C l must exist                                            Nperms =            M {Cl, C l } .                (9)
+such that                                                                                                         l=1
+                       Cl + C l = 2 · Ctyp .                (7)                   Note that {Cl, C l } is invariant to permutations of the com-
+The unique pairs can be found in a relatively straightforward                     positions and switching the two compositions (i.e., {C l, Cl }
+fashion by exhaustive search, i.e., by cycling through all                        instead of {Cl, C l }) does not give a new unique pair. The rate
+possible compositions (of which there are Ncomp as per (6))                       loss improvement of MPDM over CCDM (see Sec. IV) is
+and discarding those that, when added to their complement as                      the result of including non-degenerate pairs in (9) in addition
+per (7) do not give Ctyp . The number of valid pairs, denoted                     to the typical CCDM composition.5 For any DM with binary
+as {Cl, C l }, that fulfill the relation (7) can be computed                      input, (9) is rounded down to the nearest power of 2, i.e., we
+                                                                                  have
+by modifying (6) with the inclusion-exclusion method [31,                                                               
+Theorem 4.2], taking into account that certain compositions                                                 2k = Nperms 2 .                  (10)
+can never occur in a constrained setting such as the considered
+pairwise MPDM. The idea of inclusion-exclusion is to start                        The same requirement is made for binary CCDM in (3).
+with the unconstrained number of compositions Ncomp as per                           Example 4 (Pairwise MPDM): Consider P A                    =
+(6) and remove from it those compositions that, on a single                       [0.4415, 0.3209, 0.1654, 0.0722] (taken from [14, Example A])
+amplitude basis, never lead to a the desired distribution. Next,                  and n = 10. We use [22, Algorithm 2] to quantize P A to
+invalid compositions for all pairwise combinations of two                         P Ã = [0.4, 0.3, 0.2, 0.1], which has H Ã = 1.85 bits and
+amplitudes are included as they have been excluded twice in                       Ctyp = {4, 3, 2, 1}, see Example 1. For pairwise MPDM, there
+the previous step. Triple-wise combinations must be excluded                      are Npairs = 49 pairs (including the degenerate one) that
+again, and so forth. This alternation between inclusion and                       fulfill (7), see Example 3. The new total permutation count is
+exclusion is repeated |A| times.                                                  164214, which increases the number of input bits to k = 17
+   Example 3 (Inclusion-Exclusion): Consider the case of                          and thus reduces the rate loss to 0.15 bits.
+Example 1 where Ctyp = {4, 3, 2, 1} and n = 10. According                            Although considering pairwise-typical compositions greatly
+to (6), we have Ncomp = 286. For the first amplitude a1 ,                         simplifies the search for valid partitionings, the implementa-
+compositions with more than 8 occurrences of a1 cannot be                         tion of such a pairwise MPDM is not straightforward if a
+combined in a pairwise manner while fulfilling (7). Thus,                         large lookup table is not to be used. In the following, we
+the four compositions with either 9 or 10 occurrences of a1                       impose another constraint, again at the expense of transmission
+are excluded. This is repeated for a2 , a3 , and a4 , resulting                   rate, that enables implementation of MPDM with reasonable
+in a respective reduction of valid compositions by 20, 56,                        complexity.
+and 120, which gives an interim composition count of 86.
+However, some compositions have been excluded twice (such                         C. Implementation with a Binary Tree Structure
+as C = {0, 7, 0, 3} violating both the a2 and the a4 constraint),                                                              
+and thus have to be included once again. In total, there                            Any DM with binary input uses Nperms 2 out of Nperms
+is 11 such excessive exclusions, giving a final composition                       output sequences. In order to design an implementable pair-
+count of 97 for pairwise partitioning. This corresponds to                                          
+                                                                                  wise MPDM, we require,    in addition to (7), that the number
+49 distinguishable pairs out of which one is the degenerate                       of permutations M {Cl, C l } of each pair {Cl, C l } must be a
+CCDM “pair” {Ctyp, Ctyp }. Note that triple- and quadruple-                       power of 2. A pair {Cl, C l } thus represents an integer kl bits,
+wise combinations of amplitudes do not have to be considered                      and (8) becomes
+in this simple example.                                                                   (        j  k j  k 
+For pairwise partitioning, the MPDM output sequences that                                   2 · min M Cl , M C l              , Cl , C l,
+have Cl or C l should occur in an equiprobable manner, which                        2 = 
+                                                                                     kl
+                                                                                                              2           2                 (11)
+                                                                                              M Ctyp 2,                          Cl = C l .
+  4 With MPDM, P
+                     Ã can also be requantized such that the divergence
+between the target PMF and P Ã is reduced. Potential benefits of this approach     5 It is only in the trivial case where C
+                                                                                                                            typ has only one non-zero element
+remain for future work.                                                           that the number of permutations of CCDM and MPDM is identical.
+T. FEHENBERGER et al.: MULTISET-PARTITION DISTRIBUTION MATCHING                                                                                                             5
+
+
+
+                                                                                                      probability of the composition pair {Cl, C l } being selected is
+                                                                   z       }|        {
+                                                                                  k bits
+                   0               1
+                                                        data word: 1101 1001011110001                 2−pl such that pl bits of prefix can address it without loss.
+                                                                   |{z} |    {z      }
+  0: fccdm (C1 )                                       1           prefix:  k l bits
+                                                                                                         The power-of-2 constraint of (12) thus enables the imple-
+                                    0
+                                                                       p l bits                       mentation of MPDM in a binary-tree structure as follows.
+  1: fccdm (C 1 )                                                                                             †
+                                                                                                      The Npairs  different pairs are sorted by their kl in ascending
+                       0: fccdm (C2 )                  0                 1
+                                                                                                      order, and the two compositions within a pair are labeled 0
+                       1: fccdm (C 2 )                                                                and 1, respectively. Note that this single-bit label is omitted
+                                    0              1                         0             1          in the special case of the CCDM composition Ctyp . The two
+                                                                                                      pairs with the smallest kl (i.e., the least permutations) form a
+                           0: fccdm (C3 ) 0: fccdm (C4 )            fccdm (Ctyp ) 0: fccdm (C5 )
+                                                                                                      branch, with one element labeled 1 and the other 0. If more
+                           1: fccdm (C 3 ) 1: fccdm (C 4 )                         1: fccdm (C 5 )    than one branch remains, i.e., if there are pairs that have not
+                                                                                                      been used in the tree yet, the merging and labeling process is
+Fig. 3. Illustration of a tree-structured pairwise MPDM with six pairs, one                           repeated. When only a single branch remains, the prefix tree
+of which corresponding to the degenerate composition Ctyp . The mapping                               is completed. This standard source-coding technique gives an
+operation for a 17-bit input sequence (top right) to the composition C 4 is
+exemplified. A prefix of pl = 4 bits length (blue) chooses the pair. The next
+                                                                                                      optimal labeling for the binary tree.
+bit (red) selects the composition within the pair, which is omitted for Ctyp .                           Once this binary tree is generated, the mapping from k-
+Mapping the 12-bit payload (black) onto a sequence of shaped amplitudes                               bit uniform data word to shaped amplitude sequence is done
+that has C 4 can be carried out with a conventional CCDM algorithm, such
+as arithmetic coding.
+                                                                                                      by splitting the MPDM input sequence into three parts. The
+                                                                                                      first pl = k − kl bits are the prefix that identifies the pair.
+                                                                                                      The next bit chooses the composition within that pair. For
+The total number of permutations with this power-of-2 con-                                            the mapping of the final kl − 1 bits onto the shaped symbols
+straint is thus                                                                                       according to the selected composition, conventional CCDM
+                                                   Õ                                                  based on arithmetic coding can be employed [14, Sec. IV].
+                                                   †
+                                                  Npairs
+
+                                         2 =
+                                           k
+                                                           2k l ,                              (12)   This tree-structure design is illustrated in Fig. 3.
+                                                   l=1                                                   At the receiver, inverse MPDM of a shaped sequence x n
+                                                                                                      must be performed in order to recover the initially transmitted
+          †
+where Npairs    out of the initially available Npairs pairs are                                       data word. Note that MPDM is designed as an invertible func-
+selected as to maximize Nperms (while keeping it a power of 2                                         tion and hence will not introduce any errors if the input, i.e.,
+to have a binary DM) and thus, to maximize k. The selection                                           the FEC decoder output, is error-free. First, the composition of
+of pairs can be done by sorting {Cl, C l } according to kl in                                         x n is determined by, e.g., a simple histogram operation, from
+                                                    †
+descending order and including only the first Npairs    pairs in                                      which the binary prefix of length k − kl + 1 can be looked up.
+that ranked list until k is integer. We note that the constraint                                      In order to obtain the remaining kl − 1 payload bits, an inverse
+(11) can lead to fewer permutations than for unconstrained                                            CCDM algorithm using arithmetic coding can be employed.
+pairwise MPDM (see (9)) and thus an increased rate loss.                                              This recovers the transmitted bit sequence. Note that the entire
+   Example 5 (Pairwise MPDM with Binary-tree Structure):                                              MPDM codeword must be detected before inverse MPDM
+Consider the case of Example 4. With (11) and (12), the total                                         mapping can begin because the composition determines the
+number of permutations is computed to be 122688, which                                                prefix. For potential real-time processing, demapping therefore
+gives k = 16 input bits and Rloss = 0.25 bits, see the marker                                         must be parallel on a per-codeword basis, i.e., processing the
+in Fig. 4. The number of pairs that is necessary to address the                                       next codeword must begin before the current one finishes.
+              †
+16 bits is Npairs = 9 out of the initial Npairs = 49. Note that                                          The key steps for constructing a MPDM are summarized in
+Ctyp is not included in these 9 pairs as they already maximize                                        Algorithm 1. The resulting MPDM of rate nk will have pairwise
+the integer-valued k.                                                                                 partitioning and use a binary-tree structure for selecting the
+   We outline in the following how a binary tree with variable-                                       component compositions.
+length prefix pl can be constructed such that individual com-
+positions can be addressed with a constant k. Dividing (12)                                           Algorithm 1 Construction of a Pairwise Binary-Tree MPDM
+by 2k gives                                                                                           Require: n, P A . MPDM output length, target distribution
+                                        Õ                                                              1: Determine typical composition Ctyp           . See Sec. II-A
+                                        †
+                                       Npairs
+
+                                                2−(k−kl ) = 1,                                 (13)    2: Find all composition pairs {Cl, C l } with l = {1, . . . , Npairs }
+                                         l=1                                                                                     to
+                                                                                                       3: Restrict usage per pair   largest
+                                                                                                                                            power
+                                                                                                                                                  of two that is not
+which is the Kraft inequality [23, Theorem 5.2.1] for a binary                                            greater than 2 · min M Cl , M C l                 . See (11)
+alphabet and fulfilled with equality. Thus, the lengths of the                                         4: Sort the pairs in descending order by the usage count of
+prefixes and of the bits to be mapped always sum up to k:                                                 step 3
+                                                                                                                                †
+                                                                                                       5: Choose the first Npairs such that the total number of
+                                                       †
+                         pl + kl = k, l = {1, . . . , Npairs }.                                (14)       MPDM permutations is 2k where k is as large as possible
+                                                                                                       6: Each pair {Cl, C l } chosen in step 5 is assigned a prefix of
+By (12)–(14), we are effectively enforcing a selection of the
+                                                                                                          length k − kl bits
+compositions that follows a dyadic distribution and use a
+                                                                                                       7: A one-bit prefix determines the composition within a pair
+Huffmann code for determining the prefix [23, Sec. 5.6]. The
+T. FEHENBERGER et al.: MULTISET-PARTITION DISTRIBUTION MATCHING                                                                                                                                            6
+
+
+
+                             0.3                                                                                       6
+                                                                              CCDM                                                 Capacity
+                                                                              MPDM                                                 DM n → ∞
+                            0.25
+                                                                                                                                   MPDM n = 30
+                                                                                                                                   MPDM n = 100
+Rate loss [bit/amplitude]
+
+
+
+
+                                                                                                 AIRDM [bit/2D-sym]
+                             0.2                                                                                       5           MPDM n = 250
+                                                                                                                                   Uniform
+                            0.15
+                                                                                                                                                                4.2
+
+                             0.1                                                                                       4                                        4.1
+
+                                                                                                                                                                                  0.75 dB
+                                                                                                                                                                 4
+
+                            0.05                                                                                                                                3.9
+                                                                  ×4
+                                                                                                                                                                3.8
+                                                                                                                                                                 11.5        12        12.5     13
+                              0                                                                                        3
+                              101                     102                            103                                   8        10           12        14           16             18            20
+                                      DM block length n [amplitude symbols]                                                                             SNR [dB]
+
+
+Fig. 4. Rate loss over block length for conventional CCDM and pairwise                     Fig. 5. AIR in bit/2D-sym over SNR in dB for bit-metric decoding and
+MPDM implemented with a tree structure. The target PMF is P A =                            64QAM. The AWGN capacity log2 (1 + SNR) is shown as reference. The
+[0.0722, 0.1654, 0.3209, 0.4415] from [14, Example A]. The marker for                      inset zooms into the region around AIRDM = 4 bit/2D-sym where MPDM of
+MPDM at n = 10 refers to Example 5.                                                        length n = 250 is 0.75 dB more power-efficient than uniform 64QAM.
+
+
+                                                                                                                      4.7
+   In the next section, we compare pairwise MPDM with a
+binary-tree-structured implementation (which we simply refer
+to as MPDM) to conventional CCDM.                                                                                     4.6      0.2 bit/
+                                                                                                                               2D-sym
+                                                                                           AIRDM [bit/2D-sym]
+
+
+
+
+                                    IV. N UMERICAL AIR R ESULTS                                                                                          ×3
+                                                                                                                      4.5                                                                     90%
+   This section numerically studies the rate loss and AWGN
+performance of pairwise MPDM with the tree-structure design
+                                                                                                                      4.4
+outlined in Sec. III. Rate loss is computed with (4), where the                                                                                                         Capacity
+input length k is computed from (3) for CCDM and from                                                                                                                   DM n → ∞
+(12) for MPDM. For the AWGN channel results, we consider                                                              4.3                                               MPDM
+quadrature amplitude modulation (QAM) channel input as the                                                                                                              CCDM
+concatenation of two one-dimensional amplitude-shift keying                                                                                                             Uniform
+                                                                                                                      4.2
+(ASK) symbols. The figure of merit is the achievable infor-                                                              20        50             100            150               200               250
+mation rate (AIR) for bit-metric decoding reduced by the DM                                                                               DM block length n [amplitude symbols]
+rate loss,
+                       "                      #
+                                Õ m
+                                                                                           Fig. 6. AIR in bit/2D-sym over the block length n for 64QAM at 14 dB SNR.
+           AIRDM = H (B) −          H (Bi |Y ) − Rloss,    (15)                            MPDM with n = 60 (marker) operates within 0.2 bit/2D-sym of capacity,
+                                                    i=1                                    whereas a conventional CCDM requires three times the length. At n = 250,
+                                                                                           the MPDM achieves 90% of the maximum available shaping gain at this SNR,
+where B = [B1, . . . , BM ] describes the binary input into the                            which is given by an infinite-length DM.
+modulator and Y the symbolwise channel output, see Fig. 1.
+The derivation of (15) is given in the Appendix. A quantized
+version of the optimal Maxwell-Boltzmann distribution [26,                                 for MPDM of short (n = 30), medium (n = 100), and large size
+Sec. IV] for each SNR is used as P Ã. We focus on 64QAM for                               (n = 250), the AWGN capacity (solid black), an infinite-length
+the AWGN rate analysis, emphasizing that MPDM is feasible                                  DM without rate loss (dotted) and uniform 64QAM (dashed)
+with any modulation format that is compatible with PAS.                                    are included as references. We observe that MPDM with length
+   Fig. 4 shows rate loss over block length for the target PMF                             as small as n = 30 has larger AIR than uniform 64QAM over
+of [14, Example A]. We observe that the pairwise MPDM                                      the relevant SNR range. By increasing n to 250 symbols, the
+achieves a smaller rate loss compared to CCDM for all block                                MPDM achieves performance within 0.2 dB of the Shannon
+lengths. For a rate loss of 0.025 bits per amplitude symbol,                               bound at an AIR of 4 bit/2D-sym.
+MPDM can operate with approximately n = 140 symbols,                                          In Fig. 6, a comparison of MPDM and CCDM as a function
+whereas a conventional CCDM requires a fourfold increase in                                of the block length n in 1D amplitude symbols is shown for
+length. Note that the jagged shape of CCDM and MPDM rate                                   a fixed SNR of 14 dB. At this SNR level and for 64QAM, an
+loss is due to flooring operations in (3) and (10), respectively.                          infinite-length CCDM without any rate loss operates within
+   In Fig. 5, AIRDM in bits per 2D-symbol (bit/2D-sym) is                                  approximately 0.1 bit/2D-sym of the AWGN capacity. For
+shown over SNR in dB for 64QAM. In addition to the AIRs                                    MPDM lengths above 30 symbols, we note that performance
+T. FEHENBERGER et al.: MULTISET-PARTITION DISTRIBUTION MATCHING                                                                                                                                           7
+
+
+
+
+                                                 DM n → ∞                                                                                            MPDM (n=100)
+                                                 MPDM n = 50                                                                                         Uniform
+SNR gap to AWGN capacity [dB]
+
+
+
+
+                                                                                                  Frame error rate per LDPC block
+                                1.5              MPDM n = 100
+                                                 MPDM n = 250                                                                       10−1
+                                                 CCDM n = 250                          ×5
+                                                 Uniform
+                                 1
+
+                                                                                                                                    10−2
+
+                                0.5
+                                          ×2.5
+                                                                         B
+                                                                    0.1 d                                                                                                  0.7 dB
+                                                                                                                                    10−3
+                                 0
+                                      3            3.5          4            4.5   5        5.5                                        14.4   14.5    14.6   14.7   14.8     14.9   15   15.1   15.2   15.3
+                                                          AIRDM [bit/2D-sym]                                                                                        SNR [dB]
+
+
+Fig. 7. SNR gap to AWGN capacity in dB over AIR. The gray markers show                            Fig. 8. LDPC frame error rate over SNR for uniform and MPDM-shaped
+that the block length reduction of MPDM compared to CCDM is between a                             64QAM at a constant information rate of 4.5 bit/2D-sym. The SNR improve-
+factor of 2.5 and 5.                                                                              ment of 0.7 dB excellently matches the AIR analysis of Fig. 5.
+
+
+is better than that of uniform 64QAM, while CCDM requires
+                                                                                                  one-sided amplitude distribution of shaped 64QAM is P Ã =
+at least 80 symbols to overcome the rate loss. MPDM with
+                                                                                                  [0.37, 0.305, 0.21, 0.115]. The MPDM has output length n =
+n = 60 is able to operate within 0.1 bit/2D-sym of the infinite-
+                                                                                                  100, which leads to 216 MPDM blocks per LDPC frame. For
+length limit and thus within 0.2 bit/2D-sym of capacity. We
+                                                                                                  the chosen n and P Ã, we have k = 185 input bits per DM
+further note that for n = 60, MPDM achieves half of the
+                                                                                                  block, and a rate- 54 channel code gives the desired information
+available shaping gain of 0.24 bit/2D-sym. By increasing the
+                                                                                                  rate. We observe from Fig. 8 that MPDM-shaped 64QAM is
+MPDM length to n = 250, 90% of the shaping gain are
+                                                                                                  0.7 dB more power-efficient than uniform signaling at a FER
+attainable.
+                                                                                                  of 10−3 , which is in excellent agreement with the AIR results
+   Figure 7 shows the SNR gap to capacity in dB over AIRDM .
+                                                                                                  of Fig. 5.
+For all considered rates, a length-250 MPDM operates within
+approximately 0.1 dB of its asymptotic limit. When comparing
+CCDM with n = 250 to MPDM of various lengths, we observe
+                                                                                                                                                         VI. C ONCLUSION
+that the MPDM length reduction is approximately a factor of
+2.5 at low AIRs (left gray marker). At AIRDM = 3 bit/2D-sym,                                         We have proposed a novel distribution matching scheme, re-
+MPDM of length 100 has an SNR gap to capacity of 0.3 dB.                                          ferred to as multiset-partition distribution matching (MPDM),
+When increasing AIRDM , CCDM approaches (and eventually                                           which generalizes conventional CCDM by lifting the constant-
+crosses) the MPDM curve of n = 50, which corresponds to a                                         composition property of the shaped distribution matcher out-
+fivefold length reduction (right gray marker). For large AIRs                                     put sequences. By including sequences with many different
+beyond 5.5 bit/2D-sym (not shown) where the QAM PMF is                                            compositions which have the desired composition on average,
+close to uniform, the length reduction is up to a factor of 10,                                   MPDM achieves a lower rate loss than CCDM for a fixed
+indicating that the MPDM benefit depends on how strongly the                                      block length in all relevant cases of distribution matching.
+quantized PMF is shaped. For a heavily shaped distribution,                                       By imposing constraints on the choice of partitionings and
+pairwise MPDM only gives few additional permutations over                                         their number of occurrences, a computationally efficient, con-
+a conventional CCDM. As we have seen from the results in                                          structive algorithm for distribution matching and dematching
+this section, this number and thus the potential input sequence                                   is devised. MPDM is numerically found to allow the block
+k increases drastically when the PMF is closer to a uniform                                       length to be reduced by a factor of 4 for the same rate loss
+one, leading to superior performance of MPDM over CCDM.                                           as CCDM. AWGN simulations with 64QAM demonstrate that
+                                                                                                  this reduction depends on the SNR (i.e., the target distribution)
+                                V. E ND - TO - END F RAME E RROR R ATE A NALYSIS                  and amounts to a factor of 2.5 to 5 for a fixed gap to AWGN
+   In order to corroborate the AIR analysis of the preceding                                      capacity.
+section, Monte Carlo simulations with LDPC coding over the
+AWGN channel were carried out. The figure of merit for our
+analysis is the frame error rate (FER) per FEC block. We chose                                                                                         ACKNOWLEDGMENTS
+off-the-shelf LDPC codes from the DVB-S2 standard (block
+length 64800 bits) [32], 64QAM as modulation format, and                                             The authors would like to thank the anonymous reviewers
+targeted an information rate of 4.5 bit/2D-sym. This requires                                     for their comments which greatly helped to improve the
+the use of a rate- 43 LDPC code for uniform 64QAM. The                                            presented paper.
+T. FEHENBERGER et al.: MULTISET-PARTITION DISTRIBUTION MATCHING                                                                                        8
+
+
+
+                                                                                                        n + 1 + m · (RFEC − 1)
+                                                                                                        k
+                                                                 1
+               Amplitude bits: m−1
+                                m                      Sign bit: m
+                                                                                                  =                            .                   (19)
+                                                                                                      H Ã + 1 + m · (RFEC − 1)
+                                                                              In the following, we use this shaping efficiency to compute
+                                                                              AIRs for finite-length DM.
+                                                                                Consider an AIR in bits per symbol that is computed without
+                                                                              including any DM rate loss. A highly relevant AIR for PAS
+                                                                              and binary FEC is the bit-metric decoding (BMD) rate RBMD
+                                                                              defined as [8, Eq. (63)]
+                                                                                                       "                    #
+                                                                                                              Õ
+                 Rsh                   1 − Rsh                                                                 m
+                           RFEC                              1 − RFEC
+                                                                                             RBMD = H (B) −       H (Bi |Y ) ,         (20)
+                                                                                                                      i=1
+Fig. 9. Composition of an ASK symbol with shaping according to the PAS
+scheme. The fixed PAS boundary (thick vertical line) between m − 1 shaped     where B = [B1, B2, . . . , Bm ] is the binary input vector and Y
+amplitude and 1 uniform sign bit is shown for 8ASK (m = 3). The striped       the channel output (see Fig. 1). The computation of RBMD can,
+areas show the information in the amplitude bits (blue) and in the sign bit
+(red). The gray areas represent the redundancy of the shaping code and the
+                                                                              for example, be carried out via numerical integration if the
+FEC code, respectively.                                                       channel law is known, or in Monte Carlo simulations and by
+                                                                              mismatched decoding for an unknown channel [33, Sec. VI].
+                                                                              We use numerical integration for the AWGN results in Sec. IV.
+                       A PPENDIX                                              Note that RBMD according to (20) is achievable only for a DM
+         AIR E VALUATION FOR F INITE - LENGTH DM                              without rate loss. The BMD rate for PAS and a finite-length
+                                                                              DM, referred to as AIRDM , is given by
+   The following derivation shows how an achievable infor-
+mation rate (AIR) for a finite-length DM can be computed                                               AIRDM = η · RBMD .                           (21)
+from the conventionally estimated AIR (assuming infinite-
+length DM) and the DM rate loss. Both DM and FEC are                          This means that by using a finite-length DM, the information
+considered as codes with rates Rsh and RFEC , respectively. We                content of each symbol is reduced by η. Note that (21) also
+then evaluate the information content per ASK symbol for an                   holds for AIRs other than RBMD , such as mutual information.
+infinite-length and finite-length DM.                                         To simplify (21), we consider PAS with capacity-achieving
+                                                                              codes that operate at their thresholds, in which case we have
+   In the PAS scheme, m − 1 shaped amplitude bits of each
+ASK symbol are combined with 1 uniform sign bit. The                                                       RBMD ≡ IPAS .                            (22)
+source of these sign bits can be the uniform data that is to be
+                                                                              Solving (16) for the FEC rate then gives
+                                                                                                                    !
+transmitted or the parity bits of the FEC code. A schematic
+illustration of such an average ASK-symbol composition is                                         RBMD         H Ã      m−1
+given in Fig. 9. The combined striped areas represent the                                RFEC =        + 1−            ·     .                      (23)
+                                                                                                    m          m−1        m
+overall amount of information contained in each symbol. This
+information content IPAS in bits per ASK symbol is                            By inserting (23) into (19) we get
+                                                                                                              k
+                                                                                                                                 
+                    m−1                  m−1                                                                      n −H      Ã
+           IPAS =         · Rsh + RFEC −          · m,     (16)                                        η =1+            ,                 (24)
+                     m                     m                                                                    RBMD
+where the first term inside the brackets corresponds to the                   which, inserted into (21), finally gives a simplified expression
+information contained in the shaped amplitudes (blue striped                  for the BMD rate of a finite-length DM,
+area in Fig. 9) and the second term is the information within                                                      k        
+                                                                                               AIRDM = RBMD + − H Ã                      (25)
+the sign bits (red striped area), sometimes denoted γ [8,                                                          n
+Sec. IV-D]. For PAS, RFEC must be at least m−1
+                                            m [8, Sec. IV-B].                                          = RBMD − Rloss,                    (26)
+The shaping rate Rsh in (16) is defined as
+                                                                              where Rloss was introduced in (4). We use (26) in Sec. IV to
+                    
+                    
+                     m−1
+                                                                             compare the AIRs of DMs that have different rate losses, in
+                       k
+                       n
+                                  for finite-length DM,
+            Rsh =                                                     (17)    particular of a conventional CCDM and the proposed MPDM.
+                    
+                     H( Ã)
+                     m−1       for infinite-length DM,
+                                                                                                           R EFERENCES
+respectively, and thus describes the ratio of information con-
+                                                                               [1] C. Berrou, A. Glavieux, and P. Thitimajshima, “Near Shannon limit
+tained in the shaped amplitude bits. With the definitions (16)                     error-correcting coding and decoding: Turbo-codes,” in Proc. Interna-
+and (17), we can state a performance measure of a finite-length                    tional Conference on Communications (ICC). Geneva, Switzerland:
+DM. We define the efficiency η of a finite-length DM as the                        vol. 2, pp. 1064–1070, May 1993.
+                                                                               [2] D. J. C. MacKay and R. M. Neal, “Near Shannon limit performance
+ratio of IPAS for finite-length and infinite-length DM, i.e.,                      of low density parity check codes,” IEEE Electronics Letters, vol. 33,
+                                 k                                               no. 6, pp. 457–458, Mar. 1997.
+                      m−1
+                            ·   n
+                                     +   R     − m−1                           [3] S.-Y. Chung, G. D. Forney, T. J. Richardson, and R. Urbanke, “On
+                                          FEC
+                                                    
+                       m      m−1                 m                                the design of low-density parity-check codes within 0.0045 dB of the
+                η=                                           (18)                  Shannon limit,” IEEE Communications Letters, vol. 5, no. 2, pp. 58–60,
+                     m−1      H ( )
+                                  Ã             m−1
+                       m   ·  m−1    +   R FEC −  m                                Feb. 2001.
+T. FEHENBERGER et al.: MULTISET-PARTITION DISTRIBUTION MATCHING                                                                                              9
+
+
+
+ [4] G. Caire, G. Taricco, and E. Biglieri, “Bit-interleaved coded modula-         [27] Y. C. Gültekin, W. van Houtum, S. Serbetli, and F. M. J. Willems,
+     tion,” IEEE Transactions on Information Theory, vol. 44, no. 3, pp.                “Constellation shaping for IEEE 802.11,” in Symposium on Personal,
+     927–946, May 1998.                                                                 Indoor, and Mobile Radio Communications (PIMRC), Montreal, QB,
+ [5] R. F. H. Fischer, Precoding and signal shaping for digital transmission.           Canada, Oct. 2017.
+     New York, NY, USA: John Wiley & Sons, 2005.                                   [28] P. Schulte and F. Steiner, “Shell mapping for distribution matching,”
+ [6] G. D. Forney, Jr., R. Gallager, G. R. Lang, F. M. Longstaff, and S. U.             arXiv preprint arXiv:1803.03614, Mar. 2018.
+     Qureshi, “Efficient modulation for band-limited channels,” IEEE Journal       [29] Y. C. Gültekin, F. M. Willems, W. van Houtum, and S. Serbetli,
+     on Selected Areas in Communications, vol. 2, no. 5, pp. 632–647, Sep.              “Approximate enumerative sphere shaping,” in Proc. IEEE International
+     1984.                                                                              Symposium on Information Theory (ISIT), Vail, CO, USA, Jun. 2018.
+ [7] G. D. Forney and G. Ungerboeck, “Modulation and coding for linear             [30] M. Garey and D. Johnson, Computers and intractability: a guide to the
+     Gaussian channels,” IEEE Transactions on Information Theory, vol. 44,              theory of NP-completeness. W. H. Freeman, 1979.
+     no. 6, pp. 2384–2415, Oct. 1998.                                              [31] R.B.J.T. Allenby and Alan Slomson, How to count: an introduction to
+ [8] G. Böcherer, P. Schulte, and F. Steiner, “Bandwidth efficient and rate-            combinatorics, 2nd ed., ser. Discrete mathematics and its applications.
+     matched low-density parity-check coded modulation,” IEEE Transac-                  CRC Press, 2011.
+     tions on Communications, vol. 63, no. 12, pp. 4651–4665, Dec. 2015.           [32] Digital Video Broadcasting (DVB); 2nd Generation Framing Structure,
+ [9] T. Fehenberger, G. Böcherer, A. Alvarado, and N. Hanik, “LDPC coded                Channel Coding and Modulation Systems for Broadcasting, Interactive
+     modulation with probabilistic shaping for optical fiber systems,” in Proc.         Services, News Gathering and Other Broadband Satellite Applications
+     Optical Fiber Communication Conference (OFC). Los Angeles, CA,                     (DVB-S2), Standard EN 302 307, Rev. 1.2.1, European Telecommun.
+     USA: Paper Th.2.A.23, Mar. 2015.                                                   Standards Inst. (ETSI), 2009.
+[10] F. Buchali, F. Steiner, G. Böcherer, L. Schmalen, P. Schulte, and W. Idler,   [33] D. Arnold, H.-A. Loeliger, P. Vontobel, A. Kavcic, and W. Zeng,
+     “Rate adaptation and reach increase by probabilistically shaped 64-                “Simulation-based computation of information rates for channels with
+     QAM: An experimental demonstration,” Journal of Lightwave Technol-                 memory,” IEEE Transactions on Information Theory, vol. 52, no. 8, pp.
+     ogy, vol. 34, no. 7, pp. 1599–1609, Apr. 2016.                                     3498–3508, Aug. 2006.
+[11] T. Fehenberger, A. Alvarado, G. Böcherer, and N. Hanik, “On proba-
+     bilistic shaping of quadrature amplitude modulation for the nonlinear
+     fiber channel,” Journal of Lightwave Technology, vol. 34, no. 22, pp.
+     5063–5073, Nov. 2016.
+[12] A. Ghazisaeidi, I. F. de Jauregui Ruiz, R. Rios-Muller, L. Schmalen,
+     P. Tran, P. Brindel, A. C. Meseguer, Q. Hu, F. Buchali, G. Charlet et al.,
+     “65Tb/s transoceanic transmission using probabilistically-shaped PDM-
+     64QAM,” in Proc. European Conference on Optical Communications
+     (ECOC). Düsseldorf, Germany: Paper Th.3.C.4, Sep. 2016.
+[13] Z. Qu, S. Zhang, and I. B. Djordjevic, “Universal hybrid probabilistic-
+     geometric shaping based on two-dimensional distribution matchers,” in
+     Proc. Optical Fiber Communication Conference (OFC). Los Angeles,
+     CA, USA: Paper M4E.4, Mar. 2018.
+[14] P. Schulte and G. Böcherer, “Constant composition distribution match-
+     ing,” IEEE Transactions on Information Theory, vol. 62, no. 1, pp. 430–
+     434, Jan. 2016.
+[15] M. Mondelli, S. H. Hassani, and R. L. Urbanke, “How to achieve the
+     capacity of asymmetric channels,” IEEE Transactions on Information
+     Theory, vol. 64, no. 5, pp. 3371–3393, May 2018.
+[16] G. Böcherer, P. Schulte, and F. Steiner, “High throughput proba-
+     bilistic shaping with product distribution matching,” arXiv preprint
+     arXiv:1702.07510, Feb. 2017.
+[17] M. Pikus and W. Xu, “Bit-level probabilistically shaped coded modu-
+     lation,” IEEE Communications Letters, vol. 21, no. 9, pp. 1929–1932,
+     Sep. 2017.
+[18] J. Cho, S. Chandrasekhar, R. Dar, and P. J. Winzer, “Low-complexity
+     shaping for enhanced nonlinearity tolerance,” in Proc. European Con-
+     ference on Optical Communications (ECOC). Düsseldorf, Germany:
+     Paper W.1.C.2, Sep. 2016.
+[19] G. Böcherer, F. Steiner, and P. Schulte, “Fast probabilistic shaping im-
+     plementation for long-haul fiber-optic communication systems,” in Proc.
+     European Conference on Optical Communications (ECOC). Gothen-
+     burg, Sweden: Paper Tu.2.D.3, 2017.
+[20] T. Yoshida, M. Karlsson, and E. Agrell, “Short-block-length shaping
+     by simple mark ratio controllers for granular and wide-range spectral
+     efficiencies,” in Proc. European Conference on Optical Communications
+     (ECOC). Gothenburg, Sweden: Paper Tu.2.D.2, Sep. 2017.
+[21] ——, “Low-complexity variable-length output distribution matching
+     with periodical distribution uniformalization,” in Proc. Optical Fiber
+     Communication Conference (OFC).            San Diego, CA, USA: Paper
+     M4E.2, Mar. 2018.
+[22] G. Böcherer and B. C. Geiger, “Optimal quantization for distribution
+     synthesis,” IEEE Transactions on Information Theory, vol. 62, no. 11,
+     pp. 6162–6172, Sep. 2016.
+[23] T. M. Cover and J. A. Thomas, Elements of information theory, 2nd ed.
+     New York, NY, USA: John Wiley & Sons, 2006.
+[24] I. Csiszár, “The method of types,” IEEE Transactions on Information
+     Theory, vol. 44, no. 6, pp. 2505–2523, Oct. 1998.
+[25] W. Feller, An introduction to probability theory and its applications.
+     Volume 1, 3rd ed. John Wiley & Sons, 1968.
+[26] F. R. Kschischang and S. Pasupathy, “Optimal nonuniform signaling for
+     Gaussian channels,” IEEE Transactions on Information Theory, vol. 39,
+     no. 3, pp. 913–929, May 1993.
+

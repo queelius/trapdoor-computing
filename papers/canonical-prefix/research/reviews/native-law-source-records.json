@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-13",
+  "baseline": "c61df92b13ad2877596450f20c1646746f1bc05a",
+  "native_source_pin": "be92fa6f1ea982f0758851e830e3a9aee94ee357",
+  "scope": "Selective primary-source review of fixed-artifact native nonmember laws after nonempty successful logical-row deletion rebuilds, fixed representatives/decoder and a common finite query law. Novelty unresolved; no absence-of-hits inference.",
+  "sources": [
+    {
+      "id": "ribbon2026",
+      "existing_ledger_id": "ribbon2026",
+      "title": "Ribbon: Fast Succinct Static Retrieval and Approximate Membership",
+      "authors": ["Martin Dietzfelbinger", "Peter C. Dillinger", "Lorenz Hübschle", "Peter Sanders", "Stefan Walzer"],
+      "version": "JACM 73(1), Article 7, February 2026; publication date 2026-02-13",
+      "doi": "10.1145/3785417",
+      "url": "https://publikationen.bibliothek.kit.edu/1000191446/177619178",
+      "inspection_depth": "Targeted full-text inspection: section 2 random hash functions; section 4 Algorithms 2-3; section 5.1 including footnote 19; section 5.4 Lemma 5.4 statement and proof. Web PDF and local pdftotext extraction, not full-paper review.",
+      "claim_overlap": "Random-band solving; random-solution filtering; coefficient-row span criterion.",
+      "no_transfer_boundary": "Standard zero-free-cell retrieval and randomized homogeneous filtering are distinct; neither supplies fixed native word-span uniformity.",
+      "access": {"web_pdf": "success", "direct_download": "success", "local_text_extraction": "success after download completed", "visual_inspection": false}
+    },
+    {
+      "id": "random-band2019",
+      "existing_ledger_id": null,
+      "title": "Efficient Gauss Elimination for Near-Quadratic Matrices with One Short Random Block per Row, with Applications",
+      "authors": ["Martin Dietzfelbinger", "Stefan Walzer"],
+      "version": "ESA 2019, LIPIcs 144, Article 39, pages 39:1-39:18",
+      "doi": "10.4230/LIPIcs.ESA.2019.39",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol144-esa2019/LIPIcs.ESA.2019.39/LIPIcs.ESA.2019.39.pdf",
+      "related_urls": ["https://arxiv.org/abs/1907.04750"],
+      "inspection_depth": "Primary PDF abstract and sections 1.1-1.2, independent-row model, retrieval contract. No detailed proof inspection of queueing/rank theorem.",
+      "claim_overlap": "Independent random band rows enable full-row-rank solving.",
+      "no_transfer_boundary": "Retrieval contract permits arbitrary nonmember output; successful matrix rank does not determine fixed-artifact query frequencies.",
+      "access": {"web_pdf": "success", "visual_inspection": false}
+    },
+    {
+      "id": "rb-okvs2023",
+      "existing_ledger_id": "rb-okvs2023",
+      "title": "Near-Optimal Oblivious Key-Value Stores for Efficient PSI, PSU and Volume-Hiding Multi-Maps",
+      "authors": ["Alexander Bienstock", "Sarvar Patel", "Joon Young Seo", "Kevin Yeo"],
+      "version": "32nd USENIX Security Symposium, 2023, proceedings pages 301-318",
+      "url": "https://www.usenix.org/system/files/usenixsecurity23-bienstock.pdf",
+      "inspection_depth": "Targeted full-text: section 2.1 Definitions 3-4; section 3.1 Algorithm 1, free-variable discussion, Theorem 1; complete Appendix A.2 proof. Other protocol applications not reviewed.",
+      "claim_overlap": "Random decodings and double obliviousness from random values/free variables in a random-oracle model.",
+      "no_transfer_boundary": "Encoding/value averaging is not the finite query law conditional on a fixed artifact with fixed codec words and zero free cells.",
+      "access": {"web_pdf_text": "success including A.2", "direct_download": "HTTP 403 Forbidden", "visual_inspection": false}
+    },
+    {
+      "id": "bloomier2008",
+      "existing_ledger_id": "bloomier2008",
+      "title": "Bloomier Filters: A Second Look",
+      "authors": ["Denis Charles", "Kumar Chellapilla"],
+      "version": "arXiv:0807.0928v1, 2008-07-06",
+      "url": "https://arxiv.org/pdf/0807.0928",
+      "inspection_depth": "Section 2.1 nonmember-output argument, Algorithms 1-2 and Proposition 1. Additional search excerpts not treated as full section inspection.",
+      "claim_overlap": "Independent additive query hash supplies random nonmember masking.",
+      "no_transfer_boundary": "That additive mask is absent from pinned Ribbon; fixed finite-query laws require separate verification.",
+      "access": {"web_pdf_text": "success", "visual_inspection": false}
+    },
+    {
+      "id": "small-bias1993",
+      "existing_ledger_id": "small-bias1993",
+      "title": "Small-Bias Probability Spaces: Efficient Constructions and Applications",
+      "authors": ["Joseph Naor", "Moni Naor"],
+      "version": "Author-hosted manuscript associated with SIAM J. Comput. 22(4), 1993; PDF itself gives no revision date",
+      "doi": "10.1137/0222053",
+      "url": "https://www.wisdom.weizmann.ac.il/~naor/PAPERS/bias.pdf",
+      "inspection_depth": "Section 2 Definitions 2.1-2.3, Theorem 2.1/proof; section 4 Lemma 4.1/proof. Web PDF and local extracted text. Construction section 3 not inspected in detail.",
+      "claim_overlap": "Fourier parity biases control L1 distance and pull back through linear tests.",
+      "no_transfer_boundary": "Our TV is half the source's L1 convention; actual native coefficient bias remains an assumption or measured certificate.",
+      "access": {"web_pdf_text": "success", "direct_download": "success", "local_text_extraction": "success", "visual_inspection": false}
+    },
+    {
+      "id": "okvs2021",
+      "existing_ledger_id": "okvs2021",
+      "title": "Oblivious Key-Value Stores and Amplification for Private Set Intersection",
+      "authors": ["Gayathri Garimella", "Benny Pinkas", "Mike Rosulek", "Ni Trieu", "Avishay Yanai"],
+      "version": "ePrint 2021/883 metadata revision 2021-11-30; CRYPTO 2021",
+      "url": "https://eprint.iacr.org/2021/883",
+      "inspection_depth": "Primary abstract and metadata only. PDF request failed; detailed definitions are sourced to rb-okvs2023.",
+      "claim_overlap": "Key-oblivious store lineage.",
+      "no_transfer_boundary": "No theorem-level transfer claimed from an inaccessible PDF.",
+      "access": {"abstract_metadata": "success", "pdf_url": "https://eprint.iacr.org/2021/883.pdf", "web_pdf": "Internal Error", "visual_inspection": false}
+    }
+  ],
+  "searches": [
+    "Ribbon non-member uniform retrieval",
+    "random band small bias retrieval",
+    "oblivious key fixed random decodings",
+    "retrieval free variables nonmembers uniform",
+    "site.arxiv.org Ribbon retrieval non-member",
+    "site.usenix.org OKVS random decodings band",
+    "site.arxiv.org random band matrices retrieval Dietzfelbinger Walzer 2019"
+  ],
+  "unreviewed_leads": [
+    {"url": "https://arxiv.org/abs/2103.02515", "depth": "Abstract/metadata landing page opened; theorem text not newly inspected; 2026 primary consolidation used instead"},
+    {"url": "https://cs.nyu.edu/media/publications/Alexander_Bienstock_thesis.pdf", "depth": "Search excerpt only, not opened; adversarial submatrix/random-band warning is not evidence for a native law"}
+  ],
+  "local_deductions": [
+    {"id": "native-shared-hash-support", "status": "Elementary local code deduction, novelty not claimed", "summary": "Uniform 64-bit h gives marginal fair 63-bit tails but cannot give independent start/tail when start entropy exceeds one bit; conditional support yields a coefficient-TV obstruction, not an output-TV obstruction."},
+    {"id": "realized-parity-hypothesis", "status": "Standard Fourier tool applied as a sufficient hypothesis, actual native bias unresolved", "summary": "Bound only output-induced parity masks for all admitted successful rebuilds, instead of requiring the full 63-bit conditional tail law to be uniform."}
+  ],
+  "validation": {"synthetic_arithmetic_cases": 130, "result": "pass", "description": "Exhaustive widths 3-12 and 1-13 starts, odd multiplication/xorshift permutation, two-to-one marginal tail and conditional support bound", "native_tests_run": false, "reason": "Documentation-only subtask; parent owns native validation"}
+}

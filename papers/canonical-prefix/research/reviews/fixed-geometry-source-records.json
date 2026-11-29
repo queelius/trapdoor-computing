@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-13",
+  "baseline": "0f02543",
+  "review": "2026-10-13-fixed-geometry-prior-art.md",
+  "scope": "Fixed finite query law and shared literal Ribbon mapper; reusable parity bank and decoder leaf polynomial differences. Targeted inspection, not a literature completeness claim.",
+  "sources": [
+    {
+      "id": "ribbon2026",
+      "existing_ledger_id": "ribbon2026",
+      "title": "Ribbon: Fast Succinct Static Retrieval and Approximate Membership",
+      "authors": ["Martin Dietzfelbinger", "Peter C. Dillinger", "Lorenz Hübschle", "Peter Sanders", "Stefan Walzer"],
+      "version": "JACM 73(1), Article 7, February 2026",
+      "doi": "10.1145/3785417",
+      "url": "https://publikationen.bibliothek.kit.edu/1000191446/177619178",
+      "inspection_depth": "Fresh targeted PDF text: section 2 mapper definitions; section 7.2 Table Representation and Figure 6 caption; section 7.3 opening. Earlier section 5.4 inspection inherited through native-law review, not repeated as new full-paper review.",
+      "claim_overlap": "Localized binary retrieval product; interleaved population-count output extraction.",
+      "no_transfer_boundary": "Stored-solution bit slicing is not a new query-bank idea; random filter guarantees do not certify deterministic fixed-artifact finite-key laws.",
+      "access": {"web_pdf_text": "success", "visual_inspection": false}
+    },
+    {
+      "id": "random-band2019",
+      "existing_ledger_id": "random-band2019",
+      "title": "Efficient Gauss Elimination for Near-Quadratic Matrices with One Short Random Block per Row, with Applications",
+      "authors": ["Martin Dietzfelbinger", "Stefan Walzer"],
+      "version": "ESA 2019, LIPIcs 144, Article 39",
+      "doi": "10.4230/LIPIcs.ESA.2019.39",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol144-esa2019/LIPIcs.ESA.2019.39/LIPIcs.ESA.2019.39.pdf",
+      "inspection_depth": "Fresh PDF section 1.2 retrieval contract and section 3 proof of Theorem 1, scalar-product query implementation and retry footnote. Matrix-rank proof not inspected in detail.",
+      "claim_overlap": "Banded AND/XOR/parity query evaluation; retaining successful mapper identity.",
+      "no_transfer_boundary": "Rank/build/query theorem is not a finite nonmember law audit or reusable deletion-certificate theorem.",
+      "access": {"web_pdf_text": "success", "visual_inspection": false}
+    },
+    {
+      "id": "bitslice-des1997",
+      "title": "A Fast New DES Implementation in Software",
+      "authors": ["Eli Biham"],
+      "year": 1997,
+      "venue": "FSE 1997 / Technion technical report CS0891",
+      "doi": "10.1007/BFb0052352",
+      "url": "https://download.openwall.net/pub/projects/john/contrib/bitslice-des/biham/cs0891.ps.gz",
+      "author_metadata_url": "https://biham.cs.technion.ac.il/publications.html",
+      "inspection_depth": "Original author report preserved by Openwall; local gzip decompression, ps2pdf conversion, pdftotext extraction; sections 1-2 through representation conversion, not full paper.",
+      "claim_overlap": "One Boolean coordinate per bit plane over independent instances; machine-word parallel Boolean circuits; conversion overhead.",
+      "no_transfer_boundary": "No statistical law or Ribbon result; bit-sliced parity bank is an application of the known representation.",
+      "access": {"author_metadata": "success", "author_report_link": "404 / web Internal Error", "preserved_original_postscript": "success", "local_text_extraction": "success", "visual_inspection": false}
+    },
+    {
+      "id": "walsh-algorithms2017",
+      "title": "Characterizing and Enumerating Walsh-Hadamard Transform Algorithms",
+      "authors": ["François Serre", "Markus Püschel"],
+      "version": "arXiv:1710.08029v1, 2017-10-22",
+      "url": "https://arxiv.org/pdf/1710.08029",
+      "inspection_depth": "Section 1.1 equations (1)-(3), character matrix and recursive butterfly factorization. Characterization/enumeration proofs not reviewed.",
+      "claim_overlap": "Dense Walsh coefficient evaluation using n stages of 2^(n-1) butterflies.",
+      "no_transfer_boundary": "A finite record list needs histogram construction; transform dimension and memory must be included.",
+      "access": {"web_pdf_text": "success", "visual_inspection": false}
+    },
+    {
+      "id": "small-bias1993",
+      "existing_ledger_id": "small-bias1993",
+      "title": "Small-Bias Probability Spaces: Efficient Constructions and Applications",
+      "authors": ["Joseph Naor", "Moni Naor"],
+      "version": "Author-hosted manuscript associated with SIAM J. Comput. 22(4), 1993; no PDF revision date inferred",
+      "doi": "10.1137/0222053",
+      "url": "https://www.wisdom.weizmann.ac.il/~naor/PAPERS/bias.pdf",
+      "inspection_depth": "Fresh targeted PDF text: section 2 definitions, Theorem 2.1/proof, section 4 Lemma 4.1/proof. Construction not reviewed.",
+      "claim_overlap": "Character biases control L1 distance; linear maps pull parity tests back.",
+      "no_transfer_boundary": "TV here is half L1; native conditional biases require evidence.",
+      "access": {"web_pdf_text": "success", "visual_inspection": false}
+    },
+    {
+      "id": "carlet-boolean2021",
+      "title": "Boolean Functions for Cryptography and Coding Theory",
+      "authors": ["Claude Carlet"],
+      "year": 2021,
+      "venue": "Cambridge University Press; author-hosted technical book PDF",
+      "url": "https://www.math.univ-paris13.fr/~carlet/book-fcts-Bool-vect-crypt-codes.pdf",
+      "inspection_depth": "Section 2.3 algorithm on PDF pages 70-71; Proposition 10, Lemma 4, Corollary 4 on PDF pages 76-77. Book-wide claims not inspected.",
+      "claim_overlap": "Affine/subspace indicators, Fourier translation/inversion, transform-table complexity.",
+      "no_transfer_boundary": "Author technical reference rather than original-priority evidence; local affine-prefix reduction proved independently.",
+      "access": {"web_pdf_text": "success", "visual_inspection": false}
+    },
+    {
+      "id": "differential-dataflow2013",
+      "title": "Differential Dataflow",
+      "authors": ["Frank McSherry", "Derek G. Murray", "Rebecca Isaacs", "Michael Isard"],
+      "year": 2013,
+      "venue": "CIDR 2013",
+      "url": "https://www.cidrdb.org/cidr2013/Papers/CIDR13_Paper111.pdf",
+      "inspection_depth": "Sections 3.1-3.2, equations for signed version differences; section 4.2 aggregation paragraph. Execution/benchmark sections not reviewed.",
+      "claim_overlap": "Retained signed differences and consolidation before count/sum aggregation.",
+      "no_transfer_boundary": "Generic incremental analogy only; does not establish decoder norm bounds or sparse Ribbon rebuild changes.",
+      "access": {"web_pdf_text": "success", "visual_inspection": false}
+    }
+  ],
+  "searches": [
+    "Walsh Hadamard transform parity queries histogram Boolean functions affine subspace indicator fast transform Carlet",
+    "Biham fast new DES implementation 1997 bitslice parallel boolean operations pdf",
+    "Ribbon retrieval batch queries banded bit parallel cached coefficient hash static retrieval",
+    "Ribbon reusable query retrieval",
+    "linear queries Walsh preprocessing",
+    "parity queries preprocessing bit",
+    "retrieval Fourier deletion band",
+    "Differential Dataflow 2013 pdf McSherry Murray"
+  ],
+  "search_limits": "Targeted search, not exhaustive. Irrelevant parity-decision-tree/PCP/quantum and nontechnical Ribbon hits excluded. No novelty inferred from absent matching hits.",
+  "local_deductions": [
+    {"id": "canonical-affine-leaf-polynomial", "status": "Elementary known Fourier specialization", "summary": "Aggregate signed depth-prefix expansion by actual tail mask; inconsistent fibers vanish, consistent rank-k fibers have 2^k coefficients of magnitude 2^-k."},
+    {"id": "difference-before-envelope", "status": "Elementary triangle/reverse-triangle certificate", "summary": "Subtract shared-mapper canonical leaf polynomials before applying parity envelopes; retain constant geometric difference relative to span-reference difference."},
+    {"id": "compressed-transform-baseline", "status": "Known Walsh evaluation with elementary dimension reduction", "summary": "Histogram basis parities in the span of demanded masks and transform its 2^k table when k is small; otherwise compare sparse cached evaluation."}
+  ],
+  "validation": {
+    "kind": "Independent inline exact-Fraction reduced-band arithmetic; temporary script outside repository",
+    "layouts": 64,
+    "indicator_cases": 768,
+    "layout_pairs": 4096,
+    "strict_improvements_over_corresponding_separate_leafwise_l1_bound": 1778,
+    "pairs_with_equal_nonzero_terms": 1368,
+    "result": "pass",
+    "native_tests_run": false,
+    "coverage_claim": "None: finite algebra checks only, parent owns native unit/integration/coverage validation."
+  }
+}

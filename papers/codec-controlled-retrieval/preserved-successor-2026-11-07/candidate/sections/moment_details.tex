@@ -1,0 +1,67 @@
+A post-primary study asks whether exact formulas predict the mean and squared mean of
+an output-bit sign across random stored-label assignments to a fixed matrix. The sign
+is $+1$ when the most significant output bit is zero and $-1$ when it is one
+(called character 2 in the artifact). Write $\beta$ for its per-build query mean.
+The comparison uses 191 full-rank, first-attempt matrices from the primary study,
+with their original assignments and observed query batches. The deficient first
+attempt at keyset 21, repetition 4 is retained in the artifact and excluded from
+this diagnostic; its successfully retried build remains in the primary accuracy.
+Predictions use a different batch of 50,000 marginal queries and 50,000 query pairs.
+Intervals resample keysets with pooled accepted-matrix weighting: one keyset has
+seven retained repetitions and the others eight. Residuals are observed minus predicted.
+For the rare-minority profile, the mean residual is 0.003480 [0.000117, 0.007031]
+and the second-moment residual is 0.000299 [0.0000257, 0.000596]. These pointwise
+95\% paired whole-keyset bootstrap intervals exclude zero. The $\beta^2$ estimate
+subtracts iid finite-query noise, an approximation for distinct pseudorandom keys;
+estimated query Monte Carlo error does not explain the residuals' size.
+
+A follow-up fixes four matrices and finite pools of 1,024 queries, then evaluates
+32,768 fresh assignments (4,096 per matrix and stored profile) against exact
+finite-pool targets, including all ordered query pairs and their diagonals. Here the pointwise 95\% normal intervals quantify
+assignment uncertainty conditional on the fixed matrices and pools. All twelve pooled
+intervals include zero residual; these cover two profiles, three nonzero output
+characters and two moments. One of 48 per-matrix intervals excludes zero.
+Production cross-checks verify 240,000
+member and 49,152 query values. This supports conditional consistency of formulas
+and code, but tests a different target quantity. It does not resolve the original
+discrepancy or validate a general law across builds. The observed classification
+counts stand separately from that incomplete explanatory check.
+
+\paragraph{Diagnostic on the original cohort.}
+A subsequent diagnostic retained all 191 original matrices and their original
+100,000-query batches. For the sign that is $+1$ on decoded label 0 and $-1$ otherwise,
+the exact uniform-reassignment expectation on those batches changed the rare-profile
+first-moment prediction by only 0.0000147, leaving a residual of 0.0034652.
+This reference averages uniformly over fixed-count label assignments, not over
+generator seeds. For $M=191$ matrices, let $\mu_i$ be that matrix's exact conditional
+expectation and $y_{ir}$ its observed sign mean for fresh assignment $r$, with
+$R=256$. One conditional cohort takes assignment index $r$ across all matrices:
+\[
+ \Delta_r=M^{-1}\sum_{i=1}^{M}(y_{ir}-\mu_i),\qquad
+ \overline\Delta=R^{-1}\sum_{r=1}^{R}\Delta_r.
+\]
+The original residual uses the original assignment at each matrix instead. Extremeness
+compares $|\Delta_r|$ with the absolute original residual. For the pooled interval,
+first average over all $R$ assignments within each matrix; resample the 24 keysets
+20,000 times, keeping every matrix and assignment in each selected keyset, and divide
+the summed residuals by the number of included matrices. This preserves the seven-
+versus eight-matrix cluster sizes. The linear percentile convention and seed are
+specified in Data S2's \texttt{cohort\_study.py} and frozen manifest.
+The pooled residual $\overline\Delta$ was
+0.0001662, with a descriptive 95\% whole-keyset bootstrap interval of
+$[-0.0000244,0.0003436]$. None of the 256 conditional cohort replicates was as far
+from that reference expectation as the original realization. The smoothed rank
+fraction is $1/257$; under an independent-replicate Monte Carlo idealization, the
+95\% binomial interval for the conditional exceedance probability is $[0,0.01431]$.
+These post hoc, generator-specific summaries are not a confirmatory $p$-value or
+proof of zero tail probability; deterministic seed derivation does not prove
+independence or exact uniform reassignment.
+
+This diagnostic rules out the different prediction-query batch as the main numerical
+explanation and confirms exact replay of the original counts. It does not establish
+why the original assignment realization is unusual, resolve the second-moment
+residual, or validate a general law across builds. The same noncryptographic generator
+family is used throughout. Intervals containing zero are not equivalence tests.
+The protocol, description erratum, raw outputs and independent agent checks are
+provided in Data S2. This qualification does not strengthen the article's central claim.
+

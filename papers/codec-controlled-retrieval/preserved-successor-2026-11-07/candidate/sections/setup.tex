@@ -1,0 +1,41 @@
+\paragraph{Three different frequency distributions.}
+The public codec maps byte values to labels 0, 1 and 2 using leading-bit prefixes
+\texttt{0}, \texttt{10} and \texttt{11}. Uniform random bytes would therefore decode
+with probabilities $\alpha=(1/2,1/4,1/4)$: half the bytes start with \texttt{0}.
+This is the \emph{decoder target}, not the distribution of labels stored in the table.
+The primary experiment uses the two stored profiles in Table~\ref{tab:profiles}
+on the same 5,000 keys.
+
+\begin{table}[htbp]
+\centering
+\caption{Stored counts and the public decoder target are different quantities.
+Only the two high bits of a returned byte affect its label.}
+\label{tab:profiles}
+\begin{tabular}{lrrr}
+\toprule
+ & Label 0 & Label 1 & Label 2\\
+\midrule
+Decoder prefix & \texttt{0} & \texttt{10} & \texttt{11}\\
+Canonical stored byte & 0 & 128 & 192\\
+Balanced stored profile & 1,667 & 1,667 & 1,666\\
+Rare-minority stored profile & 4,950 & 25 & 25\\
+Target share for uniform bytes, $\alpha$ & $1/2$ & $1/4$ & $1/4$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both profiles contain all three labels and their stored words span the same
+two-dimensional binary space. The artifact calls the rare-minority profile \texttt{thin}.
+The third distribution is the \emph{realized output law}: the label probabilities under
+the query sampler for one fixed built table. It need not equal either stored profile
+or the target $\alpha$.
+
+\paragraph{What the observer knows and sees.}
+The two candidates are equally likely. The observer knows their counts, the codec,
+table size, construction parameters and synthetic workload family. It receives only
+decoded label counts from nonmember queries to a single build. State, seeds, ranks,
+timings and diagnostic measurements are excluded. Query identities are not features
+of the classifier, and the experiment does not use adaptive queries. Member keys have
+the prefix \texttt{stored\_}; query keys have \texttt{unseen\_}, ensuring disjointness.
+Duplicate numeric suffixes are rejected; no member answers are supplied to the observer.
+

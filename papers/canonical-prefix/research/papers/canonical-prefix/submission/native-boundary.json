@@ -1,0 +1,96 @@
+{
+  "purpose": "Existing negative implementation-cost boundary, not new experiment or second contribution.",
+  "baseline": "4655d2b",
+  "sources": [
+    {
+      "path": "research/experiments/fixed-geometry/results-benchmarks.json",
+      "sha256": "9d99712e9676a5d84d288444ef426179009961e486952ee52fce8db3135addb6"
+    },
+    {
+      "path": "research/experiments/fixed-geometry/coefficient-reuse-audit.json",
+      "sha256": "e0cc9811dcaa5a1c30e5278239d68d359f80357fd97ca9c297f3c10e9053b7ca"
+    }
+  ],
+  "benchmark_fields": {
+    "matched_fixed192_scope": "First pass pays original baseline once for each fixture; warm passes reuse A baseline bounds, B baseline prefixes, exact baseline laws and native baseline laws equally and evaluate only the same successful shared-mapper fixed deletion keys. First/warm parity caches are separately algorithm-owned; cold preprocessing selects only shared192 mappers.",
+    "matched_fixed192_comparison": [
+      {
+        "baseline_upfront_seconds": 0.12426018575206399,
+        "cold_mapper_groups": 2,
+        "cold_preprocessing_seconds": 1.6975908842869103,
+        "first_pass_artifact_evaluations": 260,
+        "first_pass_seconds": 7.544685021974146,
+        "method": "A",
+        "warm_artifact_evaluations_per_pass": 256,
+        "warm_pass_seconds": 10.012831886764616
+      },
+      {
+        "baseline_upfront_seconds": 0.07679848512634635,
+        "cold_mapper_groups": 2,
+        "cold_preprocessing_seconds": 3.076440816745162,
+        "first_pass_artifact_evaluations": 256,
+        "first_pass_seconds": 19.416254026349634,
+        "method": "B",
+        "warm_artifact_evaluations_per_pass": 256,
+        "warm_pass_seconds": 14.548643152229488
+      },
+      {
+        "baseline_upfront_seconds": 0.09563006553798914,
+        "cold_mapper_groups": 2,
+        "cold_preprocessing_seconds": 1.7345211911015213,
+        "first_pass_artifact_evaluations": 260,
+        "first_pass_seconds": 5.273149885702878,
+        "method": "exact_Fourier",
+        "warm_artifact_evaluations_per_pass": 256,
+        "warm_pass_seconds": 4.767519639804959
+      },
+      {
+        "baseline_upfront_cpp_seconds": 0.012700204500000001,
+        "cpp_lookup_and_aggregation_pass_seconds": 0.8741728384999998,
+        "first_pass_artifact_evaluations": 260,
+        "method": "direct_native",
+        "process_pass_seconds_divided_two": 5.792850581696257,
+        "warm_artifact_evaluations_per_pass": 256,
+        "warm_cpp_lookup_and_aggregation_pass_seconds": 0.8614726339999997
+      }
+    ],
+    "limitations": "Python Fraction certificate/Fourier versus C++ native lookup and map aggregation. Process timings additionally include serialization/IPC. Timings do not establish algorithmic or language-independent superiority. Each algorithm has an independent cold bank with identical mapper lifetime, reused across diffuse/concentrated fixtures and deletions. B caches its baseline prefix once per fixture, measured on its first use, and is only benchmarked where same-mapper coupling is applicable. Oracle validation is outside certificate timing. All feature hashing/serialization and parity cache misses are charged.",
+    "query_count": 65536
+  },
+  "coefficient_reuse": {
+    "calculation_recipe": "For each actual192 mapper, union nonzero (start,mask) pairs from retained A parities, B differences and regenerated prefix_table(words). Assert exact set equality; XOR work is sum popcount(mask) over the union. Mask-set digests hash json.dumps(sorted(pairs),separators=(comma,colon)). No output counts consumed.",
+    "certificate_snapshot_sha256": "e3c3a00fccfe7e038d4b9ba505eb20fa450744330c7c57471cb9b1987ac927c9",
+    "extra_exact_zero_mask_entries": 258,
+    "records": [
+      {
+        "bitplane_xors_to_fill_nonzero_union": 440292,
+        "mapper": [
+          517903087452778646,
+          192,
+          "281f79f89f0121c31db2bea5d7151db246349b25f5901c114505c18bfaa50ba1",
+          "be92fa6f1ea982f0758851e830e3a9aee94ee357"
+        ],
+        "mask_set_sha256": "13c3415c2579edf8acf0ed1294adcd664b147a50e134cddc4ca27fb473e16e1f",
+        "nonzero_masks_each_method": 27831,
+        "same_nonzero_mask_set_all_three": true
+      },
+      {
+        "bitplane_xors_to_fill_nonzero_union": 478267,
+        "mapper": [
+          13930160852258120406,
+          192,
+          "281f79f89f0121c31db2bea5d7151db246349b25f5901c114505c18bfaa50ba1",
+          "be92fa6f1ea982f0758851e830e3a9aee94ee357"
+        ],
+        "mask_set_sha256": "db15a9af53141487eec23ddc7f3106795c86c883fa350d9021d0da576d8efef2",
+        "nonzero_masks_each_method": 29950,
+        "same_nonzero_mask_set_all_three": true
+      }
+    ],
+    "scope": "Exactly frozen original/fixed192 states; prospective coefficients only, no output counts.",
+    "total_bitplane_xors_each_method": 918559,
+    "total_nonzero_masks_each_method": 57781
+  },
+  "reproduce": "research/FIXED-GEOMETRY-VALIDATION.md",
+  "not_rerun_for_paper": true
+}

@@ -1,0 +1,81 @@
+\chapter{GF(2)-Linear Retrieval}\label{ch:gf2-retrieval}
+Linear retrieval returns the requested value on stored keys, but its
+correctness guarantee does not fix the law on nonmembers. This revision
+withdraws the June draft's claim that native Ribbon nonmember outputs are
+uniform on the stored codeword span and therefore hide frequencies under
+arbitrarily many queries.
+
+\section{Retrieval Without a Membership Gate}\label{sec:retrieval-no-gate}
+A retrieval structure returns a value for every key. Stored-key correctness
+constrains those keys; it leaves other answers unconstrained. Totality alone
+does not make real and filler queries statistically indistinguishable.
+
+\section{The Fixed-Build Nonmember Law}\label{sec:designable-junk}
+Fix a built table $A$ with $r$ rows of $w$ bits. A query $q$ induces a
+coefficient vector $a(q)\in\mathrm{GF}(2)^r$, and the returned word is
+$a(q)^{\mathsf T}A$. Specify a query distribution $\nu$ conditional on this
+build and on the selected nonmember experiment.
+\begin{proposition}[Conditional pushforward law]\label{thm:span-output}
+For a fixed build and query law,
+\[
+ \Pr[B=b\mid A]=\sum_{a:a^{\mathsf T}A=b}
+                    \Pr_{q\sim\nu}[a(q)=a\mid A].
+\]
+The output is supported on the row span of $A$. Uniformity on that span
+requires equal total coefficient mass in each fiber of $a\mapsto a^{\mathsf T}A$.
+\end{proposition}
+\begin{proof}
+Partition queries according to their coefficient vector and sum the masses
+of vectors producing $b$.
+\end{proof}
+Uniform coefficients on all of $\mathrm{GF}(2)^r$ are sufficient, because a
+linear map has equally sized fibers. Native banded queries need not have
+that law. The row span of a built solution table also need not equal the
+span of the stored payloads when free rows are randomized. Randomness over
+builds or secret seeds does not by itself give the fixed-build repeated-query
+law.
+
+\section{The Rank Threshold}\label{sec:rank-threshold}
+\begin{remark}[Conditional rank calculation]\label{rem:rank-threshold}
+Suppose, as an explicit idealized assumption, $B$ is uniform on a specified
+binary subspace $W$, and a balanced codec uses a linear projection onto
+$k$ class bits. Then the class output is uniform on the image of that
+projection, and every one of the $2^k$ classes is reached exactly when
+$\rank(\proj|_W)=k$. This is an algebraic statement under the uniform-source
+assumption, not a proof that native Ribbon queries satisfy that assumption.
+\end{remark}
+Rank controls attainable classes, but support alone does not determine their
+probabilities under a nonuniform coefficient law. The earlier native
+``full control'' and cogirth-to-privacy consequences require a separate
+construction-specific justification and are not asserted here.
+
+\section{Repeated Queries and Frequency Hiding}\label{sec:structural-hiding}
+Even a small one-query distance does not give a scale-independent bound for
+many observations. For independent samples, a coupling gives
+$\TV(P^{\otimes t},Q^{\otimes t})\le\min\{1,t\TV(P,Q)\}$; distinct fixed
+laws can become distinguishable as $t$ grows. Adaptive queries require their
+own joint-law analysis. The June arbitrary-query hiding assertion is
+withdrawn, rather than repaired by a one-query deviation term.
+
+\begin{table}[t]\centering
+\caption{What the two mechanisms actually establish here.}\label{tab:hiding}
+\begin{tabular}{@{}p{.30\textwidth}p{.58\textwidth}@{}}\toprule
+Mechanism & Supported scope \\\midrule
+Homophonic multiplicity & flattening of a specified marginal token law \\
+Linear retrieval and codec & fixed-build pushforward; rank statement conditional on a uniform source \\\bottomrule
+\end{tabular}\end{table}
+The corrected codec successor reports a bounded frozen-profile experiment,
+not arbitrary-histogram recovery or deployed-system impact. Its fixed-build
+zero-filled and randomized-free-word comparisons do not establish universal
+hiding. The original-cohort assignment-moment discrepancy remains a
+limitation. Randomizing free variables is established prior practice, not a
+novel defense claimed by this book.
+
+\section{Notes and Provenance}\label{sec:ch12-notes}
+The June companion \cite{towell2026codec} is a historical draft whose native
+uniform-span inference is superseded. The corrected successor is preserved with source
+pins and version boundaries in the shared correction dossier named in the
+frontmatter. Its submission status is not acceptance or external validation.
+This chapter's pushforward identity is elementary; no replacement native
+privacy theorem is supplied. Original Ribbon stored-key correctness is not
+refuted by correcting our overextension of it.

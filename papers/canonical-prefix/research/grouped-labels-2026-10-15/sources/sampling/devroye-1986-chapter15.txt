@@ -1,0 +1,1327 @@
+Chapfer Fifteen
+THE RANDOM BIT MODEL
+
+
+
+
+1. THE RANDOM BIT MODEL.
+
+1.1. Introduction.
+     Chapters I-XTV are based on the premlses that a perfect unlform [0,1]ran-
+dom varlate generator 1s avallable and that real numbers can be manlpulated and
+stored. Now we drop the flrst of these premlses and lnstead assume a perfect blt
+generator (l.e., a source capable of generatlng lld (0,l) random varlates
+B 1,B2,...),whlle stlll assumlng that real numbers can be manlpulated and stored,
+as before: thls 1s for example necessary when someone glves us the probabllltles
+p , for dlscrete random varlate generatlon. The cost of an algorlthm can be
+measured In terms of the number of blts requlred t o generate a random varlate.
+Thls model 1s due to Knuth and Yao (1Q76)who lntroduced a complexlty theory
+for nonunlform random varlate generatlon. We wlll report the maln ldeas of
+Knuth and Yao In thls chapter.
+     If random blts are used to construct random varlates from scratch, then
+there 1s no hope of constructlng random varlates wlth a denslty In a flnlte
+amount of tlme. If on the other hand we are to generate a discrete random varl-
+ate, then I t 1s posslble t o And Anlte-tlme algorlthms. Thus, we wlll malnly be con-
+cerned wlth dlscrete random varlate generatlon. For contlnuous random varlate
+generatlon, I t 1s posslble t o study the relatlonshlp between the number of lnput
+blts needed per n blts of output, and t o develop a complexlty theory based upon
+thls relatlonshlp. Thls wlll not be done here. See however Knuth and Yao (1976).
+XV.1.THE RANDOM BIT MODEL                                                          769
+
+1.2. S o m e examples.
+    Assume flrst that we wlsh to generate a blnomlal random varlate W i t h
+parameters n = l and p #-. Thls can be consldered as the slmulatlon of a
+                         1
+                                          2
+blased coln fllp, or the slmulatlon of the occurrence of an event havlng probabll-
+lty p   . If p were -,21 we could Just exlt wlth B,. When p has blnary expanslon
+           P = O.P,P,P,           *       *
+
+
+
+I t sufflces to generate random blts untll for the flrst tlme Bi # p i , and to return 1
+If Bi < p i and 0 otherwlse:
+
+
+        Binomial (1,p) generator
+
+        it o
+        REPEAT
+               iCi+l
+               Generate a random bit B .
+        UNTL B # p i
+        RETURN X +I, <p,
+
+
+
+
+If we deflne the unlform [O,l] random varlate
+           U = 0.B,B2B3               *   *   ,
+then I t 1s easy to see that thls slmple algorlthm returns
+
+
+Interestlngly, the probablllty of exltlng after i blts 1s 2 - * , so that the expected
+number of blts needed 1s preclsely 2, lndependent of p . We recognlze In thls
+example the lnverslon method.
+     The rejectlon method too has a nlce analog. Suppose that we want to gen-
+erate a random lnteger X where P ( X = i ) = p i ,   lsz'sn,    and that all probablll-
+                          1
+tles pi are multlples of -, where Z k - l < M 52kfor some lnteger k . Then we can
+                              M
+conslder consecutlve k-tuples In the sequence B 1 , B 2..., and set up a table wlth
+Z k entrles: M entrles are used for storlng Integers between 1 and M ,and the
+remalnlng entrles are 0. If p i =l; / M ,
+                                        then the lnteger z' should appear li tlmes In
+the table. An lnteger 0 lndlcates a rejectlon. Now use
+770                                              XV.1.THE RANDOM BIT MODEL
+
+
+
+      Rejection algorithm
+
+      REPEAT
+          Generate k random bits, forming the number Z€{O,i, . , . , z k - i } .
+      UNTE Z < M
+      RETURN X + A     (z]
+                         (where A is the table of M integers)
+
+
+
+
+In this algorithm, the expected number of blts requlred 1s k dlvlded by the pro-
+bability of lmmedlate acceptance, !.e.
+
+
+
+
+      In both examples provided here, we can conslder the complete unbounded
+binary tree In whlch we travel down by turnlng left when Bi=O and rlght when
+Bi = l . In the rejection method, we have deslgnated M nodes at the k -th level as
+terminal nodes. The remalnlng nodes at the k-th level are "rejectlon nodes", and
+are In turn roots of slmllar subtrees. Slnce these reJectlon nodes are ldentlfled
+wlth the overall root, we can superlmpose them on the root, and form a pseudo-
+tree wlth some loopbacks from the k - t h level t o the root. But then, we have a
+flnlte dlrected graph, or a flnlte state machine.
+      In the lnverslon method, the expansion of p determines an unbounded path
+down the tree, and so does the expansion of u . Since we need only determine
+whether one path 1s to the left or the rlght of the other path, I t sufflces t o travel
+                                                     1
+down until the paths separate. With probablllty -,      they separate rlght away.
+                                                             2
+                                                  -
+Otherwise, they separate with probability 1 at the next level, and so forth.
+                                          2
+    What we wlll do In the sections that follow 1s
+(1)  Develop a lower bound for the expected number of blts In terms of
+     p I,p 2, . . . , the probability vector of the dlscrete random varlate.
+(11) Develop black box methods and study their expected complexlty.
+XV.2.THE KNUTH-YAO LOWER BOUND                                                   771
+
+2. THE KNUTH-YAO LOWER BOUND.
+
+2.1. DDG trees.
+       Suppose that we wish to generate a discrete random variate X with proba-
+bility vector p I , p 2 ,... . The probability vector can be flnite or inflnite dimen-
+slonal. Every algorithm based upon random blts can be represented as a binary
+tree (which Is usually inflnite), contalnlng nodes of two types:
+(I) Branch nodes (or internal nodes), having two children. We can travel to the
+       left child when a 0 bit is encountered, and to the right child otherwise.
+(11) Terminal nodes without chlldren. These nodes are marked with an integer to
+       be returned.
+It is instructive t o verify that this structure 1s present for the examples of the
+previous section. For example, for the binomial (1,p ) generator, consider the path
+for p , and assign terminal nodes marked 1 to all left children of nodes on the
+p a t h that do not belong t o the path themselves, and terminal nodes marked 0 to
+all right chlldren of nodes on the path that do not belong to the path themselves.
+       Let us introduce the notation t i ( / ? ) for the number of termlnal nodes on
+level IC (the root is on level 0) whlch are marked i . Then we must have
+
+
+
+
+When these condltlons are satlsfled, we say that we have a DDG-tree (dlscrete
+distributlon generating tree, terminology introduced by Knuth and Yao, 1976).
+The corresponding algorithms are called DDG-tree algorithms. DDG-tree algo-
+rithms halt with probability one because the sum of the probablllties of reaching
+the terminal nodes is
+
+
+
+
+2.2. The lower bound.
+    Let us introduce the function x ( z ) = z mod 1 = z - 1x1 , the fractional part
+     .
+of z Deflne furthermore
+
+
+
+and the entropy functlon
+         H ( z )= z l o g 2 i   (z >O)
+                          5
+772                                      XV.2.THE KNUTH-YAO LOWER BOUND
+
+Theorem 2.1                                                           1
+    Let N be the number of random blts taken by a DDG-tree algorlthm.
+Then:
+A. E ( W 2 C4Pi)             *
+
+                  I
+
+B. Let H ( p l , p 2,...) = C H ( p i ) be the entropy of the probablllty dlstrlbutlon
+                                     I
+
+      ( p l,p2,...). Then
+          H ( P I,P2,...) 5 p ( P i 1     *
+
+                                 i
+
+
+
+
+Proof of Theorem 2.1.
+   We begln wlth an expresslon for E ( N ) :
+        E ( N )=         P(N>k)
+                      k 20
+
+
+
+
+                                                                        .
+where 6 (k ) 1s the number of lnternal (or: branch) nodes at level k We obtaln
+the lower bound by Andlng a lower bound for 6 (k ). Let us use the notatlon t ( k )
+for the number of termlnal nodes at level k Thus,       .
+         6 (O)+t(O) = 1 ,
+         6 (k)+t(k) = 26 (IC-1)               (k 21).
+Uslng these relatlons, we can show that
+
+
+
+(Note that thls 1s true for k =0, and use lnductlon from there on.) But
+
+
+
+
+Thls 1s true because the left-hand-sum 1s nonnegatlve, and the rlght-hand-sum 1s
+an lnteger multlple of 2-k . Comblnlng all of thls ylelds
+
+
+
+Thls proves part A. P a r t B follows If we can show the followlng:
+         H ( z ) _< Y ( X ) 5 H ( z ) + 2 ~ (all 5 ) .
+XV.2.THE KNUTH-YAO LOWER BOUND                                                      773
+
+Note that thls 1s more than needed, but the second part of the lnequallty wlll be
+useful elsewhere. For a number z E [ O , l ) , we wlll use the notatlon z =O.Z 1 ~ * 2- -
+for the blnary expanslon. By deflnltlon of u(x ),
+
+
+
+
+Now, Y(O)=H(O)=O.         Also, If        SZ< 2 1 - k ,
+
+
+
+
+Also, because xk = 1 ,
+
+
+
+
+           = 0 .I
+
+
+
+
+     The lower bound of Theorem 2.1 1s related to the entropy of the probablllty
+vector. Let us briefly look at the entropy of some probablllty vectors: If
+       1
+pi=;       , 1 5 ; s n , then
+           a p , , . . . > Pn 1 = m , n    ’
+
+
+
+In fact, because H 1s lnvarlant under permutatlons of Its arguments, and 1s a
+concave     functlon,   It   1s   true   that    for     probablllty  vectors
+774                                                XV.2.THE KNUTH-YAO LOWER BOUND
+
+( P 1, * . * > Pn ) , ( Q i >* .       >   Qn 1,
+            H ( P ~ ,* .
+                       *       1   P n ) L H(Q1,' . *       Qn) 9
+
+when the pn vector 1s stochastlcally smaller than the qn vector, 1.e. If the pi's
+and qi 's are In lncreaslng order, then
+            P 1 L Q1;
+            Pl+P2 L Q l + Q 2 ;
+
+
+
+Thls follows from the theory of Schur-convexity (Marshall and Olkln, 1979). In
+partlcular, for all probablllty vectors (p 11 . . . , p, ), we conclude that
+
+
+Both bounds are attalnable. In a sense, entropy lncreases when the probablllty
+vector becomes smoother, more unlform. It 1s smallest when there 1s no random-
+ness, 1.e. all the probablllty mass 1s concentrated In one polnt. Accordlng to
+Theorem 2.1, we are tempted t o conclude that unlform random varlates are the
+costllest to produce. Thls 1s lndeed the case If we compare optlmal algorlthms for
+dlstrlbutlons, and 1f the lower bounds can be attalned for all dlstrlbutlons (thls
+wlll be dealt wlth in the next sub-sectlon). If we conslder dlscrete dlstrlbutlons
+wlth n lnflnlte, then I t 1s posslble to have H (p l,p 2,...)=00. To construct coun-
+terexamples very easlly, we note that If the p , 's are 1, then
+
+
+where X 1s a random varlate wlth the glven probablllty vector. To see thls, note
+           1
+that pn 5 -, and thus that -p, log(p, ) 2 pn log(n ). Thus, whenever
+           n
+
+             Pn   -                C
+
+                           n logl+'(n          '
+a s n 4 m , for some €E(O,l], we have lnflnlte entropy. The constant c may be
+dlmcult to calculate except In speclal cases. The followlng example 1s due to
+Knuth and Yao (1976):
+                                            -Ilog2(n)1-2~0g2(10p~n))l-i
+             P1=O;Pn               "2                                     (n 2 2 ) *
+Note that thls corresponds t o the case ~ = lThus,
+                                              .    we note that for any DDG-tree
+algorlthm, E (log(X))=m lmplles E (N)=oo, regardless of whether the probabll-
+lty vector 1s monotone or not. The explanatlon 1s very slmple: E(log2(X)) 1s the
+expected number of blts needed to store, or descrlbe, X . If thls 1s 03, there 1s llt-
+tle hope of generatlng x requlrlng only E (N)<oo provlded that the dlstrlbutlon
+of X 1s sumclently spread out so that no blts are "redundant" (see exerclses).
+XV.2.THE KNUTH-YAO LOWER BOUND                                                    775
+
+2.3. Exercises.
+1. The entropy. Thls 1s about the entropy H of a probablllty vector
+     ( p , , p ,,...). Show 'the followlng:
+    A. There exlsts a probablllty vector such that E (log,(X))=Od, yet
+              E ( N ) < o o . Here X 1s a dlscrete random varlate wlth the glven proba-
+              blllty vector. Hlnt: clearly, the counterexample 1s not monotone.
+    B. Is I t true that when the probablllty vector 1s monotone, then
+              E (log,(X))<oo Implies H ( p ,,...) <oo ?
+     C. Show that the p f l 's deflned by
+
+
+
+        form a probablllty vector, and that Its entropy 1s 03.
+     D. Show that If one flnlte probablllty vector 1s stochastlcally larger than
+        another probablllty vector, then Its entropy Is at most equal to the
+        entropy of the second probablllty vector.
+     E. Prove that when zE[O,l] 1s a power of 2, we have v ( z ) = H ( z ) , and
+                                                2
+        that for any z E[O,l], v ( z ) = 2 , v(-)-nz.
+                                             2fl
+
+
+
+
+3. OPTIMAL AND SUBOPTIMAL DDG-TREE ALGORITHMS.
+
+3.1. Suboptimal DDG-tree algorithms.
+      We know now what we can expect at best from any DDG-tree algorlthm In
+terms of the expected number of random blts. It 1s another matter altogether to
+construct feaslble DDG-tree algorlthms. Some algorlthms requlre unwleldy set-up
+tlmes and/or calculatlons whlch would overshadow the contrlbutlon to the total
+complexlty from the random blt generator. In fact, most practlcal DDG-tree algo-
+rlthms correspond to algorlthms descrlbed In chapter 111. Let us qulckly check
+what klnd of DDG-tree algorlthms are hldden In that chapter.
+      In sectlon 111.2, we lntroduced lnverslon of a unlform [0,1] random varlate
+ U . In sequentlal lnverslon, we compared U wlth successlve partlal sums of p , 's.
+Thls corresponds to the followlng lnflnlte DDG-tree: conslder all the paths for the
+                                   ,,
+partlal sums, 1.e. the path for p for p l + p , etcetera. In case of a flnlte vector,
+we deflne the last cumulatlve sum by the blnary expanslon 0.111111111.... Then
+generate random blts until the path traveled by the random blts devlates for the
+flrst tlme from any of the p , paths., If that path In question 1s for p , , then
+return n If the last random blt was 0 (the correspondlng blt on the p a t h 1s l),
+and return n +1 otherwlse. Thls method has two problems: flrst, the set-up Is
+lmposslble except In the followlng speclal case: all p , 's have a flnlte blnary
+expanslon, and the probablllty vector 1s flnlte. In all other cases, the DDG-tree
+must be constructed as we go along.
+776                                                      XV.3.DD G-TREE ALGORITHMS
+
+     The analysls for thls DDG-tree algorlthm 1s not very difficult. Construct
+(Just for the analysls) the trle In whlch termlnal nodes are put at the polnts
+where the paths for the p n 's dlverge for the Arst tlme. For example, for the prG
+bablllty vector
+
+
+                                          I    p 1 = 0.00101
+                                               p.2 = 0.001001
+                                               p , = 0.101101
+
+we have the cumulatlve probabllltles 0.00101,0.010011,0.111111111   l.... Thus, we
+can put termlnal nodes at the posltlons 00, 01, and 1. It Is easy to see that once
+the termlnal nodes are reached, then on the average 2 more random blts are
+needed. Thus, E ( N ) = 2 + expected depth of the termlnal nodes In the trle
+                                                                  1    1     7
+deflned above. In our example, thls would yleld E (N)=2+-1+-2=-.                In
+                                                                                  2   2   2
+another example, If all the p n 's are equal to    , 1 5 n 52k, for some lnteger IC,
+                                                     .
+then E ( N ) = 2 + k , whlch grows as log2n In general, we have
+
+           E ( N )L 2+
+                           n
+
+                          i=1
+                                pi
+                                     1 p1]
+                                     log2(-)        5 3+H(pl, .    *   . t ~n 1
+
+Thls follows from a slmple argument. Conslder the unlform [0,1]random varlate
+U formed by the random blts of the random bit generator. Also mark the partlal
+sums of p i ' s on [ O , l ] , so that [0,1] 1s partltloned lnto n Intervals. The expected
+depth of a termlnal node In the trle 1s
+           1
+
+           J D ( x ) dx
+           0
+
+where D (x ) 1s the smallest nonnegatlve Integer k such that the 2k dyadlc partl-
+tlon of [0,1] 1s such that only one of the partlal sums (0 1s also consldered as a
+
+val ln whlch D     (5)s[ log2($)         1,
+partlal sum) falls In the same lqterval. The i - t h partlal sum "controls" an lnter-
+                                               and the s h e of the lnterval ltself 1s a power of
+
+2. Thus,
+
+
+
+
+from whlch we derlve the result shown above. We conclude that sequentlal search
+type DDG-tree algorlthms are nearly optlmal for all probablllty vectors (compare
+wlth Theorem 2.1).
+     The method of gulde tables, and the Huffman-tree based methods are slml-
+lar, wlth the sole exceptlon that the probablllty vector 1s permuted In the
+Huffman tree case. All these methods can be translated lnto a DDG-tree algo-
+rithm of the type descrlbed for the sequentlal search method, and the perfor-
+mance bounds glven above remaln valid. In vlew of the lower bound of Knuth
+and Yao, we don't galn by uslng speclal truncation-based trlcks, because trunca-
+tlon corresponds to search lnto a trle formed wlth equally-spaced polnts, and
+XV.3.DD G-TREE ALGORITHMS                                                       777
+
+takes tlme proportlonal to log, of the number of lntervals.
+     Thus, I t comes as no surprlse that the allas method (section 111.4) has an
+unlmpresslve DDG-tree analog. We can conslder the followlng DDG-tree algo-
+rlthm: Arst, generate a uniform (1, . . . , n } -valued random lnteger (this requlres
+on the average >log,n and Sl+log,n random blts, as we remarked above).
+Then, havlng plcked a slab, we need to make one more comparlson between a
+unlform random varlate and a threshold, whlch takes on the average 2 comparls-
+ons by the blnomlal (1,p ) algorlthm descrlbed In sectlon XV.1. Thus,
+         2+1og,n   5 E ( N ) 5 3+log,n .
+Thls performance grows wlth n , while for the optlmal DDG-tree algorlthms we
+wlll see that there are sequences of probablllty vectors for whlch E ( N ) remaln
+bounded as n + m . In many cases, the allas algorlthm does not even come close
+to the lower bound of Theorem 2.1.
+     The reJectlon method corresponds to the followlng DDG-tree: construct a
+DDG-tree In the obvlous fashlon wlth two types of termlnal nodes, termlnal
+nodes correspondlng to a successful return (acceptance), and reJectlon nodes.
+Make the reJectlon nodes roots of lsomorphlc trees agaln, and contlnue at
+lnflnltum.
+
+
+
+
+3.2. Optimal DDG-tree algorithms.
+     The notation of sectlon XV.2 Is lnherlted. We start wlth the followlng
+Theorem, due to Knuth and Yao (1976). It states that optlmal algorlthms achlev-
+lng the lower bound do lndeed exlst.
+    778                                                          XV.3.DDG-TREE ALGORITHMS
+
+    Theorem 3.1.
+         Let ( p , , p 2 , . . . , p , ) be a dlscrete probabillty vector (where n may be
+                                          n
+    lnflnlte). Assume flrst that            v ( p i )<m. Then there exists a DDG-tree algorlthrn
+                                               i=1
+    for whlch
+
+
+
+    In fact, the followlng statements are equlvalent for any DDG-tree algorlthm:
+    (I) P (N> k ) 1s mlnlmlzed for all k 20 over all DDG-tree algorithms for the
+         glven dlstrlbutlon.
+     (11) For all k 20 and all 1 S i sn , there are exactly P j k termlnal nodes marked
+          i on level k where p j k denotes the coefflclent of 2-k in the blnary expanslon
+          of p j .
+                          n
+     (111) E (N)
+               =                4 P j1.
+                         1 =1
+                                 n
+     Assume next that                 v(pi)=m. Then, statements (1) and (11) are equlvalent.
+                                :-1
+
+
+
+
+    Proof of Theorem 3.1.
+         We lnherit the notatlon of the proof of Theorem 2 . 1 . By lnspectlng that
+    proof, we note that a DDC-tree algorlthm attalns the lower bound (if I t 1s flnlte)
+    If and only if for all i and k , we have equallty In
+
+
+
+
+    Thls means that
+                k
+
+              j =O
+                     ti(j)2k-j = [2kpj               1   .
+
+    But thls says slmply that ti (k ) is P j k for all k . The number of termlnal nodes at
+    level k for integer 2 1s 0 or 1 dependlng upon the value of the k - t h blt in the
+    blnary expanslon of p i . To prove that such DDG-trees actually exist, deflne ti ( k )
+    and t ( k ) by
+                 (Ic = Pjk
+              t ( k )=p,(k)+.              *    +p,(k)       I
+
+
+
+
+    Thus, we certalnly have
+                     2-k t j ( k ) = p j
+              k 20
+                     24 t(k)=1 .
+              k 20
+
+
+
+
+                                                                                                   i
+                                                                                                   I
+                                                                                                       I
+                                                                                                    i
+-                                                                                                  1
+                                                                                        I
+
+
+
+
+XV.3.DD G-TREE ALGORITHMS                                                       779
+
+A DDG-tree with these condltlons exists If and only If the integers 6 ( k ) deflned
+by
+        6 (O)+t(O) = 1 ,
+        6 ( k ) + t ( k ) = 26 (IC-1)     (k >I)
+are nonnegative. But the 6 ( k )'s thus deflned have a solution
+
+
+
+Hence 6 ( I C ) > O , and such trees exist. This proves all the statements involving
+(ill). For the equivalence of (1) and (11) in all cases, we note that In Theorem 2.1,
+we have obtalned a lower bound for 6 ( I C ) for all k , and that the construction of
+the present theorem gives us a tree for which the lower bound Is attained for all
+k . B u t P(N>k)=-      (' ) , and we are done.
+                        2k
+
+
+
+
+    Let us give an example of the optimal construction.
+
+
+
+Example 3.1. (Knuth and Yao, 1976)
+   Consider the transcendental probabilities
+                                                       ~      ~~
+
+
+
+
+                         I   Pl=   ;
+                             P 2 = 7
+                                    1
+
+                                    1
+                                               =0.010100010111110.. .
+                                               =0.010111100010110 ...
+                             p 3 = 1-p ,-p 2   =0.010100000101010...
+
+The optimal tree Is inherently Inflnlte and cannot be obtained by a flnlte state
+machine (this is possible If and only If all probabilities are rational). The optimal
+tree has at each level between 0 and 3 termlnal nodes, and can be constructed
+without too much trouble. Baslcally, all internal nodes have two children, and at
+each level, we put the terminal nodes to the right on that level. This usually
+gives an asymmetric left-heavy tree. Uslng the notatlon I for internal node, and
+1,2,3 for terminal nodes for the integers 1,2,3 respectively, we can specify the
+optimal DDG-tree by specifying the nature of all the nodes on each level, from
+780                                                 XV.3.DD G-TREE ALGORITHMS
+
+left to rlght. In the present example, thls glves
+
+
+
+
+3.3. Distribution-free inequalities for the performance of optimal
+DD G-t ree algorithms.
+   We have seen that an optlmal DDG-tree algorlthm requlres on the average
+                         n
+         E ( N ) = C4Pi)
+                        i=1
+
+random          blts.     By   an       lnequallty     shown   In   Theorem   2.1,
+H ( z ) s v ( z)<H(z)+2z ,z E[O,l], we see that for optlmal algorlthms,
+          n
+         C H W = H(P1,          *   * . > P,)
+         i =I
+
+         FE(W IW P , , * . . > P,)+2            f
+
+
+
+
+Thus, the performance 1s roughly speaklng proportlonal to the entropy of the dls-
+trlbutlon. In general, thls quantlty is not known beforehand. Often one wants a
+prlorl guarantees about the performance of the algorlthm. Thus, dlstrlbutlon-free
+bounds on E ( N ) for the optlmal algorlthm can be very useful. We offer:
+    X V . 3 .DD G- TREE ALGORITHMS                                                     781
+
+     Theorem 3.2. (Knuth and Yao, 1976)
+        Let p 1, . . . , p n be a finlte probablllty vector. Then,
+                             '
+
+
+
+
+    Proof of Theorem 3.2.
+        By deflnltlon of x and v,
+
+
+    for all k 20. The n-1 upper bound follows by notlng that the left hand side 1s
+    less than n , and that I t Is lnteger valued because I t can be wrltten as
+
+
+
+    Thus,
+
+
+
+
+    The upper bound follows when we note that        iog2(n-1)   1   = [log,(n 11-1. Let us
+    now turn to the lower bound. Uslng the notatlon of the proof of Theorem 2.1, an
+    optlmal DDG-tree always has
+
+
+
+
+    Slnce      6 ( k ) Z n - l (there are > n termlnal nodes, and thus z n -1 lnternal
+            k 20
+    nodes), and slnce condltlonal on the latter sum belng equal to s , the mlnlmum of
+              1s reached for 6 (O)=    * =6  (s-l)=l, we see that
+    k2o 2
+               n
+
+             i-1
+                   Y(&)   >
+                          - 2-2-   2 2-22-n *I
+
+
+
+-                                                                                             I'
+    782                                            XV.3.DDG-TREE ALGORITHMS
+
+    3.4. Exercises.
+    1. The bounds of Theorem 3.2 are best possible. By lnspectlon of the proof,
+         construct for each n a probability vector p l , . . . , p n for whlch the lower
+         bound 1s attained. (Conclude that for this family of dlstrlbutions, the
+         expected performance of optlmal DDG-tree algorlthms 1s unlformly bounded
+         In n .) Show that the upper bound of the theorem 1s attained for
+
+                          2n 4 - 4 4
+                                          )+2-q      529 +l-n ,
+                                                  ,l<i
+                             2n -1
+
+
+
+
+    2.
+                     1
+          where q = log,(n )
+                               1    (Knuth and Yao, 1976).
+          Describe an optlmal DDG-tree algorithm of the shape descrlbed In Example
+          3.1, whlch requlreg storage of the probability vector only. In other words, the
+          tree is constructed dynamically. You can assume of course that the pn 's can
+          be manipulated in your computer.
+    3.    Finite state machines. Show that there exists a flnite state machlne
+          (edges correspond to random blts, nodes t o lnternal nodes or termlnal nodes)
+          for generatlng a dlscrete random varlate X taking values In (1, . . . , n } if
+          and only If all probabilitles involved are ratlonal. Give a general procedure
+          for constructing such flnlte state machines from (not necessarlly optimal)
+          DDG-trees by lntroduclng reJectlon nodes and feedbacks to lnternal nodes.
+          For simulating one die, And a Anite state machine requiring on the average
+           11
+          -3
+               random bits. Is this optlmal ? For simulatlng the sum of two dice, And a
+                                                                  79
+          flnite state machlne whlch requires on the average - random bits. For
+                                                                  18
+          slmulatlng two dlce (NOT the sum), And a flnlte state machlne whlch
+                                  20
+          requires on the average - random bits. Show that all of these numbers are
+                                      3
+          optimal. Note that in the last case, we do better than Just simulating one dle
+          twice wlth the flrst algorlthm slnce thls would have eaten up -   22 random
+                                                                             3
+          bits on the average (Knuth and Yao, 1976).
+    4.    Consider the following 5-state automaton: there is a START state, two ter-
+          mlnal states, A and B, and two other states, S 1 and S2. Transltions between
+          states occur when blts are observed. In particular, we have:
+                      START  + 0 S1   3
+
+                      START + 1 S2    3
+
+                      Sl+O+A
+                      s1 + 1 s2-+
+
+                      S2+O--tB
+                      S2 + 1  START
+                               -+
+
+
+
+
+                                                                                            I
+-
+XV.3.DD G-TREE ALGORITHMS                                                     783
+
+   If we start at START, and observe a perfect sequence of random blts, then
+   what Is P ( A ),P ( B ) ? Compute t h e expected number of blts before haltlng.
+   Flnally, construct the optimal DDG-tree algorlthm for thls problem and And
+   a flnite-state equlvalent form requlrlng the same expected number of blts.
+REFERENCES
+
+
+
+
+M. Abramowltz and LA. Stegun, Handbook of Mathematical Tables, Dover Publl-
+catlons, New York, N.Y., 1970.
+A.G. Adams, “Algorlthm 39. Areas under the normal curve,” Computer Journal,
+VOl. 12, Pp. 197-198, 1969.
+A.V. Aho, J.E. Hopcroft, and J.D. Ullman, Data Structures and Algorithms,
+Addlson-Wesley, Readlng, Mass., 1983.
+J.H. Ahrens and U. Dleter, “Computer methods for sampllng from the exponen-
+tlal and normal dlstrlbutlons,” Communications of the ACM, vol. 15, pp. 873-882,
+1972.
+J.H. Ahrens and U. Dleter, “Extenslons of Forsythe’s method for random sam-
+pllng from t h e normal dlstrlbutlon,” Mathematics of Computation, vol. 27, pp.
+927-937, 1973.
+J.H. Ahrens and U. Dleter, “Computer methods for sampllng from gamma, beta,
+Polsson and blnomlal dlstrlbutlons,” Computing, vol. 12, pp. 223-246, 1874.
+J.H. Ahrens and U. Dleter, “Sampllng from blnomlal and Polsson dlstrlbutlons: a
+method with bounded computatlon tlmes,” Computing, vol. 25, pp. 193-208,
+1980.
+J.H. Ahrens and U. Dleter, “Generatlng gamma varlates by cornparlson of proba-
+blllty densltles,“ Instltute of Statlstlcs, Technlcal Unlverslty Graz, Graz, Austrla,
+1981.
+J.H. Ahrens and K.D. Kohrt, “Computer methods for emclent sampllng from
+largely arbltrary statlstlcal dlstrlbutlons,” Computing, vol. 26, pp. 19-31, 1981.
+J.H. Ahrens and U. Dleter, “Computer generatlon of Polsson devlates from
+modlfled normal dlstrlbutlons,” ACM Transactions on Mathematical Software,
+VOl. 8, pp. 163-179, 1982.
+J.H. Ahrens and U. Dleter, “Generatlng gamma varlates by a modlfled rejection
+technlque,” Communications of the ACM, vol. 25, pp. 47-54, 1982.
+J.H. Ahrens, K.D. Kohrt, and U. Dleter, “Algorlthm 599. Sampllng from gamma
+and Polsson dlstrlbutlons,” ACM Transactions on Mathemutical Software, vol. 9,
+pp. 255-257, 1983.
+REFERENCES                                                                          785
+
+J.H. Ahrens and U. Dleter, “Sequentlal random sampllng,” ACM Transactions o n
+Mathematical Software, vol. 11, pp. 157-169, 1985.
+J. Altchlson, “Inverse dlstrlbutlons and lndependent gamma-dlstrlbuted products
+of random varlables,” Biometrika, vol. 50, pp. 505-508, 1963.
+H. Aklma, “A new method of lnterpolatlon and smooth curve flttlng based on
+local procedures,” Journal of the ACM, vol. 17, pp. 589-602, 1970.
+B.J. Alder and T.E. Walnwrlght, “Phase transltlon In elastlc dlsks,” Physical
+Review, vol. 127, PP. 359-361, 1962.
+M.M. All, N.N. Mlkhall, and M.S. Haq, “A class of blvarlate dlstrlbutlons lnclud-
+lng t h e blvarlate loglstlc,” Journal of Multivariate Analysis, vol. 8, pp. 405-412,
+1978.
+T.W. Anderson and D.A. Darllng, “Asymptotlc theory of certain goodness of flt
+criteria based on stochastlc processes,” A n n a l s of Mathematical Statistics, voi. 23,
+pp. 193-213, 1952.
+D.F. Andrews and C.L. Mallows, “Scale mlxtures of normal dlstrlbutlons,” Jour-
+nal of the Royal Statistical Society Series B, vol. 3 6 , pp. 99-102, 1974.
+N.P. Archer, “The generatlon of plecewlse llnear approxlmatlons of probablllty
+dlstrlbutlon functlons,” Journal of Statistical Computation and Simulation, vol.
+11, pp. 21-40, 1980.
+G. Arfwedson, “A probablllty dlstrlbutlon connected wlth Stlrllng’s second class
+numbers,” Skandinavisk Aktuarietidskrift, vol. 34, pp. 121-132, 1951.
+A.N. Arnason, “Slmple exact, efficient methods for generatlng beta and Dlrlchlet
+varlates,” Utilitas Mathematica, vol. 1, pp. 249-290, 1972.
+B.C. Arnold, “A note on multlvarlate dlstrlbutlons wlth speclfled marglnals,”
+Journal of the A m e r i c a n Statistical Association, vol. 6 2 , pp. 1460-1461, 1967.
+B.C. Arnold and R.A. Groeneveld, “Some propertles of the arcslne dlstrlbutlon,”
+Journal of the A m e r i c a n Statistical Association, vol. 75, pp. 173-175, 1980.
+D.B. Arnold and M.R. Sleep, “Unlform random number generatlon of n balanced
+parenthesis strlngs,“ A CM Transactions o n Programming Languages and Sys-
+t e m s , vol. 2, pp. 122-128, 1980.
+A.C. Atklnson and M.C. Pearce, “The computer generatlon of beta, gamma and
+normal random varlables,” Journal of the Royal Statistical Society Series A , vol.
+139, pp. 431-461, 1976.
+A.C. Atklnson and J. Whlttaker, “A swltchlng algorlthm for the generatlon of
+beta random varlables wlth at least one parameter less t h a n one,” Journal of the
+Royal Statistical Society Series A , vol. 139, pp. 462-467, 1976.
+A.C. Atklnson, “An easlly programmed algorlthm for gewneratlng gamma ran-
+dom varlables,” Applied Statistics, vol. 140, pp. 232-234, 1977.
+A.C.Atklnson, “ A famlly of swltchlng algorlthms for the computer generatlon of
+beta random varlables,” Biometrika, vol. 66, pp. 141-145, 1979.
+A.C. Atklnson and J. Whlttaker, “The generatlon of beta random varlables wlth
+one parameter greater t h a n one and one parameter less t h a n one,” Applied Statis-
+tics, V O ~ .28, pp. 90-93, 1979.
+    REFERENCES                                                                     787
+
+    0. Barndorff-Nlelsen and P. Blaeslld, “Hyperbollc Dlstrlbutlons,” Encyclopedia of
+    Statlstlcal Sclences, John Wlley, New York, N.Y., 1980.
+    0. Barndorff-Nlelsen, J. Kent, and M. Sorensen, “Normal varlance-mean mlxtures
+    and z dlstrlbutlons,” International Statistical Review, vol. 50, pp. 145-159, 1982.
+    V. Barnett, “Some blvarlate unlform dlstrlbutlons,” Communications in Statis-
+    tics, VOl. A9, Pp. 453-461, 1980.
+    D.R. Barr and N.L. Slezak, “A cornparlson of multlvarlate normal generators,”
+    Communications of the ACM, vol. 15, pp. 1048-1049, 1972.
+    R. Bartels, “Generatlng non-normal stable variates using limit theorem proper-
+    ties," Journal of Statistical Computation and Simulation, vol. 7, pp. 199-212,
+    1978.
+    R. Bartels, “Truncatlon bounds for lnAnlte expanslons for the stable dlstrlbu-
+    tlons,” Journal of Statistical Computation and Simulation, vol. 12, pp. 293-302,
+    1981.
+    M.S. Bartlett, “Statlstlcal estlmatlon of density functlons,” Sankhya Series A,
+    VOI.   25, pp. 245-254, 1963.
+    D.E. Barton, “The matchlng dlstrlbutlons: Poisson llmltlng forms and derlved
+    methods of approxlmatlon,” Journal of the Royal Statistical Society, Series B,
+    VOl. 20, pp. 73-92, 1958.
+
+    D.E. Barton and C.L. Mallows, “Some aspects of the random sequence,” Annals
+    of Mathematical Statistics, vol. 36, pp. 236-260, 1965.
+    D. Basu and R.C. Tlwarl, “A note on the Dlrlchlet process,” In Statistics and
+    Probability: Essays in Honor of C.R. Rao, ed. G. Kalllanpur, P.R. Krlshnalah,
+    J.K. Ghosh, pp. 89-103, North-Holland, 1982.
+    J.D. Beasley and S.G. Sprlnger, “The percentage polnts of the normal dlstrlbu-
+    tion,” A p p l i e d Statistics, vol. 26, pp. 118-121, 1977.
+    J.R. Bell, “Algorlthm 334. Normal random deviates,” Communications of the
+    ACM, vol. 11, p. 498, 1968.
+    R.B. Bendel and A.A. AAfl, “Comparlson of stopplng rules In forward stepwlse
+    regresslon,” Journal of the American Statistical Association, vol. 72, pp. 46-53,
+    1977.
+    R.B. Bendel and M.R. Mickey, “Population correlatlon rnatrlces for sampllng
+    experlments,” Communications in Statistics, Section Simulation and Computa-
+    tion, vol. 7, pp. 163-182, 1978.
+    J.L. Bentley and J.B. Saxe, “Generatlng sorted lists of random numbers,” ACM
+    Transactions of Mathematical Software, vol. 6 , pp. 359-364, 1980.
+    H. Bergstrom, “On some expanslons of stable dlstrlbutions,” Arkiv fur Mathema-
+    tik, II, VOl. 18, pp. 375-378, 1952.
+    M.B. Berman, “Generatlng gamma dlstrlbuted variates for computer slmulatlon
+    models,” Technlcal Report R-641-PR, Rand Corporatlon, 1971.
+    D.J. Best, “Letter to the edltor,” A p p l i e d Statistics, vol. 27, p. 181, 1978.
+
+
+
+
+-                                                                                         I’
+790                                                              REFERENCES
+
+Y . S . Chow, “Some convergence theorems for lndependent random variables,”
+A n n a l s of Mathematical Statistics, vol. 37, pp. 1482-1493, 1960.
+Y . S . Chow and H. Teicher, Probability Theory. Independence. Interchangeability.
+Martingales., Sprlnger-Verlag, New York, N.Y., 1978.
+E. Cinlar, Introduction to Stochastic Processes, Prentice-Hall, Englewood Cliffs,
+N.J., 1975.
+J.M. Cook, “Ratlonal formulae for the production of a spherlcally symmetric pro-
+bability distrlbutlon,” Mathematics of Computation, vol. 11, pp. 81-82, 1957.
+R.D. Cook and M.E. Johnson, “A famlly of distributions for modeling non-
+elliptically symmetrlc multlvarlate data,” Journal of the Royal Statistical Society,
+Series B, vol. 43, pp. 210-218, 1981.
+B.E. Cooper, “Algorlthm AS2. The normal integral,” Applied Statistics, vol. 17,
+pp. 186-187, 1968.
+D.R. Cox and P.A.W. Lewls, T h e Statistical Analysis of Series of Events,
+Methuen, London, 1966.
+H. Cramer, Mathematical Methods of Statistics, Princeton Unlverslty Press,
+Princeton, New Jersey, 1951.
+J.S. Dagpunar, “Sampllng of variates from a truncated gamma distrlbutlon,”
+Journal of Statistical Computation and Simulation, vol. 8, pp. 59-64, 1978.
+M. Darboux, “Sur les developpements en serle des fonctions d’une seule variable,”
+Journal de Mathematiques Series 9, vol. 2, pp. 291-294, 1876.
+D.A. Darling, “The Kolmogorov-Smirnov, Cramer-von Mises tests,” A n n u l s of
+Mathematical Statistics, vol. 26, pp. 1-20, 1955.
+D. Davey and J.G. Vaucher, “Self-optimlzing partition sequencing sets for
+dlscrete event slmulation,” I N F O R , vol. 18, pp. 21-41, 1980.
+F.N. Davld and E. Fix, “Rank correlation and regression in a non-normal sur-
+face,” Proceedings of the Fourth Berkeley Symposium, vol. 1, pp. 177-197, 1961.
+Ju.S. Davldovic, B.I. KorenblJum, and B.I. Hacet, “A property of logarlthmlcally
+concave functions,” Dokl. A k a d . N a u k SSR, vol. 185, pp. 477-480, 1969.
+P.J. Davls and P. Rabinowltz, Methods of Numerical Integration, Academlc
+Press, New York, 1975.
+I. Deak, “Comparison of methods for generatlng uniformly distributed random
+points In and on a hypersphere,” Problems of Control and Information Theory,
+VOl. 8, pp. 105-113, 1979.
+
+I. Deak and B. Bene, “Random number generatlon: a bibllography,” Worklng
+paper, Computer and Automation Institute, Hungarian Academy of Sciences,
+1979.
+I. Deak, “The ellipsoid method for generatlng normally distrlbuted random vec-
+tors,” Zastosowania Matematyki, vol. 17, pp. 95-107, 1979.
+I. Deak, “Fast procedures for generatlng statlonary normal vectors,” Journal O f
+Statistical Computation and Simulation, vol. 16, pp. 225-242, 1980.
+REFERENCES                                                                   791
+
+I. Deak, “An economlcal method for random number generation and a normal
+generator,” Computing, vol. 27, pp. 113-121, 1981.
+I. Deak, “General methods for generatlng non-unlform random numbers,” Techn-
+ical Report DALTR-84-20, Department of Mathematics, Statistics and Comput-
+lng Sclence, Dalhousle Unlverslty, Hallfax, NovaScotla, 1984.
+E.V. Denardo and B.L. Fox, “Shortest-route methods:l. reachlng, pruning, and
+buckets,” Operations Research, vol. 27, pp. 161-186, 1979.
+L. Devroye and A. Naderlsamanl, “A blnomlal random variate generator,”
+Technlcal Report, School of Computer Sclence, McGlll Unlverslty, Montreal,
+1980.
+L. Devroye, “Generatlng t h e maxlmum of lndependent ldentlcally dlstrlbuted
+random variables,” Computers and Mathematics with Applications, voi. 6, pp.
+305-315, 1980.
+L. Devroye, “The computer generatlon of Poisson random variables,” Computing,
+VOl. 26, pp. 197-207, 1981.
+L. Devroye and C. Yuen, “Inversion-wlth-correctionfor the computer generation
+of dlscrete random variables,” Technlcal Report, School of Computer Sclence,
+McGlll Unlverslty, Montreal, 1981.
+L. Devroye, “Programs for generatlng random varlates wlth monotone densltles,”
+Technlcal report, School of Computer Science, McGlll Unlverslty, Montreal,
+Canada, 1981.
+L. Devroye, “Recent results In non-unlform random variate generation,” Proceed-
+ings of the 1981 Winter Simulation Conference, Atlanta, GA., 1981.
+L. Devroye, “The computer generatlon of random varlables with a given charac-
+teristlc functlon,” Computers and Mathematics with Applications, vol. 7, pp. 547-
+552, 1981.
+L. Devroye, “The series method In random variate generatlon and Its appllcatlon
+to the Kolmogorov-Smlrnov dlstrlbutlon,” American Journal of Mathematical and
+Management Sciences, vol. 1, pp. 359-379, 1981.
+L. Devroye and T. Kllncsek, “Average tlme behavlor of dlstrlbutlve sortlng algo-
+rlthms,” Computing, vol. 26, pp. 1-7, 1981.
+L. Devroye, “On the computer generation of random convex hulls,” Computers
+and Mathematics with Applications, vol. 8, pp. 1-13, 1982.
+L. Devroye, “A note on approxlmatlons In random varlate generatlon,” Journal of
+Statistical Computation and Simulation, vol. 14, pp. 149-158, 1982.
+L. Devroye, “The equlvalence of weak, strong and complete convergence In L ,
+for kernel denslty estlrnates,” Annals of Statistics, vol. 11, pp. 896-904, 1983.
+L. Devroye, “Random varlate generation for unlmodal and monotone densltles,”
+Computing, vol. 32, pp. 23-68, 1984.
+L. Devroye, “A slmple algorithm for generatlng random varlates wlth a log-
+concave denslty,” Computing, vol. 33, pp. 247-257, 1984.
+
+
+
+
+                                                                                    I
+
+                                                                                    I
+                                     -                                              I
+792                                                                REFERENCES
+
+L. Devroye, “ O n the use of probablllty lnequalltles In random variate genera-
+tion,” Journal of Statistical Computation and Simulation, vol. 20, pp. 91-100,
+1984.
+                                                                                         ,
+
+L. Devroye, “Methods for generatlng random varlates wlth Polya characterlstlc
+functions,” Statistics and Probability Letters, vol. 2, pp. 257-261, 1984.
+L. Devroye, “The analysls of some algorlthms for generatlng random varlates
+wlth a glven hazard rate,” Naval Research Logistics Quarterly, vol. 0, pp. GO,
+1985.
+L. Devroye and L. Gyorfl, Nonparametric Density Estimation: The L View, John
+Wlley, New York, N.Y., 1985.
+L. Devroye, “An automatlc method for generatlng random varlables with a given
+characterlstlc functlon,” SIAM Journal of A p p l i e d Mathematics, vol. 0 , pp. 0-0,
+1986.
+U. Dleter and J.H. Ahrens, “A comblnatorlal method for the generatlon of nor-
+mally dlstrlbuted random numbers,” Computing, vol. 11, pp. 137-146, 1973.
+P.J. Dlggle, J.E. Besag, and J.T.Gleaves, “Statlstlcal analysls of spatlal polnt
+patterns by means of dlstance methods,” Biometrics, vol. 32, pp. 659-667, 1976.
+S.D. Dubey, “A compound Welbull dlstrlbution,” Naval Research Logistics Quar-
+terly, vol. 15, pp. 179-188, 1968.
+D. Dugue and M. Glrault, “Fonctlons convexes de Polya,” Publications d e
+1’Institut de Statistique des Universites d e Paris, vol. 4, pp. 3-10, 1955.
+W.H. Dumouchel, “Stable dlstrlbutlons In statlstlcal Inference,” Ph.D. Disserta-
+tlon, Department of Statlstlcs, Yale Unlverslty, 1971.
+R. Durstenfeld, “Random permutatlon,” Communications of the ACM, vol. 7, p.
+420, 1964.
+A. Dvoretzky and H. Robblns, “On the parking problem,” Publications of the
+Mathematical Institute of the Hungarian Academy of Sciences, vol. 9, pp. 209-225,
+1964.
+R. Englebrecht-Wlggans and W.L. Maxwell, “Analysls of the tlme indexed llst
+procedure for synchronlzatlon of dlscrete event procedures,” Management Sci-
+ence, vol. 24, pp. 1417-1427, 1978.
+P. Erdos and M. Kac, “ O n certaln llmlt theorems of the theory of probablllty,”
+Bulletin of the American Mathematical Society, vol. 52, pp. 292-302, 1946.
+P. Erdos and A. Renyl, “ O n random graphs,” Publ. Math. Debrecen, vol. 6 , pp.
+290-297, 1959.
+P. Erdos and A. Renyl, “On the evolution of random graphs,” Publications of the
+Mathematical Institute of the Hungarian Academy of Sciences, vol. 5, pp. 17-61,
+1960.
+J. Ernvall and 0. Nevalalnen, “An algorlthm for unblased random sampllng,”
+Computer Journal, vol. 25, pp. 45-47, 1982.
+V.N. Faddeeva, Computational Methods of Linear Algebra, Dover Publ., 1959.
+REFERENCES                                                                     793
+
+R. Fagln and T.G. Price, “Efficient calculatlon of expected mlss ratios in the
+independent reference model,” S I A M Journal o n Computing, vol. 7 , pp. 288-297,
+1978.
+R. Fagln, J. Nlevergelt, N. Plppenger, and H.R. Strong, “Extendlble hashlng - a
+fast access method for dynamlc Ales,” ACM Transactions o n Mathematical
+Software, vol. 4, pp. 315-344, 1979.
+E. Fama and R. Roll, “Some propertles of symmetric stable dlstrlbutlons,” Jour-
+nal of the A m e r i c a n Statistical Association, vol. 63, pp. 817-836, 1968.
+C.T. Fan, M.E. Muller, and I. Rezucha, “Development of sampllng plans by uslng
+sequentlal (Item by Item ) selection techniques and digital computers,” Journal of
+the A m e r i c a n Statistical Association, vol. 57, pp. 387-402, 1962.
+D. J.G. Farlle, “The performance of some correlatlon coefflclents for a general
+bivariate dlstrlbutlon,” Biometrika, vol. 47, pp. 307-323, 1960.
+W. Feller, “On t h e Kolmogorov-Smlrnov llmlt theorems for emplrlcal dlstrlbu-
+tlons,” A n n a l s of Mathematical Statistics, vol. 19, pp. 177-189, 1948.
+W. Feller, An Introduction to Probability Theory and its Applications, Vol. 1,
+John Wlley, New York, N.Y., 1965.
+W. Feller, An Introduction to Probability Theory and its Applications, Vol. 2,
+John Wlley, New York, N.Y., 1971.
+C. Ferrerl, “A new frequency dlstrlbutlon for slngle varlate analysls,” Statistics
+Bologna, vol. 24, pp. 223-251, 1964.
+G.S. Flshman, “Sampling from the gamma dlstrlbutlon on a computer,” C o m -
+munications of the ACM, vol. 19, pp. 407-409, 1975.
+G.S. Flshman, “Sampllng from the Poisson dlstrlbutlon on a computer,” Comput-
+ing, vol. 17, pp. 147-156, 1976.
+G.S. Flshman, Principles of Discrete Event Simulation, John Wlley, New York,
+N.Y., 1978.
+G.S. Flshman, “Sampllng from t h e blnomlal dlstrlbutlon on a computer,” Journal
+of the A m e r i c a n Statistical Association, vol. 74, pp. 418-423, 1979.
+A.I. Flelshman, “A method for slmulatlng non-normal dlstrlbutlons,” Psychome-
+trika, vol. 43, pp. 521-532, 1978.
+J.L. Folks and R.S. Chhikara, “The Inverse gausslan dlstrlbutlon and its statlstl-
+cal appllcatlon. A review,” Journal of the Royal Statistical Society, Series B, vol.
+40, pp. 263-289, 1978.
+G.E. Forsythe, “von Neumann’s comparlson method for random sampllng from
+the normal and other dlstrlbutlons,” Mathematics of Computation, VOl. 26, PP.
+817-826, 1972.
+B.L. Fox, “Generation of random samples from the beta and F dlstrlbutlons,”
+Technometrics, vol. 5, pp. 269-270, 1963.
+B.L. Fox, “Monotonlclty, extrema1 correlatlons, and synchronlzatlon: lmpllcatlons
+for nonunlform random numbers,” Technlcal Report, Unlverslte de Montreal,
+1980.
+794                                                                REFERENCES
+
+J.R. Fraker and D.V. Rlppy, “ A composlte approach to generating autocorrelated
+sequences,” Simulation, vol. 23, pp. 171-175, 1974.
+J.N. Franklln, “Numerlcal slmulatlon of statlonary and nonstatlonary Gaussian
+random processes,” SIAM Review, vol. 7, pp. 68-80, 1965.
+W.R. Franta and K. Maly, “An emcient d a t a structure for the slmulatlon event
+set,” Communications of the ACM, vol. 20, pp. 596-602, 1977.
+W.R. Franta and K. Maly, “ A comparlson of heaps and T L structure for the
+slmulatlon event set,” Communications of the ACM, vol. 21, pp. 873-875, 1978.
+M. Frechet, “Sur les tableaux de correlatlon dont les marges sont donnees,”
+Annales de 1’Universite de Lyon, Sec. A, Series 5,vol. 14, pp. 53-57, 1951.
+M. Frechet, “Remarques au suJet de la note precedente,” Comptes Rendus d e
+1’Academie des Sciences d e Paris, vol. 246, pp. 2719-2720, 1958.
+E. Fredkin, “Trle memory,” Communications of the ACM, vol. 3, pp. 490-499,
+1960.
+M.F. Freeman and J.W. Tukey, “Transformatlons related to the angular and
+square-root,’’ Annals of Mathematical Statistics, vol. 21, pp. 607-611, 1950.
+D.P. Gaver, “Analytlcal hazard representations for use In rellablllty, mortallty
+and slmulatlon studles,” Communications in Statistics, Section Simulation and
+Computation, vol. B8, pp. 91-111, 1979.
+H. Gebeleln, “Das statlstlsche Problem der Korrelatlon als Varlatlons- und
+Elgenwertproblem und seln Zusammenhang mlt der Ausglelchungsrechnung,”
+Zeitschrift fur Angewandte Mathematik und Mechanik, vol. 21, pp. 364-379, 1941.
+H. Gehrke, “Elnfache sequentlelle Stlchprobenentnahme,” Dlplomarbelt, Unlver-
+slty of Klel, West Germany, 1984.
+E. Olusegun George and M.O. OJo, “On a generallzatlon of the loglstlc dlstrlbu-
+tlon,” Annals of the Institute of Statistical Mathematics, vol. 32, pp. 161-169,
+1980.
+E. Olusegun George and G.S. Mudholkar, “Some relatlonshlps between the logls-
+t l c and t h e exponentlal distributions,” In Statistical Distributions in Scientific
+ Work, ed. C. Talllle, G.P. Patll, B.A. Baldessarl, vol. 4, pp. 401-409, D. Reldel
+Publ. Co., Dordrecht, Holland, 1981.
+I. Gerontldes and R.L. Smith, “Monte Carlo generatlon of order statlstlcs from
+general dlstrlbutlons,” A p p l i e d Statistics, vol. 31, pp. 238-243, 1982.
+J.D. Glbbons, I\Tonparametric Statistical Inference, McGraw-Hl11, New York,
+1971.
+M. Glrault, “Les fonctlons caracterlstlques et leurs transformatlons,” Publications
+d e l’lnstitut d e Statistique des Universites de Paris, vol. 4, pp. 223-299, 1954.
+N. Glick, “Brealtlng records and breaklng boards,” American Mathematical
+Monthly, vol. 85, pp. 2-26, 1978.
+H. J. Godwln, Inequalities on Distribution Functions, Charles Grlffln, London,
+1964.
+REFERENCES                                                                        795
+
+G.H. Gonnet, “Heaps applled to event driven mechanisms,” Communications of
+the ACM, vol. 19, pp. 417-418, 1976.
+R.D. Gordon, “Values of Mills’ ratio of area to boundlng ordlnate and of the nor-
+mal probablllty integral for large values of the argument,” Annals of Mathemati-
+cal Statistics, vol. 12, pp. 364-366, 1941.
+A. Grassla, “On a famlly of dlstrlbutlons wlth argument between 0 and 1
+obtained by transformatlon of the gamma and derived compound dlstrlbutlons,”
+Australian Journal of Statistics, vol. 19, pp. 108-114, 1977.
+F.A. Grayblll, Introduction to Matrices with Applications in Statistics, Wads-
+worth, Belmont, CA., 1969.
+P.J. Green and R. Sibson, “Computlng Dlrlchlet tesellations In the plane,” Com-
+puter Journal, vol. 21, pp. 168-173, 1978.
+A. J. Greenwood, “A fast generator for gamma-dlstrlbuted random varlables,” In
+COMPSTA T 1974 , Proceedings in Computational Statistics, ed. G. Bruckmann,
+F. Ferschl, L. Schmetterer, pp. 19-27, Physlca-Verlag, Vlenna, Austrla, 1974.
+A.J. Greenwood, “Moments of the tlme to generate random varlables by reJec-
+tion,” Annals of the Institute of Statistical Mathematics, vol. 28, pp. 399-401,
+1976.
+U. Grenander and M. Rosenblatt, “Statlstical spectral analysls of tlme series aris-
+ing from statlonary stochastlc processes,” Annals of Mathematical Statistics, vol.
+24, pp. 537-558, 1953.
+V.O. Guerra, R.A. Tapla, and J.R. Thompson, “A random number generator for
+contlnuous random variables based on an lnterpolatlon procedure of Aklma,”
+Proceedings of the 1978 Winter Simulation Conference, pp. 228-230, 1978.
+E.J. Gumbel, “Ranges and mldranges,” Annals of Mathematical Statistics, vol.
+15, pp. 414-422, 1944.
+E.J. Gumbel, Statistics of Eztremes, Columbla Unlverslty Press, New York, N.Y.,
+1958.
+E.J. Gumbel, “Dlstrlbutlons a plusleurs variables dont les marges sont donnees
+(wlth remarks by M. Frechet),” Comptes Rendus d e 1’Academie des Sciences d e
+Paris, vol. 246, pp. 2717-2720, 1958.
+E.J. Gumbel, “Dlstrlbutlons des valeurs extremes en plusleurs dlmenslons,” Pub&
+cations d e I’Institut d e Statistique des Universites d e Paris, vol. 9 , pp. 171-173,
+1960.
+E.J. Gumbel, “Blvarlate exponential dlstrlbutlons,” Journal of the American Sta-
+tistical Association, vol. 55, pp. 698-707, 1960.
+E.J. Gumbel, “Sommes et dlfferences de valeurs extremes Independantes,”
+Comptes Rendus d e 1’Academie des Sciences de Paris, vol. 253, pp. 2838-2839,
+1961.
+E.J. Gumbel, “Blvarlate loglstlc dlstrlbutlons,” Journal of the American Statisti-
+cal Association, vol. 56, pp. 335-349, 1961.
+G. Guralnlk, C. Zemach, and T. Warnock, “An algorithm for uniform random
+sampllng of polnts In and on a hypersphere,” Information Processing Letters, vol.
+
+
+
+
+                                                                                          I
+                                                                                          I
+                                       -
+796                                                                 REFERENCES
+
+21, pp. 17-21, 1985.
+P. Hall, “ T h e dlstrlbutlon of means for samples of size AT drau-n from a popula-
+tlon in whlch t h e varlate takes values between 0 and 1, all such values belllg
+equally probable,” Biometrika, vol. 19, pp. 240-244, 1027.
+J.M. Hammersley and D.C. Handscomb, Monte Carlo Methods, Lfethuen, London,
+1964.
+G.H. Hardy, J.E. Llttlewood, and G. Polya, Inequalities, Cambridge Unlversity
+Press, London, U.I<., 1952.
+C.M. Harrls, “The Pareto dlstrlbutlon as a queue servlce dlsclpllne,” Operatiotts
+Research, vol. 16, pp. 307-313, 1968.
+J.F. Hart, Computer Approximations, John Wlley, New York, N.Y., 1968.
+C. Hastlngs, Approximations for Digital Computers, Prlnceton Unlverslty Press,
+Prlnceton, hTew Jersey, 1955.
+R.M. Helberger, “Generatlon of random orthogonal matrlces,” Applied Statistics,
+VOl.   27, pp. 199-206, 1978.
+J.O. Henrlksen, “An lmproved events llst algorlthm,” In Proceedings of the 1977
+I‘vinter Simulation Conference, pp. 554-557, 1977.
+C. Heyde, “ O n a property of t h e lognormal dlstrlbutlon,” Journal of the R y a l Sta-
+tistical Society, Series B, vol. 25, pp. 392-393, 1963.
+D.P. Heyman and M.J. Sobel, Stochastic Models in Operations Research, Vol. 1,
+McGraw-H111, New York, 1982.
+T. Hlckey and J. Cohen, “Unlform random generatlon of strlngs In a context-free
+language,” SIAM Journal o n Computing], vol. 12, pp. 645-655, 1983.
+J.S. Hlcks and R.F. Wheellng, “An efflclent method for generatlng unlformly dls-
+tributed points on t h e surface of an n-dlmenslonal sphere,” Communications o j
+the ACM, vol. 2, pp. 17-19, 1959.
+I.D. H111, “Remark ASR2. A remark on algorlthm AS2,” Applied Statistics, vol.
+18, pp. 299-300, 1969.
+I.D. H111, “Algorithm AS66. The normal integral,” Applied Statistics, vol. 22, pp.
+424-427, 1973.
+T.W. Hl11, “ O n determlning a dlstrlbutlon functlon known only by Its moments
+and/or moment generatlng functlon,” Ph. D. Dlssertatlon, Arlzona S t a t e Unlver-
+slty, 1969.
+D. Hltchln, “Remark ASR8. A remark on algorithms AS4 and AS5,” Applied
+Statistics, vol. 22, p. 428, 1973.
+W. Hoeffdlng, “Masstablnvarlante Korrelatlonstheorle,” Scliriften des Mathema-
+tisclzen Instituts und des Instituts j u r Angewandte Mathenaatik der Universitat
+Berlin, vol. 5, pp. 179-233, 1940.
+R.G. Hoffman, “The slmulatlon and analysls of correlated blnary data,” In
+Proceedings of the Statistical Computing Section, pp. 340-343, Amerlcan Statlstl-
+cal Assoclatlon, 1979.
+798                                                                   REFERENCES
+
+M.E. Johnson and M.M. Johnson, “A new probablllty dlstrlbutlon wlth appllca-
+tlons In Monte Carlo studles,” Technical Report LA-7095-MS, Los Alalnos
+SclentlAc Laboratory, Los Alamos, New Mexlco, 1978.
+M.E. Johnson, “Computer generatlon of the exponentlal power dlstrlbutlon,”
+Journal of Statistical Computation and Simulation, vol. 9, pp. 239-240, 1979.
+M.E. Johnson and A. Tenenbeln, “Blvarlate dlstrlbutlons wlth glven marglnais
+and Axed measures of dependence,” Technlcal Report LA-7700-MS, Los Alamos
+Sclentlflc Laboratory, Los Alamos, New Mexlco, 1979.
+M.E. Johnson, G.L. TletJen, and R.J. Beckman, “A new famlly of probablllty dls-
+trlbutlons wlth appllcatlons to Monte Carlo studles,” Journal of the A m e r i c a n
+Statistical Association, vol. 75, pp. 276-279, 1980.
+M.E. Johnson and A. Tenenbeln, “A blvarlate dlstrlbutlon famlly wlth speclfled
+rnarglnals,” Journal of the A m e r i c a n Statistical Association, vol. 76, pp. 198-201,
+1981.
+N.L. Johnson, “Systems of frequency curves generated by methods of transla-
+tlon,” Biometrika, vol. 36, pp. 149-176, 1949.
+N.L. Johnson and C.A. Rogers, “The moment problem for unlmodal dlstrlbu-
+tlons,” A n n a l s of Mathematical Statistics, vol. 22, pp. 433-439, 1951.
+N.L. Johnson, “Systems of frequency curves derlved from the Arst law of
+Laplace,” Trabajos de Estadistica, vol. 5, pp. 283-291, 1954.
+N.L. Johnson and S. Kotz, Distributions in Statistics: Discrete Distributions,
+John Wlley, New York, N.Y., 1969.
+N.L. Johnson and S. Kotz, Distributions in Statistics: Continuous Univeriate Dis-
+tributions - 1, John Wlley, New York, N.Y., 1970.
+N.L. Johnson and S. Kotz, Distributions in Statistics: Continuous Univariate Dis-
+tributions - 2, John Wlley, New York, N.Y., 1970.
+N.L. Johnson and S. Kotz, “Developments In dlscrete dlstrlbutlons,” Interna-
+ tional Statistical Review, vol. 50, pp. 71-101, 1982.
+A. Jonassen and O.J. Dahl, “Analysls of a n algorlthm for prlorlty queue admlnls-
+tratlon,” BIT, vol. 15, pp. 409-422, 1975.
+T.G. Jones, “A note on sampllng from a tape-file,” Communications of the A C M ,
+vol. 5, p. 343, 1962.
+B. Jorgensen, Statistical Properties of the Generalized Inverse Gaussian Distribu-
+ tion, Lecture Notes In Statlstlcs 9, Sprlnger-Verlag, Berlln, 1982.
+V. Kachltvlchyanukul, “Computer Generatlon of Polsson, Blnomlal, and Hyper-
+geometric Random Varlates,” Ph.D. Dlssertatlon, School of Industrlal Englneer-
+lng, Purdue Unlverslty, 1982.
+V. Kachltvlchyanukul and B.W. Schmelser, “Computer generatlon of hyper-
+geometric random varlates,” Journal of Statistical Computation and Simulation,
+VOI. 22, pp. 127-145, 1985.
+F.C. Kamlnsky and D.L. Rumpf, “Slmulatlng nonstatlonary Polsson processes: a
+comparlson of alternatlves lncludlng the correct approach,” Simulation, vol. 28,
+pp. 17-20, 1977.
+
+
+
+
+                                       -                                                     I
+REFERENCES                                                                      799
+
+M. Kanter, “Stable densities under change of scale and total variatlon lnequall-
+ties,” Annals of Probability, vol. 3, pp. 697-707, 1975.
+J. Kawarasakl and M. Slbuya, “Random numbers for simple random sampling
+wlthout replacement,” Keio Mathematical Seminar Reports, vol. 7, pp. 1-9, 1982.
+T. Kawata, Fourier Analysis in Probability Theory, Academlc Press, New York,
+N.Y., 1972.
+J. Kellson and F.W. Steutel, “Mlxtures of dlstrlbutlons, moment lnequalltles and
+measures of exponentlallty and normallty,” Annals of Probability, vol. 2, pp.
+112-130, 1974.
+D. Kelker, “Dlstrlbutlon theory of spherical dlstrlbutlons and a locatlon-scale
+parameter generallzatlon,” Sankhya Series A , vol. 32, pp. 419-430, 1970.
+D. Kelker, “Inflnlte dlvlslblllty and varlance mixtures of the normal dlstrlbu-
+tlon,” Annals of Mathematical Statistics, vol. 42, pp. 802-808, 1971.
+F.P. Kelly and B.D. Rlpley, “ A note on Strauss’ model for clusterlng,” Biome-
+trika, vol. 63, pp. 357-360, 1970.
+A.W. Kemp and C.D. Kemp, “An alternatlve derlvatlon of the Hermlte dlstrlbu-
+tlon,” Biometrika, vol. 53, pp. 627-028, 1966.
+A.W. Kemp and C.D. Kemp, “On a dlstrlbutlon assoclated wlth certaln stochas-
+tic processes,” Journal of the Royal Statistical Society, Series B, vol. 30, pp. 160-
+163, 1968.
+A. W. Kemp, “Efflclent generatlon of logarlthmlc ally dlstributed pseudo-random
+varlables,” Applied Statistics, vol. 30, pp. 249-253, 1981.
+A.W. Kemp, “Frugal methods of generatlng blvarlate dlscrete random variables,’’
+In Statistical Distributions in Scientific Work, ed. C. Talllle et al., vol. 4, pp.
+321-329, D. Reldel Publ. Co., Dordrecht, Holland, 1981.
+A.W. Kemp, “Condltlonallty propertles for the blvarlate logarlthmlc dlstrlbutlon
+wlth an appllcatlon to goodness of At,” In Statistical Distributions in Scientific
+Work, ed. C. Talllle et al., vol. 5, pp. 57-73, D. Reldel Publ. Co., Dordrecht, Hol-
+land, 1981.
+C.D. Kemp and A.W. Kemp, “Some propertles of the Hermlte dlstrlbutlon,”
+Biometrika, vol. 52, pp. 381-394, 1965.
+C.D. Kemp and H. Papageorglou, “Blvarlate Hermlte dlstrlbutlons,” Bulletin of
+the IMS, vol. 5, p. 174, 1976.
+C.D. Kemp and S. Loukas, “The computer generatlon of blvarlate dlscrete ran-
+dom variables,’’ Journal of the Royal Statistical Society, Series A , vol. 141, PP.
+513-519, 1978.
+C.D. Kemp and S. Loukas, “Fast methods for generatlng blvarlate dlscrete ran-
+dom variables,” In Statistical Distributions in Scientific Work, ed. C. Talllle et
+al., vol. 4, pp. 313-319, D. Reldel Publ. Co., Dordrecht, Holland, 1981.
+D.G. Kendall, “On some modes of population growth leadlng to R.A. Flsher’s
+logarlthmlc series dlstrlbutlon,” Biometrika, vol. 35, pp. 6-15, 1948.
+800                                                                      REFERENCES
+
+M. Kendall and A. Stuart, The Advanced Theory of Statistics, Vol. I , Macmlllan,
+New York, 1977.
+W.J. Kennedy, Jr. and J.E. Gentle, Statistical Computing, Marcel Dekker, New
+York, 1980.
+G. Klmeldorf and A. Sampson, “One-parameter famllles of blvarlate dlstrlbutlons
+wlth Axed marglnals,” Communications in Statistics, vol. 4, pp. 293-301, 1975.
+G. Klmeldorf and A. Sampson, “Unlform representatlons of blvarlate dlstrlbu-
+tlons,“ Communications in Statistics, vol. 4, pp. 617-627, 1975.
+G. Klmeldorf and A. Sampson, “Monotone dependence,” Annals of‘statistics, vol.
+6, pp. 895-903, 1978.
+A. J. Klnderman, J.F. Monahan, and J.G. Ramage, “Computer generatlon of ran-
+dom varlables wlth normal and student’s t dlstrlbutlon,” Proceedings of the
+A m eric an St a tis tic a1 Association, St a tis tic a1 Computing Se c t ion, pp . 128- 13 1,
+Washlngton, D.C., 1975.
+A.J. Klnderman and J.G. Ramage, “The computer generatlon of normal random
+varlables,” Journal of the American Statistical Association, vol. 71, pp. 893-896,
+1976.
+A.J. Klnderman, J.F. Monahan, and J.G. Ramage, “Computer methods for sam-
+pllng from Student’s t-dlstrlbutlon,” Mathematics of Computation, vol. 31, pp.
+1009- 1018, 1977.
+A.J. Klnderman and J.F. Monahan, “Computer generatlon of random varlables
+uslng the ratlo of unlform deviates,” ACM Transactions on Mathematical
+Sojtware, vol. 3, pp. 257-260, 1977.
+A. J. Klnderman and J.G. Ramage, “FORTRAN programs for generatlng normal
+random varlables,” Technlcal Report 23, Department of Statlstlcs, The Wharton
+School, Unlverslty of Pennsylvanla, Phlladelphla, PA., 1977.
+A.J. Klnderman, J.F. Monahan, and J.G. Ramage, “FORTRAN programs for
+generatlng Student’s t random varlables,” Technlcal Report No. 24, Department
+of Statlstlcs, The Wharton School, Unlverslty of Pennsylvanla, 1977.
+A.J. Klnderman and J.F. Monahan, “Recent developments In the computer gen-
+eratlon of Student’s t and gamma random varlables,” Proceedings of the ASA
+Statistical Computing Section, pp. 90-94, 1978.
+A.J. Klnderman and J.F. Monahan, “New methods for generatlng student’s t and
+gamma varlables,” Technlcal Report, Department of Management Sclence, Call-
+fornla State Unlverslty, Northrldge, CA., 1979.
+J.H. Klngston, “Analysls of Henrlksen’s algorlthm for the slmulatlon event llst,”
+Technlcal Report 232, Basser Department of Computer Sclence, Unlverslty of
+Sydney, Australla, 1984.
+J.H. Klngston, “Analysls of tree algorlthms for the slmulatlon event llst,” Acta
+Informatica, vol. 22, pp. 15-33, 1985.
+P. Kllngsberg, Doctoral Dlssertatlon, Unlverslty of Washlngton, Seattle, Washlng-
+ton, 1977.
+REFERENCES                                                                  801
+
+K. Knopp, Theorie und Anwendung der unendlichen Reihen, Springer-Veriag,
+Berlln, 1964.
+G.D. Knott, “A numberlng system for blnary trees,” Communications of the
+ACM, V O ~ .20, pp. 113-115, 1977.
+D.E. Knuth, The Art of Computer Programming, Vol. 1 . Fundamental Algo-
+rithms, Addlson-Wesley, Readlng, Mass., 1968.
+D.E. Knuth, The Art of Computer Programming, Vol. 2: Seminumerical Algo-
+rithms, Addlson-Wesley, Readlng, Mass., 1909.
+D.E. Knuth, The Art of Computer Programming, Vol. 8: Searching and Sorting,
+Addlson-Wesley, Readlng, Mass., 1973.
+D.E. Knuth and A.C. Yao, “The complexlty of nonunlform random number gen-
+eratlon,” In Algorithms and Complexity, ed. J.E. Traub, pp. 357-428, Academlc
+Press, New York, N.Y., 1976.
+K.D. Kohrt, “Emclent sampllng from non-unlform statlstlcal dlstrlbutlons,”
+Dlploma Thesls, Unlverslty Klel, Klel, West Germany, 1980.
+A.N. Kolmogorov, “Sulla determlnazlone emplrlca dl una legge dl dlstrlbuzlone,”
+Giorn. Inst. Ital. Actuari, vol. 4 , pp. 83-91, 1933.
+S. Kotz and R. Srlnlvasan, ”Dlstrlbutlon of product and quotient of Bessel func-
+tlon varlates,” Annals of the Institute of Statistical Mathematics, vol. 21, pp.
+201-210, 1969.
+C.J. Kowalskl, “Non-normal blvarlate dlstrlbutlons with normal marglnals,” The
+American Statistician, vol. 27, pp. 103-100, 1973.
+R.A. Kronmal and A.V. Peterson, “On the alias method for generatlng random
+varlables from a dlscrete dlstrlbutlon,” The American Statistician, vol. 33, pp.
+214-218, 1979.
+R.A. Kronmal and A.V. Peterson, “The allas and allas-reJectlon-mlxture methods
+for generatlng random varlables from probablllty dlstrlbutlons,” In Proceedings
+of the 1979 Winter Simulation Conference, pp. 269-280, 1979.
+R.A. Kronmal and A.V. Peterson, “Programs for generatlng dlscrete random
+lntegers uslng Walker’s alias method,” Department of Blostatlstlcs, Unlverslty of
+Washlngton, 1979.
+R.A. Kronmal and A.V. Peterson, “Generating normal random varlables uslng
+the allas-rejectlon-mlxture method,” Proceedings of the 1979 ASA Annual Meet-
+ing, Computer Section, Washlngton, D.C., 1980.
+R.A. Kronmal and A.V. Peterson, “A varlant of the acceptance-reJectlon method
+for computer generatlon of random varlables,” Journal of the American Statistical
+Association, vol. 76, pp. 446-451, 1981.
+R.A. Kronmal and A.V. Peterson, “An acceptance-complement analogue of the
+mlxture-plus-acceptance-reJectlon method for generatlng random varlables,”
+ACM Transactions on Mathematical Software, vol. 10, pp. 271-281, 1984.
+W.H. Kruskal, “Ordlnal measures of assoclatlon,” Journal of the American Sta-
+tistical Association, vol. 53, pp. 814-861, 1958.
+

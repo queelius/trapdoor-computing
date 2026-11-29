@@ -1,0 +1,820 @@
+{
+  "schema_version": 1,
+  "record_type": "bounded_primary_source_comparison",
+  "research_date": "2026-10-15",
+  "baseline_commit": "8e5249e",
+  "branch": "codex/finite-trapdoor-framework",
+  "report": "prefix-prior-art.md",
+  "scope": {
+    "subject": "Exact canonical realization and inverse synthesis for complete prefix decoding of uniform binary linear sources",
+    "inputs": "Explicit complete binary prefix tree with distinct leaf identities; ordinary binary rational target masses; optional explicit witnessing binary generator matrix",
+    "objectives": [
+      "pointwise decoder-preserving linear canonical image",
+      "minimum realizing dimension and canonical generator count",
+      "recognition and minimum-rank synthesis from target law",
+      "TV approximation with a prescribed full-prefix rank profile"
+    ],
+    "excluded": [
+      "coarsened or repeated output labels",
+      "reject semantics",
+      "fixed generator labels",
+      "native retrieval query laws",
+      "succinct trees",
+      "unrestricted approximation hardness"
+    ]
+  },
+  "verdict": {
+    "correctness": "No counterexample found to the frozen canonical theorem; inverse theorem and constrained approximation reduction derived in this cycle and handed to independent review.",
+    "priority": "No historical-first claim; bounded search did not identify a literal equivalent theorem, which is not evidence of novelty by itself.",
+    "significance": "Continue as a compact problem-specific normal-form and synthesis paper; classical rank-nullity, linear extension, adapted bases, and nearest-codeword hardness must be credited.",
+    "new_result": "Polynomial exact inverse recognition and minimum-rank construction for all explicit complete distinct-leaf trees, rather than only a tractable subfamily.",
+    "approximation": "NP-complete constrained decision problem with rank(pi_j U)=j for j<=k and dim U=k in width k+1. No unrestricted transfer."
+  },
+  "local_inputs_read": [
+    "CLAUDE.md",
+    "research/exploration-program-goal.md",
+    "research/reviews/2026-10-15-exploration-scope.md",
+    "research/papers/canonical-prefix/submission/paper.tex",
+    "research/reviews/2026-10-14-paper-prior-art.md",
+    "research/derivations/canonical-realizability.md",
+    "research/sources.json",
+    "research/reviews/paper-source-records.json"
+  ],
+  "sources": [
+    {
+      "id": "mceliece1996",
+      "title": "On the BCJR trellis for linear block codes",
+      "authors": [
+        "Robert J. McEliece"
+      ],
+      "year": 1996,
+      "primary_urls": [
+        "https://authors.library.caltech.edu/records/rr13a-7te87",
+        "https://authors.library.caltech.edu/records/rr13a-7te87/files/MCEieeetit96a.pdf",
+        "https://doi.org/10.1109/18.508834"
+      ],
+      "accessed_on": "2026-10-15",
+      "reading_depth": "selected definitions, theorems, and proofs read in full",
+      "inspected_locations": [
+        "Introduction",
+        "Theorem 3.3",
+        "Section IV, equations (4.11), (4.13), (4.16); Theorem 4.6 and proof, (4.24), pp.1078-1080",
+        "Section VI, Definitions 6.2-6.5, Lemmas 6.6-6.7, Theorem 6.8 and proof, Theorems 6.11 and 6.13 statement/start of proof, pp.1083-1085"
+      ],
+      "comparison": "Uniform prefix projections and common layer branching establish the necessity mechanism used by the inverse characterization.",
+      "no_transfer": "Input is a supplied code; objective is a minimal trellis preserving that code, not unknown-code synthesis from stopped-tree masses.",
+      "doi": "10.1109/18.508834",
+      "venue": "IEEE Transactions on Information Theory",
+      "volume": 42,
+      "issue": 4,
+      "pages": "1072-1092",
+      "version": "Institutional copy of 1996 publication",
+      "unread": [
+        "Full proofs in sections V and VII"
+      ],
+      "date_note": "Repository deposit/migration/update dates are not the 1996 publication date.",
+      "local_copy": {
+        "path": "sources/prefix/mceliece-bcjr-1996.pdf",
+        "bytes": 2085688,
+        "sha256": "e2836bb780542e5804d611de0d4965ef930eece6887e616d1fa779a6222b614a"
+      }
+    },
+    {
+      "id": "forney2011-shortest",
+      "title": "Minimal Realizations of Linear Systems: The Shortest Basis Approach",
+      "authors": [
+        "G. David Forney Jr."
+      ],
+      "year": 2011,
+      "primary_urls": [
+        "https://arxiv.org/abs/0910.4336",
+        "https://arxiv.org/pdf/0910.4336",
+        "https://dspace.mit.edu/entities/publication/dba3ab26-e918-4ac1-af87-d839a05213fc",
+        "https://doi.org/10.1109/TIT.2010.2094811"
+      ],
+      "accessed_on": "2026-10-15",
+      "reading_depth": "selected definitions, theorem, and proof read in full",
+      "inspected_locations": [
+        "Sections II-IV",
+        "Section III.A state quotients and III.B transition spaces",
+        "Section IV.A greedy basis construction",
+        "Section IV.B Theorem 3 and proof",
+        "Bibliography"
+      ],
+      "comparison": "Shortest bases, predictable span, and subsystem basis equivalence are classical adapted-basis machinery.",
+      "no_transfer": "Support interval span differs from decoder stopping depth. The supplied system remains unchanged.",
+      "doi": "10.1109/TIT.2010.2094811",
+      "venue": "IEEE Transactions on Information Theory",
+      "volume": 57,
+      "issue": 2,
+      "pages": "726-737",
+      "version": "arXiv:0910.4336v3, 2010-08-24",
+      "date_note": "First arXiv version 2009-10-22; inspected revision 2010-08-24; journal year 2011. MIT metadata confirms journal citation and DOI.",
+      "local_copy": {
+        "path": "sources/prefix/forney-shortest-basis-2010.pdf",
+        "bytes": 254336,
+        "sha256": "60f9514f840065e7ebe04447fc59a50e1bf2c2b755b0a4e1b064291f1a7f3fc7"
+      }
+    },
+    {
+      "id": "duursma2015",
+      "title": "Matrix Theory for Minimal Trellises",
+      "authors": [
+        "Iwan Duursma"
+      ],
+      "year": 2015,
+      "primary_urls": [
+        "https://arxiv.org/abs/1509.08376",
+        "https://arxiv.org/pdf/1509.08376"
+      ],
+      "accessed_on": "2026-10-15",
+      "reading_depth": "selected definitions and proofs read in full",
+      "inspected_locations": [
+        "Introduction",
+        "Sections 2-3",
+        "Lemmas 2.1, 2.2, 3.1 and Proposition 3.3 proofs",
+        "Bibliography"
+      ],
+      "comparison": "Minimal span matrix normal forms and row-space basis selection sharpen the trellis comparison.",
+      "no_transfer": "Row equivalence preserves the whole code; it does not justify canonical leaf replacement.",
+      "version": "Downloaded arXiv PDF; publication history beyond inspected preprint not asserted.",
+      "local_copy": {
+        "path": "sources/prefix/duursma-matrix-trellises-2015.pdf",
+        "bytes": 316724,
+        "sha256": "19a39877d65699783f1ef09e80c83b39ca55a204acb28915a2a5f1c37110148c"
+      }
+    },
+    {
+      "id": "forney2005-tutorial",
+      "title": "Trellis Representations of Binary Linear Block Codes",
+      "authors": [
+        "G. David Forney Jr."
+      ],
+      "year": 2005,
+      "primary_urls": [
+        "https://ocw.mit.edu/courses/6-451-principles-of-digital-communication-ii-spring-2005/1b67ae9f5c124c3bd56c8649afa5af47_chap10.pdf"
+      ],
+      "accessed_on": "2026-10-15",
+      "reading_depth": "author tutorial discovered and downloaded; limited text inspection",
+      "inspected_locations": [
+        "Chapter 10 discovery; Lemma 10.4 vicinity"
+      ],
+      "comparison": "Author tutorial supports terminology and routes to trellis literature.",
+      "no_transfer": "Not used as separate proof-level novelty comparison.",
+      "source_type": "Primary-author course notes",
+      "version": "MIT 6.451 Spring 2005 chapter 10",
+      "local_copy": {
+        "path": "sources/prefix/forney-mit-chapter10-2005.pdf",
+        "bytes": 240928,
+        "sha256": "64589f228a1c7d7c69252212b43da4bce33c0d8397240d9d250c75c23c785fd7"
+      }
+    },
+    {
+      "id": "barg-purkayastha2009",
+      "title": "Bounds on Ordered Codes and Orthogonal Arrays",
+      "authors": [
+        "Alexander Barg",
+        "Punarbasu Purkayastha"
+      ],
+      "year": 2009,
+      "primary_urls": [
+        "https://arxiv.org/abs/cs/0702033",
+        "https://arxiv.org/pdf/cs/0702033",
+        "https://doi.org/10.17323/1609-4514-2009-9-2-211-243"
+      ],
+      "accessed_on": "2026-10-15",
+      "reading_depth": "relevant definitions freshly read; later results not reread",
+      "inspected_locations": [
+        "Section 1.A ordered shape, ordered orthogonal arrays, initial-coordinate projections and duality",
+        "Backward reference list"
+      ],
+      "comparison": "Uniform initial-segment projections are shared structure.",
+      "no_transfer": "Ordered-array strength and distance do not specify arbitrary unequal-depth leaf laws or unknown-source synthesis.",
+      "venue": "Moscow Mathematical Journal",
+      "volume": 9,
+      "issue": 2,
+      "pages": "211-243",
+      "doi": "10.17323/1609-4514-2009-9-2-211-243",
+      "version": "arXiv cs/0702033v3, 2009-07-10",
+      "date_note": "PDF typography contains a later date; no new public-availability inference made from it. Journal metadata inherited from existing catalog.",
+      "local_copy": {
+        "path": "sources/prefix/barg-purkayastha-2009.pdf",
+        "bytes": 403240,
+        "sha256": "6d3343452c3e8f890b3967548b55ee07714193ad02d54a7980a7c6f83c14cd66"
+      }
+    },
+    {
+      "id": "gluesing-luerssen2013",
+      "title": "Fourier-Reflexive Partitions and MacWilliams Identities for Additive Codes",
+      "authors": [
+        "Heide Gluesing-Luerssen"
+      ],
+      "year": 2013,
+      "primary_urls": [
+        "https://arxiv.org/abs/1304.1207",
+        "https://arxiv.org/pdf/1304.1207"
+      ],
+      "accessed_on": "2026-10-15",
+      "reading_depth": "selected definitions and theorem statement reread; earlier review covers proof context",
+      "inspected_locations": [
+        "Section 2, equation (2.12)",
+        "Theorem 2.4 statement and its partition compatibility conditions"
+      ],
+      "comparison": "Counts of source points in decoder cells form a partition enumerator.",
+      "no_transfer": "A code/dual transform is different from a pointwise canonical source image or inverse realization.",
+      "version": "arXiv preprint; later 2015 publication known from previous catalog, not newly dated here.",
+      "local_copy": {
+        "path": "sources/prefix/gluesing-luerssen-partitions-2013.pdf",
+        "bytes": 349504,
+        "sha256": "b4c209af402fcd3b94234b7b762615f36dac343d26cb090147452841f18f6102"
+      }
+    },
+    {
+      "id": "saad2020-fldr",
+      "title": "The Fast Loaded Dice Roller: A Near-Optimal Exact Sampler for Discrete Probability Distributions",
+      "authors": [
+        "Feras A. Saad",
+        "Cameron E. Freer",
+        "Martin C. Rinard",
+        "Vikash K. Mansinghka"
+      ],
+      "year": 2020,
+      "primary_urls": [
+        "https://proceedings.mlr.press/v108/saad20a.html",
+        "https://arxiv.org/abs/2003.03830",
+        "https://arxiv.org/pdf/2003.03830",
+        "https://people.csail.mit.edu/rinard/paper/aistats20.pdf"
+      ],
+      "accessed_on": "2026-10-15",
+      "reading_depth": "model and relevant theorem statements read; selected explanation; full sampler correctness not audited",
+      "inspected_locations": [
+        "Sections 1-3",
+        "Theorem 2.1 attributed to Knuth-Yao",
+        "Example 2.2",
+        "Definition 2.4 compressed depth",
+        "Theorem 3.2 statement",
+        "Section 4 selected dyadic sampling descriptions"
+      ],
+      "comparison": "Exact sampling with fair bits supplies the natural denominator and decision-tree context.",
+      "no_transfer": "Tree design and repeated labels are allowed; expected-bit objective differs from fixed-decoder linear source dimension.",
+      "venue": "Proceedings of the Twenty Third International Conference on Artificial Intelligence and Statistics",
+      "series": "Proceedings of Machine Learning Research",
+      "volume": 108,
+      "pages": "1036-1046",
+      "version": "arXiv:2003.03830v2, 2020-06-01; publisher metadata checked separately",
+      "unread": [
+        "Appendix proof of Theorem 3.2",
+        "Full algorithmic proof and empirical evaluation"
+      ],
+      "local_copy": {
+        "path": "sources/prefix/saad-fldr-2020.pdf",
+        "bytes": 1369851,
+        "sha256": "fd5baaa73c68f2d660376c7df2f490b757bea2209c80b21252c997ae508a85a5"
+      }
+    },
+    {
+      "id": "shpilka-tal-volk2013",
+      "title": "On the Structure of Boolean Functions with Small Spectral Norm",
+      "authors": [
+        "Amir Shpilka",
+        "Avishay Tal",
+        "Ben Lee Volk"
+      ],
+      "year": 2013,
+      "primary_urls": [
+        "https://arxiv.org/abs/1304.0371",
+        "https://arxiv.org/pdf/1304.0371"
+      ],
+      "accessed_on": "2026-10-15",
+      "reading_depth": "relevant definitions read; main unrelated proofs not audited",
+      "inspected_locations": [
+        "Introduction skim",
+        "Section 2.1, Definitions 2.1 and 2.2, pp.5-6",
+        "Parity decision tree path cells and functional leaves"
+      ],
+      "comparison": "Path outcomes impose affine linear constraints.",
+      "no_transfer": "Adaptive query choice is more general than a fixed linear coordinate-query sequence with adaptive stopping.",
+      "version": "arXiv:1304.0371v2, 2013-05-22",
+      "local_copy": {
+        "path": "sources/prefix/shpilka-tal-volk-2013.pdf",
+        "bytes": 557560,
+        "sha256": "8d1df8814ffdde75a6d9cf34535248cf4833ab7c35c735c71d13f0792fd0038a"
+      }
+    },
+    {
+      "id": "berlekamp-mceliece-vantilborg1978",
+      "title": "On the inherent intractability of certain coding problems",
+      "authors": [
+        "Elwyn R. Berlekamp",
+        "Robert J. McEliece",
+        "Henk C. A. van Tilborg"
+      ],
+      "year": 1978,
+      "primary_urls": [
+        "https://authors.library.caltech.edu/records/aw9vs-ann16",
+        "https://doi.org/10.1109/TIT.1978.1055873",
+        "https://math.berkeley.edu/~berlek/complexity.html",
+        "https://research.tue.nl/en/publications/on-the-inherent-intractability-of-certain-coding-problems/"
+      ],
+      "accessed_on": "2026-10-15",
+      "reading_depth": "primary institutional and publisher metadata/abstract only; original full text inaccessible",
+      "inspected_locations": [
+        "Caltech bibliographic record",
+        "Publisher abstract and bibliographic record",
+        "Author bibliography link"
+      ],
+      "comparison": "Original credited binary decoding hardness source.",
+      "no_transfer": "No claim to have read its original proof; proof-level support comes from inspected Xu-Hassibi section IV and our explicit generator conversion.",
+      "doi": "10.1109/TIT.1978.1055873",
+      "venue": "IEEE Transactions on Information Theory",
+      "volume": 24,
+      "issue": 3,
+      "pages": "384-386",
+      "access_failures": [
+        "Original legacy Caltech PDF and download=1 links redirected to unavailable expired signed URLs in web tool.",
+        "Direct public record PDF and public API requests returned HTTP 403. No source file saved."
+      ],
+      "date_note": "Publication May 1978; deposit 2006 and later migration dates are distinct."
+    },
+    {
+      "id": "xu-hassibi2007",
+      "title": "On the Complexity of Exact Maximum-Likelihood Decoding for Asymptotically Good Low Density Parity Check Codes",
+      "authors": [
+        "Weiyu Xu",
+        "Babak Hassibi"
+      ],
+      "year": 2007,
+      "primary_urls": [
+        "https://arxiv.org/abs/cs/0702147",
+        "https://arxiv.org/pdf/cs/0702147",
+        "https://doi.org/10.48550/arXiv.cs/0702147"
+      ],
+      "accessed_on": "2026-10-15",
+      "reading_depth": "hardness section and reduction proof read in full; unrelated average-case proofs not audited",
+      "inspected_locations": [
+        "Section I exact binary syndrome-decoding input",
+        "Section IV entire matching reduction, p.5",
+        "References [1], [15], [16]"
+      ],
+      "comparison": "A primary proof reproduces the incidence-matrix hardness mechanism attributed to BMT 1978.",
+      "no_transfer": "We use worst-case decoding hardness only, not its expected complexity claims or expander-code results.",
+      "version": "arXiv:cs/0702147v1, 2007-02-25",
+      "related_publication_doi": "10.1109/ITW.2007.4313065",
+      "related_publication_status": "DOI is supplied by arXiv; publisher retrieval failed, so title and page metadata of the publication are not asserted.",
+      "local_copy": {
+        "path": "sources/prefix/xu-hassibi-2007.pdf",
+        "bytes": 111414,
+        "sha256": "f365ed88e5d269482c8ac44181daa1f457ed68a6d4c69bae20e85e1b1768377a"
+      }
+    },
+    {
+      "id": "kschischang-sorokine1995",
+      "title": "On the trellis structure of block codes",
+      "authors": [
+        "Frank R. Kschischang",
+        "V. Sorokine"
+      ],
+      "year": 1995,
+      "primary_urls": [
+        "https://www.comm.utoronto.ca/~frank/papers.html",
+        "https://www.comm.utoronto.ca/~frank/PUBtrellis.html",
+        "https://doi.org/10.1109/18.476317"
+      ],
+      "accessed_on": "2026-10-15",
+      "reading_depth": "author bibliography metadata only; original full text not read",
+      "inspected_locations": [
+        "Author publication list entry J117"
+      ],
+      "comparison": "Backward reference for trellis-oriented generator bases.",
+      "no_transfer": "No theorem-content attribution beyond what inspected McEliece rederives and attributes.",
+      "doi": "10.1109/18.476317",
+      "venue": "IEEE Transactions on Information Theory",
+      "volume": 41,
+      "issue": 6,
+      "pages": "1924-1937",
+      "access_failures": [
+        "CiteSeer full-text endpoint returned HTTP 403."
+      ]
+    },
+    {
+      "id": "knuth-yao1976",
+      "title": "The Complexity of Nonuniform Random Number Generation",
+      "authors": [
+        "Donald E. Knuth",
+        "Andrew C. Yao"
+      ],
+      "year": 1976,
+      "primary_urls": [
+        "https://cs.stanford.edu/~knuth/aa.html",
+        "https://www.prismmodelchecker.org/bibitem.php?key=KY76"
+      ],
+      "accessed_on": "2026-10-15",
+      "reading_depth": "bibliography only; original chapter not read",
+      "inspected_locations": [
+        "Knuth author bibliography P80",
+        "Bibliographic discovery through Saad et al."
+      ],
+      "comparison": "Original credited DDG-tree and expected fair-bit sampling result.",
+      "no_transfer": "Only the presentation in Saad et al. was read at theorem level."
+    },
+    {
+      "id": "edmonds1971",
+      "title": "Matroids and the greedy algorithm",
+      "authors": [
+        "Jack Edmonds"
+      ],
+      "year": 1971,
+      "primary_urls": [
+        "https://doi.org/10.1007/BF01584082"
+      ],
+      "accessed_on": "2026-10-15",
+      "reading_depth": "bibliographic search only; original proof not read",
+      "inspected_locations": [],
+      "comparison": "Classical greedy basis background.",
+      "no_transfer": "Not used as direct evidence that the decoder-dependent canonical theorem was previously stated.",
+      "doi": "10.1007/BF01584082"
+    },
+    {
+      "id": "rosenbloom-tsfasman1997",
+      "title": "Codes for the m-metric",
+      "authors": [
+        "Michael Yu. Rosenbloom",
+        "Michael A. Tsfasman"
+      ],
+      "year": 1997,
+      "primary_urls": [
+        "https://www.mathnet.ru/php/archive.phtml?jrnid=ppi&option_lang=eng&paperid=359&wshow=paper"
+      ],
+      "accessed_on": "2026-10-15",
+      "reading_depth": "metadata discovery only; original text not read",
+      "inspected_locations": [],
+      "comparison": "Backward ordered-metric terminology lead.",
+      "no_transfer": "No proof-level conclusion used."
+    },
+    {
+      "id": "castoldi-et-al2022-deposit",
+      "title": "Ordered Orthogonal Array Construction Using LFSR Sequences",
+      "authors": [
+        "André Guerino Castoldi",
+        "Lucia Moura",
+        "Daniel Panario",
+        "Brett Stevens"
+      ],
+      "year": 2022,
+      "primary_urls": [
+        "https://arxiv.org/abs/2208.00333"
+      ],
+      "accessed_on": "2026-10-15",
+      "reading_depth": "abstract-only discovery; full text not read",
+      "inspected_locations": [],
+      "comparison": "Forward alternative terminology lead for ordered arrays and linear generators.",
+      "no_transfer": "Not used to assess novelty or derive a theorem.",
+      "date_note": "arXiv deposit 2022-07-31; arXiv primary metadata explicitly identifies IEEE TIT63(2), February2017 and related DOI10.1109/TIT.2016.2634010. Original journal text not read.",
+      "related_publication_doi": "10.1109/TIT.2016.2634010"
+    },
+    {
+      "id": "finite-linear-source2019",
+      "title": "One-Shot Perfect Secret Key Agreement for Finite Linear Sources",
+      "authors": [
+        "Chung Chan",
+        "Navin Kashyap",
+        "Praneeth Kumar Vippathalla",
+        "Qiaoqiao Zhou"
+      ],
+      "year": 2019,
+      "primary_urls": [
+        "https://arxiv.org/abs/1901.05817",
+        "https://arxiv.org/pdf/1901.05817"
+      ],
+      "accessed_on": "2026-10-15",
+      "reading_depth": "Model and selected appendix passages inspected; arXiv author/version metadata verified.",
+      "inspected_locations": [
+        "Section II finite linear model",
+        "Appendix B coset uniformity",
+        "Appendix C basis representation"
+      ],
+      "comparison": "Finite linear source terminology and equal-size linear fibers are established.",
+      "no_transfer": "No source-synthesis result used; no security model imported into this project.",
+      "metadata_status": "Primary arXiv metadata verified; contextual source, not used for synthesis or security claims.",
+      "version": "arXiv:1901.05817v1, 2019-01-17"
+    }
+  ],
+  "citation_following": [
+    {
+      "from": "forney2011-shortest",
+      "to": "kschischang-sorokine1995",
+      "direction": "backward",
+      "outcome": "Author bibliography verified; full paper inaccessible; no proof-content reliance."
+    },
+    {
+      "from": "duursma2015",
+      "to": "mceliece1996",
+      "direction": "backward",
+      "outcome": "Institutional full paper downloaded and relevant proofs inspected."
+    },
+    {
+      "from": "duursma2015",
+      "to": "forney2011-shortest",
+      "direction": "forward relative to Forney",
+      "outcome": "Reference and matrix formulation inspected."
+    },
+    {
+      "from": "saad2020-fldr",
+      "to": "knuth-yao1976",
+      "direction": "backward",
+      "outcome": "Original bibliographic entry located, original chapter not obtained; theorem presentation inspected in Saad et al."
+    },
+    {
+      "from": "barg-purkayastha2009",
+      "to": "rosenbloom-tsfasman1997",
+      "direction": "backward",
+      "outcome": "Original metadata discovered; no original proof reading."
+    },
+    {
+      "from": "castoldi-et-al2022-deposit",
+      "to": "ordered orthogonal arrays",
+      "direction": "forward topic search",
+      "outcome": "Abstract only, not used as theorem evidence."
+    },
+    {
+      "from": "xu-hassibi2007",
+      "to": "berlekamp-mceliece-vantilborg1978",
+      "direction": "backward",
+      "outcome": "1978 metadata verified; later primary paper reproduces matching reduction in inspected section IV."
+    }
+  ],
+  "search_log": [
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "linear source prefix tree distribution adapted basis canonical realization dyadic"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "uniform subspace prefix decision tree exact sampling linear random bits"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "ordered orthogonal arrays prefix projection linear codes Rosenbloom Tsfasman"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "linear code trellis minimal span generator matrix predictable span property Forney 1994"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "Knuth Yao complexity nonuniform random number generation discrete distribution generating trees 1976 pdf"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "linear decision tree partial examples linear function consistency random source prefix tree"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "Knuth Yao nonuniform random generation pdf site:stanford.edu"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"Complexity of Nonuniform\" pdf"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"linear code\" \"code tree\" branching dimension"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"prefix\" \"linear source\" sampler"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"Knuth\" \"Yao\" \"prismmodelchecker.org\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"code tree\" \"linear code\" branching"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"linear source\" \"conditional\" \"uniform\" entropy"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"linear decision tree\" \"parity\" \"uniform\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"linear code\" \"tree\" \"branching profile\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"linear code\" \"code tree\" \"every node\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"linear\" \"prefix tree\" \"distribution\" subspace"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"Knuth Yao\" \"pdf\" \"1976\" random"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"Knuth\" \"Yao\" \"random\" site:prismmodelchecker.org filetype:pdf"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "Edmonds Matroids and greedy algorithm 1971 pdf"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "Fast loaded dice roller exact sampling 2020 arxiv"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"linear\" \"random\" \"decision\" \"prefix\" \"subspace\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"canonical\" \"prefix\" \"linear code\" \"basis\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"Dimension/length profiles and trellis complexity\" pdf"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"Matroids and the greedy algorithm\" \"127\" pdf -site:scispace.com -site:researchgate.net"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"partial\" \"linear code\" \"tree\" completion"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"On the trellis structure of block codes\" pdf Kschischang Sorokine"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"On the BCJR trellis for linear block codes\" pdf"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"On the Structure of Boolean Functions with Small Spectral Norm\" arxiv"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"linear source\" \"linear function\" random bits rank"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"oblivious parity decision\" tree"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"ordered parity decision\" tree"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"linear decision\" \"sampling\" subspace"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"linear code\" \"partial tree\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"On the inherent intractability\" \"coding\" pdf"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"nearest codeword\" \"distinct\" \"rows\" hardness"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"On the inherent intractability of certain coding problems\" Caltech"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"BERieeetit78.pdf\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"On the inherent intractability\" filetype:pdf -site:authors.library.caltech.edu -site:thesis.library.caltech.edu"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "Berlekamp McEliece Tilborg 1978 decoding H syndrome w pdf"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"Minimal Realizations of Linear Systems\" \"726\" \"doi\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"The Fast Loaded Dice Roller\" PMLR 2020"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"On the Complexity of Exact Maximum-Likelihood Decoding\" \"2007\" \"DOI\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"Minimal Realizations of Linear Systems\" \"10.1109\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"On the Complexity of Exact Maximum-Likelihood Decoding\" \"4313065\""
+    }
+  ],
+  "mathematical_provenance": [
+    {
+      "claim": "inverse criterion and synthesis",
+      "date": "2026-10-15",
+      "origin": "Independently derived by prefix-literature branch and parent investigation before comparing constructions.",
+      "classical_ingredients": [
+        "uniform projections of linear spaces",
+        "zero- or one-dimensional projection kernel",
+        "extension of a linear functional",
+        "Gaussian elimination"
+      ],
+      "priority_status": "No historical priority asserted."
+    },
+    {
+      "claim": "prescribed-profile approximation hardness",
+      "date": "2026-10-15",
+      "origin": "Prefix-literature branch proposed distinct-context deterministic target reduction. Parent supplied dyadic bias aggregation for repeated/zero contexts; branch independently verified algebra and input cost.",
+      "identity": "TV(q,q_Uh)=2^-k*(N/2-M/(2W)+d_H(hG,b)/W)",
+      "hardness_source": "Binary nearest-codeword, via syndrome-decoding hardness; generator conversion is explicitly proved in report.",
+      "limits": [
+        "No approximation-factor hardness",
+        "No transfer to unrestricted rank profiles"
+      ]
+    }
+  ],
+  "exploratory_validation": {
+    "status": "Transient mathematical probe only; no saved implementation created in this branch. Parent owns persistent implementation and validation.",
+    "realizable_tree_subspace_pairs": 45804,
+    "max_width_realizable": 4,
+    "candidate_reciprocal_power_targets": 6937,
+    "max_width_candidates": 3,
+    "accepted_candidates": 277,
+    "utility_dependency": "Frozen independent_checks.py supplied enumeration and exact subspace-law calculations.",
+    "limitations": [
+      "Not fully independent of frozen enumeration utility",
+      "Finite evidence does not establish theorem",
+      "Counts precede parent saved root-only-case checks"
+    ]
+  },
+  "coverage_limits": [
+    "No exhaustive literature claim.",
+    "Original Knuth-Yao, Edmonds, Kschischang-Sorokine, and BMT proofs were not obtained/read in this pass.",
+    "The exact unknown-code stopped-tree input problem was not located in the inspected trellis sources; absence is not priority evidence.",
+    "Later Xu-Hassibi proof supplies proof-level hardness evidence where BMT original access failed.",
+    "No external posting, submission, push, contact, or spending.",
+    "Frozen paper/evidence and original checkout were not edited."
+  ]
+}

@@ -1,0 +1,89 @@
+--- reviewed/paper.tex
++++ submission/paper.tex
+@@ -1,4 +1,4 @@
+-% Local integrated revision; all earlier manuscripts and evidence are frozen.
++% Journal submission preparation; the reviewed integrated manuscript is preserved.
+ \documentclass[webpdf,contemporary,large,nocrop]{oup-authoring-template}
+ \usepackage[T1]{fontenc}
+ \usepackage{booktabs,microtype}
+@@ -17,18 +17,20 @@
+   \def\@oddhead{}\let\@evenhead\@oddhead
+   \def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+ \def\ps@opening{\ps@localdraft
+-  \def\@oddhead{\footnotesize Local author-review draft: 15 October 2026\hfil
+-    Technical note; not submitted}}
++  \def\@oddhead{\footnotesize Manuscript prepared for The Computer Journal\hfil
++    Section A}}
+ \makeatother
+ \pagestyle{localdraft}
+ \begin{document}
+-\journaltitle{Local research manuscript}
++\journaltitle{The Computer Journal}
+ \pubyear{}\copyrightyear{}\vol{}\issue{}\DOI{}\access{}\appnotes{}
+ \firstpage{1}
+ \title[Leaf laws and grouped outputs]{Linear Sources for Prefix Decoders: Leaf Laws and Grouped Outputs}
+ \author[1,$\ast$]{Alexander Richard Towell\ORCID{0000-0001-6443-9897}}
+-\address[1]{\orgname{Southern Illinois University Edwardsville},
+-  \orgaddress{Edwardsville, Illinois, USA}}
++\address[1]{Department of Computer Science,
++  \orgname{Southern Illinois University Edwardsville},
++  \orgaddress{Campus Box 1656, Engineering Building, Room 2054,
++  Edwardsville, Illinois 62026, USA}}
+ \corresp[$\ast$]{Corresponding author. \href{mailto:lex@metafunctor.com}{lex@metafunctor.com}\\
+   Short title: Leaf laws and grouped outputs}
+ \abstract{A fixed binary prefix decoder partitions the Boolean cube into
+@@ -513,6 +515,12 @@
+ \centering\small
+ \caption{Existing exact checks reused by this note. These are finite
+ validation domains, not complexity measurements.}\label{tab:checks}
++\begin{minipage}{\columnwidth}\footnotesize
++\textbf{Alt text:} Six rows list finite validation domains and outcomes:
++agreement with exact enumerations, rejection of every tested rank-three
++support, and seven explicit larger witnesses; numerical counts appear in
++the table cells.
++\end{minipage}\par\smallskip
+ \begin{tabular}{@{}p{.40\columnwidth}p{.52\columnwidth}@{}}
+ \toprule
+ Check & Scope and outcome\\
+@@ -550,19 +558,28 @@
+ independent implementation and claim-to-evidence comparisons.
+ 
+ \section*{Data availability}
+-The local repository contains the source, configuration, raw exact results,
+-independent implementation, source hashes, claim-to-evidence records and
+-reviews. The primary studies run under Python 3.11 with pytest for tests;
+-the independent grouped checker uses the standard library. No public deposit
+-or archival identifier has been created. Release and artifact licensing
+-remain author decisions.
+-
+-\section*{Author-review declarations}
+-Funding and competing-interest declarations have not yet been confirmed by
+-the author. OpenAI Codex assisted with proofs, code, counterexample checks,
+-literature comparison and manuscript preparation. Human verification of the
+-arguments, references, generated text and final AI disclosure remains pending.
+-This local draft has not been submitted.
++The exact-check programs, configurations, saved results, independent
++grouped-label implementation and file provenance used by this note are
++available from the corresponding author on request as a validated portable
++archive. These files run without the research repository or network access
++under Python 3.11 or later; tests additionally require pytest. The general
++results are proved in the paper. No public archival identifier has been
++assigned to the archive.
++
++\section*{Funding}
++This research received no specific funding.
++
++\section*{Competing interests}
++The author declares no competing interests.
++
++\section*{Acknowledgements and AI-use disclosure}
++OpenAI Codex was used substantively in developing proof arguments, exploring
++counterexamples, writing and testing exact-check programs, comparing primary
++literature, and drafting and revising the manuscript. Separate Codex agents
++performed internal mathematical and significance checks; these were not
++external peer review. The supplement preserves reproducible code and exact
++results. The author is responsible for the manuscript's content and for
++addressing questions concerning its accuracy and integrity.
+ 
+ \bibliographystyle{comjnl-order}
+ \bibliography{references}

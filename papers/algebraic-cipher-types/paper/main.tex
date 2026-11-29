@@ -37,6 +37,32 @@
 
 \begin{document}
 \maketitle
+\begin{quote}
+\textbf{Correction and release status: 15 November 2026.}
+
+The entropy bound from realized orbit cardinality and its normalized set-form consequence are withdrawn. Typed-chain reachability counts remain combinatorial statements, without the advertised secrecy consequence. Pooled uniformity and joint encoding do not establish tag hiding; the sum-type claim is restricted to the visible-selector obstruction when the chosen branch is actually observable. A full replacement confidentiality calculus is pending.
+
+Let $X$ be the latent input, $S$ the secret, $R$ fresh randomness,
+$A$ the released artifacts, $Z$ auxiliary information, and $T$ the complete
+labeled observation (including equality outcomes and stopping behavior).
+Specify their joint law and use $H(X\mid A,Z,T)$ for residual uncertainty.
+Fixed-artifact and averaged-over-secret claims differ. If, conditional on
+every $(A=a,Z=z)$, the complete $T$ has at most $M(a,z)$ possible values,
+then
+\[
+H(X\mid A,Z,T)\geq H(X\mid A,Z)-\mathbb E[\log_2 M(A,Z)].
+\]
+A realized orbit is not that alphabet. For $|I|>1$, $H(Q)/\log_2|I|$
+measures flatness on populated support $I$; for $|I|=1$ it is undefined.
+These amendments do not certify the remaining manuscript. Unrevised
+claims below in the withdrawn categories are retained as draft history,
+not as established results.
+
+See the companion file \texttt{CORRECTIONS-2026-11-15.md} for the
+shared correction dossier and resumption instructions.
+\end{quote}
+\clearpage
+
 
 \begin{abstract}
 Cipher types form an algebra: starting from primitive ciphered values,
@@ -413,6 +439,8 @@ correlations but blocks more operations.
 
 \begin{proposition}[Product confidentiality trade-off]
 \label{prop:product-tradeoff}
+\par\noindent\textbf{Amendment (15 November 2026): Semantic hiding from joint encoding or pooled uniformity is not established.}\par
+
 Let $A$ and $B$ be finite types.
 \begin{enumerate}
 \item Under joint encoding $\cipher{A \times B}$, the untrusted machine
@@ -470,6 +498,8 @@ Under cipher encoding, this is no longer the case.
 
 \begin{theorem}[Sum-type impossibility]
 \label{thm:sum-impossibility}
+\par\noindent\textbf{Amendment (15 November 2026): Only the visible-selector obstruction is retained. Pooled representation uniformity does not prove the asserted tag-hiding direction.}\par
+
 Let $A$ and $B$ be non-empty finite types with $|A| \geq 1$ and
 $|B| \geq 1$.
 For cipher values of sum type $A + B$, the following two properties are
@@ -906,6 +936,8 @@ entropy $H(X \mid \mathcal{V}_F(c))$.
 
 \begin{theorem}[Confidentiality bound, entropy form]
 \label{thm:confidentiality-bound}
+\par\noindent\textbf{Amendment (15 November 2026): Withdrawn: the proof substitutes a realized orbit for the alphabet of complete labeled observations. The following argument and its secrecy consequences are invalid as stated.}\par
+
 Let $F$ be a set of cipher maps available to the untrusted machine and
 $c$ a cipher value.
 Then
@@ -1093,6 +1125,8 @@ loop.
 
 \begin{proposition}[Orbit bound for typed chains]
 \label{prop:typed-orbit}
+\par\noindent\textbf{Amendment (15 November 2026): The reachability count is retained; any inferred residual-entropy or secrecy bound is withdrawn.}\par
+
 Let $V_0 \subseteq \cipher{A}_0$ be a set of $m$ initial cipher values
 available to the adversary, and let $F = \{\fhat_0, \ldots, \fhat_{k-1}\}$
 be a typed composition chain of depth $k$ with arities
@@ -1204,6 +1238,33 @@ over the product of input regions.
 The cipher Boolean is the special case $Y = \{\mathrm{True},
 \mathrm{False}\}$; the same construction applies to enumerated types,
 bounded integers, or any codomain where the output distribution is known.
+\end{remark}
+
+\begin{remark}[Algebra of the underlying trapdoor sets]
+\label{rem:trapdoor-set-algebra}
+The cipher Boolean type is the confidential lift of a simpler object: the
+\emph{trapdoor set}, whose elements are one-way encodings
+$\tau_k(v) = H(k \mathbin{\|} v)$ on which union, intersection, difference,
+and symmetric difference act directly over the encodings.  The algebraic
+structure of these sets is weaker than full Boolean algebra.  Over an
+unbounded universe the finite trapdoor sets under
+$(\cup, \cap, \setminus, \triangle, \emptyset)$ form a \emph{generalized}
+Boolean algebra: a relatively complemented distributive lattice with least
+element $\emptyset$ but no greatest element, equivalently a Boolean ring
+without unit ($\triangle$ as addition, $\cap$ as multiplication).  They are
+\emph{not} a Boolean algebra, because complement is absent:
+$X \setminus A$ is infinite and has no finite trapdoor-set representation.
+A finite universe restores the greatest element $\tau(X)$ and hence
+complement $\tau(X) \setminus \tau(A)$, at the cost of materializing the
+encoding of the entire universe.  The compact single-hash bit-vector
+(Bloom) representation supplies a syntactic bitwise complement, but it does
+not preserve set complement.  The cipher Boolean type of
+\Cref{def:cipher-bool} is the confidential ($K > 1$, trusted-decode) lift
+of this algebra; the deterministic ($K = 1$) case is its online
+instantiation in the foundation paper~\cite{towell2026cipher}, where
+membership is answered untrusted-side by equality of encodings and the
+trapdoor set carries the leakage profile of deterministic and searchable
+encryption.
 \end{remark}
 
 

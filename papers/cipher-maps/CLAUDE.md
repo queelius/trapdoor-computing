@@ -75,8 +75,12 @@ Earlier rounds (2026-03-19, 2026-03-26) are summarized in `.papermill/state.md`;
 
 Relationships are spelled out in `.papermill/state.md` under `related_papers`. Three live in this monorepo:
 
-- `../boolean-algebra-over-trapdoor-sets/`: online construction instantiated here
 - `../algebraic-cipher-types/`: algebraic/functorial framing
 - `../maximizing-confidentiality/`: entropy-ratio confidentiality measure (uses cipher maps)
 
 Foundational error theory lives in `~/github/bernoulli/papers/` (`bernoulli_sets`, `bernoulli-hash-function`, `bernoulli_maps`). The Python implementation backing the experimental claims is `~/github/cipher-maps/` (PHF backend, `CipherBoolType`, `CipherSpace` chains).
+
+
+## Correction amendment: 15 November 2026
+
+Earlier readiness claims and orbit/tag/chain/universal semantic-recovery implications are superseded by [CORRECTIONS-2026-11-15.md](CORRECTIONS-2026-11-15.md). Read that notice and the shared correction dossier before resuming. The manuscript is not publication-ready; the dated amendment is a bounded repair, not a complete correctness certification.

@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Three output models used for different purposes. Conditional formulas for
+the first two do not establish either premise for the implemented sampler.}
+\label{tab:models}
+\begin{tabular}{@{}p{0.19\textwidth}p{0.37\textwidth}p{0.36\textwidth}@{}}
+\toprule
+Model & Sampling premise & What it establishes\\
+\midrule
+Global span & A raw word is uniform on the stored codeword span $W$ & Decoder-preimage counts give the law (Proposition~\ref{prop:geometry}).\\
+Local window reference & Uniform band start; independent fair tail coefficients; first coefficient fixed to one & An affine-coset average gives the law of one query to a fixed table (Proposition~\ref{prop:window}).\\
+Implemented hash & One hash derives both start and coefficients; distinct seeded nonmember keys & Accuracy is measured from actual decoded answers. Reference-law agreement is a diagnostic, not a proved sampler equivalence.\\
+\bottomrule
+\end{tabular}
+\end{table}

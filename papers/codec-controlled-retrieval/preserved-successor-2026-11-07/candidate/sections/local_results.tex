@@ -1,0 +1,26 @@
+\paragraph{Local geometry as a diagnostic.}
+Table~\ref{tab:local} averages each diagnostic over the 192 zero-filled builds per
+profile (24 keysets times eight repetitions). The reference is computed exactly
+from each solved table; the empirical output distribution uses 100,000 actual queries.
+The rare-minority builds have more deficient tails and greater output bias.
+This supports the diagnostic's relevance, without proving that the two samplers
+have the same decoded law. Histogram-to-reference distance includes query noise
+and does not bound the unknown true law difference.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Primary zero-fill diagnostics, averaged across 192 builds per profile.
+TV is a probability distance, not a percentage. A deficient tail has projected rank
+below two. These quantities were not classifier features.}
+\label{tab:local}
+\begin{tabular}{lrr}
+\toprule
+Mean per-build quantity & Balanced & Rare-minority\\
+\midrule
+Reference-to-target TV & 0.0000403 & 0.0128952\\
+Histogram-to-target TV & 0.00174375 & 0.01336042\\
+Histogram-to-reference TV & 0.00174114 & 0.00180537\\
+Fraction of deficient tails & 0.0206\% & 4.3710\%\\
+\bottomrule
+\end{tabular}
+\end{table}

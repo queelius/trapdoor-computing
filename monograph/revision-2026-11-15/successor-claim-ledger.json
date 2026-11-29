@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-15",
+  "manuscript": "../edition-2026-11-15/main.tex",
+  "status_enum": [
+    "supported",
+    "conditional",
+    "disproved",
+    "unresolved",
+    "expository"
+  ],
+  "note": "Written proof and independent AI review at declared scope. Historical inventory remains separate. Not human peer review or formal verification. Evidence paths relative to revision directory except source-located manuscript.",
+  "claims": [
+    {
+      "id": "N01",
+      "status": "expository",
+      "manuscript_label": "sec:interface",
+      "claim": "Finite lookup interface and explicit observer law",
+      "dependencies": [],
+      "evidence": [
+        "editorial/source-comparison-ledger.json",
+        "../edition-2026-11-15/main.tex"
+      ],
+      "contribution_assessment": "Established modeling choices; no novelty claimed"
+    },
+    {
+      "id": "N02",
+      "status": "supported",
+      "manuscript_label": "prop:list",
+      "claim": "Distinct occurrence states correctly realize every list within stated capacity",
+      "dependencies": [
+        "N01"
+      ],
+      "evidence": [
+        "closures/README.md",
+        "closures/results/exact-results.json",
+        "reviews/closures-and-observer.md"
+      ],
+      "contribution_assessment": "Ordinary linked-list correctness; synthesis"
+    },
+    {
+      "id": "N03",
+      "status": "conditional",
+      "manuscript_label": "prop:pads",
+      "claim": "Fresh independent pads hide payloads conditional on length and auxiliary information under declared query strategy",
+      "dependencies": [
+        "N01",
+        "N02"
+      ],
+      "evidence": [
+        "closures/README.md",
+        "closures/PRIOR-ART.md",
+        "reviews/closures-observer-results.json"
+      ],
+      "contribution_assessment": "Application of Shannon pad law; linear trusted secret cost"
+    },
+    {
+      "id": "N04",
+      "status": "disproved",
+      "manuscript_label": "sec:list",
+      "claim": "Payload-only XOR recurrence realizes arbitrary repeated-payload lists",
+      "dependencies": [],
+      "evidence": [
+        "closures/README.md",
+        "closures/test_model.py"
+      ],
+      "contribution_assessment": "Counterexample to local unpublished claim; not new cryptographic impossibility"
+    },
+    {
+      "id": "N05",
+      "status": "conditional",
+      "manuscript_label": "prop:composition",
+      "claim": "Conditional execution budgets and semantic compatibility bound final error",
+      "dependencies": [
+        "N01"
+      ],
+      "evidence": [
+        "composition/README.md",
+        "composition/results.json",
+        "reviews/composition-and-flatness.md"
+      ],
+      "contribution_assessment": "Elementary chain rule; no new reliability theorem"
+    },
+    {
+      "id": "N06",
+      "status": "disproved",
+      "manuscript_label": "sec:composition",
+      "claim": "Standalone average rates and equal bit widths suffice for composition",
+      "dependencies": [],
+      "evidence": [
+        "composition/config.json",
+        "composition/results.json"
+      ],
+      "contribution_assessment": "Local model corrections, preserved as counterexamples"
+    },
+    {
+      "id": "N07",
+      "status": "conditional",
+      "manuscript_label": "prop:allocation",
+      "claim": "Disjoint representation fibers give exact allocation TV identity",
+      "dependencies": [
+        "N01"
+      ],
+      "evidence": [
+        "reviews/composition-and-flatness.md",
+        "editorial/source-comparison-ledger.json"
+      ],
+      "contribution_assessment": "Direct finite homophonic calculation; no priority claim"
+    },
+    {
+      "id": "N08",
+      "status": "supported",
+      "manuscript_label": "eq:continuity",
+      "claim": "Support-relative entropy continuity with explicit domain and singleton exclusion",
+      "dependencies": [],
+      "evidence": [
+        "editorial/source-comparison-ledger.json",
+        "reviews/composition-and-flatness.md"
+      ],
+      "contribution_assessment": "Audenaert classical specialization; coupling proof"
+    },
+    {
+      "id": "N09",
+      "status": "disproved",
+      "manuscript_label": "sec:flatness",
+      "claim": "Maximal marginal token entropy implies semantic secrecy",
+      "dependencies": [
+        "N01"
+      ],
+      "evidence": [
+        "reviews/composition-and-flatness.md"
+      ],
+      "contribution_assessment": "Visible-tag counterexample; established distinction"
+    },
+    {
+      "id": "N10",
+      "status": "conditional",
+      "manuscript_label": "prop:alphabet",
+      "claim": "Full conditional observation alphabet bounds additional leakage",
+      "dependencies": [
+        "N01"
+      ],
+      "evidence": [
+        "reviews/closures-and-observer.md"
+      ],
+      "contribution_assessment": "Standard entropy inequality"
+    },
+    {
+      "id": "N11",
+      "status": "supported",
+      "manuscript_label": "sec:observer",
+      "claim": "Two-token orbit can reveal three bits in the declared secret-permutation family",
+      "dependencies": [
+        "N01"
+      ],
+      "evidence": [
+        "reviews/closures-and-observer.md",
+        "reviews/closures-observer-results.json"
+      ],
+      "contribution_assessment": "Written symmetry proof; finite translation control is narrower"
+    },
+    {
+      "id": "N12",
+      "status": "supported",
+      "manuscript_label": "sec:retrieval",
+      "claim": "Fixed-artifact output law is actual coefficient-law pushforward",
+      "dependencies": [
+        "N01"
+      ],
+      "evidence": [
+        "reviews/closures-and-observer.md",
+        "editorial/source-comparison-ledger.json"
+      ],
+      "contribution_assessment": "Definition/pushforward calculation; uniform-image consequence conditional"
+    },
+    {
+      "id": "N13",
+      "status": "conditional",
+      "manuscript_label": "eq:transfer",
+      "claim": "Endpoint raw-law errors bound decoded-distance prediction error",
+      "dependencies": [
+        "N12"
+      ],
+      "evidence": [
+        "reviews/closures-and-observer.md",
+        "reviews/closures-observer-results.json"
+      ],
+      "contribution_assessment": "Triangle inequality and TV contraction; no new algorithm"
+    },
+    {
+      "id": "N14",
+      "status": "unresolved",
+      "manuscript_label": "sec:limits",
+      "claim": "Compact hash-based backend with small trusted state and a useful full-observation guarantee",
+      "dependencies": [],
+      "evidence": [
+        "editorial/reader-and-release-assessment.md"
+      ],
+      "contribution_assessment": "Research question only; omitted from claimed results"
+    },
+    {
+      "id": "N15",
+      "status": "expository",
+      "manuscript_label": "sec:limits",
+      "claim": "Coherent tutorial has reader value as a construction and audit guide",
+      "dependencies": [
+        "N02",
+        "N03",
+        "N05",
+        "N07",
+        "N10",
+        "N12"
+      ],
+      "evidence": [
+        "editorial/reader-and-release-assessment.md",
+        "reviews/reader-review.md"
+      ],
+      "contribution_assessment": "Editorial assessment supported by two independent AI cold readers and a structural outline; author review and human peer review not claimed"
+    }
+  ]
+}

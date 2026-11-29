@@ -1,0 +1,2547 @@
+Trapdoor Computing
+ Computing on Opaque Encodings
+
+
+
+
+          Alexander Towell
+          lex@metafunctor.com
+
+
+
+
+       Draft of November 15, 2026
+Trapdoor Computing: Computing on Opaque Encodings
+© 2026 Alexander Towell. All rights reserved.
+
+Draft of November 15, 2026: a work in progress, not for distribution.
+
+Alexander Towell
+lex@metafunctor.com
+ORCID 0000-0001-6443-9897
+
+This monograph consolidates a family of standalone papers on trapdoor computing; those papers
+carry the full proofs of the deeper results summarized here, and a reconciled formal record
+governs the shared definitions. Where the book and a paper differ on a definition, that record,
+and this book, follow the corrected form.
+
+Typeset in LATEX.
+Correction and Release Status: 11
+November 2026
+
+This is an unreleased research draft under substantive correction. The June 2026 draft made
+confidentiality claims that do not follow from its stated assumptions. This note withdraws those
+consequences; it does not certify the remaining proofs or introduce a replacement privacy theory.
+    The marginal entropy ratio describes flatness on a specified populated support, not semantic
+secrecy. For support size N ≥ 2, write δ = TV(Q, U ) and e = H(Q)/ log2 N . Then
+
+                            H(Q) ≥ log2 N − δ log2 (N − 1) − h2 (δ).
+
+For N = 1, H(Q) = 0 and δ = 0, but the ratio is undefined (0/0). Even e = 1 need not hide the
+latent value: for independent uniform bits X, R, the token C = (X, R) is uniform and reveals X
+exactly.
+    The orbit-size bound on a full labeled active transcript is withdrawn. The surviving elementary
+statement is conditional: if the entire observation V , conditional on prior side information Z = z,
+has at most M (z) possible transcripts, then
+
+                            H(X | V, Z) ≥ H(X | Z) − E[log2 M (Z)].
+
+An orbit counts reachable tokens, not labeled sequences of operations, outputs, and equality
+tests. Chapter 8 gives a counterexample with two reachable tokens and three disclosed bits.
+    The native Ribbon nonmember uniform-span law and its arbitrary-query frequency-hiding
+consequence are withdrawn. Chapter 12 states the fixed-build pushforward law; uniform span
+requires an additional coefficient-distribution assumption. The historical June codec paper
+is not an authority for native many-query hiding. Learning a latent semantic partition from
+shared cipher observations has not been proved or costed; Chapter 10 limits ordinary histogram
+estimation to observable or supplied cells.
+    Rekeying, closures, type trade-offs, coincidence-oracle calculations, and program-level privacy
+consequences depend on observer and randomness assumptions requiring further review. Distinct
+secrets alone do not establish independent keys. The repeated-payload XOR list construction has
+a deterministic cancellation defect. No chapter-wide or book-wide proof audit is claimed. Earlier
+internal AI reviews predate these findings and do not establish external peer review. Entropy
+Ratio is not established as a CSF-published paper.
+    The dated source assessment is reports/Trapdoor publication assessment.md; the shared
+proofs, witnesses, scope and remaining questions are in research_notes/Confidentiality
+correctness repair/README.md in the source repository. Historical PDFs and submitted pack-
+ages are preserved. A corrected public edition requires an integrated reproduction packet,
+dependency review, source/version pins, citation verification and rendered-layout review. This
+
+                                                 ii
+                                                                                            iii
+
+bounded pass supplies corrections, not release approval. Substantial AI assistance was used
+in preparing this correction; the written arguments and finite checks are distinct from formal
+verification and external human review.
+Contents
+
+Correction and Release Status                                                                      ii
+
+Preface                                                                                            x
+
+
+I    The Paradigm                                                                                  1
+
+1 Computing on Opaque Encodings                                                                     2
+  1.1 The Oblivious Service . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       2
+  1.2 What the Untrusted Machine Sees . . . . . . . . . . . . . . . . . . . . . . . . . .           3
+  1.3 Measured, Not Negligible . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        3
+  1.4 The Shape of the Book . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       4
+  1.5 Notes and Provenance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        5
+
+2 What Trapdoor Computing Is Not                                                                   6
+  2.1 Where the Privacy Comes From . . . . . . . . . . . . . . . . . . . . . . . . . . . .         6
+  2.2 Not Oblivious RAM . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        6
+  2.3 Not Homomorphic Encryption, Not Garbled Circuits . . . . . . . . . . . . . . . .             7
+  2.4 Not (Just) Searchable or Property-Preserving Encryption . . . . . . . . . . . . .            7
+  2.5 The Comparison, and the Guardrail . . . . . . . . . . . . . . . . . . . . . . . . .          8
+  2.6 Notes and Provenance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       8
+
+
+II   The Cipher Map Abstraction                                                                    9
+
+3 Cipher Maps                                                                                      10
+  3.1 The Trusted and Untrusted Machines . . . . . . . . . . . . . . . . . . . . . . . .           10
+  3.2 The Cipher Map Tuple . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       11
+  3.3 Three Transformations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      12
+  3.4 Totality and the Populated Support . . . . . . . . . . . . . . . . . . . . . . . . .         13
+  3.5 The Cipher Type . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      14
+  3.6 Notes and Provenance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       14
+
+4 The Four Properties                                                                              15
+  4.1 Totality . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   15
+  4.2 Representation Uniformity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      15
+  4.3 Correctness . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    17
+
+
+                                                 iv
+CONTENTS                                                                                             v
+
+      4.4 Composability and the Composition Theorem . . . . . . . . . . . . . . . . . . . .         17
+      4.5 The Parameter Tuple . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   18
+      4.6 Notes and Provenance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    19
+
+5 Constructions in the Abstract                                                                     20
+  5.1 Two Strategies: Batch and Online . . . . . . . . . . . . . . . . . . . . . . . . . .          20
+  5.2 The Acceptance Predicate . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        21
+  5.3 The Space-Accuracy Duality . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        22
+  5.4 Notes and Provenance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        23
+
+
+III     Algebra and Types                                                                           24
+
+6 Boolean Algebra over Trapdoor Values                                                              25
+  6.1 Sets as Bit Images . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      25
+  6.2 Union and Intersection . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      26
+  6.3 The Complement Is Approximate . . . . . . . . . . . . . . . . . . . . . . . . . . .           26
+  6.4 The Equality Channel . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        27
+  6.5 Boolean Chains and Their Error . . . . . . . . . . . . . . . . . . . . . . . . . . .          27
+  6.6 Notes and Provenance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        28
+
+7 Algebraic Cipher Types                                                                            29
+  7.1 Cipher Types as a Type Algebra . . . . . . . . . . . . . . . . . . . . . . . . . . .          29
+  7.2 Product Types Pass . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        29
+  7.3 The Sum-Type Impossibility . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        30
+  7.4 Encoding Granularity and Entanglement . . . . . . . . . . . . . . . . . . . . . . .           31
+  7.5 Notes and Provenance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        32
+
+8 Orbit Closure and the Active Adversary                                                            33
+  8.1 The Active Adversary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        33
+  8.2 Orbit Closure . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     33
+  8.3 The Residual-Entropy Bound . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          33
+  8.4 Typed Composition Chains . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          34
+  8.5 Notes and Provenance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        34
+
+
+IV      Confidentiality                                                                             35
+
+9 The Marginal Scale                                                                                36
+  9.1 The Entropy Ratio . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       36
+  9.2 The Fannes Bridge . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       36
+  9.3 Three Levers for Delta . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      37
+  9.4 A Worked Case Study . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         38
+  9.5 Notes and Provenance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        38
+CONTENTS                                                                                            vi
+
+10 The Compositional Scale                                                                          40
+   10.1 Three Ways Operations Leak . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        40
+   10.2 The Joint-Recovery Rate . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     40
+   10.3 Why No Single Parameter Suffices . . . . . . . . . . . . . . . . . . . . . . . . . .        41
+   10.4 System-Level Defenses . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     41
+   10.5 Notes and Provenance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      41
+
+
+V    Constructions                                                                                  42
+
+11 Hash-Based Constructions                                                                         43
+   11.1 The Perfect-Hash Backend . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      43
+   11.2 HashSet and the Entropy Map . . . . . . . . . . . . . . . . . . . . . . . . . . . .         43
+   11.3 Correctness and Space, Realized . . . . . . . . . . . . . . . . . . . . . . . . . . .       44
+   11.4 Notes and Provenance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      44
+
+12 GF(2)-Linear Retrieval                                                                           45
+   12.1 Retrieval Without a Membership Gate . . . . . . . . . . . . . . . . . . . . . . . .         45
+   12.2 The Fixed-Build Nonmember Law . . . . . . . . . . . . . . . . . . . . . . . . . .           45
+   12.3 The Rank Threshold . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      46
+   12.4 Repeated Queries and Frequency Hiding . . . . . . . . . . . . . . . . . . . . . . .         46
+   12.5 Notes and Provenance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      46
+
+13 Rekeying, Closures, and Programs                                                                 47
+   13.1 The Cipher Closure . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    47
+   13.2 Code Is Data, Data Is Code . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      47
+   13.3 Rekeying . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    48
+   13.4 Programs as Cipher-Map Compositions . . . . . . . . . . . . . . . . . . . . . . .           48
+   13.5 Notes and Provenance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      49
+
+
+VI    Frontiers                                                                                     50
+
+14 Open Problems and the Next Program                                                               51
+   14.1 The Internal Frontiers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    51
+   14.2 The Field Arrives . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   51
+   14.3 The Next Program . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      51
+   14.4 A Closing Word . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    52
+   14.5 Notes and Provenance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      52
+
+A A Bernoulli Error-Theory Primer                                                                   53
+  A.1 The Approximate-Set Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         53
+  A.2 The Two Axioms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        53
+  A.3 The Connection to Cipher Maps . . . . . . . . . . . . . . . . . . . . . . . . . . .           54
+  A.4 Further Reading . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       54
+CONTENTS                                                                                          vii
+
+B Notation Reference                                                                              55
+  B.1 Objects and Spaces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    55
+  B.2 Distributions and Parameters . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      55
+  B.3 Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   56
+
+C Proof Locations                                                                                 57
+
+Bibliography                                                                                      58
+List of Figures
+
+ 3.1 The two machines. The trusted machine encodes an input and decodes the returned
+     token; the untrusted machine evaluates the total function fˆ on the token it is
+     given. The secret s never leaves T , and the result the trusted machine reads is
+     dec(fˆ(c)). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   11
+
+ 5.1 A cipher map as a partition of the token space. The acceptance regions {A(y)}
+     hold the valid codewords (a fraction ε of {0, 1}n ); everything else is noise. A batch
+     construction chooses the regions, then seeds fˆ so each in-domain element lands in
+     the region for its answer. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    21
+
+
+
+
+                                               viii
+List of Tables
+
+ 2.1 Trapdoor computing against neighboring approaches. Each hides something
+     different; none is uniformly stronger. . . . . . . . . . . . . . . . . . . . . . . . . .     8
+
+ 3.1 The three transformations and what each produces. . . . . . . . . . . . . . . . . .         12
+
+ 4.1 Compounded error ηtotal = 1 − (1 − η)m for a chain of m identical maps with
+     per-stage η = 0.01. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   18
+ 4.2 The parameter tuple, in canonical order. . . . . . . . . . . . . . . . . . . . . . . .      19
+
+ 6.1 The set operations as bit operations, and whether each is exact. . . . . . . . . . .        26
+
+ 7.1 The type constructors and how they lift to cipher types. . . . . . . . . . . . . . .        30
+
+ 9.1 Three ways to reduce δ, and what each costs. . . . . . . . . . . . . . . . . . . . .        37
+
+ 10.1 Observations and the assumptions their analysis requires. . . . . . . . . . . . . .        41
+
+ 11.1 Two instantiations of the perfect-hash backend. . . . . . . . . . . . . . . . . . . .      44
+
+ 12.1 What the two mechanisms actually establish here. . . . . . . . . . . . . . . . . .         46
+
+ 14.1 Tasks before a corrected research release. . . . . . . . . . . . . . . . . . . . . . . .   52
+
+
+
+
+                                               ix
+Preface
+
+This book is one argument, told once and in full. Across a family of papers, a single idea has been
+developed in pieces: that one can compute on values whose meaning is sealed behind a one-way
+trapdoor, an untrusted machine evaluating opaque bit strings through opaque lookup tables,
+while only a trusted machine can encode and decode. Each paper carried a piece, the abstraction,
+its algebra, its confidentiality, a construction, and each had to re-establish the common ground
+before reaching its own result. This monograph sets the common ground once and follows the
+idea from its motivation to its frontier as a single line of reasoning.
+
+Who it is for. The intended reader is a researcher or graduate student in security, cryptography,
+or information theory who wants the whole picture rather than one theorem. The mathematics
+it assumes is light and standard: elementary probability, the basic vocabulary of information
+theory (entropy, mutual information, total-variation distance), and a working familiarity with
+cryptographic hash functions. It does not assume prior expertise in oblivious RAM, fully
+homomorphic encryption, or simulation-based security; one of the book’s first tasks, in fact, is to
+say carefully why this framework is none of those. Readers who know the searchable-encryption
+literature will find familiar problems approached from an unfamiliar angle; readers who do not
+will find the problems introduced from first principles.
+
+How it is organized. The book is in six parts, meant to be read in order, though not at a
+uniform pace. Part I is motivation: it states the paradigm in plain terms and draws the boundary
+against the cryptographic tools it is not. Part II is the keystone, the cipher map and its four
+measurable properties, on which everything later rests. Parts III and IV are the theory: the
+algebra and type structure of cipher maps, and their confidentiality measured at two scales that
+do not reduce to each other. Part V turns to construction: two ways to build a cipher map,
+hash-based and linear-algebraic, the second hiding query frequency at no per-query cost, and
+the closure machinery that carries data structures, keys, and whole programs. Part VI is the
+frontier: the open problems the framework raises and the research program they define. Three
+appendices collect a primer on the Bernoulli error model the book leans on, a notation reference,
+and a map of where each result’s proof lives.
+
+How to read it. A reader who wants the argument entire should read straight through; the
+density rises deliberately from the motivational Part I to the technical core, and relaxes again
+into the roadmap of Part VI. A reader who wants the theory can take Parts II through IV and
+treat Part V as reference; one who wants the engineering can read Parts II and V and consult
+the confidentiality theory as needed. A single small example, an encrypted watchlist, threads
+through the book, picking up many of the properties and constructions as it arrives, so that the
+
+
+                                                x
+Preface                                                                                            xi
+
+abstraction always has something concrete attached to it.
+
+Relationship to the papers. This is a consolidation, not a replacement. The standalone
+papers, on the cipher map abstraction, on its quantitative confidentiality, on its algebraic types, on
+the linear-algebraic construction, remain the home of the deeper proofs, and the book summarizes
+those results and points to them rather than reproducing them. What the book adds is the
+cross-cutting view: the place where the pieces become one treatment, where a construction’s cost
+is shown to be a consequence of a property proved three parts earlier, and where the program’s
+open questions can be seen as a whole.
+
+The thesis in one breath. This program seeks measurable trade-offs between computation,
+representation and disclosure. The November correction limits what the present draft establishes:
+marginal flatness is descriptive, and operational secrecy needs a justified observation model.
+One-way hashing and uniform representation alone do not supply the general privacy guaran-
+tees claimed in the June draft. The trusted/untrusted setting is retained, while unsupported
+consequences are withdrawn and unreviewed dependencies remain explicit.
+
+Acknowledgments. The framework grew from work begun in 2017 and carried through 2020,
+then set aside, and recovered, re-derived, and carried further, in 2024; the Bernoulli model of
+approximate data structures, developed alongside it, supplies the error theory the trapdoor side
+builds on, and the debt to it runs through every part. This draft is a living manuscript, and the
+reader who finds an error, or a place where the argument could be made cleaner, is doing the
+book a service by saying so.
+
+Alexander Towell
+November 15, 2026
+   Part I
+
+The Paradigm
+
+
+
+
+     1
+Chapter 1
+
+Computing on Opaque Encodings
+
+1.1     The Oblivious Service
+Imagine a search engine that cannot read your queries, and cannot read the answers it returns,
+yet still returns the right ones. You type a word; a device you trust turns it into an opaque token,
+a string of bits with no visible structure. The server holds an enormous lookup table that maps
+tokens to tokens. It receives your token, looks up a result token, and sends it back. Your device
+turns that result back into an answer. At no point does the server see the word you searched
+for, the documents it returned, or even whether two of your queries were the same. It computes,
+usefully, on data whose meaning it cannot recover.
+    Trace one query through the picture. You search for a sensitive word; call it x. Your device
+computes a token c = enc(x), say a sixty-four-bit string that looks, to anyone without the secret,
+like a random draw. It sends c to the server. The server holds a function fˆ that it applies to
+c and nothing else: it does not parse c, does not look up x in any plaintext index, does not
+branch on what c “means.” It returns fˆ(c), another opaque string, and your device decodes it
+into the list of matching documents. The server has done real work, a lookup over a structure
+that encodes the whole corpus, and has learned nothing it could write down: not the word, not
+the result, not even that you searched twice for the same thing if your device encoded it two
+different ways.
+    This is the setting of trapdoor computing, and the picture generalizes well past search. Split
+the world into two machines. A trusted machine holds a secret and two private operations: an
+encoder that turns a value into a token, and a decoder that turns a token back into a value. We
+write these enc and dec, and call the trusted machine T . An untrusted machine, which we call
+U , holds only a function fˆ on bit strings, bits in, bits out, and evaluates it on whatever it is
+given. To deploy a latent function f : X → Y in this world, the trusted machine encodes an
+input x as a token c = enc(x), the untrusted machine computes fˆ(c) blindly, and the trusted
+machine decodes the result as dec(fˆ(c)), an approximation of f (x). The secret, and the ability
+to cross between meanings and tokens, lives entirely on T ; the untrusted machine sees opaque
+bits flowing through an opaque table. Membership testing is the special case f : X → {0, 1}, “is
+this in the set?”; a recommender is f mapping a user token to an item token; a database lookup
+is f from a key to a record. The same two-machine arrangement carries all of them.
+    Two features of this arrangement do the work, and it is worth fixing them in mind now
+because the rest of the book returns to them constantly. The first is that fˆ is total: it is defined
+on every bit string, not just on the tokens that encode real inputs. Feed it a random string and
+
+
+                                                 2
+CHAPTER 1. COMPUTING ON OPAQUE ENCODINGS                                                                      3
+
+it answers; there is no “not found,” no error, no signal that the input was meaningless. A total
+function has no special cases for the untrusted machine to notice. The second is that a single
+value may have many tokens, and the tokens are arranged so that, to anyone without the secret,
+they look like uniform random strings. Frequency, the usual handle on encrypted data, finds
+nothing to grip: the most common query and the rarest one produce token streams that look
+alike.
+    We call fˆ, together with its encoder, decoder, and secret, a cipher map: a total function
+on bit strings that implements a trapdoor approximation of a hidden function.1 The word
+“approximation” is deliberate and will be paid for honestly: a cipher map is allowed to be wrong
+occasionally, and we will see that the small error budget is not only a construction convenience
+but a source of privacy in its own right. The rest of this book is about what such maps can
+compute, how their errors compose, how much they leak, and how to build them. But the whole
+subject begins with this one image: a machine doing genuine work on encodings it cannot read.
+
+
+1.2      What the Untrusted Machine Sees
+Put yourself in the position of the untrusted machine. You hold a lookup table fˆ and you watch
+a stream of tokens arrive, each of which you evaluate and return. Over time you see many
+tokens and many results, and you may keep every one of them and analyze them at leisure. The
+governing question of this book is simple to ask: how much do you learn?
+    The answer depends on the joint observation model. The June draft claimed four unconditional
+protections from one-way hashing, totality, uniformity and approximation. Those implications
+are withdrawn. One-wayness alone does not exclude dictionary attacks or side information;
+totality removes an undefined-result signal but does not equate real and filler laws; marginal
+uniformity does not establish semantic secrecy; and an average error rate does not make every
+individual answer uncertain.
+    The four properties remain useful descriptions of a construction: totality, representation
+uniformity, correctness and composability. Each operational privacy claim needs a separate
+argument for what the observer actually sees, including its tables, queries, intermediate outputs
+and auxiliary knowledge. The dated correction at the front of this book states the bounded
+scope of the current repair.
+
+
+1.3      Measured, Not Negligible
+There is a habit of thought in cryptography that this book does not follow, and naming it early
+prevents confusion later. In the usual idiom, a scheme is secure when an adversary’s advantage is
+negligible: any attacker bounded by reasonable resources succeeds with probability that vanishes
+faster than any polynomial in a security parameter, a fact established by reducing an attack
+to some problem believed to be hard. Security, in that idiom, is asymptotic and all-or-nothing.
+Either the reduction goes through and the advantage is negligible, or it does not and you have
+learned nothing about how bad the leak actually is.
+    Trapdoor computing asks a different question, and answers it in a different currency. The
+untrusted machine here is not trying to “break” anything in the reduction sense; it is a passive
+observer that gets to watch a distribution over tokens and is welcome to compute whatever it likes
+   1
+    The cipher map is given its precise definition, as a tuple with four measurable properties, in Part II. This
+chapter stays informal on purpose.
+CHAPTER 1. COMPUTING ON OPAQUE ENCODINGS                                                           4
+
+from it. That distribution is not nothing, and the right response is not to declare it negligible but
+to measure it. So instead of asking whether a bounded adversary can break the scheme, we ask
+how much the observable stream actually reveals, in bits, and we hold the designer responsible
+for the number. The tools are those of information theory, in the form the security community
+calls quantitative information flow: leakage is a quantity you compute, bound, and then engineer
+downward.
+    A descriptive measure is the entropy ratio e = H(Q)/ log2 N , for a specified populated support
+of size N ≥ 2. It records marginal flatness; it is undefined for singleton support. e = 1 means
+uniform traffic on that support, not that the observer’s best guess about a semantic query is
+blind chance. The joint law of latent values, secret keys, exposed artifacts and observations
+determines that uncertainty. Chapter 9 gives the support-relative bound and a uniform-token
+example revealing the latent value exactly. Operational secrecy consequences of the June scalar
+interpretation are withdrawn.
+    This is what we mean by confidentiality that is measured rather than negligible. It is not a
+stronger claim than the cryptographic one, nor a weaker one; it is a different and, for this setting,
+a more useful one. The cryptographic idiom is the right tool when there is a clean secret and
+a clean break to rule out, and it gives a guarantee that holds against all efficient adversaries
+at once. The measured idiom is the right tool when the adversary is handed a total function
+and asked, honestly, what it can infer from watching it work; then the actionable answer is a
+quantity, not an asymptote, and a quantity is something you can put on a dashboard and drive
+toward one.
+
+
+1.4     The Shape of the Book
+Four claims run through everything that follows, and it helps to have them in one place. First,
+a single abstraction, the cipher map, unifies a family of constructions that look unrelated at
+first: encrypted set membership, oblivious function tables, frequency-hiding retrieval, and the
+approximate data structures, Bloom filters and their kin, that the systems literature already
+knows. Second, its confidentiality lives at two scales that do not reduce to each other, the leakage
+of a single map and the leakage of a chain of maps observed together, and engineering one does
+not engineer the other; the second scale, we will find, is created by the very composability that
+makes the framework useful. Third, its errors and its leakage compose predictably, which is what
+makes building real systems out of these maps tractable rather than hopeful. Fourth, its privacy
+comes from one-way hashing and uniform representation, not from hiding access patterns, a
+distinction sharp enough that the next chapter is devoted to it.
+     The book follows those claims in order. Part II builds the cipher map abstraction: the formal
+tuple, the four properties, and the constructions in the abstract. The part after it develops the
+algebra and type theory of cipher maps, how Boolean and product and sum structure survive, or
+fail to survive, the passage through a trapdoor. Part IV is the confidentiality theory proper, the
+two scales and their measures, and it is where the entropy ratio of the previous section earns its
+definition. Part V comes down to earth with concrete constructions, hash-based, linear-algebraic,
+and composed, the ones that back the empirical claims made along the way. Part VI closes with
+the open problems, the places where the framework runs out and the next program begins. A
+reader who wants the whole picture should read it through; a reader who wants one result can
+follow the cross-references to the part that holds it, since each is built to stand on the named
+properties rather than on the chapter before it.
+CHAPTER 1. COMPUTING ON OPAQUE ENCODINGS                                                           5
+
+1.5     Notes and Provenance
+The framework collected here grew from a set of notes written in 2023 and 2024, which remain
+the authentic source for its origin: a Bernoulli error model for approximate computation, an
+approximate Boolean algebra over trapdoor sets, an entropy-map construction for hiding function
+values, and a treatment of noisy logic gates and how their errors propagate. Those notes are
+cited in place as each idea is developed; this book is their synthesis, and the formal definitions,
+full proofs, and experiments live in the later parts and in the standalone papers that those parts
+cite.
+    The stance of Section 1.3, that confidentiality should be a measured quantity rather than
+an asymptotic guarantee, is the perspective of quantitative information flow [Smi09; Alv+20],
+and the information-theoretic vocabulary used throughout, entropy, conditional entropy, mutual
+information, traces back to Shannon [Sha49]. A standing convention governs the whole book:
+where this synthesis and the formal specification of the framework disagree on a shared definition,
+the specification is the authority, and any divergence found while writing is a bug in the synthesis,
+not a new result.
+Chapter 2
+
+What Trapdoor Computing Is Not
+
+The previous chapter described a service that computes on encodings it cannot read. That
+description is close enough to several well-known ideas, oblivious RAM, homomorphic encryption,
+garbled circuits, searchable encryption, that a reader could reasonably assume trapdoor computing
+is one of them, or a repackaging of them. It is not, and the differences are not cosmetic. This
+chapter draws the lines, and in doing so fixes the guardrail that the rest of the book leans on:
+a precise statement of where the privacy comes from, against which every later claim can be
+checked.
+
+
+2.1    Where the Privacy Comes From
+The single most important sentence in this book is about a negative. Trapdoor computing’s
+confidentiality comes from one-way hashing and uniform representation, and not from hiding
+the pattern of access, and not from a reduction to a hard problem. The untrusted machine is
+allowed to see which entries of its table it touches, in what order, and how often. What it is
+denied is the meaning of those entries: a token is the image of a value under a keyed one-way
+encoding, and many values are spread across uniform-looking tokens, so the access it observes is
+access to opaque, frequency-flattened strings. Privacy is a property of the representation, not of
+the protocol that moves it around.
+    This is worth stating sharply because the neighboring approaches each hide something else,
+at a different cost, and conflating them imports the wrong intuitions. The rest of the chapter
+takes them one at a time, fairly: each solves a real problem that trapdoor computing does not,
+and the point is the difference in what is hidden, never that one is simply better.
+
+
+2.2    Not Oblivious RAM
+Oblivious RAM hides the access pattern: it guarantees that the sequence of memory locations
+a computation touches is independent of the data and the query, so an observer who sees the
+addresses learns nothing from them. It pays for this with polylogarithmic overhead per access
+and a stateful, interactive protocol. Trapdoor computing makes the opposite trade. It does
+not hide the access pattern, the untrusted machine plainly sees which table entries are read,
+and it spends nothing to conceal them. What it hides is what those entries mean. An ORAM
+and a cipher map, pointed at the same encrypted store, defend against different observers: the
+ORAM defeats one who reads addresses, the cipher map defeats one who reads contents. Prior
+
+                                                6
+CHAPTER 2. WHAT TRAPDOOR COMPUTING IS NOT                                                               7
+
+work in this framework occasionally drifted toward access-pattern language, and the result was
+confusion; this book does not, and a claim that ever rests on access-pattern indistinguishability
+has wandered off the framework.
+
+
+2.3       Not Homomorphic Encryption, Not Garbled Circuits
+Fully homomorphic encryption computes exactly on ciphertexts: any function of the plaintexts
+can be evaluated under encryption, with a result that decrypts to the true value. Its guarantee is
+semantic security of the ciphertexts, and its cost, despite a decade of progress, remains large in
+both ciphertext size and per-operation compute. A cipher map is exact in neither sense and asks
+for neither cost. It approximates: the decoded result equals the latent value only up to a bounded
+error rate, and that error is not a defect to be apologized for but, as the previous chapter noted,
+a source of deniability. Where homomorphic encryption buys exactness at high cost, trapdoor
+computing buys cheapness and a measured leak by giving exactness up on purpose.
+    Garbled circuits sit closer in spirit, since they too let one party evaluate a function blindly,
+but they are built for a different shape of problem. A garbled circuit hides a function’s inputs
+for a single evaluation, paid for with cryptographic work at every gate, and is consumed in
+the using; a fresh garbling is needed for the next input. A cipher map is a static, total lookup
+table, built once and reused across as many queries as the deployment runs, with no per-query
+cryptography beyond the encode and decode at the trusted end. The garbled circuit is a one-shot
+interactive object; the cipher map is a durable artifact you can ship to an untrusted server and
+query indefinitely.
+
+
+2.4       Not (Just) Searchable or Property-Preserving Encryption
+The nearest neighbor is encrypted search. Searchable symmetric encryption and property-
+preserving encryption let a server answer queries over encrypted data, and like trapdoor computing
+they accept that the server learns something. The difference is in how that something is governed.
+In the searchable-encryption tradition, the leakage is a structural side effect, an encrypted index
+whose shape, or an order-preserving ciphertext whose comparisons, the server can read, and a
+long line of leakage-abuse attacks has shown how much those side effects give away in practice.
+Here, leakage is not a side effect to be bounded after the fact but the design variable: it is
+the entropy ratio of the previous chapter, a measured quantity the constructions are built to
+understand.1
+    Frequency hiding sharpens the contrast. Frequency-smoothing encryption defends a deter-
+ministic scheme against frequency analysis by giving common values several ciphertexts, so the
+observable distribution flattens; this is the right idea, and it is the same idea trapdoor computing
+uses, more frequent values get more representations, with the allocation K(x) grown in proportion
+to a value’s frequency D(x). The difference is mechanism. In frequency-smoothing encryption
+the flattening is enacted by an online protocol that injects or rewrites ciphertexts as data arrives;
+here it is a static property of a total function, present in the table the untrusted machine holds,
+with no protocol to run and no traffic to shape. The lever is the same; the place it is pulled is
+not.
+  1
+      The measure and the constructions that move it are developed in Part IV and realized in Part V.
+CHAPTER 2. WHAT TRAPDOOR COMPUTING IS NOT                                                         8
+
+
+Table 2.1: Trapdoor computing against neighboring approaches. Each hides something different;
+none is uniformly stronger.
+         Approach          Hides               Cost                 Different here
+         Oblivious         the access pat- polylog overhead         access is not hidden,
+         RAM               tern            per access; interac-     meaning is
+                                           tive
+         Homomorphic       the plaintext   large ciphertextswe     approximate,
+         encryption                        and compute      measurably; FHE is
+                                                            exact
+         Garbled cir- inputs, one eval- per-gate cryptog- one static table,
+         cuits           uation            raphy, one-shot  reused across queries
+         Searchable      data and queries, structured index leakage is the design
+         /     property- partially         or order leakage variable, measured
+         preserving
+         encryption
+         Trapdoor com- intended seman- space, − log2 ε + µ          entropy           ratio
+         puting        tic hiding; needs bits per element           describes        token
+                       observer analysis                            flatness
+
+
+2.5     The Comparison, and the Guardrail
+Table 2.1 collects the distinctions. Read down the “hides” column: each approach conceals
+a different thing, and the costs differ accordingly. The trapdoor-computing row describes an
+intended design point, not an established secrecy guarantee. Totality and marginal uniformity
+alone do not show that meaning is hidden.
+    This table is also the book’s guardrail. The framework studies one-way hashing and uniform
+representation, with privacy consequences requiring separate analysis. In particular this book
+imports no notion of access-pattern indistinguishability, no differential-privacy mechanism, no
+simulation-based or game-based security definition. Those are the right tools for the problems
+in the table’s other rows, and reaching for them here is the standing way the framework gets
+misstated. The reader, and the author, should treat any later argument that quietly depends on
+one of them as a drift to be corrected, not a result to be kept.
+
+
+2.6     Notes and Provenance
+Oblivious RAM is due to Goldreich and Ostrovsky [GO96], with Path ORAM [Ste+13] the now-
+standard efficient construction; fully homomorphic encryption to Gentry [Gen09]; garbled circuits
+to Yao [Yao86]. Searchable symmetric encryption begins with Song, Wagner, and Perrig [SWP00]
+and the definitions of Curtmola et al. [Cur+06]; the leakage-abuse line that motivates treating
+leakage as a first-class quantity runs through Islam et al. [IKK12], Naveed et al. [NKW15], and
+Cash et al. [Cas+15]; frequency-smoothing encryption is Lacharité and Paterson [LP18]. The
+classification of which sources in this framework are authentic and which were expanded by later
+drafting is maintained in the project’s ecosystem triage; the correction of the access-pattern drift
+named in Section 2.2 is one of its recorded items.
+          Part II
+
+The Cipher Map Abstraction
+
+
+
+
+             9
+Chapter 3
+
+Cipher Maps
+
+Part I described, in words, a machine computing on encodings it cannot read. This chapter
+makes the object precise. By its end the cipher map is a formal tuple, totality is a stated property
+rather than a promise, the three transformations that produce a cipher map from an ordinary
+function are laid out, and the support against which the next chapter measures leakage is named.
+The definitions here are the book’s definitions of record; the later parts add structure to them
+but do not change them.
+
+
+3.1     The Trusted and Untrusted Machines
+Fix a latent function f : X → Y whose domain, codomain, and rule are known only to a trusted
+party. The arrangement of Section 1.1 has two machines. The trusted machine, T , holds an
+encoder enc, a decoder dec, and a secret s; it is the only party that can move between values
+and their encodings. The untrusted machine, U , holds a single function fˆ on bit strings and
+evaluates it on whatever it is given. To evaluate f at x, the trusted machine encodes x as a token
+c = enc(x), the untrusted machine returns fˆ(c), and the trusted machine decodes the result as
+dec(fˆ(c)) (Figure 3.1).
+     The division of labor is the whole point, so it is worth stating what each machine can and
+cannot do. The trusted machine is small and holds the secret; it does the encoding and decoding,
+which are cheap, and it never ships the secret anywhere. The untrusted machine is large and
+holds the table; it does the bulk computation, the lookup over a structure that may encode an
+entire corpus, and it does so on tokens whose meaning it has no way to recover. Nothing in the
+protocol asks the untrusted machine to be honest about anything except returning fˆ of what
+it is given, and even a dishonest server that logs every token and studies them at leisure is the
+adversary the rest of the book quantifies against.
+Example 3.1 (A watchlist). A small running example will carry the abstraction through this
+part. Let the universe of names be X = {alice, bob, carol, dave} and let the latent function be
+membership in a watchlist S = {alice, carol}, so f (x) = 1 if x ∈ S and 0 otherwise. The trusted
+machine wants an untrusted server to answer “is this name on the list?” without learning the
+name, the list, or even how often a given name is queried. Concretely, to check alice the trusted
+machine computes a token c = enc(alice), an n-bit string that looks like a random draw; the
+server returns fˆ(c), another n-bit string; and the trusted machine decodes it to 1. The server
+has performed a membership test over an encrypted list and learned neither the query nor the
+answer. We return to this map as each property is added.
+
+                                                10
+CHAPTER 3. CIPHER MAPS                                                                               11
+
+                                               c = enc(x)
+                   Trusted machine T                            Untrusted machine U
+                     holds enc, dec, s                                  holds fˆ
+                                                  fˆ(c)
+
+
+Figure 3.1: The two machines. The trusted machine encodes an input and decodes the returned
+token; the untrusted machine evaluates the total function fˆ on the token it is given. The secret
+s never leaves T , and the result the trusted machine reads is dec(fˆ(c)).
+
+
+3.2     The Cipher Map Tuple
+Definition 3.2 (Cipher map). A cipher map for a latent function f : X → Y is a tuple
+(fˆ, enc, dec, s) where
+
+   • fˆ : {0, 1}n → {0, 1}n is a total function on n-bit strings,
+
+   • enc : X × {0, . . . , K(x) − 1} → {0, 1}n encodes an input x as one of K(x) ≥ 1 tokens,
+
+   • dec : {0, 1}n → Y ∪ {⊥} decodes a token to an output value or to the symbol ⊥ (“no
+     value”),
+
+   • s is a secret, the trapdoor, from which fˆ, enc, and dec are derived.
+
+The untrusted machine holds fˆ; the trusted machine holds enc, dec, and s.
+
+    Three features of the definition deserve a closer look, because each is load-bearing later. The
+first is the type of fˆ: it is a function from {0, 1}n to {0, 1}n , bit strings to bit strings, with
+no mention of X or Y . The untrusted machine never sees the latent types; it sees an endo
+function on tokens. The second is the second argument of enc: a value x may be encoded as any
+of K(x) distinct tokens, and which one is used on a given call is the trusted machine’s choice.
+This freedom is dead weight in an ordinary encoding, but here it is the raw material for hiding
+frequency, since a value that is queried often can be spread across many tokens so that no single
+token is queried often. The third is the ⊥ in the range of dec: not every token decodes to a
+value, and the fraction that do is a parameter the construction controls.
+    The encodings are realized through a cryptographic hash h : {0, 1}∗ → {0, 1}n , which we
+model as a random oracle when uniformity of the tokens is needed. The notation recurs throughout
+the book: {0, 1} = {0, 1}, so {0, 1}n is the token space; fˆ and ĝ are cipher-map approximations
+of latent functions f and g; enc and dec are the trusted machine’s private operations; and the
+secret s keys all three. For the watchlist, X is the four names, Y = {0, 1}, and enc(alice, k) is
+the k-th of K(alice) tokens for alice.
+Remark 3.3 (Values are constant maps). A cipher value enc(v, k) is the same kind of object
+as a cipher map: it is a cipher map for the constant function fv (x) = v. Under this view the
+untrusted machine deals with one kind of thing, total functions on bit strings, some of which
+happen to be constant. This collapse of values and functions is not a notational convenience
+only; it is what lets a cipher map’s output be fed as another’s input, and it is the seed of the
+algebra of Part III.1
+  1
+    The cipher type C(X), the type of cipher values over X, and the typed composition of cipher maps are
+developed in Part III.
+CHAPTER 3. CIPHER MAPS                                                                           12
+
+
+                Table 3.1: The three transformations and what each produces.
+ Transformation              Operation                                 Produces
+ Undefined injection         extend X with N undefined elements        ε (noise-decode prob.)
+ Noise closure               undefined inputs 7→ hash outputs          totality
+ Multiple representations    each value 7→ K(x) tokens                 representation uniformity
+
+
+3.3     Three Transformations
+A cipher map is not built in one step, and seeing it as a composition of three independent
+transformations explains why it has the properties it has. Start with an ordinary function
+f : X → Y and apply, in turn:
+
+Undefined injection. Extend the domain X to X ∪ {⊥1 , . . . , ⊥N } by adding N undefined
+    elements, lifting f to a partial function that is undefined on the ⊥i . The real inputs are
+    now a fraction |X|/(|X| + N ) of an enlarged domain. This dilution is what gives filler
+    queries somewhere to live: a decoy is just a draw from the undefined part. The dilution
+    ratio is the parameter ε, the probability that an arbitrary token is treated as meaningful.
+
+Noise closure. Lift the partial function to a total one by sending every undefined input to a
+    hash-determined output rather than to an error. After this step there are no undefined
+    inputs to observe: every token produces an answer. This is the transformation that yields
+    totality, and with it the indistinguishability of real and filler queries.
+
+Multiple representations. Replace each value x with K(x) ≥ 1 distinct tokens, keyed by the
+    secret. Representational equality implies value equality, but not conversely: two tokens
+    for the same value are unlinkable without the secret. Choosing K(x) in proportion to
+    how often x is queried flattens the token distribution, so frequent values do not betray
+    themselves. This is the transformation behind representation uniformity.
+
+    Table 3.1 collects the three.
+    The four properties of the next chapter are then not a list to be memorized but consequences
+of this construction: totality comes from noise closure, representation uniformity from the
+multiple-representation step, the noise-decode probability ε from undefined injection, and the
+remaining two, correctness and composability, from how the secret is chosen and how cipher
+maps are chained. We present the three as conceptual layers, not as algebraic monads; whether
+they satisfy formal monad laws in the approximate setting is a question we neither need nor try
+to settle. The decomposition earns its place by explaining the origin of each property, and a
+reader who prefers to take Definition 3.2 as given may do so and skip ahead.
+    There are two ways to perform the construction, and the difference matters in Part V. In
+a batch construction the trusted machine searches for a secret s that makes fˆ correct on all of
+X at once, paying computation up front in exchange for tunable error and near-optimal space;
+this requires knowing X and f at build time, as the HashSet and entropy map do. In an online
+construction fˆ is read directly off a hash structure with no search, the secret is just a hash key,
+and the operations are limited to those the structure supports algebraically, as in the trapdoor
+Boolean algebra. Both produce objects satisfying Definition 3.2; they differ in cost, in which
+CHAPTER 3. CIPHER MAPS                                                                                        13
+
+operations they admit, and in how their parameters trade off.2
+
+
+3.4        Totality and the Populated Support
+Return to the word total in Definition 3.2. The function fˆ is defined on all 2n bit strings, not
+only on the tokens that encode real inputs. Hand it a string that encodes nothing and it still
+returns an n-bit answer; there is no exception, no “not found,” no out-of-band signal that the
+input was meaningless. This is the structural fact from which the framework’s first privacy
+guarantee follows: with no special case to observe, the untrusted machine has no way to separate
+inputs it should take seriously from inputs it should not.
+    Two quantities organize what the untrusted machine sees. The first is the noise-decode
+probability ε, already met as the dilution ratio of undefined injection: it is the probability that a
+uniformly random token decodes to a value rather than to ⊥. A construction sets ε by how much
+of the 2n token space it treats as meaningful, and it pays for a small ε in bits, roughly − log2 ε of
+them per element, because rejecting more strings as ⊥ takes a sparser meaningful set. The second
+is the populated support im(enc) ⊆ {0, 1}n , the set of tokens that actually encode real inputs. Its
+size |im(enc)| is small relative to 2n , and the observed token distribution lives on it, not on all of
+{0, 1}n . This distinction looks pedantic and is not: the next chapter measures confidentiality
+as closeness to the uniform distribution on this support, and measuring against the uniform
+distribution on all of {0, 1}n instead would make every sparse construction look maximally leaky
+and the measure say nothing. Getting the support right is the difference between a meaningful
+confidentiality measure and a vacuous one.
+
+Example 3.4 (The watchlist, in numbers). Take n = 12, so a token is one of 212 = 4096 bit
+strings. Suppose alice is queried often enough to warrant K(alice) = 4 representations and the
+other three names two each, so the populated support im(enc) holds 4 + 2 + 2 + 2 = 10 tokens, a
+0.24% slice of the token space. To check alice the trusted machine picks one of her four tokens,
+say enc(alice, 1) = 0x2A7 (the string 0010 1010 0111); the server returns fˆ(0x2A7), say 0x6B4; the
+trusted machine decodes 0x6B4 to 1, on the list. Two small sets live inside the 4096, at the two
+ends of the pipeline dec(fˆ(enc(x, k))), and they play different roles. The input support is the ten
+tokens just counted, the ones that encode the names; it is what the next chapter’s δ measures
+uniformity against, and it fixes H ∗ = log2 10. The output acceptance set is separate: hand dec
+a uniformly random 12-bit string and it returns a 0 or 1 rather than ⊥ only with probability
+ε, the fraction of strings that decode to an answer; if the construction reserves four of the 4096
+codewords as valid answers, then ε ≈ 4/4096 ≈ 10−3 and an out-of-domain probe is rejected
+about 999 times in 1000. The ten input tokens govern δ; the four output codewords govern ε;
+they are different sets, and neither is the 4096 ambient strings.
+
+     Totality also makes filler queries free. Because every string produces output, the trusted
+machine can interleave random tokens among the real ones, and the untrusted machine cannot
+tell which are which. In the watchlist, the trusted machine can issue a stream of lookups of
+which some fraction are decoys drawn from the undefined part of the domain, and the server,
+seeing only that each token yields an answer, cannot subtract the decoys back out. Totality is
+the property that the four cannots of Section 1.2 called “cannot distinguish a real query from
+filler,” now stated as a structural feature of fˆ rather than a hope, and the next chapter makes it
+the first of the four.
+  2
+      The concrete batch and online constructions, and their space and accuracy, are the subject of Part V.
+CHAPTER 3. CIPHER MAPS                                                                            14
+
+3.5     The Cipher Type
+It will be useful, and it costs little here, to name the type-level view that Part III develops in
+full. Write C(X) for the cipher type over X: the type whose values are tokens encoding elements
+of X. A cipher map for f : X → Y is then a morphism that sends C(X) to C(Y ), an arrow at
+the level of cipher types rather than of plain values, and Remark 3.3 is the statement that the
+objects and the morphisms of this picture are made of the same material: a cipher value in C(X)
+is a cipher map from a trivial domain.
+     This is the vantage from which the algebra of cipher maps becomes visible. If cipher maps
+are arrows between cipher types, one can ask which type constructors, product, sum, function,
+survive the passage through the trapdoor and which do not, and the answer turns out to be
+sharply different for different constructors: product structure passes cleanly, sum structure runs
+into an impossibility. That is the subject of Part III; here it is enough to have the word C(X)
+and the picture of cipher maps as arrows, so that the four properties of the next chapter can be
+read as properties of those arrows.
+
+
+3.6     Notes and Provenance
+Definition 3.2 is the cipher map of the formal specification and of the cipher-maps paper; the tuple,
+the totality requirement, and the trusted/untrusted split are taken from there without change.
+The reading of the construction as three orthogonal transformations of a type (Section 3.3) comes
+from the algebraic-cipher-types design work; it is the conceptual reason each property exists and
+is not needed to use the definitions. The batch and online strategies, and the HashSet, entropy
+map, and trapdoor Boolean algebra named as their examples, are developed in Part V. The view
+of cipher values as constant cipher maps (Remark 3.3) is the hinge that Part III turns into a
+typed algebra, and the choice to measure confidentiality against the populated support rather
+than the ambient token space (Section 3.4) is the point on which the confidentiality theory of
+Part IV is built.
+Chapter 4
+
+The Four Properties
+
+Chapter 3 gave the cipher map as a tuple and named, in passing, the structural facts that make
+it useful: it is total, its tokens can be made to look alike, it is correct up to an error budget, and
+it composes. This chapter states those four as numbered definitions and attaches to each the
+parameter that measures it. Together they are the contract a construction must meet, and they
+are the book’s definitions of record: the later parts measure, build, and compose against exactly
+these.
+    The June correspondence between these properties and four unconditional “cannot” claims
+is withdrawn. These definitions describe constructions; they do not establish semantic secrecy
+without an observer analysis. The parameters retain the order (η, ε, µ, δ).
+
+
+4.1     Totality
+The first property is the one Section 3.4 already leaned on: fˆ answers every string.
+
+Definition 4.1 (Totality, Property 1). A cipher map (fˆ, enc, dec, s) is total: fˆ is defined on all
+of {0, 1}n . Equivalently, every c ∈ {0, 1}n yields fˆ(c) ∈ {0, 1}n , with no distinguished “undefined”
+result.
+
+    Totality removes an explicit undefined-result signal. It does not imply that real and filler
+observations have equal laws: query distributions, output distributions and exposed artifacts
+may distinguish them. The uniform noise-output law used in some constructions is a separate
+random-oracle modeling assumption, not an equivalent formulation of totality. The noise-decode
+parameter ε applies under the stated uniform-token experiment and must not be transferred
+silently to native nonmember queries.
+
+
+4.2     Representation Uniformity
+The second property is the subtlest, and it is the one the rest of the book leans on hardest, so this
+section states it with care. It is also the chapter’s first correction to the standalone formalism:
+the definition is image-relative, measured against the populated support, not the ambient token
+space.
+    Recall from Section 3.2 that a value x may be encoded as any of K(x) ≥ 1 tokens. Fix a
+query distribution D on X, the demand. A query draws x ∼ D and then a representation index
+
+
+                                                  15
+CHAPTER 4. THE FOUR PROPERTIES                                                                    16
+
+k uniformly from x’s K(x) tokens, inducing a distribution on tokens
+                                         X             |{k : enc(x, k) = c}|
+                              Q(c) =          D(x) ·                         ,
+                                        x∈X
+                                                               K(x)
+so that a token c encoding x carries probability D(x)/K(x), the demand for x spread across its
+representations. The observed token traffic is a sample from Q, supported on im(enc).
+Definition 4.2 (Representation uniformity, Property 2). A cipher map has representation
+uniformity δ if the induced token distribution Q is δ-close, in total variation, to the uniform
+distribution on the populated support:
+                                                                          H ∗ = log2 |im(enc)|.
+                                                                 
+           δ = TV Q, Uim ,            Uim = Uniform im(enc) ,
+The reference is the uniform distribution on im(enc), the tokens that actually occur, and H ∗ is
+the most entropy the token traffic can carry. The reference is not the uniform distribution on
+the ambient space {0, 1}n .
+    A uniform law on a sparse image can be far from ambient uniformity. For support size N
+in {0, 1}n , this distance is 1 − N/2n . The two reference laws answer different questions; this
+definition chooses the image-relative one. Its entropy bound must use log2 N , and neither choice
+is a semantic-secrecy definition by itself.
+
+The construction principle. Small δ is bought by multiple representations. Assign K(x) ∝
+D(x), so that frequently queried values get more tokens, classical homophonic substitution, and
+the per-token probability D(x)/K(x) flattens toward a constant. The direction matters and is a
+place the historical record went wrong: more demand earns more representations, so that no
+single token is queried often. The inverted prescription K(x) ∝ 1/D(x), which would give the
+most-queried value the fewest tokens and concentrate rather than spread its traffic, is wrong and
+was corrected in the formalism. With the right allocation the homophonic-allocation identity
+makes the bound exact:
+                                                                            X
+                     δ = TV(Q, Uim ) = TV(D, K/N ),                   N=         K(x),
+                                                                             x
+
+where K/N is the fraction of the token budget each value receives; the right-hand side is bounded
+by the tight (|X| − 1)/N . When K ∝ D exactly, K/N = D and δ = 0.
+Example 4.3 (Flattening the watchlist). Take the four names with demand D = (0.4, 0.2, 0.2, 0.2),
+alice the frequent one. With a single representation each (K = (1, 1, 1, 1), N = 4), the token
+distribution is Q = D and the support is four tokens, so
+               δ = TV (0.4, 0.2, 0.2, 0.2), ( 14 , 41 , 14 , 41 ) = 12 0.15 + 3 · 0.05 = 0.15.
+                                                                                  
+
+Now allocate homophonically, K = (4, 2, 2, 2) as in Example 3.4, so N = 10 and K/N =
+(0.4, 0.2, 0.2, 0.2) = D. Each of alice’s four tokens now carries 0.4/4 = 0.1, each other token
+0.2/2 = 0.1: the ten-token distribution is exactly uniform and δ = TV(D, K/N ) = 0. The
+most-queried value took the most tokens, the opposite of the inverted rule, and the traffic
+flattened completely.
+    Small δ controls marginal flatness. Chapter 9 relates it to support-relative token entropy,
+with singleton support treated separately. It does not imply that token frequencies or other
+observations reveal nothing about the latent domain. Semantic and joint observations require
+their own analysis.
+CHAPTER 4. THE FOUR PROPERTIES                                                                                     17
+
+4.3      Correctness
+The third property is the error budget, and it is where the approximation in “trapdoor approxi-
+mation” is quantified.
+
+Definition 4.4 (Correctness, Property 3). A cipher map is η-correct if it computes the latent
+function correctly on in-domain inputs with probability at least 1 − η: for x drawn uniformly
+from X and k uniformly from x’s representations,
+
+                                     Pr dec fˆ(enc(x, k)) ̸= f (x) ≤ η.
+                                                                
+                                     x,k
+
+     The parameter η is a construction cost, set by how many constraints the secret s must satisfy:
+tolerating a larger η makes the seed search faster and the resulting structure smaller, a trade
+made precise in Part V. Two features matter for the model. First, once a cipher map is built,
+its failures are deterministic; the same in-domain elements fail for a given s, so η is a frequency
+over X, not a fresh coin on each call. Second, η is a guarantee to the trusted machine only. The
+untrusted machine never decodes, so it never sees whether a result was right; correctness is the
+trusted party’s concern, not a signal the server can read.1
+Remark 4.5 (Approximation as privacy). An average error rate allows some outputs to be wrong;
+it does not make every output deniable. Errors may be concentrated on an observer-recognizable
+subset, while other outputs remain exact. Any privacy benefit of approximation must follow
+from the conditional observation law, not from η > 0 alone.
+
+
+4.4      Composability and the Composition Theorem
+The fourth property is what makes cipher maps a calculus rather than a collection of isolated
+lookups: they chain, and the error of a chain is predictable from the errors of its links.
+
+Definition 4.6 (Composability, Property 4). Cipher maps compose. If fˆ is a cipher map for
+f : X → Y and ĝ is a cipher map for g : Y → Z, sharing the token space {0, 1}n , then ĝ ◦ fˆ,
+defined by (ĝ ◦ fˆ)(c) = ĝ(fˆ(c)), is a cipher map for g ◦ f . Totality is what permits this: the
+output token of fˆ is a well-formed input to ĝ, whether or not it is a codeword ĝ recognizes.
+
+   The reason composition is useful is that its error is not merely bounded but computable from
+the parts.
+
+Theorem 4.7 (Composition). Let fˆ1 , . . . , fˆm be cipher maps with correctness parameters
+η1 , . . . , ηm , chained so that each receives the previous one’s output. The chain fˆm ◦ · · · ◦ fˆ1
+is a cipher map for the composite latent function with correctness parameter
+                                                            m
+                                                            Y
+                                            ηtotal ≤ 1 −        (1 − ηi ).
+                                                            i=1
+
+Proof. Let Ci be the event that stage i produces the correct output given a correct input. The
+chain produces the correct final output whenever every stage does: if each stage receives a correct
+   1
+    The error rate η is the false-negative rate of the Bernoulli error model that the hash-based construction inherits;
+the model, and why per-element errors compose tractably, are summarized in Appendix A.
+CHAPTER 4. THE FOUR PROPERTIES                                                                                     18
+
+
+Table 4.1: Compounded error ηtotal = 1 − (1 − η)m for a chain of m identical maps with per-stage
+η = 0.01.
+                          m      1           2            5           10      50      100
+                       ηtotal   0.010       0.020        0.049       0.096   0.395   0.634
+
+                                                                                         T
+intermediate value and answers correctly, the composite is correct. So                       i Ci implies the chain is
+correct, and therefore
+                                     h\          i       m
+                                                         Y                                    m
+                                                                                              Y
+                                                                                    
+           Pr[chain correct] ≥ Pr           Ci       =         Pr Ci | C1 , . . . , Ci−1 ≥        (1 − ηi ),
+                                        i                i=1                                  i=1
+
+the equality by the chain rule and the last step because, conditioned on every upstream stage
+being correct, stage i receives its intended input and so errs with probability at most ηi . Taking
+complements, ηtotal = Pr[chain incorrect] ≤ 1 − i (1 − ηi ).
+                                                  Q
+
+
+     The bound is an inequality, and the gap is real, not slack in the argument. “Every stage
+correct” is sufficient for a correct chain but not necessary: a stage can err and a later stage can
+map the corrupted token back to a correct value, masking the error. The cipher map is a hash,
+and a valid-looking intermediate token does not certify a valid input, so cancellations occur and
+the true error can fall strictly below 1 − i (1 − ηi ). Stating the relation as an equality, as a
+                                              Q
+
+casual reading of the two-stage formula ηg◦f = ηf + ηg − ηf ηg invites, overcounts exactly these
+masked errors; the relation is ≤.
+     For small per-stage rates the bound linearizes. Expanding the product, 1− i (1−ηi ) ≈ i ηi to
+                                                                                Q            P
+
+first order, so a short chain of accurate maps accumulates error roughly additively, the same content
+as the union bound. The predictability is the message of the composition-predictability thread: a
+designer who knows the per-stage budgets knows the chain’s budget, with no construction-specific
+surprises.
+Example 4.8 (A three-stage chain). Compose three cipher maps with η = (0.01, 0.02, 0.01).
+The theorem gives
+
+                      ηtotal ≤ 1 − (0.99)(0.98)(0.99) = 1 − 0.9605 = 0.0395,
+
+slightly below the naive sum 0.04, the difference being the doubly-counted joint failures the
+product bound removes. The chain is at least 96% correct, and a designer reads that off the
+three budgets directly.
+    Errors do compound as chains deepen, but slowly and predictably. Table 4.1 traces a chain of
+identical 99%-correct maps: the chain stays above 90% correct out to ten stages and is still right
+roughly a third of the time at a hundred. The growth is sub-linear in m until mη approaches
+one, which is what makes deep cipher-map programs feasible at all.
+
+
+4.5     The Parameter Tuple
+The four properties contribute four parameters, and collecting them gives the tuple (η, ε, µ, δ)
+that characterizes a cipher map. Three have appeared; the fourth, µ, is the cost of the values
+themselves. Table 4.2 sets them side by side in the spine’s canonical order.
+CHAPTER 4. THE FOUR PROPERTIES                                                                  19
+
+
+                      Table 4.2: The parameter tuple, in canonical order.
+Symbol    Name            Controls                                       Set by
+   η      Correctness     error rate on in-domain inputs                 seed search / structure
+   ε      Noise decode    chance a random token decodes to a value       meaningful fraction of {0, 1}n
+   µ      Value cost      bits to encode an output value, H(Y )          the codomain Y
+   δ      Uniformity      TV of Q from uniform on im(enc)                representation multiplicity K(x)
+
+
+    The value cost µ = H(Y ) is the entropy of the output distribution, the irreducible number
+of bits an answer must carry; a Boolean watchlist has µ ≤ 1, a richer codomain more. It joins
+− log2 ε, the cost of hiding values among noise, to set a cipher map’s space, a duality that Part V
+derives. The four parameters are largely independent: a construction can hit one without the
+others, and the next chapter’s HashSet, for instance, is perfectly correct (η = 0) yet has no
+representation uniformity at all (K(x) = 1, so δ does not apply). The properties are a contract
+with four separable terms, not a single dial.
+
+
+4.6      Notes and Provenance
+The four properties and the tuple (η, ε, µ, δ) are the spine’s, in its order. Two definitions here
+correct the standalone formalism and are flagged for back-port. First, representation uniformity
+(Definition 4.2) is stated image-relative, against uniform on im(enc) with H ∗ = log2 |im(enc)|;
+the spine’s Property 2 headline still measures against the ambient {0, 1}n , which is unsatisfiable
+for sparse images, and the corrected form is the one the confidentiality paper and this book use.
+Second, the composition theorem (Theorem 4.7) is stated and proved as an inequality; an error
+in one stage can be masked by another, so the equality form that the spine’s headline and an
+earlier paper draft carried overcounts. The proof is elementary, and the same bound is reached
+independently from the Bernoulli composition theorem, a noisy-gates analysis, and a probabilistic
+union bound, which is some assurance it is structural rather than an artifact of one derivation.
+The homophonic construction principle K(x) ∝ D(x), and the warning against its inverted form,
+are carried from the corrected spine; the deniability reading of nonzero η (Remark 4.5) is the
+spine’s. The Bernoulli error model behind η is summarized in Appendix A.
+Chapter 5
+
+Constructions in the Abstract
+
+The previous two chapters said what a cipher map is and what it must satisfy. They did not say
+how to build one. This chapter takes the last step of the keystone: it describes construction at
+the level of abstraction where all the concrete schemes look the same. There are two strategies,
+batch and online; there is a single device, the acceptance predicate, that every batch construction
+instantiates; and there is one law, the space-accuracy duality, that fixes what a cipher map must
+cost. The concrete realizations, the hash-set, the codec, the algebraic Boolean construction, are
+Part V; here they are previewed as instances of one picture.
+
+
+5.1      Two Strategies: Batch and Online
+Section 3.3 distinguished two ways to produce the total function fˆ, and the distinction organizes
+every construction in the book. They differ in when the work is done and in what they can
+compute.
+     A batch construction searches for a secret s that makes fˆ correct on all of X at once. The
+trusted machine knows the domain X and the latent function f at build time, and it tries seeds
+until it finds one whose induced fˆ lands every in-domain element in the right place, up to the
+error budget η. The cost is paid in construction: the search can be long, and it grows with how
+strict the budget is. The reward is a structure that is near information-theoretically minimal
+in space and whose error is tunable by how hard one is willing to search. The watchlist of
+Example 3.4 is naturally a batch construction: with four names and a target η, the trusted
+machine searches for a seed under which alice, bob, carol, and dave each hash into the codeword
+region for their correct answer.
+     An online construction reads fˆ directly off a hash structure with no search at all. The secret
+is just a hash key, and the function is whatever the structure computes algebraically on its inputs.
+Nothing is pre-solved, so an online construction pays almost nothing to build, but it can only
+compute the operations its structure supports natively, the trapdoor Boolean algebra of Part III
+being the example, where set operations are realized as bit operations on hash images. Both
+strategies produce objects satisfying Definition 3.2; they sit at opposite ends of a trade between
+build cost and expressive freedom, and Part V works each out concretely.1
+   1
+     The hash-set, the entropy map, and the codec construction (batch), and the algebraic Boolean construction
+(online), with their seed searches, space, and error, are the subject of Part V.
+
+
+
+
+                                                     20
+CHAPTER 5. CONSTRUCTIONS IN THE ABSTRACT                                                        21
+
+
+                                                                     noise region
+                                                           dec → ⊥, fraction 1 − ε
+                        valid codewords, fraction ε
+
+
+
+                             A(yes)      A(no)
+
+
+
+                {0, 1}n : every token decodes to a value (inside a region) or to ⊥ (outside).
+
+
+Figure 5.1: A cipher map as a partition of the token space. The acceptance regions {A(y)}
+hold the valid codewords (a fraction ε of {0, 1}n ); everything else is noise. A batch construction
+chooses the regions, then seeds fˆ so each in-domain element lands in the region for its answer.
+
+5.2     The Acceptance Predicate
+Underneath every batch construction is the same object, and naming it is what lets one treatment
+cover schemes that look unrelated. The decoder dec sorts tokens by the value they carry; the
+sets it sorts them into are the acceptance regions.
+Definition 5.1 (Acceptance predicate). For a cipher map with decoder dec : {0, 1}n → Y ∪ {⊥}
+and each value y ∈ Y , the acceptance region is the set of tokens that decode to y,
+                                A(y) = { c ∈ {0, 1}n : dec(c) = y }.
+The regions {A(y)}y∈Y are disjoint, their union is the set of valid codewords, and every remaining
+token decodes to ⊥. The acceptance probability of y is α(y) = |A(y)|/2n , and the noise-decode
+probability of Section 3.4 is their sum,
+                                                           |
+                                                               S
+                                                                   y A(y)|
+                                            X
+                                      ε =         α(y) =                   .
+                                            y∈Y
+                                                                    2n
+
+    A cipher map, viewed through its decoder, is nothing more than a partition of the token
+space into the value regions {A(y)} and a noise region that decodes to nothing (Figure 5.1).
+To build a batch cipher map is to choose those regions and then search for a seed that drops
+each in-domain element into the region for its correct answer. This is the device that unifies the
+constructions. A hash-set is the partition with a single accept region (a token is in the set or it
+is noise); a frequency-smoothing map sizes its regions to the value distribution; an encrypted
+membership index is the two-region partition for a Boolean answer. They are one construction
+with different choices of {A(y)}.
+    The freedom is in the sizes. Making A(y) larger makes a value easier to hit and the structure
+cheaper, but it raises ε and so the noise. The allocation that minimizes the value-encoding cost
+is the Shannon-optimal one: size each region in proportion to how often its value occurs,
+                                       |A(y)| ∝ Pr[f (X) = y],
+so that common answers get large regions and rare answers small ones, exactly source coding
+applied to the output distribution. With this allocation the per-element cost of carrying the
+value equals the entropy H(Y ), which is the content of the next section.
+CHAPTER 5. CONSTRUCTIONS IN THE ABSTRACT                                                            22
+
+Example 5.2 (The watchlist partition). The membership map has two values, and on the four
+names with set S = {alice, carol} both answers are equally likely, Pr[yes] = Pr[no] = 12 , so the
+Shannon allocation makes the two regions equal, |A(yes)| = |A(no)|. With the n = 12 token
+space of Example 3.4 and a target noise floor ε ≈ 10−3 , the two regions together hold about four
+of the 4096 codewords, two apiece; the other 4092 strings decode to ⊥. Building the map is then
+the search for a seed under which each member hashes into A(yes) and each non-member into
+A(no).
+
+
+5.3     The Space-Accuracy Duality
+The acceptance picture makes the cost of a cipher map legible. A token must do two things:
+stand out from noise, and name a value. Each has an information price, and the two prices add.
+
+Proposition 5.3 (Space-accuracy duality). A cipher map storing f : X → Y with noise-decode
+probability ε and Shannon-optimal value regions costs, per element,
+
+                          bits/element = − log2 ε + µ,          µ = H(Y ),
+
+where − log2 ε is the cost of separating signal from noise and µ = H(Y ) is the cost of encoding
+the value.
+
+Derivation. Split the per-element cost into the two tasks. To stand out from noise, an element’s
+codeword must lie in the valid set, which occupies a fraction ε of {0, 1}n ; pinning a token down
+to a set of relative measure ε takes log2 (1/ε) = − log2 ε bits, the address of the signal inside
+the noise. To name the value, observe that the decoded answer is distributed as f (X), and
+by Shannon source coding the average number of bits to encode a draw from that distribution
+is its entropy H(Y ), achieved exactly when the regions are sized |A(y)| ∝ Pr[f (X) = y] as in
+Section 5.2. The two costs are over independent descriptions, the location of the codeword and
+its label, so they add: − log2 ε + H(Y ).
+
+    The duality says where a cipher map’s space goes, and the two terms answer to different
+parameters of Section 4.5. The first term, − log2 ε, is the price of hiding: a smaller ε buries the
+signal in more noise, raising confidentiality at a logarithmic cost in bits. The second, µ = H(Y ),
+is the price of the answer and is irreducible: no construction encodes the values in fewer than
+H(Y ) bits on average. Correctness η sits orthogonal to both; it trades against construction time,
+not space.
+
+Example 5.4 (Bits for the watchlist). The watchlist is a Boolean map with balanced answers,
+so µ = H(Y ) = 1 bit. At the noise floor ε ≈ 10−3 of Example 5.2, the hiding term is
+− log2 10−3 = log2 1000 ≈ 9.97 bits, so the map costs about 9.97 + 1 ≈ 11 bits per name. Almost
+all of it pays to hide the answer in noise; a single bit carries the membership fact itself. Tightening
+ε to 10−6 would roughly double the hiding term to ≈ 20 bits while leaving the value bit untouched,
+the logarithmic price of an extra factor of a thousand in noise.
+
+Remark 5.5 (Optimality). The duality is not merely an accounting of one construction; it is a
+floor. No cipher map for f can use fewer than − log2 ε + H(Y ) bits per element on average: the
+value term is forced by source coding, and the noise term is forced because a structure smaller
+than − log2 ε bits would leave the valid codewords denser than a fraction ε and so admit more
+CHAPTER 5. CONSTRUCTIONS IN THE ABSTRACT                                                                    23
+
+than the allotted noise. The matching bound, that the hash-based construction achieves this
+floor, is established in the Bernoulli entropy analysis and restated in the cipher-maps paper.2
+
+
+5.4     Notes and Provenance
+The batch and online strategies and the acceptance predicate are the cipher-maps paper’s; the
+spine names the acceptance partition {A(y)} with α(y) = |A(y)|/2n and ε = y α(y), and this
+                                                                                 P
+
+chapter follows it. The space-accuracy duality − log2 ε + H(Y ) has three independent derivations
+across the two ecosystems, the Bernoulli entropy lower bound, the entropy-map construction,
+and the hash-function space analysis, which converge on the same two terms; the book takes
+the duality as the abstract law and defers the tight lower bound and its achievability to Part V
+and the companion paper. The acceptance partition returns in Part IV, where the shape of
+the regions controls confidentiality, and the surprise is that there is no single best shape. The
+allocation that is space-optimal here, sized to the value distribution, is not the one that flattens
+token frequency, and neither is the one that best resists a multi-instance adversary aligning
+independent cipher maps for the same function. The three pull in different directions, a frontier
+rather than an optimum, which Part IV and Chapter 12 develop.
+    With this chapter the keystone is complete: the cipher map is defined, its four properties are
+fixed with their parameters, and its abstract construction and cost are in hand, enough for the
+algebra of Part III to build on.
+
+
+
+
+   2
+    The tight lower bound and its achievability are proved in the companion work [Tow26c]; the monograph states
+the result and points there rather than reproducing the proof.
+     Part III
+
+Algebra and Types
+
+
+
+
+        24
+Chapter 6
+
+Boolean Algebra over Trapdoor
+Values
+
+Part II built the cipher map and its parameters; this part asks what algebra those objects support.
+The most concrete answer comes first. A set can be turned into a single trapdoor value, a bit
+string, on which the Boolean operations, union, intersection, and complement, are computed
+directly by bit operations, with no decoding. The result is an online cipher construction in
+the sense of Section 5.1: nothing is pre-solved, and the operations are exactly those the bit
+representation supports. It is also where a structural fact of the whole framework first appears:
+union and intersection pass through cleanly, but complement cannot, and the reason is a counting
+argument that no construction escapes.
+
+
+6.1     Sets as Bit Images
+Fix a hash h that sends each element of the universe to a position in an n-bit string. A set
+becomes the union of its elements’ bits.
+
+Definition 6.1 (Bit image). For a set A drawn from the universe, the bit image is
+                                              _
+                                   F (A) =         h(a) ∈ {0, 1}n ,
+                                             a∈A
+
+the bitwise OR of the one-bit hashes of its elements. Membership is tested by the bits: x is
+reported in A when h(x)’s bit is set in F (A).
+
+    The image F (A) is a cipher value for the set A: the untrusted machine holds the bit string and
+can compute with it, but without h it cannot read off which elements are present. Membership
+testing is one-sided. If x ∈ A its bit is set, so a true member always tests positive; but the bit may
+also have been set by some other element y ∈ A with h(y) = h(x), a collision, in which case a non-
+member tests positive too. Those collisions are exactly the false positives, the correctness error η
+of Definition 4.4, here realized as a Bloom-filter-style membership structure. The construction
+is deterministic: a set has one image, so K(x) = 1 in the language of Definition 4.2. That
+determinism is what makes the algebra below exact, and, as Section 6.4 shows, what it costs.
+
+
+
+
+                                                   25
+CHAPTER 6. BOOLEAN ALGEBRA OVER TRAPDOOR VALUES                                                 26
+
+
+          Table 6.1: The set operations as bit operations, and whether each is exact.
+            Set operation    Bit operation   Exact?
+            A∪B              F (A) | F (B)   exact
+            A∩B              F (A) & F (B)   one-sided (spurious bits from collisions)
+            A∁               ∼F (A)          approximate (Theorem 6.3)
+            ∅                0n              exact
+
+
+6.2     Union and Intersection
+The two binary operations behave differently, and the difference is the chapter’s first theme.
+   Union is exact. Because F is an OR of element bits, and OR distributes over the set union,
+
+                                   F (A ∪ B) = F (A) | F (B),
+
+with no error: every bit set by an element of A ∪ B is set on one side or the other, and none is
+spuriously introduced. Intersection is only one-sided. The bitwise AND keeps the positions set
+in both images, but a position can be set in both for the wrong reason, an element of A \ B and
+an element of B \ A that happen to hash to the same bit. Such cross-collisions survive the AND
+as spurious members, so
+                                  F (A ∩ B) ⊆ F (A) & F (B),
+with equality exactly when no cross-collision occurs. The spurious bits are false positives for the
+intersection, never missing bits. Table 6.1 collects the operations.
+
+Example 6.2 (Combining two watchlists). Take n = 8 (here the bit-image width, distinct from
+the 12-bit token space of Example 3.4) and the watchlist S = {alice, carol} beside a second list
+V = {carol, dave}. Numbering bit positions from the right (0 least significant), suppose h places
+alice at bit 1, carol at bit 6, and dave at bit 2, so
+
+                            F (S) = 0100 0010,     F (V ) = 0100 0100.
+
+Their union is exact: F (S) | F (V ) = 0100 0110, the bits for alice, carol, and dave, which
+is precisely F (S ∪ V ) for S ∪ V = {alice, carol, dave}. Their intersection here is also clean,
+F (S) & F (V ) = 0100 0000 = F ({carol}) = F (S ∩ V ), because alice and dave land on different
+bits. Had they collided, say both on bit 2, the AND would have kept bit 2 as well, reporting a
+phantom member of S ∩ V ; that is the one-sided error the inclusion above allows.
+
+
+6.3     The Complement Is Approximate
+Union and intersection cost nothing or cost only spurious bits. Complement is different in kind:
+there is no exact bit operation for it, and the obstruction is a counting argument, not a defect of
+this particular hash.
+
+Theorem 6.3 (The complement asymmetry). Let the universe be larger than the bit width, so
+that every bit position is set by some element. Then the bitwise complement ∼F (A) satisfies
+
+                                        ∼F (A) ⊆ F (A∁ ),
+CHAPTER 6. BOOLEAN ALGEBRA OVER TRAPDOOR VALUES                                                  27
+
+and the inclusion is strict whenever some bit is set by both an element of A and an element of
+A∁ . The gap grows with |A|: the approximation is tightest when A is small and degrades as A
+fills the bit space.
+Proof. A bit lies in ∼F (A) exactly when no element of A sets it. Since the universe is larger than
+the bit width, every bit is set by some element of the universe A ∪ A∁ ; a bit set by no element
+of A must then be set by some element of A∁ , hence lies in F (A∁ ). So ∼F (A) ⊆ F (A∁ ). The
+reverse fails for any bit set both by an element of A and by an element of A∁ : such a bit is in
+F (A∁ ) but, being set in F (A), not in ∼F (A). The number of such doubly-set bits increases with
+|A|, since a larger A sets more of the bit space and so shares more positions with A∁ . When A is
+small, A∁ is large and saturates the bits, F (A∁ ) → 1n , while ∼F (A), complementing a sparse
+F (A), is also near 1n , and the two agree.
+
+    The direction matters, and an early account of this construction got it backwards: complement
+is a better approximation for small sets and a worse one as the set grows, not the reverse.
+Intuitively, a small set leaves most of the bit space unset, and its complement genuinely fills that
+space; a large set has already crowded the bits, and complementing its image loses exactly the
+positions it shares with everything outside it. The error is governed by the ratio |A|/2n , the
+same fill factor that controls collisions, and it is structural: no finite-width construction can
+make complement exact over an unbounded universe, because the universe cannot be injected
+into {0, 1}n . This asymmetry, exact joins, approximate complement, is inherited by every system
+built on a bitwise trapdoor algebra, and it returns whenever such a system is analyzed.
+
+
+6.4     The Equality Channel
+The determinism that makes union and intersection exact has a price, and naming it explains
+why this online algebra trades away confidentiality for expressiveness. Because K = 1, a set
+has a single image, so two sets are equal exactly when their images are: F (A) = F (B) if and
+only if A = B (up to the collision error). An untrusted machine that holds two cipher sets can
+therefore test them for equality, and more generally can read the equality structure of everything
+it is given, which queries repeat, which results coincide, even though it cannot read the contents.
+This is the equality channel, the leakage characteristic of a deterministic trapdoor representation.
+Remark 6.4 (The cost of determinism). The equality channel is the flip side of Definition 4.2.
+Hiding which value a token encodes needed multiple representations, K(x) > 1, so that one value
+spreads across many tokens and equal values no longer produce equal tokens. The bit algebra
+here is the opposite extreme, K = 1: a single deterministic image per set, which is what lets the
+operations combine images directly, but which leaks equality in full. The two cannot both be had
+in this construction. Randomizing the image to raise K would break the bit operations, since
+two random images of the same set no longer OR or AND meaningfully. The online Boolean
+algebra is therefore the exact-operations, equality-leaking corner of the design space; buying
+confidentiality back means leaving it for a batch construction with K > 1, at the cost of the
+clean algebra.
+
+
+6.5     Boolean Chains and Their Error
+A Boolean circuit over cipher sets is a composition of cipher maps, so its error is governed by
+Theorem 4.7, with one addition. Through a chain of joins and meets, the only error is the
+CHAPTER 6. BOOLEAN ALGEBRA OVER TRAPDOOR VALUES                                                  28
+
+spurious-bit error of intersection, and it accrues exactly as the composition theorem predicts: the
+chain’s correctness is bounded by 1 − i (1 − ηi ), the inequality of Section 4.4, with each ηi the
+                                         Q
+
+collision error of one operation. A circuit of unions and bounded intersections stays predictable
+in the way Chapter 4 promised.
+    Complement breaks the pattern. Each NOT contributes not the tame collision error but the
+structural error of Theorem 6.3, which scales with the fill factor |A|/2n of its operand rather
+than with a per-operation budget. A circuit dense in complements therefore degrades faster
+than one built from joins and meets alone, and the degradation is not removed by enlarging the
+structure, only deferred. The practical reading is the one the asymmetry forces: design Boolean
+cipher programs to lead with unions and intersections and to use complement sparingly and on
+small sets, where Theorem 6.3 is tight.
+
+
+6.6     Notes and Provenance
+The bit-image algebra is the trapdoor Boolean construction of the foundations notes, and the
+deterministic K = 1 baseline is the kernel of the retired boolean-algebra-over-trapdoor-sets paper,
+folded here. The operation table and the exact/approximate split follow the spine’s treatment.
+The complement asymmetry (Theorem 6.3) is stated in its corrected direction: the original
+blog account claimed complement improves for large sets, which is backwards, and the spine
+carries the erratum; this chapter proves the correct direction from the pigeonhole argument. The
+equality channel is the leakage regime of the deterministic construction, the price the online
+algebra pays for exact operations, and it is the concrete motivation for the multiple-representation
+machinery of Definition 4.2. The full Boolean cipher type, its noise behavior, and the experimental
+validation of the asymmetry are developed in Part V; what the equality channel leaks is the cost
+of determinism, and the multiple representations of Definition 4.2 are what buy it back, while at
+the multi-instance scale it reappears as the coincidence leakage that Part IV measures.
+Chapter 7
+
+Algebraic Cipher Types
+
+Section 3.5 named the cipher type C(X) and promised an algebra. This chapter delivers it, and
+the delivery is uneven in a way that turns out to be the point. The type constructors of ordinary
+programming, products, sums, functions, do not all survive the passage through the trapdoor
+equally. Products pass, at a cost one can choose; functions are the cipher maps themselves; but
+sums hit a genuine impossibility, a wall no construction climbs. The chapter is organized around
+that asymmetry, because where a structure fails is more informative than where it succeeds.
+
+
+7.1     Cipher Types as a Type Algebra
+A cipher type C(X) is the type of cipher values over X, and by Remark 3.3 its inhabitants are
+themselves cipher maps from a trivial domain. The question of this chapter is which constructions
+on types lift to cipher types: given C(A) and C(B), is there a sensible C(A × B), a C(A + B), a
+C(A → B), and what does each cost?
+     The two trivial types set the floor. The void type 0 has no values, so a cipher map out of it
+is vacuously correct and carries nothing; to the untrusted machine it is a random function never
+validly queried. The unit type 1 has a single value, so a cipher value over it is a cipher constant,
+and totality keeps even that single value hidden among noise. Neither is interesting on its own,
+but they anchor the algebra. Table 7.1 is the chapter’s map: it states, for each constructor, how
+it lifts and what the lift costs, and the sections below fill it in.
+     The function type is already in hand: a cipher map for f : A → B is the cipher exponential
+C(A → B), the trapdoor object the whole book studies. That leaves the two data constructors,
+product and sum, and they are where the algebra becomes informative.
+
+
+7.2     Product Types Pass
+A product can be encoded two ways, and the choice is a confidentiality knob rather than a wall.
+    Encode the pair (a, b) jointly, as one cipher value over A × B, and the untrusted machine
+sees a single opaque token: it cannot read a or b, and it cannot even detect a correlation between
+them, since the correlation is buried inside one encoding. The price is that the projections
+are gone. Recovering a from a joint encoding of (a, b) is itself a function on tokens, hence a
+cipher map the trusted machine must build; the product hides its components by making them
+inaccessible without a constructed projector. Encode the pair component-wise instead, as a
+token for a beside a token for b, and the projections are free, just take one side, but the joint
+
+                                                29
+CHAPTER 7. ALGEBRAIC CIPHER TYPES                                                              30
+
+
+               Table 7.1: The type constructors and how they lift to cipher types.
+ Constructor         Lifts to a cipher type?   Cost or obstruction
+ Void 0              yes, vacuously            none
+ Unit 1              yes, a cipher constant    none
+ Product A × B       yes                       projections need a cipher map, or the joint leaks
+ Sum A + B           not fully                 tag-hiding and untrusted dispatch are exclusive
+ Function A → B      yes, it is a cipher map   the framework itself
+
+
+distribution is no longer hidden: each component is a deterministic function of its value, so an
+adversary who watches enough pairs reconstructs how a and b covary, even when each component
+alone is near-uniform.
+
+Proposition 7.1 (Product confidentiality trade-off). For finite types A and B:
+
+  1. Under joint encoding C(A × B), the untrusted machine cannot distinguish (a1 , b1 ) from
+     (a2 , b2 ) beyond the representation-uniformity advantage δ, but each projection requires a
+     cipher map the trusted machine constructs.
+
+  2. Under component-wise encoding C(A)×C(B), projections are free, but an adversary observing
+     N pairs can estimate the joint distribution of (A, B) to total-variation accuracy ξ once
+     N = O(|A| |B|/ξ 2 ).
+
+    The proof of part (1) is the observation that a projection is a token-to-token map, hence a
+cipher map; part (2) is a counting argument on the empirical joint distribution of cipher pairs,
+given in [Tow26a]. The point for the algebra is that the product passes: a usable C(A × B) exists
+either way, and the two encodings are the two ends of a dial between hidden correlations and
+free projections. Nothing is impossible here; one only chooses.
+
+Example 7.2 (A pair, two ways). Let A = {a1 , a2 } and B = {b1 , b2 }, and suppose the latent
+pairs are perfectly correlated, a1 always with b1 and a2 with b2 . Encoded jointly, the four-token
+cipher type C(A × B) shows the untrusted machine only that some pair occurred; the correlation
+ai ↔ bi is invisible, sealed inside each token. Encoded component-wise, the same correlation
+is laid bare: token-for-a and token-for-b co-occur in exactly two combinations out of the four
+possible, and an adversary counting N = O(|A| |B|/ξ 2 ) pairs reads off the perfect correlation.
+Same data, same per-component uniformity, opposite joint confidentiality, the granularity dial of
+Section 7.4.
+
+
+7.3    The Sum-Type Impossibility
+The sum type is where the algebra breaks, and the break is structural, not a missing construction.
+A value of type A + B carries a tag, left or right, and ordinary pattern matching reads the tag
+to choose a handler. Two things one would want from a cipher sum turn out to be mutually
+exclusive.
+
+Theorem 7.3 (Sum-type impossibility). For non-empty finite types A and B, these two properties
+cannot both hold of a cipher type for A + B:
+CHAPTER 7. ALGEBRAIC CIPHER TYPES                                                                                  31
+
+   1. Tag hiding: from a cipher value alone, the untrusted machine cannot tell whether it
+      encodes an A-value or a B-value, beyond the uniformity advantage δ.
+
+   2. Untrusted dispatch: holding the two handlers separately, the untrusted machine can apply
+      exactly one of them to a cipher value, choosing which as a function of that value, with no
+      per-query help from the trusted machine.
+
+    The obstruction is clean once seen. Suppose both held. Untrusted dispatch means a selector
+s that reads a token and returns left or right, correctly routing A-encodings to the A-handler and
+B-encodings to the B-handler. But such an s is exactly a test that separates A-encodings from
+B-encodings, which is to say a tag distinguisher; if it routes correctly it reads the tag, and tag
+hiding fails. The two requirements are the same capability viewed from two sides: dispatching
+on the tag and reading the tag are one act. Joint encoding takes the first horn, it hides the tag
+and forgoes untrusted dispatch (the case analysis can still be performed, by a fused eliminator
+that evaluates to a tagged-hidden result, but the untrusted machine never forms the selector);
+component-wise encoding takes the second, it exposes the tag in the clear and dispatches freely.
+No encoding sits between.1
+    This is the chapter’s sharpest contrast. The product (Section 7.2) offered a dial: both
+encodings give a working type, trading projections against joint hiding. The sum offers a wall:
+the two things one wants are provably incompatible, and a designer must give one up. The reason
+traces to totality. Because every token decodes to something, a hidden tag leaves the untrusted
+machine no handle to branch on, and any handle it could branch on is a leak of the tag.
+
+
+7.4      Encoding Granularity and Entanglement
+The product dial and the sum wall are two readings of one underlying parameter: how much
+is encoded together. This is the place to pay off the limitation Definition 4.2 flagged, that δ
+bounds only the marginal distribution of a token and says nothing about joint distributions
+across tokens.
+    Call the number of components encoded as a single unit the entanglement p. At p = 1,
+each value is encoded on its own; every token can be made marginally near-uniform (δ ≈ 0),
+but correlations between separately encoded values pass straight through, since each token is a
+deterministic function of its value and an adversary can build the joint empirical distribution.
+At the other extreme, p = k encodes a k-tuple as one token, and the joint distribution of all k
+components is hidden inside that single uniform-looking value, at a cost: the token space must
+cover |Y |k possibilities, so space grows exponentially in p. Between the extremes, p is a dial from
+marginal-only confidentiality to joint confidentiality, paid for in space.
+Remark 7.4 (The granularity principle). Coarser encoding (larger p) hides more correlations but
+blocks more operations and costs more space; finer encoding (smaller p) frees operations and
+saves space but leaks correlations. Property 2’s δ lives entirely at the marginal scale, p = 1 per
+token; it is silent about what Example 7.2 exposed. The joint distribution of two separately
+encoded values is recoverable at total-variation accuracy ξ from O(|Y1 | |Y2 |/ξ 2 ) observations, a
+rate no choice of δ changes. That rate, and its matching lower bound, is the compositional
+confidentiality scale, governed by quantities δ does not touch; Part IV develops it, and Chapter 8
+    1
+      The full proof, including the fused-eliminator escape that produces the case result without forming the selector,
+is in [Tow26a].
+CHAPTER 7. ALGEBRAIC CIPHER TYPES                                                                   32
+
+gives its active-adversary face. The ideal of one giant joint encoding (p maximal) is exactly the
+impractical extreme that composition exists to avoid: one composes smaller cipher maps and
+accepts that intermediate correlations may leak.
+
+
+7.5     Notes and Provenance
+The type-constructor analysis, the product trade-off, and the sum-type impossibility are the
+algebraic-cipher-types paper’s, restated here with the proofs sketched and pointed to the paper,
+per this part’s proof-depth decision. The granularity principle and the entanglement parameter
+p are the spine’s (its encoding-granularity section), and the O(|Y1 ||Y2 |/ξ 2 ) joint-recovery rate is
+the bridge to the compositional confidentiality of Part IV, where it acquires a matching lower
+bound. The sum-type impossibility is the structural heart: it is the algebraic shadow of totality,
+the same property that bought privacy in Chapter 4 now forbidding a hidden tag from being
+branched on. The summary table (Table 7.1) is a candidate to promote into the spine as the
+shared statement of which constructors lift.
+Chapter 8
+
+Orbit Closure and the Active
+Adversary
+
+Operations can reveal information absent from a token’s marginal law. The reachable set is
+useful for describing computation, but its size does not bound the information in the full labeled
+transcript. The June draft’s contrary inference is withdrawn in this revision.
+
+
+8.1     The Active Adversary
+Specify a joint experiment before measuring leakage. Let X be the latent value, let the secret and
+public artifact have their specified joint law, and let Z contain the observer’s prior information,
+including exposed artifacts. Let V contain the entire additional transcript: chosen operation
+names, returned tokens, equality tests, timing or stopping information when visible. Residual
+uncertainty is H(X | V, Z). Averaging over a fresh secret and conditioning on a fixed published
+artifact are different laws; neither can silently replace the other.
+
+
+8.2     Orbit Closure
+Definition 8.1 (Orbit closure). For operations F = {fˆ1 , . . . , fˆk } on {0, 1}n , the orbit orbitF (c)
+is the smallest set containing c and closed under every operation in F . It is the set of tokens
+reachable by finite compositions.
+
+   For finite token spaces this set can be computed by breadth-first expansion. It describes
+possible token values, not all possible observations.
+
+Theorem 8.2 (Monotonicity). If F ⊆ G, then orbitF (c) ⊆ orbitG (c).
+
+Proof. Every composition of operations from F is also a composition from G.
+
+   This is a reachability statement. It supplies no secrecy bound by itself.
+
+
+8.3     The Residual-Entropy Bound
+Theorem 8.3 (Conditional transcript-support bound). Suppose the entire discrete observation
+V , conditional on Z = z, has support size at most M (z) almost surely, with finite expected
+
+                                                   33
+CHAPTER 8. ORBIT CLOSURE AND THE ACTIVE ADVERSARY                                                 34
+
+log-size. Then
+                            H(X | V, Z) ≥ H(X | Z) − E[log2 M (Z)].
+
+Proof. I(X; V | Z) ≤ H(V | Z) ≤ E[log2 M (Z)]. Subtract this from H(X | Z).
+
+   For a single observation from a fixed alphabet of size m, with no side information, this gives
+H(X | V ) ≥ H(X) − log2 m. Applying it to an active transcript requires a bound on that
+transcript’s support. The pointwise orbit of the realized token is not such an alphabet. The
+former “equivalent set form” conf ≥ 1 − | orbitF (c)|/|X| is withdrawn; it does not follow from
+the entropy inequality.
+
+Example 8.4 (Two reachable tokens disclose three bits). Let X be uniform on GF(2)4 , and
+independently choose a uniform secret permutation P of the sixteen strings. Put C = P (X) and
+expose Fj = P fj P −1 for j = 1, 2, 3, where
+
+                                        fj (x) = x ⊕ (xj e0 ).
+
+Here e0 toggles coordinate zero. Each fj is a permutation, because xj is unchanged and a second
+application restores x. The operations are exact, total, and preserve a uniform input law. Every
+reachable set is contained in {P (x), P (x ⊕ e0 )}, hence has size at most two. Nevertheless, the
+labeled test [Fj (C) ̸= C] equals xj . Three tests reveal three independent bits, so residual entropy
+is at most one bit. The withdrawn orbit inference would assert at least 4 − log2 2 = 3 bits. C
+alone is independent of X after averaging over P ; the observer’s operations and equality tests
+supply the additional channel. Conditioning on exposed tables may reveal further information
+and cannot rescue the unconditional inference.
+
+Remark 8.5 (Marginal and active observations). Marginal flatness and active leakage answer
+different questions. Neither small δ nor a small reachable set bounds a full labeled transcript. A
+valid active bound needs its observation model and its own argument.
+
+
+8.4     Typed Composition Chains
+A typed chain supplies further observable operations and intermediate values. Its leakage
+must be analyzed jointly, including artifact correlations and repeated observations. Reachability
+monotonicity remains valid; the June claims of a general residual-entropy guarantee and automatic
+latent joint recovery do not follow from it. Chapter 10 separates observable histogram estimation
+from recovery of semantic labels.
+
+
+8.5     Notes and Provenance
+The orbit definition and monotonicity come from the algebraic-cipher-types work [Tow26a]. The
+conditional support lemma above is an elementary entropy argument, not a new privacy theorem.
+The dated correction note records the source dossier. The label thm:orbit-bound is retained for
+cross-reference continuity, but its old full-view interpretation and numerical example have been
+withdrawn.
+    Part IV
+
+Confidentiality
+
+
+
+
+       35
+Chapter 9
+
+The Marginal Scale
+
+This chapter measures marginal token flatness on a specified populated support. The ratio is
+not an operational secrecy measure: relating tokens to latent values requires their joint law
+and the observer’s information. The November correction below replaces the June semantic
+interpretation.
+
+
+9.1     The Entropy Ratio
+The untrusted machine sees a stream of tokens drawn from the distribution Q of Definition 4.2,
+supported on the populated set im(enc). The most it could carry, if Q were perfectly flat, is
+H ∗ = log2 |im(enc)| bits per token. How much of that ceiling the actual traffic reaches is the
+measure.
+Definition 9.1 (Entropy ratio). For N = |im(enc)| ≥ 2, the entropy ratio is
+                                    H(Q)
+                              e =        ,      H ∗ = log2 |im(enc)|,
+                                     H∗
+the observed token entropy as a fraction of the maximum entropy on the populated support.
+Equivalently e = 1 − DKL (Q ∥ Uim )/H ∗ , where Uim is uniform on im(enc). It satisfies e ∈ [0, 1],
+with e = 1 exactly when Q = Uim , the perfectly uniform, δ = 0 case. For N = 1, entropy and
+total variation are zero, but the ratio is undefined because its denominator is zero.
+    The normalizer is the log-size of the specified support, not the ambient bit width. If N < 2n ,
+uniformity on that support gives H(Q) = log2 N < n. The reference set must be fixed explicitly:
+zero-demand representations may belong to an encoding image without having positive probability
+under the chosen query law.
+    High entropy does not imply hidden meaning. For independent uniform bits X, R, the token
+C = (X, R) is uniform on four strings, so e = 1 and δ = 0, while H(X | C) = 0. This example
+refutes the scalar implication, not every secret-keyed construction. Secret-conditioned laws, side
+information and repeated observations need separate analysis.
+
+
+9.2     The Fannes Bridge
+The entropy ratio is an information-theoretic quantity; δ is a distance. The bridge between them
+is a continuity inequality, and getting the right inequality matters.
+
+                                                36
+CHAPTER 9. THE MARGINAL SCALE                                                                       37
+
+
+                    Table 9.1: Three ways to reduce δ, and what each costs.
+       Lever              Mechanism                                     Cost
+       Noise injection    mix in filler queries, fraction 1 − ρ         bandwidth
+                          K(x) ∝ D(x) encodings per value
+                                                                              P
+       Multiplicity                                                     space, x K(x) tokens
+       Granularity        encode tuples jointly (entanglement p)        space O(|Y |p )
+
+
+Proposition 9.2 (The Fannes bridge). Let Q be a distribution on a specified set of size N ≥ 2,
+and let δ = TV(Q, U ) for the uniform law U on that same set. Then
+
+                                                                      δ log2 (N − 1) + h2 (δ)
+          H(Q) ≥ log2 N − δ log2 (N − 1) − h2 (δ),          e≥1−                              .
+                                                                               log2 N
+
+In particular e ≥ 1 − δ − h2 (δ)/ log2 N . Here h2 is binary entropy, with 0 log2 0 = 0.
+
+    The Fannes–Audenaert continuity inequality compares entropies on a common finite alphabet.
+Since H(U ) = log2 N , subtracting its continuity bound gives the first inequality; log2 (N − 1) ≤
+log2 N gives the looser form. The deficit contains a term linear in δ and a binary-entropy
+correction; the entire bound is not a linear function. It bounds token entropy, without identifying
+it with semantic uncertainty.
+Remark 9.3 (A specified binary test). For equal prior probabilities and observation laws P0 , P1 ,
+optimal binary testing accuracy is (1 + TV(P0 , P1 ))/2. Setting that distance to δ is justified
+only when these are the actual laws being compared. TV(Q, Uim ) does not automatically equal
+the real-versus-filler test distance, especially if filler is drawn from the ambient bit space or the
+observer sees more than one token.
+
+
+9.3     Three Levers for Delta
+If δ is the lever and e the payoff, the question is how to drive δ down. There are three constructions,
+and each pays in a different currency (Table 9.1).
+
+Noise injection. Pad the query stream with filler drawn uniformly from im(enc), so that a
+real token (with law Q induced by D) appears with probability ρ and filler with probability
+1 − ρ. The observed token distribution is then the mixture ρQ + (1 − ρ)Uim , and its entropy is
+the entropy of that mixture,                                
+                                 Hmix = H ρQ + (1 − ρ)Uim ,
+which rises toward H ∗ as ρ → 0. This is the quantity the untrusted machine actually sees, and it
+is not the source-plus-label sum h2 (ρ) + ρH(Q) + (1 − ρ)H ∗ that one might write down: that
+sum is the joint entropy of the token with the real-or-filler label, a label the untrusted machine
+never observes, so it over-counts the token entropy by H(B | C), the conditional entropy of the
+hidden real/filler label B given the observed token C, and is only an upper bound. The cost is
+that filler consumes bandwidth. For a differentiable finite family Qθ and parameter-independent
+filler U , the mixture’s Fisher information is
+                                             X        (∂θ Qθ (c))2
+                               Jρ (θ) = ρ2                              .
+                                             c   ρQθ (c) + (1 − ρ)U (c)
+CHAPTER 9. THE MARGINAL SCALE                                                                                 38
+
+This is generally not ρ2 J1 (θ): the denominator changes. The formula assumes a scalar parameter
+and positive denominators; fixed positive filler on a finite alphabet gives an O(ρ2 ) small-ρ regime
+when the derivatives are finite. It is not a universal dilution factor for every observation or
+parameter model.
+
+Multiplicity. Assign each value K(x) ∝ D(x) encodings, the homophonic prescription of
+Definition 4.2: frequent values get more representations, so the per-token frequency D(x)/K(x)
+flattens and Q approaches uniform on the enlarged support. The direction is the one the historical
+                                                                                        P
+record inverted; more demand earns more tokens, not fewer. The cost is space, the x K(x)
+tokens the support must hold.
+
+Granularity. Encode several values as one unit, raising the entanglement p of Remark 7.4.
+This changes the joint token distribution rather than only the marginals, potentially changing
+observable correlations, at a space cost exponential in p. It is the lever that reaches past the
+marginal scale, which is exactly why its full payoff is compositional, the subject of the next
+chapter.
+
+
+9.4      A Worked Case Study
+A small computation fixes the measure, and the paper’s full case study fixes the magnitude.
+
+Example 9.4 (Reading the entropy ratio). Take a populated support of four tokens, so H ∗ =
+log2 4 = 2 bits, and a skewed token distribution Q = (0.5, 0.25, 0.15, 0.10). Its entropy is
+H(Q) ≈ 1.74 bits, so the entropy ratio is e ≈ 1.74/2 ≈ 0.87: the stream carries 87% of the
+uniform ceiling, and the gap measures marginal nonuniformity. The total variation to uniform
+is δ = TV(Q, Uim ) = 0.25, and Proposition 9.2 guarantees e ≥ 1 − 0.25 − h2 (0.25)/2 ≈ 0.34, a
+conservative floor the actual 0.87 clears comfortably. Applying multiplicity, K ∝ D, splits the
+heavy tokens and flattens Q toward uniform, pushing e toward 1.
+
+   At scale the effect is substantial. On a 20-newsgroups encrypted search workload, the Entropy
+Ratio paper drives e from about 0.72 on the raw construction to about 0.94 under homophonic
+multiplicity combined with noise injection, at roughly 1.05× the space and 1.5× the bandwidth.1
+The marginal scale, in other words, is not only measurable but tunable: a designer can buy a
+known increase in entropy ratio for a known price in space and bandwidth.
+
+
+9.5      Notes and Provenance
+The entropy ratio, the Fannes bridge, and the three reduction constructions are the Entropy Ratio
+paper’s, summarized here under this part’s state-and-point posture; the proofs are in [Tow26h].
+Four of the book’s mathematical landmines are carried in this chapter and are worth recording as
+such: the bridge is Fannes-Audenaert, with a binary-entropy term and a term proportional to δ,
+not a quadratic Pinsker bound; the homophonic prescription is K(x) ∝ D(x), not its inverse; the
+noise-injection entropy is the mixture entropy H(ρQ + (1 − ρ)Uim ), not the source-plus-label sum;
+and the entropy ratio is normalized by H ∗ = log2 |im(enc)|, image-relative, not by the ambient n.
+   1
+     The case-study figures, computed with the mixture entropy H(ρQ + (1 − ρ)Uim ) above and verified numerically,
+are Table 4 of [Tow26h].
+CHAPTER 9. THE MARGINAL SCALE                                                               39
+
+The binary-testing qualification of Remark 9.3 requires actual hypothesis-conditioned laws. The
+next chapter records why an ordinary histogram rate does not prove latent semantic recovery.
+Chapter 10
+
+The Compositional Scale
+
+Shared observations can reveal statistical dependence, but estimating a visible histogram is not the
+same as recovering its semantic labels. This chapter corrects the June draft’s unconditional latent-
+recovery claim. The partition-learning step remains unproved and its sample cost uncharged.
+
+
+10.1      Three Ways Operations Leak
+An active observer may explore operations on one token, compare instances, or collect shared-
+input output pairs. These are different observations and need different assumptions. Chapter 8
+now bounds only an explicitly bounded transcript alphabet; orbit size alone is insufficient.
+   The companion Cipher Maps paper [Tow26c] proposes a multi-instance coincidence calculation
+1 − 21 y α(y)t . Its applicability requires its precise hypothesis test, priors, independent instance
+      P
+
+laws and acceptance regions. This pass has not re-established those conditions for the book’s
+constructions. Neither that expression nor randomized encodings supply a universal defense
+against an unspecified observer.
+
+
+10.2      The Joint-Recovery Rate
+If two outputs are exact deterministic injective encodings of f1 (X) and f2 (X), then relabeling
+preserves mutual information:
+
+                               I(fˆ1 (C); fˆ2 (C)) = I(f1 (X); f2 (X)).
+
+This restricted fact does not extend automatically to approximate maps or multiple-representation
+outputs with additional correlated randomness. Even in the injective case, an observer can
+estimate an unlabeled table without knowing which semantic value names its rows and columns.
+Remark 10.1 (Conditional histogram estimation; latent recovery unresolved). For m = |Y1 ||Y2 |
+known observable cells and independent identically distributed observations, ordinary discrete-
+distribution estimation has sample scale m/ξ 2 for total-variation error ξ at fixed confidence in
+the nondegenerate regime. The empirical estimator estimates those cells. Interpreting them as
+named semantic outcomes requires a supplied or learned partition. No general proof or cost for
+learning that hidden partition is provided here. The June theorem claiming unconditional latent
+recovery at Θ(m/ξ 2 ) is withdrawn.
+
+
+
+                                                 40
+CHAPTER 10. THE COMPOSITIONAL SCALE                                                          41
+
+
+            Table 10.1: Observations and the assumptions their analysis requires.
+    Observation               Required distinction
+    Operations on a token full labeled transcript versus reachable token set
+    Coincidences across in- specified test and joint instance/key law
+    stances
+    Shared-input pairs      observable cells versus hidden semantic partition
+
+
+   For example, even exact canonical outputs can identify a table only up to unknown relabelings
+without anchors that associate tokens with meanings. Multiple representations may require
+grouping several observed tokens into one latent value, an additional identification problem.
+Remark 10.2 (Scope of the lower-bound method). Assouad’s method can establish dimension-
+dependent minimax lower bounds for ordinary distribution estimation. Its applicability to an
+observable histogram does not prove a reduction from the cipher observer’s data to a latent
+semantic table. Small-sample regimes must truncate risks at their maximum; bounds growing
+above one are not valid TV-risk lower bounds.
+
+
+10.3     Why No Single Parameter Suffices
+Remark 10.3 (Different quantities). A small δ gives high support-relative token entropy, as in
+Proposition 9.2. It does not by itself bound I(X; V | Z) for a semantic variable and a system
+transcript. Conversely, a histogram sample bound does not determine secrecy without specifying
+what its cells mean and what the observer already knows.
+   The former assertion that no map parameter could affect latent recovery relied on the
+unproved reduction and is withdrawn. A complete analysis must fix the key/artifact law, query
+law, observer information, errors and representation randomization together.
+
+
+10.4     System-Level Defenses
+Limiting observations, changing encoding granularity and mixing in filler are possible design
+choices, not established universal defenses. A hidden mixture label changes the observation
+law; repeated samples can still separate distinct fixed laws. The Fisher-information dilution
+calculation requires the mixture and parameter model in which it was derived. Any operational
+claim must charge bandwidth, storage, retained encodings and partition-learning information
+under the same experiment.
+
+
+10.5     Notes and Provenance
+The June presentation summarized [Tow26h] and treated its latent-recovery claim as established.
+This revision withdraws that inference. It retains the distinction between marginal laws and
+joint observations, without certifying the deeper claims of that companion draft. A reference to
+a proof location is not an audit of that proof’s assumptions.
+   Part V
+
+Constructions
+
+
+
+
+      42
+Chapter 11
+
+Hash-Based Constructions
+
+The abstract parts specified cipher maps without building one. This part builds them, three ways,
+and the first is the canonical one: a batch construction backed by a perfect hash function. It
+realizes the acceptance predicate of Section 5.2 directly, hits the space bound of Proposition 5.3,
+and exists as running code, the trapdoor_maps library that backs the experimental claims of
+the companion papers. This chapter shows the realization concretely and leans on Part II for the
+abstraction it instantiates.
+
+
+11.1      The Perfect-Hash Backend
+The seed-searched batch strategy of Section 5.1 has a natural realization in a minimal perfect
+hash function. A minimal perfect hash for the in-domain set X maps its |X| keys to |X| distinct
+slots with no collisions, and an array of those slots holds, for each key, the codeword of its value.
+The cipher map fˆ is then three concrete steps: hash the input token to a slot, read the codeword
+stored there, return it. Decoding inverts the codeword to a value; a token that hashes to a slot
+whose codeword it does not match decodes to ⊥.
+    The seed is the hash’s parameter, and the batch search is the search for a seed under which
+every in-domain key lands in a slot holding a codeword in the correct acceptance region A(f (x))
+of Definition 5.1. When such a seed is found the construction is correct on all of X; tolerating a
+small error budget η lets the search stop sooner, accepting that a few keys miss their region. The
+library realizes exactly this: a perfect-hash backend over the key set, the codeword array, and the
+seed search, with the value codec choosing how the slots partition into acceptance regions. It is
+the implementation of record for the constructions the book has been describing in the abstract.
+
+
+11.2      HashSet and the Entropy Map
+One backend yields two instantiations, distinguished by their acceptance partition (Table 11.1).
+    The HashSet is the membership construction, f : X → {0, 1}. Its partition has a single accept
+region: a token decodes to “member” when it hashes to a slot holding the member codeword,
+and to ⊥ otherwise. It is perfectly correct in one direction, η = 0, every true member is found,
+because the perfect hash places it; the only error is the false-positive rate ε, a non-member token
+that happens to hash into a member slot.
+
+
+
+
+                                                 43
+CHAPTER 11. HASH-BASED CONSTRUCTIONS                                                            44
+
+
+                  Table 11.1: Two instantiations of the perfect-hash backend.
+          Construction    Latent f      Acceptance partition      Parameters
+          HashSet         X → {0, 1}    one member region         η = 0, FPR ε, µ ≤ 1
+          Entropy map     X→Y           |A(y)| ∝ Pr[f (X) = y]    η tunable, µ = H(Y )
+
+
+Example 11.1 (The watchlist as a HashSet). The watchlist S = {alice, carol} of Example 3.4
+is built as a HashSet over the four names: the perfect hash places alice and carol in member
+slots, bob and dave in non-member slots, and the structure is the slot array. A query hashes
+a name to its slot and reads membership: alice resolves to “yes” with certainty (η = 0), and a
+random 12-bit probe lands in a member slot only with probability ε ≈ 10−3 , the noise floor of
+Example 3.4. The abstract membership map of Part II is now an array and a hash.
+    The entropy map is the general construction, f : X → Y . Its partition has a region A(y) per
+value, sized |A(y)| ∝ Pr[f (X) = y] as Section 5.2 prescribed, so that common answers get large
+regions. It carries a tunable error budget η > 0, traded against build time, and its per-element
+value cost is the entropy µ = H(Y ). Where the HashSet answers one bit, the entropy map
+answers an arbitrary value, at the Shannon-optimal space.
+
+
+11.3     Correctness and Space, Realized
+The abstract parameters become measured quantities in the backend. The correctness budget η
+of Definition 4.4 is the Bernoulli false-negative rate of the underlying approximate-set model: the
+fraction of in-domain keys the seed search failed to place correctly, deterministic once the seed
+is fixed. The realized space per element meets the duality of Proposition 5.3, − log2 ε + H(Y )
+bits, the hiding term set by how small a false-positive rate the slots enforce and the value
+term by the entropy of the output, and the Bernoulli hash construction is what achieves that
+information-theoretic floor rather than merely approaching it.
+     The one cost the abstraction hid is the search itself. A stricter budget, a smaller η, demands
+a seed that satisfies more constraints, and the expected number of seeds tried grows accordingly;
+this is the price the batch strategy pays up front for its near-optimal space and its tunable
+accuracy. The library exposes the trade directly: ask for higher correctness and the build
+takes longer, ask for a looser budget and it finishes sooner with a slightly larger error set. The
+engineering knob is exactly the η-versus-build-time trade the abstract account named.
+
+
+11.4     Notes and Provenance
+The perfect-hash batch construction, the HashSet and entropy-map instantiations, and the
+space-accuracy realization are the cipher-maps paper’s §6 [Tow26c], made concrete here against
+the trapdoor_maps library that implements them; the chapter realizes what Section 5.2 and
+Proposition 5.3 specified rather than re-deriving it. The identification of η with the Bernoulli
+false-negative rate is the hinge to the error theory of the Bernoulli model, which supplies the
+false-positive and false-negative accounting the seed search trades against. The next chapter
+turns to a construction of a wholly different character, linear-algebraic rather than searched,
+where the frequency-hiding the entropy map buys with multiplicity comes instead from the
+structure of a GF(2) system.
+Chapter 12
+
+GF(2)-Linear Retrieval
+
+Linear retrieval returns the requested value on stored keys, but its correctness guarantee does not
+fix the law on nonmembers. This revision withdraws the June draft’s claim that native Ribbon
+nonmember outputs are uniform on the stored codeword span and therefore hide frequencies
+under arbitrarily many queries.
+
+
+12.1     Retrieval Without a Membership Gate
+A retrieval structure returns a value for every key. Stored-key correctness constrains those
+keys; it leaves other answers unconstrained. Totality alone does not make real and filler queries
+statistically indistinguishable.
+
+
+12.2     The Fixed-Build Nonmember Law
+Fix a built table A with r rows of w bits. A query q induces a coefficient vector a(q) ∈ GF(2)r ,
+and the returned word is a(q)T A. Specify a query distribution ν conditional on this build and on
+the selected nonmember experiment.
+
+Proposition 12.1 (Conditional pushforward law). For a fixed build and query law,
+                                                X
+                            Pr[B = b | A] =              Pr [a(q) = a | A].
+                                                         q∼ν
+                                              a:aT A=b
+
+The output is supported on the row span of A. Uniformity on that span requires equal total
+coefficient mass in each fiber of a 7→ aT A.
+
+Proof. Partition queries according to their coefficient vector and sum the masses of vectors
+producing b.
+
+    Uniform coefficients on all of GF(2)r are sufficient, because a linear map has equally sized
+fibers. Native banded queries need not have that law. The row span of a built solution table also
+need not equal the span of the stored payloads when free rows are randomized. Randomness
+over builds or secret seeds does not by itself give the fixed-build repeated-query law.
+
+
+
+
+                                                 45
+CHAPTER 12. GF(2)-LINEAR RETRIEVAL                                                             46
+
+
+                Table 12.1: What the two mechanisms actually establish here.
+    Mechanism                       Supported scope
+    Homophonic multiplicity         flattening of a specified marginal token law
+    Linear retrieval and codec      fixed-build pushforward; rank statement conditional on
+                                    a uniform source
+
+
+12.3     The Rank Threshold
+Remark 12.2 (Conditional rank calculation). Suppose, as an explicit idealized assumption, B is
+uniform on a specified binary subspace W , and a balanced codec uses a linear projection onto k
+class bits. Then the class output is uniform on the image of that projection, and every one of
+the 2k classes is reached exactly when rank(Π|W ) = k. This is an algebraic statement under the
+uniform-source assumption, not a proof that native Ribbon queries satisfy that assumption.
+   Rank controls attainable classes, but support alone does not determine their probabilities
+under a nonuniform coefficient law. The earlier native “full control” and cogirth-to-privacy
+consequences require a separate construction-specific justification and are not asserted here.
+
+
+12.4     Repeated Queries and Frequency Hiding
+Even a small one-query distance does not give a scale-independent bound for many observations.
+For independent samples, a coupling gives TV(P ⊗t , Q⊗t ) ≤ min{1, t TV(P, Q)}; distinct fixed
+laws can become distinguishable as t grows. Adaptive queries require their own joint-law analysis.
+The June arbitrary-query hiding assertion is withdrawn, rather than repaired by a one-query
+deviation term.
+    The corrected codec successor reports a bounded frozen-profile experiment, not arbitrary-
+histogram recovery or deployed-system impact. Its fixed-build zero-filled and randomized-free-
+word comparisons do not establish universal hiding. The original-cohort assignment-moment
+discrepancy remains a limitation. Randomizing free variables is established prior practice, not a
+novel defense claimed by this book.
+
+
+12.5     Notes and Provenance
+The June companion [Tow26e] is a historical draft whose native uniform-span inference is
+superseded. The corrected successor is preserved with source pins and version boundaries in the
+shared correction dossier named in the frontmatter. Its submission status is not acceptance or
+external validation. This chapter’s pushforward identity is elementary; no replacement native
+privacy theorem is supplied. Original Ribbon stored-key correctness is not refuted by correcting
+our overextension of it.
+Chapter 13
+
+Rekeying, Closures, and Programs
+
+The two preceding chapters built cipher maps. This one builds with them: it shows that a single
+abstraction, the cipher closure, carries not only values and functions but data structures, the
+secret itself, and whole programs. The chapter folds three strands of the program, rekeying,
+cipher data structures, and program realization, around that one idea, and where each meets
+a limit, the limit is one the book has already proved. Control flow runs into the sum-type
+impossibility of Theorem 7.3; sequential data may leak through visible traversal behavior, which
+needs its own transcript analysis. The constructions are summarized from three companion
+drafts.
+
+
+13.1      The Cipher Closure
+Everything the untrusted machine handles in this framework has the same shape: it carries a
+hidden secret and exposes an interface that operates on bit strings. That shape has a name.
+Definition 13.1 (Cipher closure). A cipher closure is a procedure that captures a trapdoor
+secret and exposes an operation interface over bit strings, with the secret accessible only through
+that interface. A cipher value (Remark 3.3), a cipher map, and a cipher data structure are all
+cipher closures, differing only in which interface they expose.
+    The view is the closures-as-data-structures lens of structured programming, applied to
+trapdoor computing: a closure is data that carries behavior, and in this setting the captured
+datum is the secret. It unifies the objects of the book. A cipher value is a closure whose interface
+is “decode me” (under the trapdoor); a cipher map is a closure whose interface is “apply me to a
+token”; a cipher data structure, as the next section shows, is a closure whose interface is a set of
+operations folded into one map. The secret is captured in every case, and operated on, in the
+case of rekeying, by yet another closure.
+
+
+13.2      Code Is Data, Data Is Code
+The closure makes precise a duality between cipher code and cipher data that runs throughout
+the framework.
+    Data is code. A cipher data structure, a pair, a list, a map, is realized as a single cipher map.
+Its operation interface, the projections of a pair, the head and tail of a list, is folded into a query
+tag: the untrusted machine presents a tag naming the operation alongside the structure, and the
+
+                                                  47
+CHAPTER 13. REKEYING, CLOSURES, AND PROGRAMS                                                        48
+
+one cipher map dispatches on the tag to the right behavior. This is the dispatch pattern, and it
+turns a data structure into a function, realizing data as code. Sequential structure is carried a
+second way, by a designed orbit: a list is encoded so that applying a hash-chain map repeatedly
+walks from one element to the next, the structure living in the shape of an orbit under that map.
+Remark 13.2 (Designed orbits leak length). If a traversal has distinct per-occurrence states and
+an observer-recognizable terminal condition, its visible stopping time can reveal length. Orbit
+size alone does not establish either condition or bound the full transcript. The companion draft’s
+payload-only recurrence ki+1 = ki ⊕ h(yi ) fails for repeated payloads: the sequence [a, a, b], b ̸= a,
+forces k2 = k0 , so a deterministic lookup at k2 returns a again. This is cancellation for every
+hash, not a rare collision. A repair needs an explicit per-occurrence state design and a correctness
+argument; none is supplied by the orbit lemma.
+   Code is data, in turn, because a cipher map is itself a point of a cipher type, the cipher
+exponential C(A → B) of Section 3.5. A function is a value of a function type, so cipher code is
+cipher data, carried like any other by a cipher map. The closure is the carrier that makes the
+duality symmetric: values, functions, and data structures are all cipher closures, and the cipher
+map is the universal vehicle for all of them.
+
+
+13.3      Rekeying
+If the secret is just another captured datum, it can be operated on, and the operation that
+matters in practice is rotating it. Real systems change keys, share data across trust boundaries,
+and retire old secrets; doing so naively would mean decoding to plaintext and re-encoding under
+the new secret, which defeats the point.
+Remark 13.3 (Rekeying is a cipher map). Cipher rekeying maps a cipher value encoded under one
+secret to a cipher value encoded under another, preserving the latent value, without decoding.
+When the trusted machine knows both secrets it constructs the rekeying transformation as a
+cipher map; once built, the untrusted machine applies it to any cipher value, rotating the key
+blindly. The transformation is natural in the categorical sense: rekeying commutes with the
+cipher operations, so a re-keyed value behaves under the algebra exactly as the original did.
+Rekeying is then one instance of the closure principle, a closure that transforms the captured
+secret of another closure.
+    The finite translation construction is described in [Tow26d]. Its June chain-entropy guarantee
+is not endorsed here. Distinct secrets need not be independent: for uniform two-bit X = (U, V ),
+encodings (U ⊕ K, V ) under distinct correlated one-bit masks K and K ⊕ 1 both expose V .
+More generally the joint key, table and transcript law must be specified before bounding residual
+entropy; merely counting distinct secrets does not suffice. Retained tables and update history also
+belong to the observer’s information. This pass does not prove a strengthened independent-key
+theorem.
+
+
+13.4      Programs as Cipher-Map Compositions
+The most ambitious use of the closure is to realize an entire program as a composition of cipher
+maps the untrusted machine runs blindly. Two difficulties shape what is possible, and both are
+limits the book has already established.
+CHAPTER 13. REKEYING, CLOSURES, AND PROGRAMS                                                   49
+
+    The first is that ciphering is infectious. Cutting a program at one node, deciding to cipher
+that node’s output, forces every node that consumes the output to be ciphered too, since it now
+receives a cipher value, and every sibling input that must be combined with it as well. The
+ciphered region is therefore upward-closed toward the root, and a single cut can cipher an entire
+single-rooted program. There is no local ciphering; the decision propagates.
+Remark 13.4 (Control flow is sum-type dispatch). The second difficulty is control flow, and
+it is the sum-type impossibility of Theorem 7.3 wearing operational clothes. Branching on a
+cipher Boolean is untrusted dispatch on a sum type: the conditional must choose a handler as a
+function of a hidden tag. By Theorem 7.3 it cannot both hide the tag and dispatch, so a ciphered
+conditional faces exactly two options. It can expose which branch ran, letting the untrusted
+machine read the tag and run only the taken branch, cheap but leaking the test; or it can hide
+which branch ran, evaluating both branches and combining them by a fused eliminator, paying
+for both branches. This avoids direct branch selection but does not itself prove secrecy of the
+entire transcript. There is no third option, because the theorem forbids it. The cost of oblivious
+control flow is the price of the sum-type wall.
+    The full account of where to cut, how the ciphered region propagates, and how control flow
+is compiled is the program-construction paper’s [Tow26f]; here the realization closes the arc of
+the book. The abstract composition theorem of Theorem 4.7 promised that cipher maps chain;
+this chapter shows what chaining a whole program costs, and that its two hard costs, infectious
+ciphering and oblivious branching, are consequences of properties, totality and the sum-type
+impossibility, that the earlier parts proved.
+
+
+13.5     Notes and Provenance
+The cipher closure and the code-data duality are the closures paper’s [Tow26b]; rekeying is
+[Tow26d]; the program realization is [Tow26f]. The chapter’s contribution as a chapter is to show
+the three as one: the cipher closure subsumes values, maps, data structures, and the secret, and
+the limits the program realization meets are not new obstructions but the orbit-closure leakage
+of Chapter 8 and the sum-type impossibility of Chapter 7, now read operationally. With this
+chapter the constructions of Part V are complete: a hash-based batch construction, a GF(2)-linear
+retrieval structure, and the closure machinery that carries data structures, keys, and programs.
+What remains is the frontier, the problems these constructions leave open, which is Part VI.
+ Part VI
+
+Frontiers
+
+
+
+
+    50
+Chapter 14
+
+Open Problems and the Next
+Program
+
+A book that builds a framework owes a closing account of what the framework does not yet do.
+This chapter is that account, and it is deliberately a roadmap rather than a results chapter: it
+collects the problems the preceding parts left open, places the framework in the field that has
+grown up around it, and sketches the next program of original research. The thread that started
+in Section 1.3, that confidentiality should be measured rather than assumed negligible, ends here
+as a research agenda.
+
+
+14.1      The Internal Frontiers
+The sharpest open problems are the ones the framework raises about itself. Several were flagged
+in place as the chapters passed them.
+     The first task is to repair the observation model, not to tighten an established orbit-size
+bound. Theorem 8.3 now bounds an explicitly specified transcript alphabet; the full-view orbit
+inference is withdrawn. Latent semantic partition learning in Remark 10.1 remains unproved.
+Native query laws must be checked against fixed builds, as in Proposition 12.1. Repeated-payload
+list correctness, key correlations, retained tables and recognizable stopping conditions also require
+resolution. These are correctness and release blockers, not merely optional extensions.
+
+
+14.2      The Field Arrives
+The framework should be compared with searchable encryption, quantitative information flow,
+probabilistic data structures and private inference using matched observer models and costs.
+The June survey is a starting point for that comparison, not a verification of novelty or external
+validation. Claims that the field has converged on this program or that its strongest privacy
+theorems are established are not endorsed by this correction.
+
+
+14.3      The Next Program
+A bounded next goal is a reproducible, corrected tutorial edition. Its value can be synthesis
+and explicit construction limits without a claim of foundational novelty. Native linear retrieval
+
+
+                                                 51
+CHAPTER 14. OPEN PROBLEMS AND THE NEXT PROGRAM                                                  52
+
+
+                     Table 14.1: Tasks before a corrected research release.
+    Task                                Required evidence
+    Full-view analysis                  specified joint observer/key/artifact experiment
+    Semantic recovery                   proved partition identification, or an explicit limi-
+                                        tation
+    Native retrieval                    fixed-build query-law tests and versioned controls
+    Construction dependencies           repeated-value correctness and key-correlation audit
+    Release packet                      pinned source, reproduction, licenses and verified
+                                        citations
+
+
+should be studied under its actual query and build law, not promoted from a rank calculation to
+a universal privacy result.
+   Adaptive multiplicity under drift remains a possible subsequent experiment. Its retained-
+encoding storage cost and update observations must be charged before claiming a privacy
+improvement or a novel contribution.
+
+
+14.4       A Closing Word
+Cipher maps organize total computation on encoded values and several useful construction
+questions. Marginal flatness, correctness and semantic secrecy remain distinct. A designer
+needs a supported bound for the actual observer, including its repeated observations, rather
+than a scalar proxy. The present draft records those limits while preserving the program’s
+trusted/untrusted quantitative-information setting.
+
+
+14.5       Notes and Provenance
+The June roadmap depended on native structural frequency hiding and a full-view orbit bound
+that this revision withdraws. This revised agenda makes no theorem, novelty or publication-
+readiness claim. The dated frontmatter correction and shared dossier identify the bounded repair
+and the dependencies still awaiting review.
+Appendix A
+
+A Bernoulli Error-Theory Primer
+
+The book uses, at several points, an error model it does not develop: the correctness parameter
+η is identified with a false-negative rate, errors are asserted to compose multiplicatively, and
+the space bound − log2 ε + H(Y ) is attributed to an information-theoretic argument. All three
+come from the Bernoulli model of approximate sets and maps, a separate family of papers. This
+appendix gives the minimum needed to make the book self-contained on those points and points
+to the papers for the rest.
+
+
+A.1      The Approximate-Set Model
+A Bernoulli set is an approximate membership test: a structure that, queried with an element,
+answers “in” or “out” correctly most of the time. Two error rates characterize it. The false-positive
+rate α is the probability that a non-member is reported as a member; the false-negative rate β is
+the probability that a member is reported as a non-member. (This α is the Bernoulli false-positive
+rate, a different quantity from the acceptance probability α(y) = |A(y)|/2n of Definition 5.1; for
+a HashSet the two are related, the false-positive rate being close to the noise-decode probability
+ε = y α(y).) Together they are a 2 × 2 confusion matrix, a noisy channel from the latent
+     P
+
+membership bit to the reported one:
+                                        reported in reported out
+                               truly in    1−β           β
+                              truly out     α          1−α
+
+A Bloom filter is the familiar instance, with β = 0 (no false negatives) and a tunable α; the
+hash-based cipher map of Chapter 11 is another, and the two error rates are exactly the cipher
+map’s parameters seen from the error side.
+
+
+A.2      The Two Axioms
+What makes the model tractable, and what the book’s composition results rest on, is that the
+errors of different elements are independent. The Bernoulli model assumes two things: that each
+element’s error is statistically independent of every other’s (element-wise independence), and that
+the error rates do not depend on which other elements were queried (conditional independence
+of block error rates). Under these axioms the joint behavior of m elements does not require an
+exponential joint confusion matrix; it factors.
+
+                                                 53
+APPENDIX A. A BERNOULLI ERROR-THEORY PRIMER                                                    54
+
+      Kronecker factorization. Under the two axioms, the joint confusion matrix for m
+      elements is the tensor (Kronecker) product of the m per-element channels.
+
+   The consequence is the one the book uses repeatedly: a quantity that would otherwise need
+Θ(2m ) joint parameters needs only the 2 per element. This is why composition is predictable
+rather than intractable, and it is the formal content behind the Bernoulli Axiom named among
+the book’s core principles.
+
+
+A.3     The Connection to Cipher Maps
+Three of the book’s results are Bernoulli results in cipher-map clothing.
+    First, correctness is a false-negative rate. For the batch hash construction of Chapter 11,
+the correctness parameter η of Definition 4.4 is exactly the Bernoulli false-negative rate β: the
+fraction of in-domain elements whose hash does not land in the correct codeword region. The
+error budget the seed search trades against is the FNR of the underlying approximate set.
+    Second, composition multiplies. The composition theorem Theorem 4.7, ηtotal ≤ 1 − i (1 − ηi ),
+                                                                                        Q
+
+is the Bernoulli composition closure theorem: under element-wise independence, the probability
+that a chain of m approximate tests all succeed is i (1 − ηi ), and the chain errs with the
+                                                        Q
+
+complementary probability. The inequality, rather than equality, is the book’s own refinement (a
+stage error can be masked downstream); the multiplicative survival core is the Bernoulli model’s.
+    Third, space meets an entropy bound. The duality Proposition 5.3, − log2 ε + H(Y ) bits per
+element, is derived in the Bernoulli entropy analysis as an information-theoretic lower bound and
+achieved by the Bernoulli hash-function construction: the − log2 ε term is the cost of separating
+signal from a noise floor of density ε, and the H(Y ) term is the source-coding cost of the value
+distribution.
+
+
+A.4     Further Reading
+The full theory, false-positive and false-negative accounting, the confusion matrix algebra, the
+composition closure theorem, the entropy and space bounds, and the extension to approximate
+maps and algebraic types, is developed in the Bernoulli paper family [Tow26g]: the set model,
+the composition theorem for set operations, the approximate-map model, the space-optimal hash
+construction, and the entropy and space complexity of random approximate sets. This appendix
+has taken from it only the three results the book leans on; the rest stands on its own.
+Appendix B
+
+Notation Reference
+
+The symbols used throughout the book, collected. They match notation.sty and the reconciled
+spine’s notation table; where a symbol is introduced in the text, the defining location is given.
+
+
+B.1     Objects and Spaces
+    Symbol            Meaning                                              Introduced
+    {0, 1} = {0, 1}   the bit alphabet; {0, 1}n is the n-bit token space   Definition 3.2
+    X, Y              latent domain and codomain of f : X → Y              Section 3.1
+    f, g              latent functions                                     Section 3.1
+    fˆ, ĝ            cipher-map approximations of f , g                   Definition 3.2
+    enc, dec          encoder and decoder (trusted machine only)           Definition 3.2
+    s                 the trapdoor secret                                  Definition 3.2
+    im(enc)           populated support: tokens that encode real inputs    Section 3.4
+    A(y)              acceptance region: tokens that decode to y           Definition 5.1
+    F (A)             bit image of a set A (OR of element hashes)          Definition 6.1
+    C(X)              cipher type over X                                   Section 3.5
+    orbitF (c)        orbit closure of c under operations F                Definition 8.1
+    W                 GF(2) span of stored codewords (codec)               Proposition 12.1
+
+
+B.2     Distributions and Parameters
+
+
+
+
+                                               55
+APPENDIX B. NOTATION REFERENCE                                                                56
+
+
+Symbol         Meaning                                                                     Introduced
+D              query / demand distribution on X                                            Definition 4.2
+Q              observed token distribution (on im(enc))                                    Definition 4.2
+Uim            uniform distribution on im(enc)                                             Definition 4.2
+η              correctness: error rate on in-domain inputs                                 Definition 4.4
+ε              noise-decode probability                                                    Section 3.4
+µ = H(Y )      value-encoding cost                                                         Section 4.5
+δ              representation uniformity: TV(Q, Uim )                                      Definition 4.2
+δ(p)           codec non-member deviation (TV; distinct from δ)                            Chapter 12
+K(x)           multiplicity: number of encodings of x                                      Definition 4.2
+               acceptance probability |A(y)|/2n (ε = y α(y))
+                                                        P
+α(y)                                                                                       Definition 5.1
+α, β           Bernoulli false-positive / false-negative rate (distinct from α(y) above)   Appendix A
+H∗             log2 |im(enc)|, max entropy on the support                                  Definition 9.1
+e = H(Q)/H ∗   entropy ratio (marginal leakage measure)                                    Definition 9.1
+ρ              real-query fraction under noise injection                                   Section 9.3
+p              entanglement (joint-encoding granularity)                                   Section 7.4
+ξ              total-variation accuracy of an estimate                                     Remark 10.1
+n              token bit width                                                             Definition 3.2
+
+
+B.3      Operators
+               Symbol        Meaning
+               TV(P, Q)      total variation distance between distributions
+               H(·)          Shannon entropy; h2 (·) the binary entropy
+               I( · ; · )    mutual information
+               DKL (· ∥ ·)   Kullback-Leibler divergence
+               rank, Π       matrix rank and projection (codec construction)
+               |·|           cardinality of a set
+Appendix C
+
+Proof Locations
+
+This table is a source map, not a certification that every cited proof is valid. The November cor-
+rection withdraws several June consequences. Entries marked conditional require the assumptions
+stated in the revised chapter; unreviewed companion dependencies remain release blockers.
+
+ Result                                   Stated               Proof
+ Composition theorem (Theorem 4.7)        Chapter 4            inline (full short proof)
+ Space-accuracy duality (Proposi-         Chapter 5            inline derivation; tight lower
+ tion 5.3)                                                     bound cited
+ Complement      asymmetry      (Theo-    Chapter 6            inline (pigeonhole)
+ rem 6.3)
+ Conditional transcript-support lemma     Chapter 8            inline; not an orbit-size guarantee
+ (Theorem 8.3)
+ Orbit monotonicity (Theorem 8.2)         Chapter 8            inline sketch; full in [Tow26a]
+ Product trade-off (Proposition 7.1)      Chapter 7            [Tow26a]
+ Sum-type impossibility (Theorem 7.3)     Chapter 7            obstruction inline;       full in
+                                                               [Tow26a]
+ Fannes bridge (Proposition 9.2)          Chapter 9            [Tow26h] (Thm 3.1)
+ Known-cell estimation; latent recovery   Chapter 10           semantic reduction not proved
+ open (Remark 10.1)
+ Coincidence oracle (1 − 21 y α(y)t )
+                           P
+                                          Chapter 10           [Tow26c] (Thm 8.2)
+ Fixed-build nonmember law (Proposi-      Chapter 12           conditional statement inline
+ tion 12.1)
+ Rank threshold (Remark 12.2)             Chapter 12           conditional statement inline
+ Bernoulli composition / Kronecker fac-   Appendix A           [Tow26g]
+ torization
+
+   The original assertion that no proof was missing is withdrawn. A citation cannot supply an
+unproved reduction or repair an invalid observation model. The dated frontmatter note and
+shared correction dossier govern the status of these entries. The composition, type, coincidence
+and other dependencies have not received a complete proof audit in this correction pass.
+
+
+
+
+                                               57
+Bibliography
+
+[Alv+20]   Mário S Alvim, Konstantinos Chatzikokolakis, Annabelle McIver, Carroll Morgan,
+           Catuscia Palamidessi, and Geoffrey Smith. The Science of Quantitative Information
+           Flow. Springer, 2020.
+[Cas+15]   David Cash, Paul Grubbs, Jason Perry, and Thomas Ristenpart. “Leakage-Abuse
+           Attacks against Searchable Encryption”. In: Proceedings of the 22nd ACM Conference
+           on Computer and Communications Security. 2015, pp. 668–679.
+[Cur+06]   Reza Curtmola, Juan Garay, Seny Kamara, and Rafail Ostrovsky. “Searchable sym-
+           metric encryption: improved definitions and efficient constructions”. In: Proceedings
+           of the 13th ACM Conference on Computer and Communications Security. 2006,
+           pp. 79–88.
+[Gen09]    Craig Gentry. “Fully homomorphic encryption using ideal lattices”. In: Proceedings of
+           the 41st Annual ACM Symposium on Theory of Computing (STOC). 2009, pp. 169–
+           178.
+[GO96]     Oded Goldreich and Rafail Ostrovsky. “Software protection and simulation on oblivi-
+           ous RAMs”. In: Journal of the ACM 43.3 (1996), pp. 431–473.
+[IKK12]    Mohammad Saiful Islam, Mehmet Kuzu, and Murat Kantarcioglu. “Access pat-
+           tern disclosure on searchable encryption: Ramification, attack and mitigation”. In:
+           Proceedings of the 19th Network and Distributed System Security Symposium. 2012.
+[LP18]     Marie-Sarah Lacharité and Kenneth G Paterson. “Frequency-Smoothing Encryp-
+           tion: Preventing Snapshot Attacks on Deterministically Encrypted Data”. In: IACR
+           Transactions on Symmetric Cryptology 2018.1 (2018), pp. 277–313.
+[NKW15] Muhammad Naveed, Seny Kamara, and Charles V Wright. “Inference attacks on
+        property-preserving encrypted databases”. In: Proceedings of the 22nd ACM Confer-
+        ence on Computer and Communications Security. 2015, pp. 644–655.
+[Sha49]    Claude E Shannon. “Communication theory of secrecy systems”. In: Bell System
+           Technical Journal 28.4 (1949), pp. 656–715.
+[Smi09]    Geoffrey Smith. “On the foundations of quantitative information flow”. In: Founda-
+           tions of Software Science and Computational Structures (FoSSaCS 2009). Springer,
+           2009, pp. 288–302.
+[Ste+13]   Emil Stefanov, Marten Van Dijk, Elaine Shi, Christopher Fletcher, Ling Ren, Xi-
+           angyao Yu, and Srinivas Devadas. “Path ORAM: an extremely simple oblivious RAM
+           protocol”. In: Proceedings of the 2013 ACM SIGSAC Conference on Computer and
+           Communications Security. 2013, pp. 299–310.
+
+
+                                              58
+BIBLIOGRAPHY                                                                                   59
+
+[SWP00]    Dawn Xiaoding Song, David Wagner, and Adrian Perrig. “Practical techniques for
+           searches on encrypted data”. In: Proceeding 2000 IEEE Symposium on Security and
+           Privacy (S&P). IEEE, 2000, pp. 44–55.
+[Tow26a]   Alexander Towell. Algebraic Cipher Types: Confidentiality Trade-offs in Type Con-
+           structors over Trapdoor Computing. Zenodo. 2026. doi: 10.5281/zenodo.20607285.
+           url: https://doi.org/10.5281/zenodo.20607285.
+[Tow26b]   Alexander Towell. “Cipher Closures: Cipher Data Structures and the Code–Data
+           Duality in Trapdoor Computing”. Manuscript. 2026.
+[Tow26c]   Alexander Towell. “Cipher Maps: Total Functions as Trapdoor Approximations”.
+           Manuscript, https://github.com/queelius/cipher-maps. 2026.
+[Tow26d]   Alexander Towell. Cipher Rekeying via Closures. Zenodo. 2026. doi: 10.5281/zenodo.
+           20607283. url: https://doi.org/10.5281/zenodo.20607283.
+[Tow26e]   Alexander Towell. “Codec-Controlled Retrieval: Structural Frequency-Hiding from the
+           Non-Member Channel of XOR Retrieval”. Manuscript, under review (ACM TOPS).
+           2026.
+[Tow26f]   Alexander Towell. “Realizing Cipher Programs: Cut-Point Decomposition and Control-
+           Flow Obliviousness”. Manuscript. 2026.
+[Tow26g]   Alexander Towell. The Bernoulli Data Type: Random Approximate Values over Alge-
+           braic Types. Bernoulli type-theory paper family; see also bernoulli_sets, bernoulli_composition,
+           bernoulli_maps, bernoulli_entropy. 2026.
+[Tow26h]   Alexander Towell. The Entropy Ratio: Quantitative Confidentiality for Trapdoor
+           Computing. Zenodo. 2026. doi: 10.5281/zenodo.20607278. url: https://doi.
+           org/10.5281/zenodo.20607278.
+[Yao86]    Andrew Chi-Chih Yao. “How to generate and exchange secrets”. In: 27th Annual
+           Symposium on Foundations of Computer Science (FOCS). IEEE, 1986, pp. 162–167.
+

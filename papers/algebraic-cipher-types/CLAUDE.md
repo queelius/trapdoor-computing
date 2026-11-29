@@ -70,3 +70,8 @@ What landed across the rounds, in case you need to know why a section looks the 
 - **`~/github/bernoulli/papers/bernoulli_data_type/`**: companion paper on the accuracy side (Kronecker factorization of confusion matrices, error propagation through type constructors). Cited as `[cite:towell2026bernoulli]`.
 - **`../../.archive/algebraic_cipher_types-legacy/`**: the 2019 to 2022 C++ notebook this paper was extracted from. Source of original ideas (cipher Booleans, cipher unions, cipher TM). Archived 2026-04-29; see its `ARCHIVED.md` for provenance and the idea-map. Do not edit; do not build. Companion living roadmap is `../../FUTURE-RESEARCH.md`.
 - **`../maximizing-confidentiality/`**: sibling paper using the entropy-ratio framework. Cited as `[cite:towell2026maxconf]`.
+
+
+## Correction amendment: 15 November 2026
+
+Earlier readiness claims and orbit/tag/chain/universal semantic-recovery implications are superseded by [CORRECTIONS-2026-11-15.md](CORRECTIONS-2026-11-15.md). Read that notice and the shared correction dossier before resuming. The manuscript is not publication-ready; the dated amendment is a bounded repair, not a complete correctness certification.

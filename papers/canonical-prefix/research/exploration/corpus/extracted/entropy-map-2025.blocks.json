@@ -1,0 +1,292 @@
+[
+  {
+    "block": 1,
+    "tag": "p",
+    "text": "The PDF version of this post is available on GitHub ."
+  },
+  {
+    "block": 2,
+    "tag": "p",
+    "text": "The basic theory behind an entropy map is to map values in the domain to values in\nthe codomain by hashing to a prefix-free code in the codomain. We do not store\nanything related to the domain, since we are simply hashing them, and a prefix\nof that hash will be used as a code for a value in the codomain."
+  },
+  {
+    "block": 3,
+    "tag": "p",
+    "text": "We actually allow for many different codes for each value in the codomain, so that,\nfor instance, a code for, say, the value a may be 00 , 01 , 10 , and 11 .\nNotice that we can efficiently decode this as a if the hash is less than 4."
+  },
+  {
+    "block": 4,
+    "tag": "p",
+    "text": "Suppose $\\Pr\\{f(X) = y\\} = p_y$, $X \\sim p_X$, then the optimally space-efficient code,\nassuming a uniform hash function $h$, is to assign prefix-free codes for $y$ whose\nprobability of being mapped to by $h$ sums to $p_y$. In this case, the expected\nbit length is given by"
+  },
+  {
+    "block": 5,
+    "tag": "p",
+    "text": "which if we imagine sampling $x$ from $\\mathcal{X}$ with $p_X$ and then mapping to\n$y = f(x)$ and observing the sequence of $y$’s, then the expected bit length is\nthe entropy of the sequence of $y$’s. This is why we call it an entroy map."
+  },
+  {
+    "block": 6,
+    "tag": "p",
+    "text": "If $\\mathcal{X}$ is finite, then we can just imagine implicitly encoding the domain\nand then for each value in the domain, storing the prefix-free code that it maps to,\nwhich has an average bit length of $\\ell$ and a total bit length of $|X| \\ell$."
+  },
+  {
+    "block": 7,
+    "tag": "h2",
+    "text": "Rate distortion: Bernoulli maps"
+  },
+  {
+    "block": 8,
+    "tag": "p",
+    "text": "We can allow rate distortion, too, by failing to code for some of the elements\nproperly. For instance, a popular choice is when one of the values, say $y’$, is extremely common such that, for instance, $p_{y’} > .99$, then we can give it a\nprefix-free code that sums to $p_{y’}$ and then not code for it in the entropy map,\nin which case it will, for some randomly selected $x \\in \\mathcal{X}$, be mapped to\n$y’$ with probability $p_{y’}$ (which is sufficiently large, and can be made as\nclose to $1$ as desired if we wish to trade space for accuracy), and then for the\nremaining values in the domain, code for them correctly (or also allow errors on\nthem, too, but only after trying to find correct codes for each of them)."
+  },
+  {
+    "block": 9,
+    "tag": "h3",
+    "text": "Bernoulli set-indicator function"
+  },
+  {
+    "block": 10,
+    "tag": "p",
+    "text": "For instance, suppose we have a set-indicator function"
+  },
+  {
+    "block": 11,
+    "tag": "p",
+    "text": "where $\\mathcal{A} \\subseteq \\mathcal{X}$, and $\\mathcal{X}$ is a very large set\n(even infinite), then we may assign prefix-free codes for the codomain\nvalue $1$ s.t. a priori, a random hash function hashes an element in $\\mathcal{X}$\nto a prefix-free code for $1$ with probability $\\varepsilon$, where $\\varepsilon$ is\nvery small, e.g., $2^{-10}$."
+  },
+  {
+    "block": 12,
+    "tag": "p",
+    "text": "There are a countably infinite set of random hash functions which hash all\nelements in $\\mathcal{A} \\subseteq \\mathcal{X}$ to prefix-free codes for $1$ and\nall other elements, $\\mathcal{A}’ = \\mathcal{X} \\setminus \\mathcal{A}$, to prefix codes\neither for $0$ or $1$. If we are choosing a random hash function\nthat satisfies this property, then it is expected that $\\varepsilon$ of the\nelements in $\\mathcal{A}’$ will hash to a prefix-free code for $1$, and the\nremaining $1 - \\varepsilon$ will hash to a prefix-free code for $0$."
+  },
+  {
+    "block": 13,
+    "tag": "p",
+    "text": "For any $x \\in \\mathcal{X}$, we can test if $1_{\\mathcal{A}}(x) = 1$ by testing\nif a prefix of $h(x)$ is a prefix-free code for $0$ or $1$, and if it is a code for\n$0$, then we know that it is definitely not a member of $\\mathcal{A}$, but if it is\na code for $1$, then it is a member of $\\mathcal{A}$ with a false positive rate of\n$\\varepsilon$ and a true positive rate $1$, since a randomly drawn element\nin $\\mathcal{A}’$ will hash to $0$ with probability $1 - \\varepsilon$ and\nany element in $\\mathcal{A}$ will map to $1$ with probability $1$ (since we\nexplicitly chose a random hash function that hashes all of the elements in\n$\\mathcal{A}$ to a prefix-free code for $1$)."
+  },
+  {
+    "block": 14,
+    "tag": "p",
+    "text": "It is interesting to note that the entropy map initially frames the problem as a\ncompression problem, but we can also think of it as a rate-distortion problem.\nImplicitly, in the above set-indicator function approximation, we are choosing to\nminimize a loss function in which false negatives are much more costly than false\nnegatives, either because it is unlikely we will test a negative element for\nmembership, or because false positives are not nearly as costly as false negatives,\ne.g., falsely thinking a rustling in the bushes is a tiger (false positive) is much\nless costly than failing to notice a tiger in the bushes (false negative)."
+  },
+  {
+    "block": 15,
+    "tag": "p",
+    "text": "In either case, we call this set-indicator approximation a Bernoulli set-indicator\nfunction, bernoulli<(set<X>, X) -> bool>{ $1_A$ } . This is the function that\nis communicated, not the latent set-indicator function $1_A$."
+  },
+  {
+    "block": 16,
+    "tag": "p",
+    "text": "A randomly chosen random hash function that satisfies (is conditioned on) the\nproperty that it hashes all elements in $\\mathcal{A}$ to a prefix-free code for $1$\nhas the confusion matrix in Table 1."
+  },
+  {
+    "block": 17,
+    "tag": "p",
+    "text": "Table 1: Conditional distribution of Bernoulli set-indicator functions given latent\nset-indicator function on $\\mathcal{X} = \\{a,b\\}$"
+  },
+  {
+    "block": 18,
+    "tag": "table",
+    "text": "latent/observed $1_\\emptyset$ $1_{\\{a\\}}$ $1_{\\{b\\}}$ $1_{\\{a,b\\}}$ $1_\\emptyset$ $(1-\\varepsilon)^2$ $(1-\\varepsilon)\\varepsilon$ $(1-\\varepsilon)\\varepsilon$ $\\varepsilon^2$ $1_{{a}}$ $0$ $1-\\varepsilon$ $0$ $\\varepsilon$ $1_{{b}}$ $0$ $0$ $1-\\varepsilon$ $\\varepsilon$ $1_{{a,b}}$ $0$ $0$ $0$ $1$"
+  },
+  {
+    "block": 19,
+    "tag": "p",
+    "text": "We see that the constraint of no false negatives generates a confusion matrix\nwith a lot of zeros. If we observe bernoulli<set<X>,X) -> bool>{ $1_{\\{a\\}}$ } , then the latent\nset-indicator function is either $1_{\\emptyset}$ or $1_{\\{a\\}}$. Since $\\varepsilon$\nis very small, we can be fairly certain that the latent set-indicator function is\n$1_{{a}}$."
+  },
+  {
+    "block": 20,
+    "tag": "p",
+    "text": "What is the total degrees-of-freedom for a confusion matrix of this type?"
+  },
+  {
+    "block": 21,
+    "tag": "p",
+    "text": "Table 2: Confusion matrix with maximum degrees-of-freedom"
+  },
+  {
+    "block": 22,
+    "tag": "table",
+    "text": "latent/observed $1_\\emptyset$ $1_{\\{a\\}}$ $1_{\\{b\\}}$ $1_{\\{a,b}}$ $1_\\emptyset$ $p_{1 1}$ $p_{1 2}$ $p_{1 3}$ $1-p_{1 1}-p_{1 2}-p_{1 3}$ $1_{{a}}$ $p_{2 1}$ $p_{2 2}$ $p_{2 3}$ $1-p_{2 1}-p_{2 2}-p_{2 3}$ $1_{{b}}$ $p_{3 1}$ $p_{3 2}$ $p_{3 3}$ $1-p_{3 1}-p_{3 2}-p_{3 3}$ $1_{{a,b}}$ $p_{4 1}$ $p_{4 2}$ $p_{4 3}$ $1-p_{4 1}-p_{4 2}-p_{4 3}$"
+  },
+  {
+    "block": 23,
+    "tag": "p",
+    "text": "We see that there are $4 \\times (4 - 1) = 12$ degrees-of-freedom for the confusion\nmatrix in Table 2. For the confusion matrix in Table 1, we have $1$ degrees-of-freedom, since\nwe have $1$ parameter, $\\varepsilon$."
+  },
+  {
+    "block": 24,
+    "tag": "p",
+    "text": "The degree-of-freedom is one way to think about the complexity of a model. The more\ndegrees-of-freedom, the more complex the model. The more complex the model, the more\ndata we need to estimate the parameters of the model, although frequently we already\nknow the parameters of the model, since it may have been specified as a part of the\nalgrorithm that generated the Bernoulli approximation."
+  },
+  {
+    "block": 25,
+    "tag": "p",
+    "text": "The confusion matrix in Tables 1 and 2 represent the conditional distribution of the\nBernoulli set-indicator function given the latent set-indicator function, which we\ndenote by bernoulli<set<X>,X) -> bool> ."
+  },
+  {
+    "block": 26,
+    "tag": "h3",
+    "text": "Boolean Bernoulli as constant function"
+  },
+  {
+    "block": 27,
+    "tag": "p",
+    "text": "How many functions are there of type () -> bool ? There are two, true and false .\nThat is, there are $|\\{true, false\\}|^{|\\{1\\}|} = 2^1 = 2$ functions."
+  },
+  {
+    "block": 28,
+    "tag": "p",
+    "text": "So, we can also think of Boolean values as functions of type () -> bool . Then,\nwhen we apply the Bernoulli model bernoulli<() -> bool> , we get the same result\nas before."
+  },
+  {
+    "block": 29,
+    "tag": "p",
+    "text": "Table 3: Confusion matrix for Bernoulli model applied to Boolean values"
+  },
+  {
+    "block": 30,
+    "tag": "table",
+    "text": "latent/observed true false true $p_{1 1}$ $1-p_{1 1}$ false $1-p_{2 2}$ $p_{2 2}$"
+  },
+  {
+    "block": 31,
+    "tag": "p",
+    "text": "This confusion matrix has a maximum of two degrees-of-freedom, since there are two\nparameters, $p_{1 1}$ and $p_{2 2}$, since we have the constraint that the sum of the\nprobabilities in each row is $1$."
+  },
+  {
+    "block": 32,
+    "tag": "p",
+    "text": "In the binary symmetric channel, $p_{1 1} = p_{2 2}$:"
+  },
+  {
+    "block": 33,
+    "tag": "p",
+    "text": "Table 4: Confusion matrix for Bernoulli model applied to Boolean values"
+  },
+  {
+    "block": 34,
+    "tag": "table",
+    "text": "latent/observed true false true $p$ $1-p$ false $1-p$ $p$"
+  },
+  {
+    "block": 35,
+    "tag": "h3",
+    "text": "Conditional distribution of latent function given observed function"
+  },
+  {
+    "block": 36,
+    "tag": "p",
+    "text": "Once we have an observation, say bernoulli<set<X>,X) -> bool>{x} , what does the\nconfusion matrix tell us? Let’s abstract the problem a bit so we can focus on\nderiving the result."
+  },
+  {
+    "block": 37,
+    "tag": "p",
+    "text": "Let $X$ and $Y$ be random variables.\nAssume that $P(X = x | Y = y)$ is difficult to compute, but $P(Y = y | X = x)$ is\neasy. (This is the case for the confusion matrix. We know the conditional\ndistribution of the observed set-indicator function given the latent set-indicator\nfunction, but we want to know the conditional distribution of the latent\nset-indicator function given the observed set-indicator function, which is not\ndirectly available.)"
+  },
+  {
+    "block": 38,
+    "tag": "p",
+    "text": "Suppose we are interested in $P(X = x | Y = y)$ but we only know $P(Y = y | X = x)$.\nThen, we can use Bayes’ rule to compute $P(X = x | Y = y)$:"
+  },
+  {
+    "block": 39,
+    "tag": "p",
+    "text": "So, to compute $P(X = x | Y = y)$, we need to know two additional things. First, what\nis $P(X = x)$? This is usually a prior. If we know something about the distribution\nof $X$, then encode that information in $P(X = x)$, otherwise we can use an\nuninformed prior, e.g., assign a uniform probability to each possibility."
+  },
+  {
+    "block": 40,
+    "tag": "p",
+    "text": "Second, what is $P(Y = y)$? This is just a normalizing constant that makes the\nconditional distribution of $X$ given $Y$ sum to $1$, but it can be computed\nas follows:"
+  },
+  {
+    "block": 41,
+    "tag": "p",
+    "text": "If $P(X = x)$ is a uniform prior and $|X|$ is finite then $P(X = x) = 1/|X|$.\nCombining this with the above equation, we get:"
+  },
+  {
+    "block": 42,
+    "tag": "p",
+    "text": "So, let’s replace $X$ with the latent set-indicator function x and $Y$ with the\nobserved bernoulli<(set<X>,X> -> bool>{y} . Then, we can compute the conditional\ndistribution of the latent x given the observed bernoulli<(set<X>,X> -> bool>{y} by looking at the confusion matrix in Table 2 and picking out the specific row\nand column of interest and then normalizing by the sum of the column."
+  },
+  {
+    "block": 43,
+    "tag": "p",
+    "text": "For instance, suppose we observe $1_{\\{a\\}}$. Then, we want to know the conditional\nprobability of the latent set-indicator function given the observed set-indicator.\nThe column for $1_{\\{a\\}}$ is $(p_{1 2}, p_{2 2}, p_{3 2}, p_{4 2})’$. The sum of\nthis column is $p_{1 2} + p_{2 2} + p_{3 2} + p_{4 2} = 1$. So, the conditional\nprobability of the latent set-indicator function given the observed set-indicator\nis given by"
+  },
+  {
+    "block": 44,
+    "tag": "p",
+    "text": "where $k$ is the row corresponding to the latent set-indicator function of interest\nand we conditioning on column $2$, the index for the observed set-indicator\nfunction $1_{\\{a\\}}$."
+  },
+  {
+    "block": 45,
+    "tag": "p",
+    "text": "More generally, we have"
+  },
+  {
+    "block": 46,
+    "tag": "p",
+    "text": "where $k$ is the row corresponding to the latent set-indicator function of interest\nand we are conditioning on column $i$, the index for the observed set-indicator\nfunction. If we do this for the four possible observed set-indicator functions for\nTable 2 (confusion matrix with only one degree-of-freedom), we get Table 5."
+  },
+  {
+    "block": 47,
+    "tag": "p",
+    "text": "Table 5: Conditional probability of latent set-indicator function given observed\nset-indicator function"
+  },
+  {
+    "block": 48,
+    "tag": "table",
+    "text": "observed/latent $1_\\emptyset$ $1_{\\{a\\}}$ $1_{\\{b\\}}$ $1_{\\{a,b\\}}$ $1_\\emptyset$ $1$ $0$ $0$ $0$ $1_{{a}}$ $\\varepsilon/(1+\\varepsilon)$ $1/(1+\\varepsilon)$ $0$ $0$ $1_{{b}}$ $\\varepsilon/(1+\\varepsilon)$ $0$ $1/(1+\\varepsilon)$ $0$ $1_{{a,b}}$ $\\varepsilon^2/(1+\\varepsilon)^2$ $\\varepsilon/(1+\\varepsilon)^2$ $\\varepsilon/(1+\\varepsilon)^2$ $1/(1+\\varepsilon)^2$"
+  },
+  {
+    "block": 49,
+    "tag": "p",
+    "text": "The conditional distribution in Table 5 is one way to think about the uncertainty of the\nlatent set-indicator function given the observed set-indicator function. The entropy\nis another way to think about the uncertainty, but we will not compute it here."
+  },
+  {
+    "block": 50,
+    "tag": "p",
+    "text": "We see that when we observe the empty set for a Bernoulli model in which\nfalse negatives are not possible, then we know for certain that the latent\nset-indicator function is $1_\\emptyset$. However, when we observe $1_{\\{a\\}}$,\nwe are uncertain about the latent set-indicator function. We know that it is\neither $1_{\\emptyset}$ or $1_{\\{a\\}}$, but we do not know which one it is. Since\n$\\varepsilon$ is small, it is more much likely to be $1_{\\{a\\}}$ than $1_{\\emptyset}$,\nthough. A similar argument holds for the other two observed set-indicator functions."
+  },
+  {
+    "block": 51,
+    "tag": "h2",
+    "text": "Algorithms"
+  },
+  {
+    "block": 52,
+    "tag": "p",
+    "text": "The simplest algorithm is a one-level hash function evaluation, where we hash the\ndomain values concatenated with some bit string $b$ such that when we decode the values\n$h(x + b)$, $x \\in \\mathcal{X}$, we get a prefix-free code for $y = f(x)$."
+  },
+  {
+    "block": 53,
+    "tag": "h3",
+    "text": "Two-level hash function evaluation"
+  },
+  {
+    "block": 54,
+    "tag": "p",
+    "text": "The more practical solution is a two-level hash scheme. First, we hash each\n$x \\in \\mathcal{X}$ concatented with the same bit string $b$, same as before. However,\nwe use this hash value to index into a hash table $H$ at, say, index $j$. Now, we\nchoose a bit string for $H[j]$ for each $x \\in \\mathcal{X}$ that hashes to $j$ such\nthat $f(x) = \\text{decode}(h(x + H[j]))$."
+  },
+  {
+    "block": 55,
+    "tag": "p",
+    "text": "This way, we can keep the probability\n$p_j = \\prod_x \\Pr\\{ f(x) = \\text{decode}(h(x + H[j]))\\}$ for each $x$ that hashes\nto $j$ more or less constant, independent of the size of the codomain $\\mathcal{X}$,\nby choosing an appropriately-sized hash table $H$."
+  },
+  {
+    "block": 56,
+    "tag": "p",
+    "text": "Since each decoding is an independent Bernoulli trial, we see that\nthe probability that a particular $x$ that hashes to $j$ is decoded correctly is\nthe number of hashes that are a prefix-free code for $f(x)$ divided by the total number of\nhashes (e.g., an $N$ bit hash function has $2^N$ possible values)."
+  },
+  {
+    "block": 57,
+    "tag": "h3",
+    "text": "Oblivious entropy maps"
+  },
+  {
+    "block": 58,
+    "tag": "p",
+    "text": "An oblivious entropy map is just an entropy map where the hash function is\napplied to trapdoors of $\\mathcal{X}$ and the prefix-free codes for $\\mathcal{Y}$\nhave no rythm or reason to them, e.g., a random selection of hash values for each\nvalue in $\\mathcal{Y}$."
+  }
+]

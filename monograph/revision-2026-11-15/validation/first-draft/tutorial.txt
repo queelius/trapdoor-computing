@@ -1,0 +1,533 @@
+                            Finite Lookup Computation:
+                          Correctness, Representation Laws,
+                            and Observable Information
+                                  A Trapdoor-Computing Tutorial
+
+                                    Alexander Richard Towell
+                             Southern Illinois University Edwardsville
+                                     lex@metafunctor.com
+                                       ORCID: 0000-0001-6443-9897
+
+                          Working successor edition, 15 November 2026
+
+
+                                                  Abstract
+         A finite function can be evaluated through a table of encoded inputs and outputs while
+     a trusted party retains the decoder. The resulting interface raises three separate questions:
+     whether evaluation returns the right value, which distribution its tokens follow, and what the
+     released table and query transcript reveal. This tutorial develops a finite model that keeps
+     these questions separate. It gives conditional correctness bounds for composition, an exact
+     representation-allocation identity, and explicit observer calculations. A worked list construction
+     supports repeated payloads by assigning states to occurrences. Fresh independent pads provide
+     a precisely scoped confidentiality control, at the cost of trusted storage linear in the list length.
+     Counterexamples show why standalone error rates, token flatness, and the number of reachable
+     tokens do not supply the missing guarantees. A final section explains how to replace ideal
+     uniform-source assumptions with the actual query law of a linear retrieval artifact. The purpose
+     is a reproducible synthesis for construction and audit, not a new cryptographic primitive or a
+     claim of research priority.
+
+Edition status. Local author-review draft. Substantial AI-assisted analysis and writing; not
+human peer-reviewed. No submission or archival release is implied. Copyright 2026 Alexander
+Richard Towell.
+
+
+Contents
+1 What the interface promises                                                                                2
+
+2 A worked construction with repeated payloads                                                               3
+
+3 Composing evaluations correctly                                                                            5
+
+4 Flattening a token distribution                                                                            6
+
+5 Bounding complete observations                                                                             7
+
+6 Connecting a retrieval backend to the model                                                                8
+
+                                                      1
+7 What this edition supports                                                                        9
+
+A Reproducing the finite examples                                                                  10
+
+
+1     What the interface promises
+The useful starting point is a finite lookup interface: a builder knows the meaning of each value, an
+evaluator executes on tokens, and a trusted decoder interprets the result. Calling a token opaque
+describes who holds its decoder. It does not determine what an observer can infer from equality,
+frequencies, the operation tables, or repeated queries. The aim here is to make those inferences and
+the correctness guarantees calculable.
+    The historical trapdoor-computing program uses keyed hashing, multiple representations and
+total lookup functions. This tutorial retains that trusted-builder/evaluator separation. Its exact
+worked example uses a table and fresh pads so that every assertion can be checked under a complete
+finite law. It does not replace an analysis of a particular hash construction with the pad example’s
+guarantee.
+
+1.1   A finite representation model
+Let X and Y be finite semantic domains and let f : X → Y be the desired function. A semantic
+value is the value before encoding. For a fixed build s, an encoder encs (x, r) chooses a token using
+representation choice r; the evaluator is a total function Fs : B → B ′ on finite token sets; and
+decs : B ′ → Y ∪ {⊥} is the trusted decoder. The symbol ⊥ means that a token has no accepted
+semantic value. The tuple is a finite version of the project’s cipher-map interface. Different input
+and output widths can be padded to a common width if that is required by an implementation.
+    The correctness event is
+                                   decs (Fs (encs (X, R))) = f (X).
+Its probability depends on the stated law of (X, R) and, if builds are random, on S. Uniform inputs
+are one possible test distribution. They are not automatically the distribution induced by an earlier
+computation. Once a deterministic artifact is fixed, repeated evaluation at the same token has the
+same result. An average error fraction is not fresh independent noise on each call.
+    Totality means that every token has an output, including invalid inputs. For a finite partial
+table it can be obtained by assigning a default value to every unlisted token. That removes an
+undefined-function signal, but the default value, timing, or table contents may still identify invalid
+inputs. A total mathematical function makes no timing guarantee.
+
+1.2   The observer and the probability space
+Write S for the builder’s secret randomness, A for all released artifacts, and Z for the observer’s
+auxiliary information. Let T include the received tokens, queries, answers, operation labels, equality
+outcomes and stopping behavior. The relevant quantities are
+
+                                H(X | A, Z, T ),       I(X; T | A, Z).
+
+The first is residual semantic uncertainty; the second measures the additional information in T
+after release of A. All logarithms in this tutorial have base two. This is an information-theoretic
+observer, with no computational restriction. A computational claim needs its own resource model
+and argument.
+
+
+                                                   2
+    Two uses of “fixed” must be distinguished. A fixed-artifact query law conditions on the artifact
+that the evaluator actually holds and varies the query. A secrecy calculation may instead average
+over a secret prior, then condition on the artifact that is revealed. It must not condition away the
+secret randomness while continuing to invoke an average secrecy result. In particular, the public
+artifacts may themselves disclose information, even before the first query.
+
+
+2     A worked construction with repeated payloads
+A list makes the distinction between values and occurrences unavoidable. The sequence (a, a, b)
+contains two equal values at different positions. An evaluator needs different continuation states at
+those positions, even if the payload tokens happen to be equal.
+
+2.1    Why the payload alone cannot determine the next state
+Consider a deterministic table F and the recurrence ki+1 = ki ⊕ h(yi ) with yi = F (ki ). If the first
+two payloads are the same a, then k2 = k0 . A deterministic table must return y2 = y0 = a, so it
+cannot realize (a, a, b) when b ̸= a. This failure requires no hash collision. The repair is to store
+per-occurrence continuation states, as an ordinary linked list does [1].
+
+2.2    The exact table
+Fix payload width w, state width b, a length n ≤ 2b − 1, and a semantic list x = (x1 , . . . , xn ) in
+({0, 1}w )n . Reserve state zero as the terminal. Choose distinct nonzero states u1 , . . . , un and set
+un+1 = 0. Choose w-bit pads p1 , . . . , pn and set ci = xi ⊕ pi . The public artifact is
+
+                            A = (w, b, n, u1 , {ui 7→ (ci , ui+1 ) : 1 ≤ i ≤ n}).
+
+For n = 0, the root is zero and the table is empty. Rows are stored in state order, not semantic
+payload order. The trusted state contains the pad associated with each occupied state; the pads
+need not be public.
+    The evaluator returns the table pair on an occupied state, an explicit END at zero, and INVALID
+on any unused state. These tagged outputs can be encoded in a finite fixed-width space, making the
+evaluator total. The distinction between END and INVALID is public and intentional. No invalid-query
+hiding is claimed. Starting at the root, a query returns both the payload token and the next state.
+The trusted decoder obtains xi = ci ⊕ pi .
+
+Proposition 2.1 (Traversal correctness). For every list, distinct nonzero occurrence states and
+arbitrary pads, root traversal produces exactly its n payloads and then terminates. Repeated payloads
+do not change the statement.
+
+Proof. At step i, the current state is ui by induction. Its unique table row returns (ci , ui+1 ), and
+decoding cancels pi . Distinctness prevents another position from overwriting that row. None of
+u1 , . . . , un is terminal; after the last row the next state is zero. For n = 0, traversal terminates
+immediately.
+
+     Here is one deterministic fixture with w = 2, b = 3, payloads (1, 1, 2), states (5, 2, 7) and pads
+(3, 0, 1). Integers denote fixed-width binary words, and ⊕ is bitwise XOR.
+
+
+
+
+                                                     3
+                                   State   Payload token        Next state
+                                       2                    1           7
+                                       5                    2           2
+                                       7                    3           0
+
+The public root is 5. Queries 5, 2, 7, 0 return (2, 2), (1, 7), (3, 0), END; trusted decoding returns 1, 1, 2.
+This chosen fixture demonstrates the mechanics; its printed pads provide no secrecy. A single fixed
+choice of pads is not the probability model for the secrecy statement below.
+
+2.3    An explicit confidentiality control
+For the following calculation, sample the ordered states uniformly without replacement from the
+M = 2b − 1 nonzero states. Independently sample each pad uniformly from {0, 1}w . Conditional on
+every (X = x, Z = z, N = n), these label and pad laws are the same and are mutually independent;
+auxiliary information Z may otherwise correlate with the payloads. The observer receives the entire
+public artifact and may query any states, adaptively and with repetition. No trusted decoding
+result is returned to that observer. Conditional on a specified length, the payload distribution can
+be arbitrary.
+
+Proposition 2.2 (Fresh-pad control). Under this model, the public artifact is independent of the
+payload list conditional on its length and auxiliary information. Further table queries chosen using
+only (A, Z) and independent observer randomness reveal no additional payload information. In
+particular, H(X | N, Z, A, T ) = H(X | N, Z).
+
+Proof. For a fixed length n and payload list x, a valid rooted path artifact a determines one ordered
+state sequence and one sequence of payload tokens. Its probability is
+                                                  1
+      Pr(A = a | X = x, Z = z, N = n) =                 ,       (M )n = M (M − 1) · · · (M − n + 1).
+                                              (M )n 2wn
+
+Indeed, the state choice has probability 1/(M )n , and for each token there is exactly one pad value
+producing it from the specified payload. The expression is independent of x, z. Invalid artifacts
+have probability zero for every x. For the empty list the empty product is one. The entire query
+interface is determined by A, so the transcript is a function of (A, Z) and the observer’s independent
+randomness and does not change the conditional independence.
+
+    This is an application of independent one-time pads [5] to the payloads of an ordinary pointer
+structure. The occurrence-state repair and the secrecy control are separate facts. The repair needs
+distinct states; the control needs independent hidden pads and a payload-independent layout. State
+labels need not be secret to establish the control. Public length, topology, occupied states and
+traversal order are all disclosed. If length depends on payload content, conditioning on length is
+substantive: the construction does not hide that dependency.
+    The storage cost exposes the limited practical claim. The trusted party retains nw pad bits plus
+their state association, and the explicit public table has n rows of 2b + w bits before metadata and
+serialization. A complete traversal takes n + 1 queries including the terminal query. This is not
+a compact decoder theorem or evidence for the space use of a hash-based backend. It is a finite
+benchmark in which the probability model can be audited completely.
+
+
+
+
+                                                      4
+2.4    Controls that fail
+With no pads, the public table exposes every payload. With one shared pad, ci ⊕ cj = xi ⊕ xj , so
+equality and XOR relations leak. If a fresh pad is replaced by a deterministic hash-derived value,
+the independence proof above no longer applies. A separate computational or information-theoretic
+analysis would be necessary. Reusing the same pads for another list similarly exposes relations
+across the two artifacts.
+    Collision checks are correctness checks: repeated state labels must be rejected by the builder
+rather than silently overwrite a row. Length exceeding 2b − 1 is unsupported. A corrupted table
+is outside the construction’s correctness theorem; a traversal implementation should detect cycles
+or malformed references instead of looping forever. These validation behaviors are visible to the
+observer. A structurally valid payload-token modification need not be detected, so no integrity
+guarantee is claimed. Observed client queries selected using private payload knowledge, or disclosure
+of the pads, fall outside the observer model of proposition 2.2.
+
+
+3     Composing evaluations correctly
+Composition works when adjacent stages agree on what their intermediate tokens mean and when
+each error bound applies to the inputs that the stage actually receives. Matching token widths
+addresses only the mechanical interface. The following statement exposes both mathematical
+requirements.
+    For stages i = 1, . . . , m, let fi : Xi−1 → Xi be the semantic functions and Fi : Bi−1 → Bi their
+concrete evaluators. Let di : Bi → Xi ∪ {⊥} be shared semantic interpretations at the interfaces.
+With initial semantic input x0 and token c0 , set xi = fi (xi−1 ) and ci = Fi (ci−1 ). Initial encoding is
+assumed correct: d0 (c0 ) = x0 . Probabilities can include build, input and representation randomness,
+provided the joint law is declared.
+    Define Gi = {dj (cj ) = xj for 0 ≤ j ≤ i}, the event that all stages through i are correct. A bound
+on stage i must refer to the conditional law given Gi−1 , not to an unrelated standalone benchmark.
+
+Proposition 3.1 (Conditional composition). Suppose ηi ∈ [0, 1] and, whenever Pr(Gi−1 ) > 0,
+
+                                      Pr(di (ci ) ̸= xi | Gi−1 ) ≤ ηi .
+
+Then the final error probability satisfies
+                                                         m
+                                                         Y                 m
+                                                                           X
+                             Pr(dm (cm ) ̸= xm ) ≤ 1 −       (1 − ηi ) ≤         ηi .
+                                                         i=1               i=1
+
+Proof. The events Gi are nested. By the chain rule, Pr(Gm ) = i Pr(Gi | Gi−1 ) whenever the
+                                                                            Q
+
+preceding conditioning events have positive probability. Each factor is at least 1 − ηi . If some Gi−1
+has probability zero, the same lower bound follows inductively from Pr(Gi ) ≥ (1 − ηi ) Pr(Gi−1 ); at
+the first zero the product lower bound must already be zero. Final failure implies failure of Gm ,
+giving the first inequality. The second follows by induction from 1 − (1 − a)(1 − b) ≤ a + b for
+a, b ∈ [0, 1].
+
+    No independence is used. Exact conditional failure probabilities give an exact product for the
+probability of any intermediate failure. The final output may still be correct after a failure, because
+a later stage can mask it. Thus the same product need not equal the final error.
+
+
+
+                                                     5
+3.1   Why standalone rates are insufficient
+An exact first stage can send every input to a single semantic value y∗ . If the second stage fails
+only at y∗ in a four-element domain, its standalone error under uniform inputs is 1/4, yet the chain
+always fails. The problem persists even if the semantic values have the right marginal law: the
+first stage might always select the sole failing representation of each value, while a standalone test
+sampled representations uniformly.
+     Even preserving the ideal latent intermediate law is insufficient for the product formula. On
+four equally likely inputs, let two identity stages have disjoint singleton failure sets and produce an
+absorbing error token upon failure. Both standalone rates are 1/4, but final failure is 1/2, larger
+than 1 − (3/4)2 = 7/16. Conditional on the first stage succeeding, the second stage fails with
+probability 1/3. Applying proposition 3.1 with (1/4, 1/3) gives the correct bound 1/2.
+     There is also an interface failure with no standalone errors: one stage outputs the ordinary
+one-bit encoding of its result, while the next expects the bit-complement encoding. Both can be
+exact under their own codecs and still give a wrong composed answer. The maps di must therefore
+be shared, or an explicit conversion must be inserted and analyzed. If a stage’s guarantee covers
+only its encoder image, upstream decoder correctness alone does not suffice: upstream outputs must
+lie in that admitted image, or the guarantee must be established for their actual conditional law.
+
+3.2   How to obtain usable bounds
+A construction can prove a bound uniformly over every reachable correct input token, including
+the relevant build history. Alternatively, it can characterize each actual conditional input law and
+compute its error. Fresh randomization helps only if it produces the law used by the next stage’s
+guarantee. Randomizing representations does not by itself make the semantic input uniform or
+independent of the build.
+    As a concrete budget calculation, valid conditional bounds (0.01, 0.02, 0.01) give a final error
+bound 0.039502. This is a conditional reliability calculation, not a confidentiality estimate. For a
+fixed artifact, evaluating its truth table under the declared query law can be more informative than
+replacing the exact law with a single global rate.
+
+
+4     Flattening a token distribution
+Multiple representations can flatten the token histogram of a known source. The calculation requires
+distinct representations, and the result concerns that histogram. It does not establish what the
+tokens mean to an observer.
+    For each x ∈ X, choose K(x) ≥ 1 tokens. Assume the sets of tokens are pairwise disjoint
+and each contains exactly K(x) distinct tokens. Given X = x, choose uniformly from its set. If
+                               P
+D(x) = Pr(X = x) and N = x K(x), then each token for x has probability D(x)/K(x). Let Q
+denote this law and U the uniform law on these N tokens.
+
+Proposition 4.1 (Allocation identity). Under these disjointness and uniform-choice assumptions,
+
+                                               1 X          K(x)
+                                 TV(Q, U ) =         D(x) −      .
+                                               2 x∈X         N
+
+Proof. Sum the K(x) identical contributions |D(x)/K(x) − 1/N | for each x in the definition of total
+variation.
+
+
+
+                                                  6
+    Thus exact rational probabilities can be flattened by taking a common denominator N and
+K(x) = N D(x) for positive-probability values. Zero-mass values need separate treatment if they
+must have representations: assigning them positive multiplicity prevents exact flatness on the full
+declared image. With limited storage, the right allocation problem is to approximate D by K/N
+subject to integer and positivity constraints. No rounding bound is asserted without specifying the
+rounding algorithm and budget.
+    For example, D = (1/2, 1/4, 1/4) and K = (2, 1, 1) produce four equally likely tokens. This is
+the classical homophonic idea of giving a frequent symbol more substitutes [4]. It does not require a
+new entropy measure. If representations overlap, the general law must instead sum the probability
+mass of every encoding choice that produces the same token; the displayed identity cannot be used
+unchanged.
+
+4.1   Entropy on the declared support
+For N > 1, put d = TV(Q, U ) and e = H(Q)/ log N . Entropy continuity gives
+                                H(Q) ≥ log N − h2 (d) − d log(N − 1).                                  (1)
+Here h2 is binary entropy. This is the classical finite-distribution specialization of the sharp continuity
+bound [2]. One proof couples C ∼ Q and W ∼ U with mismatch probability d. Given C and whether
+a mismatch occurred, W has at most N − 1 alternatives. Therefore H(W | C) ≤ h2 (d) + d log(N − 1),
+and H(W ) ≤ H(C) + H(W | C).
+   If only an upper bound d ≤ δ is available, substitute δ in equation (1) only on the increasing
+branch 0 ≤ δ ≤ 1 − 1/N ; for a larger bound use the universal lower bound zero. At N = 1, H(Q) = 0
+and the ratio e is undefined. Uniformity on N populated tokens is not uniformity on a larger
+ambient bit space. If the ambient size is 2b , their total-variation distance is 1 − N/2b .
+
+4.2   The observer still matters
+Let L, B, K be independent uniform bits and encode the semantic pair (L, B) as (L, B ⊕ K).
+The two-bit token is uniform, but it reveals L exactly; the trusted decoder uses K to recover B.
+Consequently maximal token entropy can coexist with semantic leakage. Similarly, the balanced
+binary classification formula (1 + TV(P0 , P1 ))/2 concerns the two laws of the actual observation
+under the competing hypotheses. Distance of a pooled token law from uniform is a different quantity.
+
+
+5     Bounding complete observations
+The finite example hides payloads because the whole released law is independent of them. When
+that independence is unavailable, a simple entropy bound can still be useful, but it must count
+complete observations across possible worlds rather than tokens encountered in one run.
+Proposition 5.1 (Conditional observation alphabet). If for every (a, z) with positive probability
+the full observation T has at most M (a, z) possible values conditional on (A, Z) = (a, z), then
+                          H(X | A, Z, T ) ≥ H(X | A, Z) − E[log M (A, Z)].
+Proof. I(X; T | A, Z) ≤ H(T | A, Z) ≤ E[log M (A, Z)]. Subtract this from H(X | A, Z).
+
+   The bound is elementary and can be weak. It does not charge information already disclosed by
+A or Z to the later transcript. If an observer sees labels, query choices, stopping times or timing,
+those belong in its alphabet; removing them changes the model.
+
+                                                    7
+5.1   A two-token orbit can reveal three bits
+Let X = (x0 , x1 , x2 , x3 ) be uniform on F42 and let P be an independent uniform secret permutation
+of its 16 words. Release the token C = P (X) and the three total operation tables Fj = P fj P −1 ,
+where
+                                     fj (x) = x ⊕ (xj e0 ),  j = 1, 2, 3,
+and e0 = (1, 0, 0, 0). Every reachable token lies in {P (X), P (X ⊕ e0 )}, so an orbit has size at most
+two. Nevertheless, 1[Fj (C) ̸= C] = xj reveals three bits. Counting the two reachable tokens as a
+transcript alphabet would wrongly claim residual uncertainty at least 4 − log 2 = 3 bits.
+    The residual uncertainty is exactly one bit. The transformation (X, P ) 7→ (X ⊕ e0 , P ◦ τ ), where
+τ (x) = x ⊕ e0 , preserves the prior, token and all released tables because τ commutes with each fj .
+It exchanges the two remaining candidates. Thus the three exposed bits are determined and the last
+bit remains balanced. This is a written symmetry proof, not an enumeration of all 16! permutations.
+    The example is a counterexample to a universal inference from orbit size. It is not a claim
+that every keyed-hash construction realizes these tables. A restricted construction family must
+be analyzed under its own laws. Likewise, knowing how accurately an observed histogram can be
+estimated does not establish recovery of an unknown semantic partition. The map from observed
+cells to meanings must be known, identified from specified side information, or analyzed as another
+inference problem.
+
+
+6     Connecting a retrieval backend to the model
+A compact lookup backend, such as Ribbon [3], changes storage and native query behavior; it does
+not change the need to state an actual law. For a fixed binary linear retrieval artifact, let W be its
+matrix of physical output words. A query q produces a coefficient vector v(q) and raw output
+
+                                           Y (q) = v(q)W.
+
+Given a finite query universe Q and a distribution π on it, the exact law is
+                                              X
+                                Pr(Y = y) =         π(q)1[v(q)W = y].
+                                              q∈Q
+
+The raw law is the pushforward of the actual coefficient distribution. If that distribution is uniform
+on a linear subspace V , equal-size fibers of the map v 7→ vW imply uniformity on its image. This is
+a conditional linear-algebra fact. Stored-key correctness alone does not make a native query mapper
+uniform on V .
+    For example, let the two physical words be W = (1, 0)T and let three equally likely queries produce
+coefficient vectors (0, 0), (0, 1) and (1, 0). The output spans F2 but its law is Pr(Y = 0) = 2/3,
+Pr(Y = 1) = 1/3. Its distance from uniform on that span is 1/6. This is an illustrative linear map,
+not a measured Ribbon artifact; it isolates the missing distributional hypothesis.
+    For a fixed decoder d, its decoded law is obtained by summing the raw probabilities over each
+decoder fiber. The acceptance probability of a uniform w-bit input is the fraction of accepted words.
+Native queries may have a different acceptance probability. A minimal-perfect-hash index followed
+by an array of valid stored codewords, for example, always returns a valid stored word when it
+produces an index. A separate fingerprint or rejection rule is needed for a different nonmember
+acceptance law; it cannot be inferred from codeword lengths alone.
+
+
+
+                                                    8
+6.1   A useful transfer calculation
+Suppose P0 , PE are actual raw laws before and after a logical deletion and rebuild, and R0 , RE are
+proposed reference laws. Keep the same decoder and query distribution. If TV(P0 , R0 ) ≤ δ0 and
+TV(PE , RE ) ≤ δE , then
+
+                          |TV(d∗ P0 , d∗ PE ) − TV(d∗ R0 , d∗ RE )| ≤ δ0 + δE .                      (2)
+
+Here d∗ P is the law after applying d. The triangle inequality bounds the change of the distance by
+the two endpoint errors, and deterministic decoding cannot increase total variation. This standard
+argument is useful only when the endpoint errors can be bounded sufficiently tightly.
+     A matched experiment fixes representative values, decoder and a common nonmember query
+universe before deletion, treats repeated stored rows as separately deletable instances, and records
+each successful artifact’s physical size, seed and retries. Equal requested seeds do not imply
+equal successful query maps. A physical-zeroing experiment is a different operation from logical
+deletion followed by rebuilding. Unsuccessful or unsupported rebuilds are outcomes to report, not
+distributions to omit silently. Exact finite enumeration is a validation oracle for that stated universe;
+it is not a theorem for all possible future queries.
+     This tutorial does not reproduce the repository’s full native Ribbon benchmarks or claim a new
+deletion algorithm. It uses their model boundary to show what an interface-level proof must obtain
+from a backend.
+
+
+7     What this edition supports
+The reader can build an exact repeated-payload list, verify its traversal, and distinguish its fresh-pad
+confidentiality control from weaker choices. For a composed evaluator, the reader can identify the
+shared semantic interfaces and the conditional input laws needed for a valid correctness bound. For
+a compact backend, the reader can calculate the native query law before assigning meaning to a
+uniform-source analysis.
+    These are useful synthesis and audit tasks. The chain rule, entropy continuity, homophonic
+allocation calculation, linked-list representation, one-time pads and pushforward laws are established
+tools. Their assembly here is not evidence that a new cryptographic primitive, universal space lower
+bound or program-obfuscation theorem has been proved. A compressed hash-based construction
+with a small trusted decoder and a useful bound for its full released observation law remains a
+separate research question.
+
+7.1   Provenance and evidence
+This local edition succeeds the fourteen-chapter trapdoor-computing draft begun on 10 June 2026.
+It draws on Alexander Richard Towell’s earlier public trapdoor draft (recorded 17 June 2023)
+and entropy-map draft (recorded 18 February 2024) [6, 7], the cipher-map paper family, and the
+repository’s November 2026 correctness audit. Historical sources, submitted manuscripts and
+the longer draft are preserved separately. Version-specific attribution, external primary-source
+comparisons and claim dispositions are maintained in the accompanying revision record.
+    The standard results receive their established attribution. The local counterexamples delimit
+assertions in the author’s earlier drafts; they are not refutations of published Ribbon guarantees.
+The independent fresh-pad construction is a teaching control rather than a replacement proof of
+every claim in that earlier program.
+
+
+                                                   9
+    The accompanying finite tests check specified domains and implementation invariants. Executed
+code coverage measures exercised branches; it is not theorem coverage. Written proofs establish
+the general statements at their stated scope. AI review, finite computation, formal verification and
+human peer review are different kinds of evidence. No proof-assistant verification or human peer
+review is claimed for this working edition.
+
+7.2   Assistance and release status
+Substantial AI assistance was used to audit claims, search prior work, construct counterexamples,
+draft proofs and prose, implement finite checks, and review the result. Alexander Richard Towell
+remains responsible for author review and any release decision. The current edition is a local
+preparation artifact. Archival citation, publisher acceptance and research novelty are separate
+questions, and no DOI or acceptance is claimed here.
+
+
+A     Reproducing the finite examples
+The local packet contains the manuscript source and two standard-library Python experiment
+modules. From the repository root, the following commands run the list’s unit and command-level
+integration tests and print its exact finite laws:
+
+cd monograph/revision-2026-11-15/closures
+python3 -m unittest discover -v
+python3 reproduce.py
+
+The output records all 493 payload/state/pad worlds with w = 1, b = 2 and lengths zero through
+three. The numbers of distinct complete observations are respectively 1, 6, 24, 48. Their conditional
+laws agree across payload lists of each length. The matched two-payload control gives TV distance
+zero for independent pads and one for a shared pad. Separate tests check 1,365 words through
+length five, collision rejection, termination, malformed graphs and the failed XOR recurrence. These
+finite checks complement propositions 2.1 and 2.2; the proofs cover the stated general family.
+    From the neighboring composition directory, run
+
+python3 -m unittest discover -v
+python3 exact.py
+
+The JSON output gives the four correctness counterexamples and a fixed table example over
+2,000,000 representation choices. The latter has 79,004 failures, hence error 0.039502. Its exposed
+failure flag makes it a correctness experiment only. Integer counting and rational arithmetic are
+used; there are no sampling seeds. The configurations, source hashes and review reproductions
+specify the finite populations.
+    The earlier orbit and entropy witnesses are retained in the accompanying correctness dossier.
+The three-bit orbit check enumerates 8! secret permutations and eight inputs, or 322,560 worlds.
+Its four-bit check uses only 16 translation keys, not all 16! permutations. The general four-bit
+permutation assertion in section 5 rests on the symmetry proof. None of these runs measures native
+Ribbon behavior. The package README gives the exact folder layout, full reproduction commands,
+tool versions and the scope of code coverage.
+
+
+
+
+                                                 10
+References
+[1] Harold Abelson, Gerald Jay Sussman, and Julie Sussman. Structure and Interpretation of
+    Computer Programs. MIT Press, second edition, 1996.
+
+[2] Koenraad M. R. Audenaert. A sharp continuity estimate for the von neumann entropy. Journal
+    of Physics A: Mathematical and Theoretical, 40(28):8127–8136, 2007.
+
+[3] Peter C. Dillinger, Lorenz Hübschle-Schneider, Peter Sanders, and Stefan Walzer. Fast succinct
+    retrieval and approximate membership using ribbon. In Christian Schulz and Bora Uçar, editors,
+    20th International Symposium on Experimental Algorithms (SEA 2022), volume 233 of Leibniz
+    International Proceedings in Informatics, pages 4:1–4:20. Schloss Dagstuhl – Leibniz-Zentrum
+    für Informatik, 2022.
+
+[4] Hakon N. Jendal, Yves J. B. Kuhn, and James L. Massey. An information-theoretic treatment of
+    homophonic substitution. In Jean-Jacques Quisquater and Joos Vandewalle, editors, Advances
+    in Cryptology—EUROCRYPT ’89, volume 434 of Lecture Notes in Computer Science, pages
+    382–394. Springer, 1990.
+
+[5] Claude E. Shannon. Communication theory of secrecy systems. Bell System Technical Journal,
+    28(4):656–715, 1949.
+
+[6] Alexander Richard Towell. A boolean algebra over trapdoors. Public research draft, recorded
+    June 17, 2023. Historical local copy preserved in foundations/trapdoor-boolean-algebra.md;
+    earlier claims are not certified by this citation.
+
+[7] Alexander Richard Towell. Entropy maps. Public research draft, recorded February 18, 2024.
+    Historical local copy preserved in foundations/entropy-maps.md; earlier claims are not certified
+    by this citation.
+
+
+
+
+                                                11
+

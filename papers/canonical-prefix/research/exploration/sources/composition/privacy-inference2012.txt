@@ -1,0 +1,523 @@
+                                                      Privacy Against Statistical Inference
+                                                             Flávio du Pin Calmon                                          Nadia Fawaz
+                                                      Massachusetts Institute of Technology                                Technicolor
+                                                            Cambridge, MA 02139                                       Palo Alto, CA 94301
+                                                            Email: flavio@mit.edu                              Email: nadia.fawaz@technicolor.com
+
+
+
+                                          Abstract—We propose a general statistical inference            data gives the analyst the ability to illegitimately infer
+arXiv:1210.2123v1 [cs.IT] 8 Oct 2012
+
+
+
+
+                                       framework to capture the privacy threat incurred by a             private information. The tension between the privacy
+                                       user that releases data to a passive but curious adversary,       requirements of the user and the utility expectations of
+                                       given utility constraints. We show that applying this general
+                                       framework to the setting where the adversary uses the             the analyst gives rise to the problems of privacy-utility
+                                       self-information cost function naturally leads to a non-          trade-off modeling, and the design of release schemes
+                                       asymptotic information-theoretic approach for characteriz-        minimizing the privacy risks incurred by the user, while
+                                       ing the best achievable privacy subject to utility constraints.   satisfying the utility constraints of the analyst.
+                                       Based on these results we introduce two privacy metrics,
+                                       namely average information leakage and maximum infor-             B. Contributions
+                                       mation leakage. We prove that under both metrics the
+                                       resulting design problem of finding the optimal mapping              Our contributions are three-fold. First, we propose a
+                                       from the user’s data to a privacy-preserving output can           general statistical inference framework to capture the pri-
+                                       be cast as a modified rate-distortion problem which, in           vacy threat incurred by a user who releases information
+                                       turn, can be formulated as a convex program. Finally, we          given certain utility constraints. The privacy risk is mod-
+                                       compare our framework with differential privacy.
+                                                                                                         eled as an inference cost gain by a passive but curious
+                                                           I. I NTRODUCTION                              adversary upon observing the information released by
+                                                                                                         the user. In broad terms, this cost gain represents the
+                                       A. Motivation                                                     “amount of knowledge” learned by an adversary about
+                                          Increasing volumes of user data are being collected            the private data after observing the user’s output. The
+                                       over wired and wireless networks, by a large number of            design problem of finding the optimal mapping from
+                                       companies who mine this data to provide personalized              the user’s information to a privacy-preserving output
+                                       services or targeted advertising to users. As a conse-            is formulated as an optimization problem where the
+                                       quence, privacy is gaining ground as a major topic in             cost gain of the adversary is minimized for a given set
+                                       the social, legal, and business realms. This trend has            of utility constraints. This formulation is general and
+                                       spurred recent research in the area of theoretical models         given in terms of minimizing both the average and the
+                                       for privacy, and their application to the design of privacy-      maximum cost gain, being applicable to different cost
+                                       preserving services. Most privacy-preserving techniques,          functions.
+                                       such as anonymization, k-anonymity [1] and differential              Second, we apply this general framework to the
+                                       privacy [2], are based on some form of perturbation of            case when the adversary uses the self-information cost
+                                       the data, either before or after the data is used in some         function. We show how this naturally leads to a non-
+                                       computation. These perturbation techniques provide pri-           asymptotic information-theoretic framework to charac-
+                                       vacy guarantees at the expense of a loss of accuracy in           terize the information leakage subject to utility con-
+                                       the computation result, which leads to a privacy-accuracy         straints. Based on these results we introduce two privacy
+                                       trade-off.                                                        metrics, namely average information leakage and maxi-
+                                          In this paper, we consider the general setting where           mum information leakage. We also demonstrate that the
+                                       a user wishes to release a set of measurements to an              problem of designing a privacy preserving mechanism
+                                       analyst who provides a service (e.g. a recommendation             that achieves the optimal privacy-accuracy tradeoff both
+                                       system), while keeping data that are correlated with these        for the average and maximum information leakage can
+                                       measurements private. On one hand, the analyst is a               be cast as modified rate-distortion problems. We then
+                                       legitimate receiver for these measurements, from which            prove that these problems, in turn, can be expressed as
+                                       he expects to derive some utility. On the other hand, the         convex programs. As a consequence, the privacy pre-
+                                       correlation of these measurements with the user’s private         serving mapping that achieves the optimal privacy-utility
+tradeoff can be efficiently found using convex minimiza-            information theoretic framework modeling the privacy
+tion algorithms or widely available convex solvers.                 risk in terms of information leakage. This framework, in
+   Finally, we compare the average information leakage              turn, can be used to design practical privacy preserving
+and maximum information leakage metrics with differen-              mappings. Finally, we would like to point out that the
+tial privacy. We show that differential privacy does not            formulation in [4], differs from previously mentioned
+provide in general any privacy guarantees in terms of               information theoretic models, and addresses a particular
+average or maximum information leakage. Furthermore,                case of the general framework introduced in this paper.
+we introduce the definition of information privacy, and                The paper is organized as follows. We describe the
+prove that information privacy implies both differential            set-up and the threat model in Section II, and formulate
+privacy and privacy in terms of (average or maximum)                the privacy-accuracy trade-off in Section III. Our main
+information leakage.                                                results and their proofs are presented in Section IV.
+                                                                    Finally, in Section V we draw a comparison between the
+C. Related Work
+                                                                    privacy notion proposed in this paper, and other existing
+   In the privacy research community, a prevalent and               privacy models, leading to the concluding remarks in
+strong notion of privacy is that of differential privacy [2],       Section VI.
+[3]. Differential privacy bounds the variation of the dis-
+tribution of the released output given the input database,                II. G ENERAL S ETUP AND THREAT MODEL
+when the input database varies slightly, e.g. by a single
+entry. Intuitively, released outputs satisfying differential           In this section we outline the general setup considered
+privacy render the distinction between ”neighboring”                in this paper and the corresponding threat model.
+databases difficult. distinguish between. However, dif-
+                                                                    A. General setup
+ferential privacy neither provides guarantees, nor an
+intuition, on the amount of information leaked when a                  We assume that there are two parties that communicate
+differentially private release occurs. Moreover, user data          over a noiseless channel, namely Alice and Bob. Alice
+usually presents correlations. Differential privacy does            has access to a set of measurement points, represented
+not factor in correlations in user data, as the distribution        by the variable Y ∈ Y, that she wishes to transmit
+of user data is not taken into account in this model. A             to Bob. At the same time, Alice requires that a set
+natural question is how the notion of privacy proposed              of variables S ∈ S should remain private, where S is
+in this paper compares to that of differential privacy. We          jointly distributed with Y according to the distribution
+cover this question in more details in Section V.                   (Y, S) ∼ pY,S (y, s), (y, s) ∈ Y × S. Depending on the
+   Several approaches rely on information-theoretic tools           considered setting, the variable S can be either directly
+to model privacy-accuracy trade-offs, such as [4]–[7].              accessible to Alice or inferred from Y . If no privacy
+Indeed, information theory, and more specifically rate-             mechanism was in place, Alice would simply transmit
+distortion theory, appear as natural frameworks to an-              Y to Bob.
+alyze the privacy-accuracy trade-off resulting from the                Bob has a utility requirement for the information sent
+distortion of correlated data. Although the approach we             by Alice. Furthermore, Bob is honest but curious, and
+introduce in this paper involves information theoretic              will try to learn S from Alice’s transmission. Alice’s
+metrics, it is fundamentally different from previous in-            goal is to find and transmit a distorted version of Y ,
+formation theoretic privacy models. Indeed, traditional             denoted by U ∈ U, such that U satisfies a target utility
+information theoretic privacy models, such as [5], [7],             constraint for Bob, but “protects” (in a sense made more
+focus on collective privacy for all or subsets of the entries       precise later) the private variable S. We assume that Bob
+of a database, and provide asymptotic guarantees on the             is passive but computationally unbounded, and will try
+average remaining uncertainty per database entry – or               to infer S based on U .
+equivocation per input variable – after the output release.            We consider, without loss of generality, that S →
+More precisely, the average equivocation per entry is               Y → U . Note that this model can capture the case
+modeled as the conditional entropy of the input variables           where S is directly accessible by Alice by appropriately
+given the released output, normalized by the number                 adjusting the alphabet Y. For example, this can be done
+of input variables. In contrast, the general framework              by representing S → Y as an injective mapping or
+introduced in this paper provides privacy guarantees in             allowing S ⊂ Y. In other words, even though the privacy
+terms of bounds on the inference cost gain that an                  mechanism is designed as a mapping from Y to U, it is
+adversary achieves by observing the released output. The            not limited to an output perturbation, and it encompasses
+use of a self-information cost yields a non-asymptotic              input perturbation settings.
+
+                                                                2
+Definition 1. A privacy preserving mapping is a proba-                     III. A GENERAL FORMULATION FOR THE
+bilistic mapping g : Y → U characterized by a transition                        PRIVACY- ACCURACY TRADEOFF
+probability pU|Y (u|y), y ∈ Y, u ∈ U.
+                                                                    A. The privacy-accuracy tradeoff as an optimization
+   Since the framework developed here results in formu-             problem
+lations that are similar to the ones found in rate-distortion         Our goal is to design privacy preserving mappings that
+theory, we will use the term distortion to indicate a mea-          minimize ∆C or ∆C ∗ for a given distortion level ∆,
+sure of utility. Furthermore, we will use the terms utility         characterizing the fundamental privacy-utility tradeoff.
+and accuracy interchangeably throughout the paper.                  More precisely, our focus is to solve optimization prob-
+Definition 2. Let d : Y × U → R+ be a given distortion              lems over pU|Y ∈ PU|Y of the form
+metric. We say that a privacy preserving mapping has
+distortion ∆ if EY,U [d(Y, U )] ≤ ∆.                                                min ∆C or ∆C ∗                             (5)
+                                                                                    s. t. EY,U [d(Y, U )] ≤ ∆ ,                (6)
+   We make the following assumptions:
+   1) Alice and Bob know the prior distribution of                  where PU|Y is the set of all conditional probability
+      pY,S (·). This represents the side information that           distributions of U given Y .
+      an adversary has.
+                                                                    Remark 1. In the remainder of the paper we consider
+   2) Bob has complete knowledge of the privacy pre-
+      serving mapping, i.e., g and pU|Y (·) are known.              only one distortion constraint. However, it is straightfor-
+                                                                    ward to generalize the formulation and the subsequent
+   Note that this represents the worst-case statistical side
+                                                                    optimization problems to multiple distinct distortion con-
+information that an adversary can have about the input.
+                                                                    straints EY,U [d1 (Y, U )] ≤ ∆1 , . . . , EY,U [dn (Y, U )] ≤
+B. Threat model                                                     ∆n . This can be done by simply adding an additional
+  We assume that Bob selects a revised distribution q ∈             linear constraint to the convex program.
+PS , where PS is the set of all probability distributions
+over S, in order to minimize an expected cost C(S, q).              B. Application examples
+In other words, the adversary chooses q as the solution                We illustrate next how the proposed model can be
+of the minimization                                                 cast in terms of privacy preserving queries and hiding
+                  c∗0 = min ES [C(S, q)]                 (1)        features within data sets.
+                        q∈PS                                           1) Privacy-preserving queries to a database: The
+prior to observing U , and                                          framework described above can be applied to database
+            c∗u = min ES|U [C(S, q)|U = u]               (2)        privacy problems, such as those considered in differential
+                  q∈PS                                              privacy. In this case we denote the private variable as a
+after observing the output U . Note that this restriction           vector S = S1 , . . . , Sn , where Sj ∈ S, 1 ≤ j ≤ n
+on Bob models a very broad class of adversaries that                and S1 , . . . , Sn are discrete entries of a database that
+perform statistical inference, capturing how an adversary           represent, for example, the entries of n users. A (not
+acts in order to infer a revised belief distribution over the       necessarily deterministic) function f : S n → Y is
+private variables S when observing U . After choosing               calculated over the database with output Y such that
+this distribution, the adversary can perform an estimate            Y = f (S1 , . . . , Sn ). The goal of the privacy preserving
+of the input distribution (e.g. using a MAP estimator).             mapping is to present a query output U such that the
+However, the quality of the inference is inherently tied            individual entries S1 , . . . , Sn are “hidden”, i.e. the esti-
+to the revised distribution q.                                      mation cost gain of an adversary is minimized according
+   The average cost gain by an adversary after observing            to the previous discussion, while still preserving the
+the output is                                                       utility of the query in terms of the target distortion
+                    ∆C = c∗0 − EU [c∗u ].                 (3)       constraint. We illustrate this case with the counting
+                                                                    query, which will be a recurring example throughout the
+The maximum cost gain by an adversary is measured in
+                                                                    rest of this paper.
+terms of the most informative output (i.e. the output that
+give the largest gain in cost), given by                            Example 1 (Counting query). Let S1 , . . . , Sn be entries
+                   ∆C ∗ = c∗0 − min c∗u .                (4)        in a database, and define:
+                                 u∈U
+                                                                                                            n
+   In the next section we present a formulation for the                                                           1A (Si ),
+                                                                                                            X
+                                                                               Y = f (S1 , . . . , Sn ) =                      (7)
+privacy-accuracy tradeoff based on this general setting.                                                    i=1
+
+
+                                                                3
+where                                                              B. Average information leakage
+                    
+                        1 if x has property A,
+         1A (x) =       0 otherwise.                                  It is straightforward to show that for the log-loss func-
+                                                                   tion c∗0 = H(S) and, consequently, c∗u = H(S|U = u),
+In this case there are two possible approaches: (i) output         and, therefore
+perturbation, where Y is distorted directly to produce U ,
+and (ii) input perturbation, where each individual entry
+                                                                             ∆C = I(S; U ) = EU [D(pS|U ||pS )],           (9)
+Si is distorted directly, resulting in a new query output
+U.
+                                                                   where D(·||·) is the KL-divergence. The minimization
+   2) Hiding dataset features: Another important partic-
+                                                                   (5) can the be rewritten according to the following
+ularization of the proposed framework is the obfuscation
+                                                                   definition.
+of a set of features S by distorting the entries of a data
+set Y . In this case |S| ≪ |Y|, and S represents a set             Definition 3. The average information leakage of a set
+of features that might be inferred from the data Y , such          of features S given a privacy preserving output U is
+as age group or salary. The distortion can be defined              given by I(S; U ). A privacy-preserving mapping pU|Y (·)
+according to the the utility of a given statistical learning       is said to provide the minimum average information
+algorithm (e.g. a recommendation system) used by Bob.              leakage for a distortion constraint ∆ if it is the solution
+                                                                   of the minimization
+    IV. P RIVACY- ACCURACY TRADEOFF RESULTS
+  The formulation introduced in the previous section is
+general and can be applied to different cost functions.                           min I(S; U )                            (10)
+                                                                                  pU |Y
+In this section we particularize the formulation to the                            s.t. EY,U [d(Y, U )] ≤ ∆ .             (11)
+case where the adversary uses the self-information cost
+function, as discussed below.
+                                                                      Observe that finding the mapping pU|Y (u|y) that
+A. The self-information cost function                              provides the minimum information leakage is a modified
+  The self information (or log-loss) cost function is              rate-distortion problem. Alternatively, we can rewrite this
+given by                                                           optimization as
+                C(S, q) = − log q(S).             (8)
+There are several motivations for using such a cost                               min EU [D(pS|U ||pS )]                  (12)
+                                                                                  pU |Y
+function. For an overview of the central role of the
+                                                                                   s.t. EY,U [d(Y, U )] ≤ ∆ .             (13)
+self-information cost function in prediction, we refer the
+reader to [8]. Briefly, the self-information cost function
+is the only local, proper and smooth cost function for                The minimization (12) has an interesting and intuitive
+an alphabet of size at least three. Furthermore, since the         interpretation. If we consider KL-divergence as a metric
+minimum self-information loss probability assignments              for the distance between two distributions, (12) states
+are essentially ML estimates, this cost function is consis-        that the revised distribution after observing U should be
+tent with a “rational” adversary. In addition, the average         as close as possible to the a priori distribution in terms
+cost-gain when using the self-information cost can be              of KL-divergence.
+related to the cost gain when using any other bounded                 The following theorem shows how the the optimiza-
+cost function [8]. Finally, as we will see below, this             tion in the previous definition can be expressed as a
+minimization implies a “closeness” constraint between              convex optimization problem. We note that this optimiza-
+the prior and a posteriori probability distributions in            tion is solved in terms of the unknowns pU|Y (·|·) and
+terms of KL-divergence. In Section V we compare the                pU|S (·|·), which are coupled together through a linear
+resulting privacy measure with that of differential privacy        equality constraint.
+and information-privacy.
+   In the next sections we show how the cost minimiza-             Theorem 1. Given pS,Y (·, ·), a distortion function d(·, ·)
+tion problems in (5) used with the self-information cost           and a distortion constraint ∆, the mapping pU|Y (·|·) that
+function can be cast as convex programs and, therefore,            minimizes the average information leakage can be found
+can be efficiently solved using interior point methods or          by solving the following convex optimization (assuming
+widely available convex solvers.                                   the usual simplex constraints on the probability distri-
+
+                                                               4
+butions):                                                               with the minimization being performed over the variables
+                                                                        pU|Y,S (u|y, s), pU|Y (u|y) and pU|S (u|s), with the usual
+                 XX                               pU|S (u|s)
+     min                   pU|S (u|s)pS (s) log              (14)       simplex constraints on the probabilities.
+  pU |Y ,pU |S                                     pU (u)
+                 u∈U s∈S
+                 XX                                                       We now particularize the previous result for the case
+        s.t.               pU|Y (u|y)pY (y)d(u, y) ≤ ∆,      (15)       where Y is a deterministic function of S.
+                 u∈U y∈Y
+                 X                                                      Corollary 1. If Y is a deterministic function of S and
+                       pY |S (y|s)pU|Y (u|y) = pU|S (u|s) ∀u, s,        S → Y → U then the minimization in (10) can be
+                 y∈Y
+                                                                        simplified to a rate-distortion problem:
+                                                             (16)
+                                                                                       min I(Y ; U )                         (20)
+                 X
+                       pU|S (u|s)pS (s) = pU (u) ∀u.         (17)                      pU |Y
+                 s∈S
+                                                                                       s. t. EY,U [d(Y, U )] ≤ D .           (21)
+     Proof: Clearly the previous optimization is the same
+                                                                        Furthermore, by restricting U = Y + Z and d(Y, U ) =
+as (10). To prove the convexity of the objective function,
+                                                                        d(Y − U ), the optimization reduces to
+note that h(x, a) = ax log x is convex for a fixed
+a ≥ 0 and x ≥ 0, and, therefore, the perspective of                                       max H(Z)                           (22)
+g1 (x, z, a) = ax log(x/z) is also convex in x and z for                                   pZ
+
+z > 0, a ≥ 0 [9]. Since the objective function (14) can                                  s. t. EZ [d(Z)] ≤ ∆ .               (23)
+be written as
+                                                                           Proof: Since Y s a deterministic function of S and
+                                                                        S → Y → U , then
+            XX
+                    g(pU|S (u|s), pU (u), pS (s)),
+               u∈U s∈S
+                                                                          I(S; U ) = I(S, Y ; U ) − I(Y ; U |S)              (24)
+it follows the optimization is convex. In addition, since                          = I(Y ; U ) + I(S; U |Y ) − I(Y ; U |S)   (25)
+p(u) → 0 ⇔ p(u|s) → 0 ∀u, the minimization is well
+                                                                                   = I(Y ; U ),                              (26)
+defined over the probability simplex.
+Remark 2. Note that the previous optimization can also                  where (26) follows from the fact that Y is a deterministic
+be solved using a dual minimization procedure analogous                 function of S (I(Y ; U |S) = 0) and S → Y → U
+to the Arimoto-Blahut algorithm [10] by starting at a                   (I(S; U |Y ) = 0). For the additive noise case, the result
+fixed marginal probability pU (u), solving a convex min-                follows by observing that H(Y |U ) = H(Z).
+imization at each step (with an added linear constraint                 C. Maximum information leakage
+compared to the original algorithm) and updating the
+marginal distribution. However, the above formulation                     The minimum over all possible maximum cost gains
+allows the use of efficient algorithms for solving convex               of an adversary that uses a log-loss function in (4) is
+problems, such as interior-point methods. In fact, the                  given by
+previous minimization can be simplified to formulate                               C ∗ = max H(S) − H(S|U = u).
+the traditional rate-distortion problem as a single convex                                u∈U
+program, not requiring the use of the Arimoto-Blahut                    The previous expression motivates the definition of max-
+algorithm.                                                              imum information leakage, presented below.
+Remark 3. The formulation in Theorem 1 can be easily                    Definition 4. The maximum information leakage of a
+extended to the case when U is determined directly from                 set of features S is defined as the maximum cost gain,
+S, i.e. when Alice has access to S and the privacy                      given in terms of the log-loss function, that an adversary
+preserving mapping is given by pU|S (·|·) directly. For                 obtains by observing a single output, and is given by
+this, constraint (16) should be substituted by                          maxu∈U H(S) − H(S|U = u). A privacy-preserving
+   X                                                                    mapping pU|Y (·) is said to achieve the minmax infor-
+       pY |S (y|s)pU|Y,S (u|y, s) = pU|S (u|s) ∀u, s, (18)
+                                                                        mation leakage for a distortion constraint ∆ if it is a
+  y∈Y
+                                                                        solution of the minimization
+and the following linear constraint added
+                                                                                    min max H(S) − H(S|U = u)                (27)
+  X                                                                                 pU |Y u∈U
+      pS|Y (s|y)pU|Y,S (u|y, s) = pU|Y (u|y) ∀u, y, (19)
+                                                                                          s. t. E[d(U, Y )] ≤ ∆              (28)
+  s∈S
+
+
+                                                                    5
+  The following theorem demonstrates how the mapping                     Even though the convex program presented in Theo-
+that achieves the minmax information leakage can be                    rem 2 holds in general, it does not provide much insight
+determined as the solution of a related convex program                 on the structure of the privacy mapping that minimizes
+that finds the minimum distortion given a constraint on                the maximum information leakage for a given distortion
+the maximum information leakage.                                       constraint. In order to shed light on the nature of the
+                                                                       optimal solution, we present the following result for the
+Theorem 2. Given pS,Y (·, ·), a distortion function d(·, ·)
+                                                                       particular case when Y is a deterministic function of S
+and a constraint ǫ on the maximum information leakage,
+                                                                       and S → Y → U .
+the minimum achievable distortion and the mapping that
+achieves the minmax information leakage can be found                   Corollary 2. For Y = f (S), where f : S → Y is a
+by solving the following convex optimization (assuming                 deterministic function, S → Y → U and a fixed prior
+the implicit simplex constraints on the probability distri-            pY,S (·, ·), the privacy preserving mapping that minimizes
+butions):                                                              the maximum information leakage is given by
+                                                                                      p∗U|Y = arg min max D(pY |U ||ζ)          (35)
+            XX
+   min              pU|Y (u|y)pY (y)d(u, y)           (29)                                           pU |Y   u∈U
+pU |Y ,pU |S
+               u∈U s∈S
+               X                                                                                        s.t. E[d(U, Y )] ≤ ∆,
+        s.t.         pY |S (y|s)pU|Y (u|y) = pU|S (u|s) ∀u, s,                                   H(S|Y =y)
+               y∈Y                                                     where ζ(y) = P 2              H(S|Y =y′ )   .
+                                                                                              y′ ∈Y 2
+                                                            (30)
+               X                                                             Proof: Under the assumptions of the corollary, note
+                     pU|S (u|s)pS (s) = pU (u) ∀u,          (31)       that for a given u ∈ U (and assuming that the logarithms
+               s∈S                                                     are in base 2)
+               X                        pU,S (u, s)
+  δpU (u) +           pU,S (u, s) log               ≤ 0 ∀u, (32)       H(S|U = u) =
+                                          pU (u)
+               s∈S                                                       X
+                                                                       −    pS|U (s|u) log pS|U (s|u)
+where δ = H(S) − ǫ. Therefore, for a given value of                        s∈S
+∆, the optimization problem in (27) can be efficiently                                                                
+solved with arbitrarily large precision by performing a                =−
+                                                                               X
+                                                                                     
+                                                                                         X
+                                                                                             pS|Y (s|y)pY |U (y|u)
+line-search over ǫ ∈ [0, H(S)] and solving the previous                        s∈S     y∈Y
+convex program at each step of the search.                                                                            
+                                                                                     X
+     Proof: The convex program in (27) can be refor-                   × log              pS|Y (s|y ′ )pY |U (y ′ |u)
+mulated to return the minimum distortion for a given                              y ′ ∈Y
+constraint ǫ on the minmax information leakage as                              X
+                                                                       =−            pS|Y (s|f (s))pY |U (f (s)|u)
+                     min E[d(U, Y )]                        (33)               s∈S
+                     pU |Y
+                                                                        × log pS|Y (s|f (s))pY |U (f (s)|u)                  (36)
+                       s.t. H(S|U = u) ≥ δ .                (34)             X
+                                                                       =−           pS|Y (s|y)pY |U (y|u) log pS|Y (s|y)pY |U (y|u)
+It is straightforward to verify that constraint (32) can be                    s∈S,y∈Y
+written as (34). Following the same steps as the proof                                                                          (37)
+of Theorem 1 and noting that the function g2 (x, z, a) =
+                                                                                                  X
+                                                                       = H(Y |U = u) +                  pY |U (y|u)H(S|Y = y)   (38)
+ax log(ax/z) is convex for a, x ≥ 0, z > 0, it follows                                            y∈Y
+that (34) and, consequently, (32), is a convex constraint.                 X               2H(S|Y =y)
+Finally, since the optimal distortion value in the previous            =         pY |U (y|u) log                                (39)
+                                                                                           pY |U (y|u)
+program is a decreasing function of ǫ, it follows that the               y∈Y
+solution of (27) can be found through a line-search in ǫ.
+                                                                                                             
+                                                                                               X
+                                                                       = −D(pY |U ||ζ) + log      2H(S|Y =y)  ,               (40)
+                                                                                                         y∈Y
+Remark 4. Analogously to the average information
+leakage case, the convex program presented in Theorem                  where (36) and (37) follows by noting that pS|Y (s|y) =
+(2) can be extended to the setting where the privacy                   0 if y 6= f (s). The result follows directly by substituting
+preserving mapping is given by pU|S (·|·) directly. This               (40) in (27).
+can be done by substituting (31) by (18) and adding the                   For Y a deterministic function of S, the optimal pri-
+linear constraint (19).                                                vacy preserving mechanism is the one that approximates
+
+                                                                   6
+(in terms of KL-divergence) the posterior distribution of              Note that ǫ-information privacy implies directly 2ǫ-
+Y given U to ζ(·). Note that the distribution ζ(·) captures         differential privacy and maximum information leakage
+the inherent uncertainty that exists in the function f for          of at most ǫ/ ln 2 bits, as shown below.
+different outputs y ∈ Y. The purpose of the privacy
+                                                                    Theorem 3. If a privacy preserving mapping pU|S (·|·)
+preserving mapping is then to augment this uncertainty,
+                                                                    is ǫ-information private for some input distribution such
+while still satisfying the distortion constraint. In partic-
+                                                                    that supp(pU ) = U , then it is at least 2ǫ-differentially
+ular, the larger the uncertainty H(S|Y = y), the larger
+                                                                    private and leaks at most ǫ/ ln 2 bits on average.
+the probability of pY |U (y|u) for all u. Consequently, the
+optimal privacy mapping (exponentially) reinforces the                   Proof: Note that for a given B ⊆ U
+posterior probability of the values of y for which there
+is a large uncertainty regarding the features S. This fact           Pr(U ∈ B|S = s1 )   Pr(S = s1 |U ∈ B)Pr(S = s2 )
+                                                                                       =
+is illustrated in the next example, where we revisit the             Pr(U ∈ B|S = s2 )   Pr(S = s2 |U ∈ B)Pr(S = s1 )
+counting query presented in Example 1.                                                 ≤ exp(2ǫ),
+Example 2 (Counting query continued). Assume that
+                                                                    where the last step follows from (41). Clearly if s1 and
+each database input Si , 1 ≤ i ≤ n satisfies Pr(1A (Si ) =
+                                                                    s2 are neighboring vectors (i.e. differ by only one entry),
+1) = p and are independent and identically distributed.
+                                                                    then 2ǫ-differential privacy is satisfied. Furthermore
+Then Y is a binomial random variable with parameter
+(n, p). It follows that H(S|Y = y) = log ny . Conse-
+                                                
+                                                                                               X                            pS|U (s|u)
+quently, the optimal privacy preserving mapping will be             H(S) − H(S|U = u) =                pS|U (s|u)pU (u) log
+                                                                                                                               pS (s)
+the one that results in a posterior probability pY |U (y|u)                                    s∈S n
+                                                                                                  X                           ǫ
+                               of the pre-image of y, i.e.
+that is proportional to the size                                                           ≤                pS|U (s|u)pU (u)
+                                                                                                                             ln 2
+pY |U (y|u) ∝ |f −1 (y)| = ny .                                                                s∈S n ,u∈U
+                                                                                                ǫ
+                                                                                           =
+        V. C OMPARISON OF PRIVACY METRICS                                                      ln 2
+   We now compare average information leakage and
+maximum information leakage with differential privacy                  We show in the next theorem that differential privacy
+and information privacy, the latter being a new metric              does not guarantee privacy in terms of average infor-
+introduced in this section. We first recall the definition of       mation leakage in general and, consequently in terms of
+differential privacy, presenting it in terms of the model           maximum information leakage and information privacy.
+discussed in Section II and assuming that the set of                More specifically, guaranteeing that a mechanism is ǫ-
+features S is a vector given by S = (S1 , . . . , Sn ), where       differentially private does not provide any guarantee on
+Si ∈ S.                                                             the information leakage.
+
+Definition 5 ( [3]). A privacy preserving mapping                   Theorem 4. For every ǫ > 0 and δ ≥ 0, there exists an
+pU|S (·|·) provides ǫ-differential privacy if for all inputs        n ∈ Z+ , sets S n and U, a prior pS (·) over S n and a
+s1 and s2 differing in at most one entry and all B ⊆ U,             privacy mapping pU|S (·|·) that is ǫ-differentially private
+                                                                    but leaks at least δ bits on average.
+  Pr(U ∈ B|S = s1 ) ≤ exp(ǫ) × Pr(U ∈ B|S = s2 ) .
+                                                (41)                     Proof: We prove the statement by explicitly con-
+                                                                    structing an example that is ǫ-differentially private, but
+   An alternative (and much stronger) definition of pri-            an arbitrarily large amount of information can leak on
+vacy, related to the one presented in [6] is given below.           average from the system. For this, we return to the
+We note that this definition is unwieldy, but explicitly            counting query discussed in examples 1 and 2 with,
+captures the ultimate goal in privacy: the posterior and            the sets S and Y being defined accordingly, and letting
+prior probabilities of the features S do not change                 U = Y. We do not assume independence of the inputs.
+significantly given the output.                                        For the counting query and for any given prior, adding
+Definition 6. A privacy preserving mapping pU|S (·|·)               Laplacian noise to the output provides ǫ-differential
+provides ǫ-information privacy if for all s ⊆ S n :                 privacy [3]. More precisely, for the output of the query
+                                                                    given in (7), denoted as Y ∼ pY (y), 0 ≤ y ≤ n, the
+              pS|U (s|u)                                            mapping
+ exp(−ǫ) ≤               ≤ exp(ǫ) ∀u ∈ U : pU (u) > 0.
+                pS (s)
+                                                   (42)                          U = Y + N, N ∼ Lap(1/ǫ),                     (43)
+
+                                                                7
+where the pdf of the additive noise N given by                          Nevertheless, differential privacy does have an oper-
+                              ǫ                                      ational advantage since it does not require any prior
+                 pN (r; ǫ) = exp(−|r|ǫ),               (44)          information. However, by neglecting the prior and re-
+                              2
+is ǫ-differentially private. Now assume that ǫ is given,             quiring differential privacy, the resulting mapping might
+and denote S = (X1 , . . . , Xn ). Set k and n such that n           not be de facto private, being suboptimal under the
+mod k = 0, and let pS (·) be such that                               information leakage measure. We note that the presented
+                      1
+                                                                     formulations can be made prior independent maximizing
+                    1+n/k    if y mod k = 0,                         the minimum information leakage over a set of possible
+      pY (y) =                                         (45)
+                    0        otherwise.                              priors. This problem is closely related to universal coding
+With the goal of lower-bounding the information leak-                [10].
+age, assume that Bob, after observing U , maps it to the                                VI. C ONCLUSIONS
+nearest value of y such that pY (y) > 0, i.e. does a                    In this paper we presented a general statistical infer-
+maximum a posteriori estimation of Y . The probability               ence framework to capture the privacy threat incurred
+that Bob makes a correct estimation (and neglecting edge             by a user that releases data to a passive but curious
+effects), denoted by αk,n (ǫ), is given by:                          adversary given utility constraints. We demonstrated how
+              Z k2                                                 under certain assumptions this framework naturally leads
+                   ǫ                             kǫ
+  αk,n (ǫ) =         exp(−|x|ǫ)dx = 1 − exp −          .             to an information-theoretic approach to privacy. The
+               −k 2                               2
+                2                                                    design problem of finding privacy-preserving mappings
+                                                     (46)            for minimizing the information leakage from a user’s
+Let E be a binary random variable that indicates the                 data with utility constraints was formulated as a con-
+event that Bobs makes a wrong estimation of Y given                  vex program. This approach can lead to practical and
+U . Then                                                             deployable privacy-preserving mechanisms. Finally, we
+        I(Y ; U ) ≥ I(E, Y ; U ) − 1                                 compared our approach with differential privacy, and
+                  ≥ I(Y ; U |E) − 1                                  showed that the differential privacy requirement does not
+                ≥ Pr{E = 0}I(Y ; U |E = 0) − 1                       necessarily constrain the information leakage from a data
+                          kǫ
+                                       n                          set.
+                = 1 − e− 2 log 1 +           − 1,                                           R EFERENCES
+                                         k
+which can be made arbitrarily larger than δ by appro-                 [1] L. Sweeney, “K-anonymity: a model for protecting privacy,”
+                                                                          International Journal on Uncertainty, Fuzziness and Knowledge-
+priately choosing the values of n and k. Since Y is                       based Systems, 2002.
+a deterministic function of S, I(Y ; U ) = I(S; U ), as               [2] C. Dwork, F. Mcsherry, K. Nissim, and A. Smith,
+shown in the proof of Corollary 1, and the result follows.                “Calibrating     noise    to    sensitivity    in     private    data
+                                                                          analysis,”     in     TCC,       2006.      [Online].      Available:
+                                                                          http://www.cs.bgu.ac.il/∼ {}kobbi/papers/sensitivity-tcc-final.pdf
+   The counterexample used in the proof of the previous               [3] C. Dwork, “Differential privacy,” in Automata, Languages and
+theorem can be extended to allow the adversary to                         Programming. Springer, 2006, vol. 4052, pp. 1–12.
+                                                                      [4] I. S. Reed, “Information Theory and Privacy in Data Banks,” in
+recover exactly the inputs generated the ouput U . This                   Proceedings of the June 4-8, 1973, national computer conference
+can be done by assuming that the inputs are ordered                       and exposition, ser. AFIPS ’73. ACM, 1973, pp. 581–587.
+and correlated in such a way that Y = y if and only if                [5] H. Yamamoto, “A source coding problem for sources with addi-
+                                                                          tional outputs to keep secret from the receiver of wiretappers,”
+S1 = 1, . . . , Sy = 1. In this case, for n and k sufficiently            IEEE Trans. Inf. Theory, vol. 29, no. 6, 1983.
+large, the adversary can exploit the input correlation to             [6] A. Evfimievski, J. Gehrke, and R. Srikant, “Limiting privacy
+correctly learn the values of S1 , . . . , Sn with arbitrarily            breaches in privacy preserving data mining,” in Proceedings of
+                                                                          the twenty-second ACM Symposium on Principles of Database
+high probability.                                                         Systems, New York, NY, USA, 2003, pp. 211–222.
+   Differential privacy does not necessarily guarantee                [7] L. Sankar, S. R. Rajagopalan, and H. V. Poor, “A Theory of
+low leakage of information – in fact, an arbitrarily                      Privacy and Utility in Databases,” ArXiv e-prints, Feb. 2011.
+                                                                          [Online]. Available: http://arxiv.org/abs/1102.3751
+large amount of information can be leaking from a                     [8] N. Merhav and M. Feder, “Universal prediction,” IEEE Trans. on
+differentially private system, as shown in Theorem 4.                     Inform. Theory, vol. 44, no. 6, pp. 2124–2147, Oct. 1998.
+This is a serious issue when using solely the differential            [9] S. Boyd and L. Vandenberghe, Convex Optimization. Cambridge
+                                                                          University Press, Mar. 2004.
+privacy definition as a privacy metric. In addition, it              [10] T. M. Cover and J. A. Thomas, Elements of Information Theory
+follows as a simple extension of [11, Prop. 4.3] that                     2nd Edition, 2nd ed. Wiley-Interscience, Jul. 2006.
+I(S; U ) ≤ O(ǫn), corroborating that differential privacy            [11] A. McGregor, I. Mironov, T. Pitassi, O. Reingold, K. Talwar,
+                                                                          and S. P. Vadhan, “The limits of two-party differential privacy,”
+does not bound above the average information leakage                      Electronic Colloquium on Computational Complexity (ECCC),
+when n is sufficiently large.                                             vol. 18, no. 106, 2011.
+
+
+                                                                 8
+

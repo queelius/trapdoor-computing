@@ -1,0 +1,162 @@
+{
+  "date": "2026-10-14",
+  "baseline": "4655d2b",
+  "unit_and_cli_integration": {
+    "command": "python -m coverage run --branch --source=. --omit=test_*.py,independent_checks.py --data-file=output/.coverage -m pytest -q test_codec_geometry.py",
+    "cwd": "reproduction",
+    "passed": 23,
+    "skipped": 0,
+    "elapsed_seconds": 193.03,
+    "includes": [
+      "exhaustive widths 0-4",
+      "CLI subprocess tests",
+      "rank-64 polynomial regression"
+    ]
+  },
+  "coverage": {
+    "covered_lines": 461,
+    "num_statements": 478,
+    "percent_covered": 94.66463414634147,
+    "percent_covered_display": "95",
+    "missing_lines": 17,
+    "excluded_lines": 0,
+    "percent_statements_covered": 96.44351464435147,
+    "percent_statements_covered_display": "96",
+    "num_branches": 178,
+    "num_partial_branches": 18,
+    "covered_branches": 160,
+    "missing_branches": 18,
+    "percent_branches_covered": 89.88764044943821,
+    "percent_branches_covered_display": "90"
+  },
+  "coverage_missing": [
+    106,
+    293,
+    371,
+    374,
+    376,
+    378,
+    380,
+    387,
+    408,
+    445,
+    458,
+    466,
+    469,
+    557,
+    581,
+    652,
+    656
+  ],
+  "coverage_limits": "Defensive invariant failures, valid-input-unreachable branches, and CLI entry/file-output lines in subprocesses not collected. No fabricated invalid internals to increase coverage.",
+  "exact_cli": {
+    "command": "python3 run.py --max-depth 4 --output output/results.json",
+    "returncode": 0,
+    "elapsed_seconds": 73.50644605899993,
+    "stderr": "",
+    "stdout": "",
+    "byte_identical_to_frozen": true,
+    "sha256": "779eb461d9a433b276065e0058fac434282d5e5b8740698480f9707e032db0ad"
+  },
+  "independent_reproduction": {
+    "command": "python3 independent_checks.py",
+    "exit_code": 0,
+    "record_count": 7,
+    "records_equal_to_frozen": true,
+    "records": [
+      {
+        "depth": 1,
+        "trees": 2,
+        "subspaces": 2,
+        "pairs_verified": 4,
+        "dimension_reduced_pairs": 1
+      },
+      {
+        "depth": 2,
+        "trees": 5,
+        "subspaces": 5,
+        "pairs_verified": 25,
+        "dimension_reduced_pairs": 7
+      },
+      {
+        "depth": 3,
+        "trees": 26,
+        "subspaces": 16,
+        "pairs_verified": 416,
+        "dimension_reduced_pairs": 76
+      },
+      {
+        "depth": 4,
+        "trees": 677,
+        "subspaces": 67,
+        "pairs_verified": 45359,
+        "dimension_reduced_pairs": 4069
+      },
+      {
+        "seed": 20261013,
+        "random_cases": 512,
+        "depths": "5..12",
+        "maximum_rank": 8,
+        "maximum_leaves": 90,
+        "dimension_reduced_cases": 83
+      },
+      {
+        "fixed_label_arbitrary": [
+          "1/4",
+          "1/4",
+          "1/2"
+        ],
+        "fixed_label_canonical": [
+          "1/2",
+          "0",
+          "1/2"
+        ]
+      },
+      {
+        "target": [
+          "1/4",
+          "1/8",
+          "1/8",
+          "1/8",
+          "1/8",
+          "0",
+          "1/8",
+          "1/8"
+        ],
+        "bad_greedy": [
+          "1/4",
+          "1/4",
+          "0",
+          "1/4",
+          "0",
+          "1/8",
+          "1/8",
+          "0"
+        ]
+      }
+    ]
+  },
+  "pdf": {
+    "pages": 6,
+    "build": "make paper",
+    "render": "pdftoppm -r 100 -png paper.pdf build/page",
+    "all_six_pages_visually_inspected": true,
+    "overfull_or_undefined_warnings": false,
+    "sha256": "5ebb9aa9384b39426251cfc340cd5bc0df06f1506c931ee7a88da59a85c3f863"
+  },
+  "reviews": [
+    "../../reviews/2026-10-14-paper-contribution-gate.md",
+    "../../reviews/2026-10-14-paper-prior-art.md",
+    "../../reviews/2026-10-14-canonical-paper-review.md"
+  ],
+  "review_resolutions": [
+    "Greedy tie order made explicit.",
+    "Ribbon page count corrected to 45.",
+    "Native evidence extraction and full-source links included.",
+    "Independent checker output format documented."
+  ],
+  "new_experiments": 0,
+  "shared_framework_changes": false,
+  "human_author_approval_recorded": false,
+  "submitted_or_published": false
+}

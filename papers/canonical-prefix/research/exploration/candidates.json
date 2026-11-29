@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-15",
+  "baseline": "8e5249e",
+  "limits": {
+    "shortlist": 3,
+    "deep_investigations": 2,
+    "rounds": 2
+  },
+  "candidates": [
+    {
+      "id": "A-exact-inverse",
+      "question": "Which exact rational laws on a fixed explicit complete binary prefix tree with distinct leaves are realized by uniform binary linear sources, and what is the minimum rank?",
+      "input": "Explicit tree/leaf list, width and ordinary rational leaf masses. Free generator labels.",
+      "observer": "Distinct decoded leaf on independent source draws. No artifact/history/native mapper observation.",
+      "closest_prior_work": [
+        "prefix:mceliece1996",
+        "prefix:forney2011-shortest",
+        "prefix:saad2020-fldr"
+      ],
+      "potential_contribution": "An exact stopped-prefix criterion and polynomial unknown-source synthesis, followed by canonical minimum generator extraction.",
+      "competitors": [
+        "Exhaustive canonical-subset search under the same tree and law",
+        "Known-code trellis/shortest-basis algorithms; different supplied input acknowledged"
+      ],
+      "falsifiers": [
+        "Passes synchronized splits and ambient linear consistency but no source exists",
+        "A legal arbitrary extension destroys a later active prefix",
+        "Equivalent prior theorem with matched input/output requirements"
+      ],
+      "round_1": "Derivation from prefix projection; necessity and inductive sufficiency;17red-to-green tests.",
+      "round_2": "Known-law checks, infeasible target domains, every small extension, high-rank comb and independent reviews.",
+      "outcome": "Supported constructive theorem; historical equivalence unresolved.",
+      "proof": "prefix-prior-art.md",
+      "evidence": [
+        "../experiments/inverse-prefix/results.json",
+        "reviews/mathematical-review-checks.json",
+        "reviews/independent-results.json"
+      ],
+      "reviews": [
+        "reviews/mathematical-review.md",
+        "reviews/code-review.md",
+        "reviews/manuscript-review.md"
+      ],
+      "costs": "Polynomial in explicit input/output size. O(nD\u00b2) field operations for inverse linear systems, polynomial rational costs; canonical extraction O(nL\u00b3) field operations. Python overhead not claimed tight.",
+      "practical_boundary": "Exact source synthesis useful when generator labels are free; not native retrieval or fixed-training-label replacement.",
+      "next_bounded_step": "Targeted equivalence review and author review of the coherent revised paper.",
+      "status": "completed"
+    },
+    {
+      "id": "B-constrained-approximation",
+      "question": "Is deciding TV distance at most tau hard when U has rank k and full first-k projection in width k+1?",
+      "input": "Explicit complete tree of maximum depth exactly k+1, dyadic leaf law and rational threshold.",
+      "observer": "Distinct decoded leaf; same abstract uniform-source model.",
+      "closest_prior_work": [
+        "prefix:berlekamp-mceliece-vantilborg1978",
+        "prefix:xu-hassibi2007"
+      ],
+      "potential_contribution": "A precise graph-source decoder-law boundary proved by transfer of known nearest-codeword hardness.",
+      "competitors": [
+        "Direct nearest-codeword Hamming optimization",
+        "Exhaustive graph enumeration as exact small oracle"
+      ],
+      "falsifiers": [
+        "Repeated/zero columns break objective identity",
+        "Trie/rational output is exponential in input",
+        "Rank-unrestricted candidate invalidates necessity"
+      ],
+      "round_1": "Naive one-context-per-column reduction rejected for duplicates; construct aggregated biased targets.",
+      "round_2": "5050 exhaustive instances,37462 objectives, independent thresholds and larger controls; explicit counterexample to unrestricted transfer.",
+      "outcome": "NP-complete graph-constrained decision via positive affine identity. No unrestricted hardness or new decoding algorithm.",
+      "proof": "prefix-prior-art.md",
+      "evidence": [
+        "../experiments/inverse-prefix/approximate.py",
+        "../experiments/inverse-prefix/results.json",
+        "reviews/independent-results.json"
+      ],
+      "reviews": [
+        "reviews/mathematical-review.md",
+        "reviews/code-review.md"
+      ],
+      "costs": "O(M(k+1)) trie nodes, O(M(k+1)^2) explicit leaf symbols, polynomial rational target and threshold bits. Full costs explicit; no efficiency gain over coding solvers claimed.",
+      "practical_boundary": "Artificial rank-profile constraint is necessary. Relevance is a boundary for the exact synthesis paper, not a native application theorem.",
+      "next_bounded_step": "Keep constrained statement in paper; merged semantic labels are a separately gated future task.",
+      "status": "completed"
+    },
+    {
+      "id": "C-generic-contract-planner",
+      "question": "Does transported-law contract checking/planning add a new guarantee or capability under matched finite candidates, joint state and costs?",
+      "input": "Finite program, candidate implementation menu, actual kernels, full legality and cost predicates.",
+      "observer": "Declared artifact and public-history projection; shared randomness retained.",
+      "closest_prior_work": [
+        "composition:kozen1981",
+        "composition:cousot_monerau2012",
+        "composition:chen_mciver_morgan2025v3",
+        "composition:viaduct2021",
+        "composition:hycc2018"
+      ],
+      "potential_contribution": "Would require compact contract derivation or a demonstrably cheaper exact/sound analysis.",
+      "competitors": [
+        "Standard finite joint-kernel semantics",
+        "Ordinary constrained assignment given identical legality/cost information"
+      ],
+      "falsifiers": [
+        "Same feasible optimum and soundness follow from known semantics/optimization with no extra efficient structure"
+      ],
+      "round_1": "Matched source and full-state reduction satisfies the falsifier.",
+      "round_2": "Not undertaken: eliminated at prior-art gate.",
+      "outcome": "No-go for generic standalone contribution; keep regression counterexamples and reopen only for new construction-specific premise.",
+      "proof": "composition-prior-art.md",
+      "evidence": [
+        "composition-sources.json"
+      ],
+      "reviews": [
+        "composition-prior-art.md"
+      ],
+      "costs": "Explicit joint law and extensional constraints may be exponential; no polynomial reduction in compact syntax or benchmark advantage asserted.",
+      "next_bounded_step": "No compiler implementation. Revisit only after a useful compact construction contract exists.",
+      "status": "eliminated_before_deep_work"
+    }
+  ]
+}

@@ -1,0 +1,1027 @@
+                                                  Homophonic Coding Design for Communication Systems
+                                                     Employing the Encoding-Encryption Paradigm
+                                                              Miodrag J. Mihaljević, Frédérique Oggier and Hideki Imai ∗
+arXiv:1012.5895v1 [cs.CR] 29 Dec 2010
+
+
+
+
+                                                                                         November 13, 2018
+
+
+                                                                                                 Abstract
+                                                  This paper addresses the design of a dedicated homophonic coding for a class of communication
+                                              systems which, in order to provide both reliability and security, first encode the data before encrypting
+                                              it, which is referred to as the encoding-encryption paradigm. The considered systems employ error-
+                                              correction coding for reliability, a stream cipher for encryption, and homophonic coding to enhance the
+                                              protection of the key used in the stream cipher, on which relies the security of all the system transmissions.
+                                                  This paper presents a security evaluation of such systems from a computational complexity point of
+                                              view, which serves as a source for establishing dedicated homophonic code design criteria. The security
+                                              evaluation shows that the computational complexity of recovering the secret key, given all the information
+                                              an attacker could gather during passive attacks he can mount, is lower bounded by the complexity of the
+                                              related LPN (Learning Parity in Noise) problem in both the average and worst case. This gives guide-
+                                              lines to construct a dedicated homophonic encoder which maximizes the complexity of the underlying
+                                              LPN problem for a given encoding overhead. Finally, this paper proposes a generic homophonic coding
+                                              strategy that fulfills the proposed design criteria and thus both enhances security while minimizing the
+                                              induced overhead.
+                                              Keywords: (wireless) communications systems, homophonic coding, error-correction coding, stream ci-
+                                              phers, randomness, security evaluation, LPN problem.
+
+
+                                        1     Introduction
+                                        Most communication systems take into account not only the reliability but also the security of the data
+                                        they transmit. This is particularly true in wireless environments, where the data is inherently more sensible
+                                        to security threats. Consequently, the system design needs to include both coding schemes for providing
+                                        error-correction and ciphering algorithms for encryption-decryption. It is common practice to first encrypt
+                                        the data to ensure the security, and then to encode for reliability purposes. In this paper, we focus on those
+                                        communication systems which adopt the reverse approach: they first encode the data, and then encrypt
+                                        it, which we call the encoding-encryption paradigm. A famous illustrative example is the most widespread
+                                        standard for mobile telephony GSM, standing for “Global System for Mobile Communications” (see [4] and
+                                        [3], for the coding, respectively security details).
+                                             In the considered system, encryption-decryption is done through a stream cipher, since the receiver
+                                        needs to first decrypt the data despite the noise, before performing the decoding, which cannot be done
+                                        through block ciphers. Consequently the security of the system relies crucially on the private key used in the
+                                           ∗ Miodrag Mihaljević is with Mathematical Institute, Serbian Academy of Sciences and Arts, Belgrade, Serbia, and with
+
+                                        Research Center for Information Security (RCIS), Institute of Advanced Industrial Science and Technology (AIST), Tokyo,
+                                        Japan. Frédérique Oggier is with Division of Mathematical Sciences, School of Physical and Mathematical Sciences, Nanyang
+                                        Technological University, Singapore. Hideki Imai is with Faculty of Sciences and Engineering Chuo University, Tokyo, and with
+                                        Research Center for Information Security (RCIS), Institute of Advanced Industrial Science and Technology (AIST), Tokyo,
+                                        Japan. Email: miodragm@turing.mi.sanu.ac.rs., frederique@ntu.edu.sg
+
+
+
+                                                                                                     1
+stream cipher and thus when we refer to the security of systems using the encoding-encryption paradigm,
+we implicitly mean the security of the keystream generator and the users’ secret key.
+Motivation for the Work. Homophonic coding (see [8] and [9]) is a natural technique to enhance the security
+of systems employing the encoding-encryption paradigm, since it injects extra randomness in the system,
+which increases the confusion of a possible adversary by amplifying the channel noise that he experiences.
+This idea has been recently exploited in [11] and [12], where it was shown from an information-theoretic point
+of view that with the aid of a dedicated homophonic encoder, the amount of uncertainty that the adversary
+must face about the secret key given all the information he could gather during different passive or active
+attacks he can mount, is a decreasing function of the samples available for cryptanalysis. This means that
+there is a threshold before which the homophonic encoding indeed provides a certain level of unconditional
+security, but after a large sample is collected, the uncertainty tends to zero, entering a regime in which a
+computational security analysis is needed for estimating the resistance against the secret key recovery. This
+paper addresses this computational complexity security evaluation, and highlights how the computational
+security is related to the homophonic coding design.
+Summary of the Results. This paper proposes a homophonic code design derived from a security evaluation of
+the secret key recovery which shows that the security of systems using the encoding-encryption approach can
+be related to the complexity of solving certain LPN (Learning Parity with Noise) problems. It follows from
+this analysis that the dedicated homophonic encoding plays a role in securing the system, and that a careful
+design makes the underlying LPN problem heavily more complex in the average case. This gives guidelines for
+the design of a dedicated homophonic encoder, that comprises five conditions, two related to the information
+theoretical security, two regarding the computational security, and one concerning implementation costs. We
+finally propose a homophonic coding strategy which fulfills all the given criteria.
+Organization of the Paper. Section 2 introduces the background for the problem addressed in this paper.
+Section 3 contains the security evaluation from a computational complexity point of view. Implications of
+the security evaluation on the design of a dedicated homophonic coding are discussed in Section 4, where the
+code design criteria are established, while the code constructions are given in Section 5. Concluding remarks
+including some directions for future work are given in Section 6.
+
+
+2     Background
+We consider a class of communication systems which, in order to provide both reliability and security,
+employs the encoding-encryption paradigm, namely: the message is first encoded employing error-correction
+coding for the purpose of reliability and then encrypted using a stream ciphering. It has been shown in
+[11] and [12] via an information-theoretic analysis that the use of a dedicated homophonic/wiretap encoding
+enhances the security of such systems. This section summarizes the reported design and the results of its
+information-theoretic security evaluation.
+
+2.1    System Model
+In systems employing the encoding-encryption paradigm (as shown in Figure 1), a stream cipher is used, on
+which relies the security of the whole system. It is thus crucial to focus on the security of its private key.
+The system reported and analyzed in [11] and [12] aims at increasing the security of the private key against
+both passive and active attacks by introducing a dedicated homophonic/wire-tap encoder which involves
+extra randomness as follows. Let k be the private key, let CH (·) denote a homophonic encoder, added at
+the transmitter, and let
+                                          u = [ui ]m−ℓ
+                                                   i=1 ∈ {0, 1}
+                                                                m−l
+
+
+
+
+                                                      2
+                                              Transmitter
+                                                                                           Keystream
+                                                                                           Generator
+                                secret key
+                                                                                               {xi}
+                                     {ai}      Homophonic /                                                  {yi}
+                                              Wire-tap Channel          Error-Correction       encryption
+                                                  Encoding                 Encoding                                   BSC
+                                 message
+                                                {ui}             {bi}
+
+
+
+
+                                                                                                                    Symmetric Channel
+                                                                                                                    Binary
+                                                Source of
+                                               Randomness
+
+
+
+                                              Receiver
+                                                                                                             {zi}
+                                     {ai}       Homophonic /         Error-Correction           decryption
+                                               Wire-tap Channel         Decoding
+                                  message                       {bi}
+                                                  Decoding
+                                                                                               {xi}
+                                                                                           Keystream
+                                                                                           Generator
+                                secret key
+
+
+
+
+               Figure 1: Considered communication system model including homophonic coding.
+
+
+be a vector of pure randomness1 where each ui is the realization of a random variable Ui with distribution
+Pr(Ui = 1) = Pr(Ui = 0) = 1/2. The homophonic encoder is positioned before the error-correcting encoder
+CECC (·), thus out of the m bits of data to be sent, m − l are replaced by random data, letting actually only
+l bits
+                                             a = [ai ]li=1 ∈ {0, 1}l
+of plaintext, to get
+                                                 y = y(k) = CECC (CH (a||u)) ⊕ x                                                        (1)
+as codeword to be sent, where x = x(k) is the output of the keystream generator. We assume that both
+homophonic and error-correction encoding are linear operations, so that
+
+                                                         CH (a||u) = [a||u]GH ,                                                         (2)
+
+where GH is an m × m matrix, and thus
+
+                                             CECC (CH (a||u))               =     CECC ([a||u]GH )
+                                                                            =     [a||u]GH GECC
+                                                                            =     [a||u]G                                               (3)
+
+where GECC is an m × n binary generator matrix corresponding to CECC (·), and G = GH GECC is an
+m × n binary matrix summarizing the two successive encodings at the transmitter. This homophonic/wire-
+tap approach is a natural candidate for security enhancement, since homophonic (resp. wire-tap) coding is a
+well-known technique to create confusion while performing source (resp. channel coding): on the one hand,
+homophonic coding [9] provides (i) multiple substitutions of a given source vector via randomness so that
+the coded versions of the source vectors appear as realizations of a random source; (ii) recoverability of the
+source vector based on the given codeword without knowledge of the randomization. On the other hand,
+   1 Although it is assumed for simplicity of presentation, the randomness involved does not need to be ”perfect” because the
+
+role of randomness is just to enhance security of the employed keystream generator and not to perform encryption itself. In other
+words, the randomness involved does not need to fulfill all the requirements as the randomness for one-time pad encryption,
+and accordingly implementation issues become substantially simpler.
+
+
+
+                                                                            3
+the main goals of wire-tap channel coding (see [14] and [13] when the main channel is error-free) are: (i)
+amplification of the noise difference between the main and wire-tap channel via randomness; (ii) a reliable
+transmission in the main channel and at the same time to provide a total confusion of the wire-tapper who
+observes the communication in the main channel via a noisy channel (wire-tap channel).
+   In this paper we assume that transmission occurs via a binary symmetric channel (BSC)2 with known
+crossover probability p, so that the receiver obtains
+
+                                    z = z(k) = y ⊕ v = CECC (CH (a||u)) ⊕ x ⊕ v                            (4)
+
+where v = [vi ]ni=1 ∈ {0, 1}n and vi is the realization of a binary random variable Vi such that Pr(Vi = 0) =
+1 − p and Pr(Vi = 1) = p. Since he knows the private key, the receiver starts with the decryption
+
+                           y = (CECC (CH (a||u)) ⊕ x ⊕ v) ⊕ x = CECC (CH (a||u)) ⊕ v
+
+and then decodes
+                                                         CH (a||u).
+                                                     −1
+If the decoding is successful, a is recovered using CH  and the receiver informs the transmitter via a feedback
+link that he could decode. Otherwise he informs the transmitter that retransmission is required.
+    In the meantime, the adversary keeps on listening and collects over time samples {z(t) }τt=1 such that
+
+                             z(t) = CECC (CH (a(t) ||u(t) )) ⊕ x(t) ⊕ v(t) , t = 1, 2, ..., τ .            (5)
+                                      (t)                                     (t)
+employing the notation a(t) = [ai ]ℓi=1 for the plain text, u(t) = [ui ]m−ℓ
+                                                                         i=1 for the pure randomness used in
+                             (t)    (t) n                              (t)    (t)
+the homophonic encoder, v = [vi ]i=1 for the channel noise, and z = [zi ]ni=1 for the received signal.
+    The main feature of the dedicated homophonic coding used in [11]-[12] is that the encoding is based
+on randomness and that the legitimate receiver who shares a secret key with the transmitter can perform
+decoding without knowledge of the randomness employed for the encoding, as shown above. As a result, the
+decoding complexity without knowledge of the secret key employed in the system approaches the complexity
+of the exhaustive search for the secret key. The encoding-encryption paradigm for secure and reliable commu-
+nications enjoys the following desirable properties: (i) when the decryption is performed by bitwise XORing
+the keystream to the ciphertext, an error in a bit before decryption causes an error in the corresponding bit
+after decryption, without any error-propagation, and (ii) provides non-availability of the error-free keystream
+when the communication channel is a noisy one.
+
+2.2    Information-Theoretic Security Evaluation
+It has been shown in [11] and [12] that from an information-theoretic point of view, it is enough to use
+a generic wire-tap encoder to increase the security of the system. Namely, under the assumptions that
+the homophonic encoding matrix GH defined in (2) (i) is invertible, so that the receiver can decode the
+homophonic encoding, and (ii) maps [a||u] so that in the resulting vector each bit of ciphertext z is affected
+by at least one random bit from u, to make sure that each bit of ciphertext is protected, then the homophonic
+(wire-tap channel) encoding increases the security of the private key k under both passive and active attacks,
+where the attacker can modify the ciphertext and learn the effects of these modifications through the feedback
+link. More precisely
+Theorem 1 Let
+                         Z(t) = CECC (CH (A(t) ||U(t) )) ⊕ f (t) (K) + V(t) , t = 1, 2, ..., τ ,           (6)
+                                                                                                   (t)
+be the samples available for cryptanalysis obtained over a period of τ times, where A(t) = [Ai ]ℓi=1 , U(t) =
+   (t)                  (t)                 (t)
+[Ui ]m−ℓ
+       i=1 , V
+               (t)
+                   = [Vi ]ni=1 and Z(t) = [Zi ]ni=1 , are random variables with entropy H(A), H(U ), H(V )
+and H(Z), representing respectively the data to be sent, pure randomness involved in the wire-tap encoder,
+  2 A more general class of binary channels was discussed in [11] and [12].
+
+
+
+
+                                                              4
+random noise, and signals seen by the attacker. Let K be a binary vector random variable uniformly chosen
+representing the key, such that H(K) = |K|, and f (j) (·), j = 1, 2, ..., t, are given deterministic functions
+describing the keystream generator, that is, X(t) = f (t) (K). When Pr(Vij = 0) 6= Pr(Vij = 1) 6= 1/2,
+i = 1, 2, ..., n, j = 1, 2, ..., t, we have:
+                                                    
+                                                      > 0 for τ < τmin
+                                          H(K|A, Z)                                                        (7)
+                                                      → 0 for τ ≥ τmin
+
+for A = [A(1) ||A(2) ||...||A(τ ) ] and Z = [Z(1) ||Z(2) ||...||Z(τ ) ].
+    This theorem statement is interpreted as follows. The uncertainty on the key, measured by the equivoca-
+tion of the key assuming a known plaintext attack implies, an information-theoretic security assuming that
+a limited sample only is available for cryptanalysis. This information-theoretic security appears as a conse-
+quence of the randomness involved via the homophonic coding as well as the communication channel noise.
+It has been shown in [11]-[12] that the randomness introduced via homophonic coding has a heavy impact on
+providing the information-theoretic security. On the other hand, the theorem statement also points out that
+the information-theoretic security does not hold anymore if an attacker can collect an enough large sample
+for cryptanalysis, i.e., if the parameter τ is large enough the equivocation reduces to zero which implies that
+the secret key is recoverable assuming availability of certain computational power. Accordingly, as long as
+τ < τthresh , the key is protected by the randomness of the homophonic encoder and of the noisy channel in
+an information-theoretic manner, but that protection cannot last forever if the adversary collects too much
+data. This does not say that it is easy for the adversary to recover the key, as will be discussed below, but
+only that the information-theoretic security does not hold anymore.
+
+
+3     Computational Complexity Security Evaluation
+This section analyzes the security of the proposed scheme from a computational complexity point of view in
+the chosen plaintext attacking (CPA) scenario. In this case, the security evaluation consists of establishing
+how hard it is to find the secret key based on the algebraic representation of the encryption. We will show in
+our complexity analysis that the hardness of recovering the key relies on the hardness of the LPN problem
+(see [2],[5], [7], for example). The analysis will pinpoint the features that the homophonic encoder should
+have so as to create an increased complexity of the underlying LPN problem in the average case.
+
+3.1     Preliminaries
+We consider the scenario where enough large samples {z(t) }τt=1 have been recorded by an attacker, who can
+now try to find the employed secret key k contained in xt = x(t) (k) using from (5)
+
+                              z(t) = CECC (CH (a(t) ||u(t) )) ⊕ x(t) ⊕ v(t) , t = 1, 2, ..., τ ,
+
+since he has a probability of error in recovering the key which now tends to zero.
+    For the simplicity of exposition, we assume from now on that |K| = n. We further perform the security
+evaluation under the following two assumptions:
+    • x(t) = f (t) (k) = kSt , t = 1, 2, ..., τ , where S = [si,j ]ni=1 nj=1 , is a binary matrix, and
+
+                                                                (t)   (t)
+                                                       St = [S1 , S2 , ..., S(t)
+                                                                             n ]                              (8)
+                       (t)
+      where each Si , i = 1, 2, ..., n, denotes a column of the tth power of the matrix S; note that usually
+      f (t) (·) is a heavily nonlinear function, and its consideration as a linear one actually implies a scenario
+      for evaluation of a lower bound of the complexity for the secret key recovery;
+
+
+
+                                                                5
+   • we consider the chosen plaintext attack where the data is the whole zero vector, i.e. a(t) = 0, for each
+     t.
+   Under the above assumptions, and recalling from (3) that both CECC and CH are linear encoders, we
+can write
+                                   kSt ⊕ [0||u(t) ]G = z(t) ⊕ v(t) ,
+from which we obtain an algebraic representation of the recovery problem in terms of a noisy system of linear
+equations, as seen by the adversary:
+                        (t)                         (t)   (t) 
+                            
+                     kS1                 (t)           z1          v1
+                                   [0||u     ]G 1
+                        (t)            (t)           (t)   (t) 
+                                            
+                    kS2   0||u              G2   z2   v2 
+                                                
+                    . ⊕                        =
+                                          ..             ..  ⊕  ..  , t = 1, 2, ..., τ,               (9)
+                                                                       
+                    .  
+                    .                    .           .       .   
+                                    0||u(t) Gn
+                                            
+                        (t)                              (t)        (t)
+                     kSn                               zn          vn
+               (t)
+where u(t) = [ui ]m−ℓ
+                    i=1 and Gi denotes the ith column of G.
+
+Remark 1 Note that in the set { 0||u(t) Gi }ni=1 all the elements could be split into two non-overlapping
+                                           
+
+subsets such that a subset contains k linearly independent elements, k at most m − ℓ, and the other subset
+contains  n − k elements each of which is a linear combination of the elements from the first set, since
+   0||u(t) G only involves the lower part of G, which is an (m − l) × n matrix, which has thus at most m − l
+ linearly independent columns, and the other columns can be obtained as linear combinations.
+  The problem of solving a system of linear equations in the presence of noise is related to the so-called
+LNP problem, defined formally as follows.
+Definition - The LPN Problem. Let h·|·i denote the binary inner product. Let s be a random n-bit
+vector, let ǫ ∈]0, 1/2[ be a constant noise parameter, let Berǫ be the Bernoulli distribution with parameter ǫ
+(so if ν ← Berǫ then Pr(ν = 0) = ǫ and Pr(ν = 0) = 1 − ǫ), and let As,ǫ be the distribution defined as
+                                   {a ← {0, 1}n; ν ← Berǫ : (a, hs|ai ⊕ ν)}
+Let As,ǫ denote an oracle which outputs independent samples according to the above distribution. An
+algorithm M is said to (q, t, m, θ)-solve the LPNn,ǫ problem if
+                                    Pr[s ← {0, 1}n : MAs ,ǫ (1n ) = s] ≥ θ ,
+and furthermore M runs in time at most t, memory at most m, and makes at most q queries to its oracle.
+
+    What the LPN problem captures is that, given a security parameter k, a secret vector x, and g1 , ..., gn
+randomly chosen binary vectors of length n = O(k), it is possible knowing yi = hx|gi i and {gi }ni=1 to solve
+for x using standard linear-algebraic techniques as long as there is no noise. However, when each yi is flipped
+(independently) with probability p, finding x becomes much more difficult. The problem of learning x in
+this latter case is refereed to as the learning parity in noise (LPN) problem.
+    Finally note that the LPN problem is equivalent to the problem of decoding of a general linear block code
+and it is known that this problem is NP-complete [1], and that relating security of an encryption technique to
+the LPN problem has been employed for security evaluation of certain stream ciphers (see [10], for example).
+
+3.2    Complexity Evaluation
+A systematic way to solve a system of linear equations, with or without noise, is to perform a Gaussian
+elimination. If the system furthermore contains unknowns that we are not interested in finding, it is natural
+to start by removing them, so as to obtain a system with a smaller number of equations, where only the
+unknowns we would like to find are left. We will now show how such a strategy changes the noise present in
+the system of equations.
+
+                                                       6
+Lemma 1 Consider the following system of N equations over the binary field GF (2) to be solved for
+x1 , . . . , xL , L ≤ N :
+                             L
+                                 (i)
+                            M
+                           (   αj xj ) ⊕ yi = zi ⊕ ei , i = 1, 2, ..., M ,
+                                          j=1
+
+                         L                    M
+                                   (i)           (i)
+                         M                   M
+                        (         αj xj ) ⊕ (   βj yj ) = zi ⊕ ei , i = M + 1, M + 2, ..., N ,                    (10)
+                            j=1                  j=1
+                  (i)                           (i)
+where {zi }N           L   N            M N                     L         M            N
+           i=1 , {αj }j=1 i=1 and {βj }j=1 i=1 are known, {xj }j=1 , {yj }j=1 and {ei }i=1 are unknown, and
+each ei is a realization of a random variable Ei such that Pr(Ei = 1) = p < 1/2, i = 1, 2, ..., N . If
+                                                             (i)        (i)
+  1. the Hamming weight of each vector [β1 , . . . , βM ] is greater or equal to some parameter w, for i =
+     M + 1, M + 2, ..., N ,
+              LM (k)
+  2. and no     j=1 βj yj , k ∈ {M + 1, M + 2, . . . , N }, is a linear combination of any other w or less
+     LM (i)                                                                                            LM (i)
+        j=1 βj yj , i ∈ {M +1, M +2, . . . , N }, i.e., there are at least w linearly independent sums  j=1 βj yj
+     among those i ∈ {M + 1, . . . , N },
+then, the problem of recovering the unknown x1 , x2 , . . . , xL is the problem of solving the following system of
+equations:
+           M      L              L                  M
+              (i)    (k)            (i)                (i)
+          M       M             M                  M
+         (   βk (   αj xj )) ⊕ (   αj xj ) = zi ⊕ (   βk zk ) ⊕ e∗i , i = M + 1, M + 2, ..., N ,                  (11)
+          k=1      j=1                      j=1                         k=1
+
+
+where e∗j is a realization of a random variable Ej∗ such that Pr(Ej∗ = 1) > pw = 1−(1−2p)
+                                                                                                        w+1
+
+                                                                                      2                       .
+
+Proof. For every i ∈ {M + 1, M + 2, ..., N }, adding the following linear combination of the first M equations
+                                M      L              M            M
+                                   (i)    (k)            (i)          (i)
+                               M       M             M             M
+                              (   βk (   αj xj )) ⊕ (   βk y k ) =   βk (zk ⊕ ek ) ,                              (12)
+                                  k=1       j=1                      k=1             k=1
+
+to the ith equations of the system yields:
+                   M      L              L                  M                    M
+                      (i)    (k)            (i)                (i)                  (i)
+                  M       M             M                  M                    M
+                 (   βk (   αj xj )) ⊕ (   αj xj ) = zi ⊕ (   βk z k ) ⊕ e i ⊕ (   βk e k ) .                     (13)
+                  k=1         j=1                      j=1                     k=1                k=1
+
+We are left to compute the probability Pr(Ei∗ = 1), where
+                                                       M
+                                                          (i)
+                                                      M
+                                          Ei∗ = Ei ⊕ (   βk Ek ), i = M + 1, . . . , N.
+                                                             k=1
+
+                                                       (i)
+Since i ≥ M + 1, Ei is independent of βk Ek for every 1 ≤ k ≤ M . We are thus summing the components
+of the vector
+                                                  (i)             (i)
+                                        [Ei , E1 β1 , . . . , EM βM ]
+and
+
+                                        Pr(Ei∗ = 1) =              1 − Pr(Ei∗ = 0)
+                                                                                 M
+                                                                                    (i)
+                                                                                M
+                                                             =     1 − Pr(Ei ⊕ (   βk Ek = 0)).
+                                                                                k=1
+
+
+                                                                        7
+Now the probability that an even number of digits are 1 in a sequence of M + 1 independent binary digits
+is [6, Lemma 1]
+                                                 1 + (1 − 2p)M+1
+                                                         2
+if p is the probability that every digit is 1. Since
+                                      1 + (1 − 2p)M   1 + (1 − 2p)M+1
+                                                    >                 , p < 1/2,
+                                             2                2
+we have that
+                                            1 + (1 − 2p)M     1 + (1 − 2p)M+1
+                                       1−                 <1−                 ,
+                                                   2                  2
+and
+                                                                    M
+                                                                       (i)
+                                                                   M
+                                     Pr(Ei∗ = 1)    = 1 − Pr(Ei ⊕ (   βk Ek = 0))
+                                                                             k=1
+                                                          1 + (1 − 2p)w+1
+                                                    > 1−
+                                                                 2
+                                                      1 − (1 − 2p)w+1
+                                                    =
+                                                             2
+                                                               (i)         (i)
+since by assumption 1., the weight of each vector of [β1 , . . . βM ] is at least w, and according to the assumption
+2., there is no linear combination of the equations which can reduce the corruption noise value lower bounded
+by pw (i.e., it cannot be reduced via any further linear processing of the system of equations).                   
+
+   This leads to the main evaluation result:
+
+Theorem 2 The complexity of recovering the secret key k based on the algebraic representation of the scheme
+is lower bounded by the complexity of solving the LPNn,ǫ problem where, ǫ = 1−(1−2p)
+                                                                                      w+1
+
+                                                                                    2      and n, w and p
+are the parameters of the scheme, representing resp. the length of the key, a parameter of the homophonic
+encoder and the probability of the BSC.
+
+Proof. From (9), we have the following system of τ n overdefined consistent but probabilistic equations over
+the binary field GF (2):
+                               (t)                                   (t)    (t)
+                           kS1        ⊕     [0||u(t) ]G1   =    z1 ⊕ v1
+                               (t)                               (t)  (t)
+                           kS2        ⊕     [0||u(t) ]G2   =    z2 ⊕ v2
+                             ..                                                    ,   t = 1, 2, ..., τ ,         (14)
+                              .
+                               (t)                                   (t)    (t)
+                           kSn        ⊕     [0||u(t) ]Gn   =    zn ⊕ vn
+
+where each equation is correct with probability equal to p, 0 is a ℓ-dimensional vector of all zeroes, and
+            (t)
+u(t) = [ui ]m−ℓ  i=1 .
+    The above system of equations fits the setting of Lemma 1, since we have N = τ n equations, for
+                              LL      (k)                                   (t)
+L = n unknown, where j=1 αj xj , k = 1, . . . , N correspond to kSi , i = 1, . . . , n, t = 1, . . . , τ , and yj ,
+                                   LM (k)                                                    (t)
+j = 1, . . . , M together with        j=1 βj yj for k = M + 1, . . . , N correspond to [0||u ]Gi , i = 1, . . . , M ,
+t = 1, . . . , τ , since according to Remark 1, we can indeed separate the {[0||u(t) ]Gi }ni=1 for every t into one
+set of linear independent vectors, and another set which is obtained as linear combinations of the first set
+(M is then τ k, where k is at most m − l).
+    Note that the above system of τ n equations contains only n + τ (m − ℓ) unknown variables, and that our
+                                                                                 (t)
+goal is to recover k only, i.e., we do not have any interest in recovering {ui }m−ℓ  i=1 , t = 1, 2, ..., τ . Thus, via
+
+
+                                                                8
+                                                                               (t)
+Gaussian elimination, we can remove the τ (m − l) unknown {ui }m−ℓ
+                                                               i=1 , t = 1, 2, ..., τ , and obtain τ (n − m + ℓ)
+equations where only k is unknown. This transforms the initial system of τ n equations into the following
+one with τ (n − m − ℓ) equations (in total) and n unknowns k:
+                       (k)                    (z)    (t)           (v)     (t)
+                   L1 (k)       =            L1 ([zi ]ni=1 ) ⊕ L1 ([vi ]ni=1 )
+                    (k)                       (z)  (t)          (v)  (t)
+                   L2 (k)       =            L2 ([zi ]ni=1 ) ⊕ L2 ([vi ]ni=1 )
+                      ..                                                                                ,   t = 1, 2, ..., τ ,               (15)
+                       .
+                  (k)                  (z)           (t)           (v)               (t)
+                 Ln−m+ℓ (k)     =    Ln−m+ℓ ([zi ]ni=1 ) ⊕ Ln−m+ℓ ([vi ]ni=1 )
+
+        (k)      (z)          (v)
+where Lj (·), Lj (·) and Lj (·), j = 1, 2, ..., n−m+ℓ, are linear functions, all of them specified by the matrix
+                                                                                                            (k)
+G and the Gaussian elimination used to remove the random bits u(t) , while Lj (·) further depends on the
+                                                                                       (t)
+matrix St . Note that the Gaussian elimination of the variables {ui }m−ℓ  i=1 , can be performed independently
+for each t, implying that the entire complexity (for t = 1, 2, ..., τ ) is upper-bonded by τ O(n2.7 ) assuming
+employment of the most efficient algorithm for the Gaussian processing.
+    Lemma 1 and its underlying assumptions provide that each equation in (15) is correct with some proba-
+bility lower than 1 − pw , where
+                                                1 − (1 − 2p)w+1
+                                          pw =                     ,
+                                                       2
+                              (v)   (t)                                        (v)                (t)
+since the noise (v1∗ )(t) = L1 ([vi ]ni=1 ), . . . , (vn−m+ℓ
+                                                       ∗
+                                                             )(t) = Ln−m+ℓ ([vi ]ni=1 ) has coefficients that are the
+realization of a random variable which takes value 1 with probability greater than pw = 1−(1−2p)
+                                                                                                                                      w+1
+
+                                                                                             2                                              . The
+above system of τ (n − m + ℓ) equations can consequently be rewritten as:
+                                                                           (z)         (1)
+                                          L∗1 ([ki ]ni=1 )     =          L1 ([zi ]ni=1 )
+                                                                           (z)  (1)
+                                          L∗2 ([ki ]ni=1 )     =          L2 ([zi ]ni=1 )
+                                                 ..
+                                                  .
+                                                                         (z)               (1)
+                                     L∗n−m+ℓ ([ki ]ni=1 )      =     Ln−m+ℓ ([zi ]ni=1 )
+                                                                        (z)  (2)                                                             (16)
+                                    L∗n−m+ℓ+1 ([ki ]ni=1 )     =      L1 ([zi ]ni=1 )
+                                                                        (z)  (2)
+                                    L∗n−m+ℓ+2 ([ki ]ni=1 )     =      L2 ([zi ]ni=1 )
+                                            ..
+                                             .
+                                                                         (z)               (τ )
+                                    L∗τ (n−m+ℓ) ([ki ]ni=1 ) =       Ln−m+ℓ ([zi ]ni=1 )
+
+where each equation is incorrect with probability greater than pw = 1−(1−2p)
+                                                                                                                  w+1
+
+                                                                         2                                              , and where L∗j , j =
+1, 2, ..., τ (n − m + ℓ), are linear functions.
+    We finally get:
+                                                hk|c1 i =  d1
+                                                hk|c2 i =  d2
+                                                   ..
+                                                    .
+                                              hk|cn−m+ℓ i      =          dm−n+ℓ
+                                                                                              ,                                              (17)
+                                             hk|cn−m+ℓ+1 i     =         dm−n+ℓ+1
+                                             hk|cn−m+ℓ+2 i     =         dm−n+ℓ+2
+                                                   ..
+                                                    .
+                                             hk|cτ (n−m+ℓ) i   = dτ (m−n+ℓ)
+
+where each equation is correct with a probability upper-bounded by 1 − pw = 1 − 1−(1−2p)
+                                                                                                                              w+1
+
+                                                                                     2                                              , and where
+                                      τ (n−m+ℓ)          τ (n−m+ℓ)
+the n-dimensional binary vectors {cj }j=1       and {dj }j=1       are known.
+
+
+                                                               9
+   According to the definition of the LPN problem and the above representation, the problem of recovering
+the secret key is at least as hard as the LPNn,ǫ problem with ǫ = 1−(1−2p)
+                                                                           w+1
+
+                                                                       2       , which concludes the proof of
+the theorem.             
+
+
+
+
+4     Homophonic Encoder Design Criteria
+From the above computational security evaluation, it is clear that the design of the homophonic encoder
+influences the computational complexity of cryptanalysis. In this section, we explicit code design criteria for
+homophonic coding, taking into account not only the computational and information theoretical security,
+but also the implementation complexity. Requirements can be expressed either as a function of GH given
+GECC , or as a joint function of GH and GECC .
+    Indeed, the latter holds in the case of a design of the encoding-encryption system from scratch, where the
+design should include a coding box which performs the concatenation of homophonic and error-correction
+coding in a manner which fits the rate of the concatenated code to the given constraints. The former on
+the other hand applies when upgrading existing systems employing the encoding-encryption paradigm, in
+which case, the implementation assumption is that the employed, already existing, binary linear block error-
+correction code (m, n) which encodes m bits into a codeword from GF (2n ), could be replaced with a binary
+block code (m′ , n) with the same error correction capability but with m′ > m. Accordingly, m′ − m random
+bits can be concatenated with m information bits and mapped into the new m′ -bits via a homophonic
+encoder. The obtained output from the homophonic encoder is the input for the error-correcting one.
+    We recall first that the basic requirements on the matrix GH , as far as information theoretical security
+is concerned, are [11, 12]:
+    • Invertibility. The matrix GH should be an invertible matrix, so that the receiver can decode the
+      homophonic encoding.
+    • Security. The matrix GH should map [a||u] so that in the resulting vector each bit of data from a
+      is affected by at least one random bit from u (to provide a background that each bit of cipheretext is
+      affected by at least one bit of u).
+
+4.1    Computational complexity design criteria
+Recall from (3) that
+
+                                   CECC (CH (a||u))    =   [a||u]GH GECC
+                                                       =   [a||u]G
+
+where G = [gi,j ]m   n
+                 i=1 j=1 is an m×n matrix containing both the homophonic and the error correction encoding.
+    The basic design requirements for a suitable homophonic encoder, i.e., the matrix GH , are pointed
+out above, and this section contains additional guidelines to design a dedicated homophonic encoding which
+provides maximum complexity of the underlying LPN problem for given implementation and communications
+overhead.
+    It is well known that the hardness of the LPNn,ǫ problem in the average case, heavily depends on the
+parameter ǫ (see [5] and [7], for example). On the other hand, Theorem 2 implies that the parameter ǫ
+depends on the minimal value of the basic equations which should be linearly combined in order to eliminate
+the random variables from each equation of the system. Accordingly, Theorem 2 implies the following design
+criteria for construction of the matrix GH .
+
+
+
+
+                                                      10
+    • Weight. For a given error-correcting code generator matrix GECC , specify the homophonic code
+                                                    (H)
+      matrix GH so that the resulting matrix GH = [gij ]m   m
+                                                        i=1 j=1 satisfies:
+
+                                   m−ℓ
+                                           (H)
+                                   X
+                                          gℓ+i,m−ℓ+j ≥ w , j = 1, m − ℓ + 2, . . . , l ,
+                                    i=1
+
+      where w is a parameter.
+    • Dependability. According to (14)-(16), the sub-matrix of the matrix G consisting of its m − ℓ last
+      rows should be such that any of the columns is a linear combination of at least w other columns.
+      Consider thus the sub-matrix G∗ determined by the rows m − ℓ + 1, m − ℓ + 2, . . . , m and columns
+      1, 2, . . . , n of the matrix G. We require that no column of the matrix G∗ is equal to a linear combination
+      of w or less other columns of G∗ . This can be rephrased by asking
+
+                                                    rank(G∗ ) ≥ w + 1.
+
+4.2    Implementation design criteria
+On the sender side, both the homophonic and error-correcting encodings are performed via a single vector-
+matrix multiplication employing the matrix G = GH GCEE .
+    On the receiver side the error-correction decoding and the homophonic decoding should be performed
+independently. First the errors should be corrected by the error-correction decoding, because the homophonic
+decoding requires error-free decoding input.
+    This implies that in order to minimize the implementation complexity, a desirable property is sparseness
+of the related matrices GH , G and G−1 H .
+
+    • Sparsity. For a given error-correcting code generator matrix GECC , and a given security parameter w,
+      specify the homophonic encoding matrix GH in such a manner that either it is sparse or the resulting
+      matrix G is sparse to provide minimization of the implementation complexity on the sender side, and
+      at the same time the matrix G−1 H is sparse in order to avoid too high computation overhead for the
+      receiver.
+
+
+5     Homophonic Code Constructions
+Let us first write the m × m wire-tap matrix GH and the m × n error-correcting matrix GECC as
+                                     "             #          "         #
+                                         (1)   (2)                 (1)
+                                       GH GH                     GECC
+                              GH =             (4)   , GECC =      (2)                                       (18)
+                                       Im−l GH                   GECC
+
+         (1)                                (2)
+where GH is an l × (m − l) matrix, GH is an l × l matrix, Im−l denotes the (m − l) × (m − l) identity
+         (4)
+matrix, GH is an (m − l) × l matrix written as
+                                          (H)            (H)                 (H)   
+                                    gℓ+1,m−ℓ+1          gℓ+1,m−ℓ+2     . . . gℓ+1,m
+                                   (H)                  (H)                  (H)
+                                    gℓ+2,m−ℓ+1          gℓ+2,m−ℓ+2     . . . gℓ+2,m 
+                                                                                    
+                              (4) 
+                             GH = 
+                                         ..                  ..                ..
+                                                                                    ,
+                                                                                    
+                                          .                   .       ...       .  
+                                      (H)                 (H)                  (H)
+                                     gm,m−ℓ+1            gm,m−ℓ+2      . . . gm,m
+
+
+
+
+                                                          11
+  (1)                                                    (2)
+GECC is an (m − l) × n matrix and finally GECC is an l × n matrix, so that
+                                        G =           GH GECC
+                                                      "               #"          #
+                                                          (1)     (2)        (1)
+                                                        GH GH              GECC
+                                            =                     (4)        (2)
+                                                        Im−l GH            GECC
+                                                      "                             #
+                                                          (1) (1)         (2) (2)
+                                                        GH GECC + GH GECC
+                                            =                (1)       (4) (2)        .
+                                                          GECC + GH GECC
+
+5.1      A generic construction
+We now give a general construction method for the matrix GH . Choose first
+                                                  (1)                            (2)
+                                                GH = 0l×(m−l) , GH = Il .
+Let us check that we already satisfy the information theoretical requirements.
+   • Invertibility. Since GH is a square matrix, we can rephrase its invertibility using its determinant by
+     asking
+                                               det(GH ) 6= 0.
+        Using Schur complement, this is equivalent to
+                                                                (2)        (1)     (4)
+                                                       det(GH − GH GH ) 6= 0.
+                                 (1)            (2)
+        The above choice of GH and GH gives det(Il ) 6= 0 which always holds, so that the invertibility
+        condition is taken care of.
+   • Security. The matrix GH should map [a||u] so that in the resulting vector each bit of data from a is
+     affected by at least one random bit from u. Since
+                                                          
+                                            0l×(m−l)  Il                 (4)
+                                   [a||u]              (4)   = [u, a + uGH ],
+                                              Im−l   GH
+                           (4)
+        it is enough that GH has no column with only zeroes to get that indeed each bit of data from a is
+        affected by at least one random bit from u.
+   We next look at the conditions coming from computational security. The weight condition can be
+                                                   (4)
+rephrased as requiring that each column of GH has Hamming weight at least w, which automatically
+                    (4)
+makes sure that GH has no column with only zeroes.
+   The dependability condition relates to the sub-matrix G∗ determined by the rows m−ℓ+1, m−ℓ+2, . . ., m
+and columns 1, 2, . . . , n of the matrix G. Since m − l counts the number of random bits, it is reasonable to
+assume that
+                                             m − l ≤ l ⇐⇒ m ≤ 2l,
+that is we use at most as many random bits as data bits. Since
+                                                   " (1) # "         (2)
+                                                                                   #
+                                  0l×(m−l)    Il      GECC            GECC
+               G = GH GECC =                   (4)       (2)   =  (1)      (4) (2)
+                                    Im−l    GH        GECC       GECC + GH GECC
+with, assuming w.l.o.g that GECC is in systematic form,
+                      (ECC)    (ECC)           (ECC)
+                                                      
+                        g1,1   g1,2      . . . g1,n
+                      (ECC)    (ECC)           (ECC) 
+             (1)      g2,1    g2,2      . . . g2,n                                                              
+           GECC =         ..     ..              ..  = Im−l                           0(m−l)×l   P(m−l)×(n−m)
+                             .      .    ...        .
+                                                      
+                                                     
+                          (ECC)         (ECC)                  (ECC)
+                         gm−ℓ,1        gm−ℓ,2         . . . gm−ℓ,n
+
+                                                                      12
+and                              (ECC)         (ECC)           (ECC)   
+                     gm−ℓ+1,1               gm−ℓ+1,2     . . . gm−ℓ+1,n
+                    (ECC)                   (ECC)              (ECC)
+                    gm−ℓ+2,1               gm−ℓ+2,2     . . . gm−ℓ+2,n  
+                                                                        
+             (2)                                                                                           
+            GECC = 
+                        ..                     ..                 ..
+                                                                         = 0l×(m−l)
+                                                                                        Il   Ql×(n−m)         ,
+                         .                      .       ...        .   
+                       (ECC)                  (ECC)              (ECC)
+                      gm,1                   gm,2        . . . gm,n
+we can write the l × n matrix G∗ as
+                            (ECC)          (ECC)                (ECC)
+                                                                             
+                              g2m−2l+1,1  g2m−2l+1,2      . . . g2m−2l+1,n
+                                  ..            ..                  ..      
+                    ∗
+                  G = 
+                           
+                                   .             .       . . .       .      
+                                                                             
+                                 (ECC)        (ECC)                (ECC)
+                            gm,1            gm,2         ...     gm,n
+                                                                             
+                                                                             
+                                  (1)         (4) (2)
+                                GECC     +GH GECC
+                                                                        P′ (2l−m)×(n−m)
+                                                                                       
+                             0(2l−m)×(2m−3l)       I2l−m 0(2l−m)×l
+                       =                            (1)     (4) (2)                       .
+                                               GECC + GH GECC
+Now
+                      (4)       (2)       (4)                                    (4)    (4)
+                  GH GECC = GH [0l×(m−l) Il Ql×(n−m) ] = [0m−l GH                      GH Ql×(n−m) ]
+so that finally
+                                                                            P′ (2l−m)×(n−m)
+                                                                                                      
+                  ∗         0(2l−m)×(2m−3l) I2l−m          0(2l−m)×l
+              G =                                               (4)     (4)                                .
+                                    Im−l                     GH        GH Ql×(n−m) + P(m−l)×(n−m)
+The requirement is that
+                                                        rank(G∗ ) ≥ w + 1.
+Since l ≤ m < n, the rank of G∗ is at most l, and it is enough to look at the rank of the l × m submatrix
+                                                                       
+                                    0(2l−m)×(2m−3l) I2l−m 0(2l−m)×l
+                                                                   (4)                                (19)
+                                             Im−l               GH
+which varies from m − l to l since the first m − l columns are linearly independent. Thus if w + 1 ≤ m − l,
+                                                                                  (4)
+the dependency condition is satisfied naturally. Otherwise, we need to build GH such that k of its columns,
+k = 1, . . . , 2l − m are linearly independent from the m − l first columns of the above matrix. To do so, it is
+                                                     (4)
+enough to consider the 2l − m first columns of GH , and we consider the truncated matrix (19)
+                                                                             
+                                       0(2l−m)×(2m−3l) I2l−m 0(2l−m)×2l−m
+                                                Im−l                  A
+                                                           (4)
+where A contains the 2l − m first columns of GH . Let us further write
+                                                       
+                                                    A1
+                                             A=           ,
+                                                    A2
+where A1 is a (2m − 3l) × (2l − m) matrix, and A2 is a square 2l − m matrix. To control the rank of G∗ ,
+we set A1 = 0 and we get
+                                         rank(G∗ ) = m − l + k
+where k is the number of columns of A2 which are linearly independent from the the matrix
+                                                               
+                                       0(2l−m)×(2m−3l) I2l−m
+                                                                  .                                                (20)
+                                                Im−l
+Setting A2 to zero makes this computation easier. Indeed, to get k such columns, it is enough to pick k
+columns from the 2l − m identity matrix. This might give some columns with zero or very few ones, which
+looks like contradicting the weight condition. However, columns with higher Hamming weight can be easily
+obtained by taking linear combinations of the columns which will not change the rank.
+
+                                                                 13
+   • Dependability and Weight. Since
+
+                                                    rank(G∗ ) = m − l + k
+                                                                                      (4)
+      where k is the number of columns of the sub-matrix of GH formed by taking its first 2m − l columns
+      and last 2m − l rows which are linearly independent from (20), it is enough to ask for
+
+                                                        k ≥ w + 1 + l − m.
+                                         (4)
+      To ensure that each column of GH has Hamming weight w, it is enough to take linear combinations
+      of the columns.
+                                  (1)                                 (2)
+   • Sparsity. The choice of GH = 0l×(m−l) and GH = Il makes the l first rows of GH as sparse as
+     possible, since removing any zero would make the matrix non-invertible anymore. Furthermore, the
+     way the dependability condition is constructed is also optimal in the sense that it starts with the least
+     number of 1 to get the wanted rank, and then obtains the desired Hamming weight of each column by
+     linear combinations.
+
+5.2    Examples of Constructions
+Take m = 2l so that m − l = l, and
+                                               "                      #
+                                                    (1)       (2)                                   
+                                                   GH        GH                       0l        Il
+                                   GH =                       (4)           =                            .
+                                                    Il       GH                       Il        Il
+
+                                                                                                             (4)
+The matrix GH is clearly invertible. The Hamming weight of each column of GH is 1, thus w must be
+                                 (2)
+taken to be 0 or 1. The matrix GH is chosen to be zero for increasing the sparsity of GH .
+   As a toy example, let us consider the (7, 4) Hamming code with
+                                                                   
+                                                1 0 0 0 1 1 0
+                                             0 1 0 0 1 0 1 
+                                  GECC =    0 0 1 0 0 1 1 ,
+                                                                    
+
+                                                0 0 0 1 1 1 1
+and                                                                                
+                                                  0               0       1       0
+                                                 0               0       0       1 
+                                           GH = 
+                                                 1
+                                                                                    .
+                                                                  0       1       0 
+                                                  0               1       0       1
+We have that                                                                                          
+                                            0                 0       1       0       0     1        1
+                                           0                 0       0       1       1     1        1 
+                                GH GECC = 
+                                           1
+                                                                                                       .
+                                                              0       1       0       1     0        1 
+                                            0                 1       0       1       0     1        0
+The matrix G∗ is thus                                                                          
+                                                    1     0 1         0 1             0 1
+                                        G∗ =                                                         .
+                                                    0     1 0         1 0             1 0
+Since the requirement is that the rank of G∗ is at least w, this is clearly satisfied here since w = 1. Note
+that                                                           
+                                                  1 0 1 0
+                                                0 1 0 1 
+                                        G−1
+                                          H =  1 0 0 0 ,
+                                                               
+
+                                                  0 1 0 0
+
+                                                              14
+and the cost of encoding and decoding the homophonic code is the same.
+   In order to increase w, we could alternatively take
+                                                            
+                                                   0 0 1 0
+                                                 0 0 0 1 
+                                         GH =   1 0 1 1 ,
+                                                             
+
+                                                   0 1 1 1
+for which w can be taken to be 2. Then, continuing with the (7, 4) Hamming code, we get
+                                                                     
+                                               0 0 1 0 0 1 1
+                                             0 0 0 1 1 1 1 
+                               GH GECC =    1 0 1 1 0 1 0 ,
+                                                                      
+
+                                               0 1 1 1 0 0 1
+where                                                                     
+                                        ∗        1 0   1 1       0 1   0
+                                      G =
+                                                 0 1   1 1       0 0   1
+has rank w = 2 as required. This time
+                                                                   
+                                                   1    1    1    0
+                                             −1
+                                                  1    1    0    1 
+                                            GH = 
+                                                  1
+                                                                    ,
+                                                        0    0    0 
+                                                   0    1    0    0
+and as expected, increasing w correspondingly decreases the sparsity of GH and its inverse.
+
+
+6    Conclusion
+The paper addresses the problem of design of a homophonic code for certain enhanced encoding-encryption
+based communication systems, reported and analyzed from information-theoretic point of view in [11]-[12].
+The design is based on the guidelines implied by security evaluation from the computational complexity
+point of view. Accordingly, this paper yields the following: (i) security evaluation of the considered system
+from the computational complexity point of view; (ii) guidelines for design of a dedicated homophonic coding
+implied by the performed security evaluation; (iii) proposal of a dedicated homophonic code which provides
+the desired level of security and at the same time provides low implementation overhead.
+   The security evaluation of the employed encryption is considered by hardness of recovering the secret key
+based on the algebraic representation of the encryption in CPA scenario. It is shown that the addressed secret
+key recovery is at least as hard as the LPN problem when, assuming an appropriate design, the corrupting
+noise is ǫ = 1−(1−2p)
+                        w+1
+
+                     2        and p < 0.5 and w are the system parameters. Note that the in the average
+complexity consideration, the LPN problem corresponding to the parameter ǫ is much harder than the one
+with the parameter p. Accordingly, assuming that the parameters of the scheme are appropriately selected,
+the complexity of the secret key recovery based on the algebraic representation appears approximately as
+hard as the exhaustive search over all possible secret keys.
+   The results of security evaluation are considered as guidelines for design of a dedicated homophonic
+encoder which provides a desired security level and minimize the implementation complexity. Assuming
+that the homophonic code should be a linear one, beside the basic requirement on the invertibility and
+the mixing properties of the generator matrix, the following three additional criteria are pointed out and
+specified in Sections 4.1 and 4.2: (a) Weight on columns of the generator matrix; (b) rank of the generator
+matrix; (c) sparsity of the generator matrix. The criteria (a) and (b) appear as an implication of the security
+requirements, and the criterion (c) is related to minimization of the implementation overhead. The previous
+design criteria are employed for design of a dedicated homophonic code. A generic design of the homophonic
+coding dedicated to the considered security enhanced communication system is proposed and it is shown
+that the design fulfills all the given criteria.
+
+                                                       15
+Acknowledgments
+The research of F. Oggier is supported in part by the Singapore National Research Foundation under Research
+Grant NRF-RF2009-07 and NRF-CRP2-2007-03, and in part by the Nanyang Technological University under
+Research Grant M58110049 and M58110070. This work was done partly while M. Mihaljević was visiting the
+division of mathematical sciences, Nanyang Technological University, Singapore, and partly while F. Oggier
+was visiting the Research Center for Information Security, Tokyo. M. Mihaljević is partly supported via the
+Project # 174008.
+
+
+References
+ [1] E.R. Berlekamp, R.J. McEliece, and H.C.A. van Tilborg, “On the Inherent Intractability of Certain
+     Coding Problems”, IEEE Trans. Info. Theory, vol. 24, pp. 384-386, 1978.
+ [2] A. Blum, A. Kalai and H. Wasserman, “Noise-Tolerant Learning, the Parity Problem, and the Statistical
+     Query Model”, Journal of the ACM, vol. 50, no. 4, pp. 506-519, July 2003.
+ [3] GSM Technical Specifications: European Telecommunications Standards Institute (ETSI), Digital cel-
+     lular telecommunications system (Phase 2+); Physical layer on the radio path; General description, TS
+     100 573 (GSM 05.01), http://www.etsi.org.
+ [4] GSM Technical Specifications: European Telecommunications Standards Institute (ETSI), Digi-
+     tal cellular telecommunications system (Phase 2+); Channel Coding, TS 100 909 (GSM 05.03),
+     http://www.etsi.org.
+ [5] M. Fossorier, M.J. Mihaljević, H. Imai, Y. Cui and K. Matsuura, ”An Algorithm for Solving the LPN
+     Problem and its Application to Security Evaluation of the HB Protocols for RFID Authentication”,
+     INDOCRYPT 2006, Lecture Notes in Computer Science, vol. 4329, pp. 48-62, Dec. 2006.
+ [6] R. G. Gallager, “Low-density parity-check codes,” IRE Trans. Inf. Theory, vol. IT-8, no. 1, pp. 21-28,
+     Jan. 1968.
+ [7] E. Levieil and P.-A. Fouque, ”An Improved LPN Algorithm”, SCN 2006, Lecture Notes in Computer
+     Science, vol. 4116, pp. 348-359, 2006.
+ [8] H.N. Jendal, Y.J.B. Kuhn, and J.L. Massey, “An information-theoretic treatment of homophonic sub-
+     stitution”, EUROCRYPT’89, Lecture Notes in Computer Science, vol. 434, pp. 382-394, 1990.
+ [9] J. Massey, “Some Applications of Source Coding in Cryptography”, European Transactions on Telecom-
+     munications, vol. 5, pp. 421-429, July-August 1994.
+[10] M.J. Mihaljević and H. Imai, “An approach for stream ciphers design based on joint computing over
+     random and secret data”, Computing, vol. 85, no. 1-2, pp. 153-168, June 2009.
+[11] M.J. Mihaljević and F. Oggier, ”A Wire-tap Approach to Enhance Security in Communication Systems
+     using the Encoding-Encryption Paradigm”, 2010 IEEE 17th Int. Conf. on Telecommunications - ICT
+     2010, Proceedings, pp. 484-489, April 2010.
+[12] F. Oggier and M.J. Mihaljević, “An Information-Theoretic Analysis of the Security of Communication
+     Systems Employing the Encoding-Encryption Paradigm”, available as CoRR abs/1008.0968, Aug. 2010.
+[13] A. Thangaraj, S. Dihidar, A.R. Calderbank, S.W. McLaughlin, and J.-M. Merolla, ”Applications of
+     LDPC Codes to the Wiretap Channel”, IEEE Trans. Information Theory, vol. 53, no. 8, pp. 2933-2945,
+     August 2007 .
+[14] A.D. Wyner, “The wire-tap channel”, Bell Systems Technical Journal, vol. 54, pp. 1355-1387, Oct. 1975.
+
+
+                                                    16
+

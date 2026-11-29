@@ -1,0 +1,611 @@
+           THE CRITICAL NUMBER OF DENSE
+           TRIANGLE-FREE BINARY MATROIDS
+
+                    JIM GEELEN AND PETER NELSON
+
+       Abstract. We show that, for each real number ε > 0 there is an
+       integer c such that, if M is a simple triangle-free binary matroid
+       with |M | ≥ 14 + ε 2r(M ) , then M has critical number at most c.
+       We also give a construction showing that no such result holds when
+       replacing 14 + ε with 41 − ε in this statement. This shows that the
+       “critical threshold” for the triangle is 41 . We extend the notion of
+       critical threshold to every simple binary matroid N and conjecture
+       that, if N has critical number c ≥ 3, then N has critical threshold
+       1 − i · 2−c for some i ∈ {2, 3, 4}. We give some support for the
+       conjecture by establishing lower bounds.
+
+
+
+                             1. Introduction
+   If M is a simple binary matroid, viewed as a restriction of a rank-r
+projective geometry G ∼  = PG(r − 1, 2), then the critical number of M ,
+denoted χ(M ), is the minimum nonnegative integer c such that G has a
+rank-(r−c) flat disjoint from E(M ). A matroid with no U2,3 -restriction
+is triangle-free. Our first two main theorems are the following:
+Theorem 1.1. For each ε > 0 there exists c ∈ Z such that every sim-
+ple triangle-free binary matroid M with |M | ≥ 41 + ε 2r(M ) satisfies
+χ(M ) ≤ c.
+Theorem 1.2. For each ε > 0 and each integer c ≥ 1, there is a simple
+                                                1
+                                                       r(M
+triangle-free binary matroid M such that |M | ≥ 4 − ε 2 ) and M
+has critical number c.
+   That is, simple triangle-free binary matroids with density slightly
+more than 41 have bounded critical number, and those with density
+slightly less than 14 can have arbitrarily large critical number. Theo-
+rem 1.2 refutes an earlier conjecture of the authors [13]. As in [13], the
+   Date: May 12, 2015.
+   1991 Mathematics Subject Classification. 05B35.
+   Key words and phrases. matroids, regularity.
+   This research was partially supported by a grant from the Office of Naval Re-
+search [N00014-10-1-0851].
+                                        1
+2                         GEELEN AND NELSON
+
+proof of Theorem 1.1 depends on a regularity lemma due to Green [11];
+this material is discussed in Section 2.
+   The critical number was originally defined by Crapo and Rota [4]
+under the name of critical exponent; our terminology follows Welsh [20].
+One can also define χ(M ) as the minimum c so that E(M ) is contained
+in a matroid whose ground set is the union of c affine geometries. In
+particular, if M is the cycle matroid of a graph G, then χ(M ) is the
+minimum number of cuts required to cover E(G), so χ(M ) = 1 precisely
+when G is bipartite, and χ(M ) = dlog2 (χ(G))e in general. Thus, we
+can view critical number as a geometric analog of chromatic number;
+results in graph theory motivate much of the material in this paper.
+   In analogy to our two main theorems, Hajnal (see [6]) gave examples
+of triangle-free graphs G with minimum degree δ(G) ≥ 31 − ε |V (G)|
+                                                               
+and arbitrarily large chromatic number, and Thomassen [19] showed    for
+                                                           1
+                                                               
+each ε > 0 that every triangle-free graph G with δ(G) ≥ 3 + ε |V (G)|
+has chromatic number bounded above by a function of ε.
+   In fact, something much stronger holds; in [3], Brandt and Thomassé
+showed that if G is a triangle-free graph G with minimum degree
+δ(G) > 31 |V (G)|, then χ(G) ∈ {2, 3, 4}. The bound χ(G) ≤ 4 is best
+possible; Häggkvist [14] found an example of a 10-regular triangle-free
+graph on 29 vertices with chromatic number 4. We conjecture a similar
+strengthening of Theorem 1.1.
+
+Conjecture 1.3. If M is a simple triangle-free binary matroid with
+|M | > 41 2r(M ) , then χ(M ) ∈ {1, 2}.
+
+Chromatic threshold. Erdős and Simonovits [6] proposed the prob-
+lem, for a given simple graph H and α > 0, of determining the maxi-
+mum of χ(G) among all H-free graphs G with minimum degree at least
+α|V (G)|. Extending on this idea, Luczak and Thomassé [16] define the
+chromatic threshold for H to be the infimum of all α > 0 such that
+there exists c = c(H, α) for which every graph G with no H-subgraph
+and with minimum degree at least α|V (G)| has chromatic number at
+most c.
+  The aforementioned results for the triangle C3 give that its chromatic
+threshold is 31 . The Erdős-Stone Theorem [7] implies that the chromatic
+threshold for any bipartite graph H is 0, since large dense H-free graphs
+do not exist. Quite remarkably, the chromatic thresholds of all graphs
+have been explicitly determined by Allen et al. in [1]; here we will state
+a simplified version of their result that limits the threshold to one of
+three particular values depending only on χ(H).
+                   TRIANGLE-FREE BINARY MATROIDS                            3
+
+Theorem 1.4. If H is a graph     of chromatic number c ≥ 3, then H
+                           c−3 2c−5
+has chromatic threshold in c−2 , 2c−3 , c−2
+                                        c−1
+                                            .
+Critical threshold. For a simple binary matroid N , we define the
+critical threshold of N to be the infimum of all α > 0 such that there
+exists c = c(N, α) for which every simple binary matroid M with no N -
+restriction and with |M | ≥ α2r(M ) satisfies χ(M ) ≤ c. For each integer
+k ≥ 3, let Ck denote the k-element circuit Uk−1,k . Theorems 1.1 and 1.2
+imply that the critical threshold for C3 is 14 . In contrast, the main result
+of [13] shows that, if k ≥ 5 is odd, then Ck has critical threshold 0.
+   A result of Bonin and Qin [2], itself a special case of the geomet-
+ric density Hales-Jewett theorem [8], implies that each simple binary
+matroid with critical number 1 has critical threshold 0. More gener-
+ally, the geometric Erdős-Stone theorem [12] gives the following upper
+bound on the critical threshold of any simple binary matroid.
+Theorem 1.5. The critical threshold for a simple binary matroid N is
+at most 1 − 21−χ(N ) .
+  We show, in fact, that this holds with equality fairly often.
+Theorem 1.6. If N is a simple binary matroid of critical number c ≥ 1
+so that χ(N \I) = c for every rank-(n − c + 1) independent set I of N ,
+then the critical threshold for N is 1 − 21−c .
+   In Conjectures 5.1 and 5.2, we predict the precise value of the critical
+threshold for any simple binary matroid. The following is a simplifica-
+tion of those conjectures in the vein of Theorem 1.4.
+Conjecture 1.7. If N is a simple nonempty binary matroid, then the
+critical threshold for N is equal to 1 − i · 2−χ(N ) for some i ∈ {2, 3, 4}.
+  Specialised to projective geometries, our conjectures give:
+Conjecture 1.8. For each t ≥ 2, the critical threshold for PG(t − 1, 2)
+is 1 − 3 · 2−t .
+  Finally, we pose the following strengthening of Conjectures 1.3 and 1.8;
+the analogous result was proved for graphs by Goddard and Lyle in [9].
+Conjecture 1.9. If t ≥ 2 and N is a simple binary matroid with
+no PG(t − 1, 2)-restriction such that |N | > (1 − 3 · 2−t )2r(N ) , then
+χ(N ) ∈ {t − 1, t}.
+                             2. Regularity
+   Green used Fourier-analytic techniques to prove his regularity lemma
+for abelian groups and to derive applications in additive combinatorics;
+4                             GEELEN AND NELSON
+
+these techniques are discussed in greater detail in the book of Tao
+and Vu [18, Chapter 4]. Fortunately, although this theory has many
+technicalities, the group GF(2)n is among its simplest applications.
+  Let V = GF(2)n and let X ⊆ V . Note that, if H is a 1-codimensional
+subspace of V , then |H| = |V \H|. We say that X is ε-uniform if for
+each 1-codimensional subspace H of V we have
+
+                          | |H ∩ X| − |X \H| | ≤ ε|V |.
+
+In Lemma 2.2 we will see that, for small ε, the ε-uniform sets are
+‘pseudorandom’.
+   Let H be a subspace of V . For each v ∈ V , let Hv (X) = {h ∈ H :
+h + v ∈ X}. For ε > 0, we say H is ε-regular with respect to V and X
+if Hv (X) is ε-uniform in H for all but ε|V | values of v ∈ V .
+   Regularity captures the way that X is distributed among the cosets
+of H in V . For v ∈ V , we let X + v = {x + v : x ∈ X}; thus X + v
+is a translation of X. Note that X + v is ε-uniform if and only if X
+is. Also note that Hv (X) + v = X ∩ H 0 where H 0 = H + v is the coset
+of H in V that contains v. Therefore, if u, v ∈ H 0 , then Hu (X) and
+Hv (X) are translates of one another. So H is ε-regular if, for all but
+an ε-fraction of cosets H 0 of H, the set (H 0 ∩ X) + v is ε-uniform in H
+for some v ∈ H 0 .
+   The following result of Green [11] guarantees a regular subspace of
+bounded codimension. Here T (α) denotes an exponential tower of 2’s
+of height dαe.
+
+Lemma 2.1 (Green’s regularity lemma). Let X be a set of points in
+a vector space V over GF(2) and let 0 < ε < 21 . Then there is a
+subspace H of V , having codimension at most T (ε−3 ), that is ε-regular
+with respect to X and V .
+
+   If A1 , A2 , A3 were random subsets of GF(2)n with |Ai | = αi 2n , we
+would expect approximately α1 α2 α3 22n solutions to the linear equation
+a1 + a2 + a3 = 0 with ai ∈ Ai . The next lemma, found in [11] and also
+a corollary of [18, Lemma 4.13], bounds the error in such an estimate
+when at least two of these sets are uniform.
+
+Lemma 2.2. Let V be an n-dimensional vector space over GF(2), and
+let A1 , A2 , A3 ⊆ V with |Ai | = αi |V |. If 0 < ε < 21 and A1 and A2 are
+ε-uniform, then
+
+    |{(a1 , a2 , a3 ) ∈ A1 × A2 × A3 : a1 + a2 + a3 = 0}| ≥ (α1 α2 α3 − ε)22n .
+                  TRIANGLE-FREE BINARY MATROIDS                         5
+
+               3. Triangle-free binary matroids
+   We mostly use standard notation from matroid theory [17]. It will
+also be convenient to think of a simple rank-n binary matroid as a
+subset of the vector space V = GF(2)n . For X ⊆ V − {0}, we write
+M (X) for the simple binary matroid on X represented by a binary
+matrix with column set X.
+   We require an easy lemma about triples of vectors with sum zero.
+Lemma 3.1. If X is a set of elements in an n-dimensional vector
+space V over GF(2) with |X| > 2n−1 , then for all v ∈ V there exist
+x1 , x2 ∈ X such that x1 + x2 + v = 0.
+Proof. If v = 0, the result is trivial. If v 6= 0; the elements of V
+partition into 2n−1 pairs (x, y) with x + y + v = 0. Since |X| > 2n−1 ,
+some such pair contains two elements of X, giving the result.       
+  We now prove Theorem 1.1 by means of the following stronger result,
+which shows that the theorem holds not just for triangle-free matroids
+but for all matroids in which each element is in o(2r ) triangles.
+Theorem 3.2. For each ε > 0 there exist c ∈ Z and β > 0 such that,
+if M is a simple binary matroid with |M | ≥ ( 41 + ε)2r(M ) , then either
+χ(M ) ≤ c, or there is some e ∈ E(M ) contained in at least β2r(M )
+triangles of M .
+Proof. We may assume that ε < 43 . Let δ = 16    1 3
+                                                  ε , noting that δ < 12
+and (1 + 2δ) < 1 + 2ε, and set c ≥ T (δ ). Let β = 2−2c δ.
+             2                            −3
+
+   Let M be a simple rank-r binary matroid with |M | ≥ 14 + ε 2r(M ) .
+                                                                 
+Let V = GF(2)r and X ⊆ V be such that M = M (X). Suppose that
+each e ∈ E(M ) lies in at most β2r(M ) triangles of M .
+   Since δ < 21 , by Lemma 2.1 there is a subspace H of V that is δ-
+regular with respect to X and V and has codimension k ≤ c in V .
+If X ∩ H = ∅ then χ(M ) ≤ k ≤ c, giving the theorem, so we may
+assume that there is some v0 ∈ X ∩ H. Let W be the subspace of V
+that is ‘orthogonal’ to H; thus |W | = 2k and {H + w : w ∈ W } is the
+collection of cosets of H in V . We first claim that X is not too dense
+in any coset:
+Claim 3.2.1. |X ∩ (H + w)| ≤ 21 + δ 2r−k for each w ∈ W .
+                                        
+
+Proof of claim: The elements of H+w partition into 2r−k−1 pairs adding
+to v0 ; since the element of M corresponding to v0 is in at most β2r tri-
+angles of M , at most β2r of these pairs contain two elements of X.
+(This also holds for w = 0 since 0 ∈/ X.) Therefore
+    |(H + w) ∩ X| ≤ 2r−k−1 + β2r ≤ 21 + 2k β 2r−k ≤ 12 + δ 2r−k ,
+                                                             
+6                         GEELEN AND NELSON
+
+as required.                                                              
+
+  Let Z = {w ∈ W : |X ∩ (H + w)| ≥ 2ε 2r−k }.
+
+Claim 3.2.2. |Z| > 12 + δ 2k .
+                         
+
+Proof of claim: Using the first claim and |W \ Z| ≤ 2k , we have
+              1
+                     r
+              4
+                + ε  2 ≤ |X|
+                          X
+                        =      |X ∩ (H + w)|
+                              w∈W
+                              X              r−k   X
+                                     1                            ε r−k
+                          ≤          2
+                                       +δ    2    +               2
+                                                                    2
+                              w∈Z                       w∈W \Z
+                              r−k      1
+                                                  |Z| + 2ε 2k .
+                                                            
+                          ≤2           2
+                                         +δ
+            1+2ε          1
+                                     k
+Thus |Z| ≥ 2(1+2δ) 2k >   2
+                            +δ       2 , where we use (1 + 2δ)2 < 1 + 2ε. 
+
+   By regularity there are at most δ2k values of w ∈ W such that
+Hw (X) is not δ-uniform, so there is a set Z 0 ⊆ Z such that |Z 0 | > 2k−1
+and Hw (X) is δ-uniform for each w ∈ Z 0 . By Lemma 3.1, there are
+elements w1 , w2 , w3 ∈ Z 0 such that w1 + w2 + w3 = 0. The sets
+Hw1 (X), Hw2 (X), Hw3 (X) are δ-uniform subsets of H with at least
+1
+2
+  ε2r−k elements; by Lemma 2.2 the number of solutions to x1 + x2 +
+x3 = 0 , so that xi ∈ Hwi (X) for each i ∈ {1, 2, 3}, is at least
+      3
+   1
+   2
+     ε    − δ 22(r−k) = δ2−2k 22r ≥ β22r . For any such solution, the
+vectors x1 + w1 , x2 + w2 , x3 + w3 are elements of X summing to zero,
+so M has at least β22r triangles. It follows, since |M | < 2r , that some
+e ∈ E(M ) is in more than β2r triangles, a contradiction.               
+
+The lower bound. Theorem 1.1 establishes an upper bound of 41
+on the critical threshold of C3 . We have yet to prove Theorem 1.2
+which gives the corresponding lower bound. We will in fact prove a
+stronger result, Theorem 5.4. However, in the generalisation, we lose
+the simplicity of the construction that works for C3 , so we give that
+construction here. The construction is very close to that of a ‘niveau
+set’ (see [10], Theorem 9.4).
+   Let c, n ≥ 0 be integers. Let Xn denote the set of vectors in GF(2)n+1
+with first entry zero and Hamming weight greater than n − c. Let Yn
+denote the set of vectors in GF(2)n+1 with first entry 1 and Hamming
+weight at most 12 (n − c). Let Mc,n denote the matroid M (Xn ∪ Yn ).
+The following lemma implies Theorem 1.2.
+                      TRIANGLE-FREE BINARY MATROIDS                             7
+
+Lemma 3.3. Let c ≥ 0 be an integer and ε > 0. Then, for each
+sufficiently large integer n, the matroid M = Mc,n is triangle-free, has
+critical number c + 1, and satisfies |M | ≥ ( 41 − ε)2r(M ) .
+Proof. Suppose that n > 3c. Clearly (Yn +Yn )∩Xn and (Xn +Xn )∩Xn
+are empty; it follows
+                   that M
+                          is triangle-free. By Stirling’s approxima-
+                 n     n         2 n
+                                           n
+tion, max0≤i≤n i ≤ bn/2c = O( √n ) = o(2 ), so
+                     dn/2e              dn/2e       
+                     X         n          X           n
+           |Yn | =                 −                     ≥ 12 2n − 2c o(2n );
+                     i=0
+                               i                      i
+                                       i=b(n−c)/2c
+
+since r(M ) = n + 1 and |M | ≥ |Yn |, this implies the required lower
+bound on |M | for sufficiently large
+                                   P n. Let b1 , . . . , bn+1 be the standard
+                 n+1
+basis for GF(2)       and let j =     bi . If W = span({b2 , . . . , bn+1−c }),
+then codim(W ) = c + 1 and W ∩ E(M ) = ∅, so χ(M ) ≤ c + 1.
+   Finally, we show that χ(M ) > c. Let U be a subspace of GF(2)n+1
+with codim(U ) ≤ c and let A be a matrix with at most c rows having
+null space U . If there is some y ∈ U with first entry 1, then there
+exists x ∈ GF(2)n+1 with first entry zero and Hamming weight at most
+rank(U ) ≤ c such that Ax = A(y+b1 ), giving A(x+b1 ) = Ay = 0. Now
+x+b1 has first entry 1 and Hamming weight at most c+1 < 21 (n−c), so
+x + b1 ∈ U ∩ Yn and therefore U ∩ E(M ) 6= ∅. Suppose, therefore, that
+every y ∈ U has first entry zero. Now there is a vector z ∈ GF(2)n+1
+of Hamming weight at most c such that Az = Aj; we have z + j ∈ U
+(and therefore z + j has first entry zero) and z + j has Hamming weight
+at least n + 1 − c, so z + j ∈ Xn ∩ U , again giving U ∩ E(M ) 6= ∅. This
+completes the proof.                                                         
+
+               4. Large girth and critical number
+   Jaeger [15] gave a constructive characterisation of matroids with
+large critical number. Erdős [5] used a probabilistic argument to prove
+the existence of graphs with large girth and chromatic number, which,
+since χ(M (G)) = dlog2 (χ(G))e for each graph G, gives binary matroids
+with large girth and critical number. We will use the probabilistic
+method to construct such matroids with the additional property that
+they have a representation comprising only vectors of large support.
+   For x ∈ GF(2)S , let supp(x) denote the support of x: that is, the
+set of all s ∈ S such that xs 6= 0. Let wt(x) = | supp(x)| denote
+the Hamming weight of x. We require the following technical lemma,
+concerning vectors of small Hamming weight.
+8                         GEELEN AND NELSON
+
+Lemma 4.1. Let c, s, n ∈ Z with n ≥ 2c+1 s and s > c, and let W be
+a c × n binary matrix. For each v ∈ GF(2)n , the number of vectors
+                                                            n
+                                                                 s−c−1
+x ∈ GF(2)n satisfying W x = W v and wt(x) ≤ s is at least 2c+1 s
+                                                                        .
+Proof. Let [n] = {1, . . . , n} index the column set of W . Since W v is in
+the column space of W , there is a vector v0 ∈ GF(2)n with wt(v0 ) ≤
+rank(W ) ≤ c such that W v0 = W v; let I = supp(v0 ) ⊆ [n]. The
+matrix W has at most 2c distinct columns, so there is a set J ⊆ [n] − I
+and a vector w0 ∈ GF(2)c such that Wj = w0 for each j ∈ J and
+            |J| ≥ 2−c ([n] − |I|) ≥ 2−c (n − c) ≥ 2−c−1 n ≥ s.
+If s − |I| is even, then each vector x such that wt(x) = s and I ⊆
+supp(x) ⊆ I ∪ J satisfies W x = W v0 + (s − |I|)w0 = W v. If s − |I| is
+odd, then each vector x such that wt(x) = s−1 and I ⊆ supp(x) ⊆ I∪J
+satisfies W x = W v0 + (s − |I| − 1)w0 = W v. The number of vectors x
+with wt(x) ≤ s and W x = W v is therefore at least
+                               s−|I|−1 
+             |J|          |J|           |J|             n s−c−1
+   min             ,                ≥              ≥ c+1           ,
+           s − |I|    s − 1 − |I|        s            2 s
+as required.                                                             
+   The following lemma gives a subset of GF(2)n of high girth and
+critical number, such that every vector has very large Hamming weight.
+Lemma 4.2. For all integers c, g ≥ 2 and all sufficiently large n ∈ Z,
+there is a set Z ⊆ GF(2)n such that M (Z) has girth at least g and
+critical number at least c, and wt(z) ≥ n − 2cg for each z ∈ Z.
+Proof. Let s = 2cg and let µ = 2c(c−s) sc . Let n be a sufficiently large
+integer such that n ≥ s and (2ss )−1/g n2c ≥ cµ−1 nc+1 + 1. We show that
+the result holds for n.
+   Let S be the setjof vectorsk in GF(2)n of Hamming weight at least
+                          1/g                    s
+n − s and let m = 21 |S|       . Using |S| ≥ ns and our choice of n,
+we have
+         m ≥ ( 2s1s )1/g ns/g − 1 = (2ss )−1/g n2c − 1 ≥ cµ−1 nc+1 .
+   For each m-tuple X = (x1 , . . . , xm ) ∈ S m and each integer k ≥ 3,
+let γk (X)Pbe the number of sub-k-tuples of X that sum to zero. Let
+γ(X) = g−1 k=3 γk (X); that is, γ(X) is the number of ‘ordered circuits’
+of length less than g contained in X. Similarly, let ζ(X) denote the
+number of (c − 1)-codimensional subspaces of GF(2)n that contain no
+element of X. Note that if γ(X) = ζ(X) = 0, then the set Z of elements
+in X has critical number at least c and contains no small circuits, so
+                   TRIANGLE-FREE BINARY MATROIDS                           9
+
+satisfies the lemma. We show with a probabilistic argument that the
+required m-tuple X exists.
+   Let X = (x1 , . . . , xm ) be an m-tuple drawn uniformly at random
+from S m . Since the last element in any k-tuple in S k summing to
+zero is determined by the others, the probability that a k-tuple chosen
+uniformly at random from S k sums to zero is at most |S|−1 , so we have
+E(γk (X)) ≤ mk |S|−1 for each k. By linearity, we have
+                                    g−1
+                               −1
+                                    X                  1
+                E(γ(X)) ≤ |S|           mk < mg |S|−1 ≤ .
+                                    k=3
+                                                       2
+We now consider ζ(X). Let F be an (c − 1)-codimensional subspace of
+GF(2)n and let W be a (c−1)×n binary matrix with null space F . If v
+is a vector chosen uniformly at random from S, then v = v 0 + j, where
+j is the all-ones vector and v 0 is chosen uniformly at random from S 0 ,
+the set of vectors in GF(2)n of Hamming weight at most s. We have
+v 0 + j ∈ F if and only if W v 0 = W j. By Lemma 4.1, the probability
+that W v 0 = W j is at least
+                 1  n s−c  s s         ns−c
+                              ≥                    = µn−c .
+                |S 0 | 2c s         n 2c(s−c) ss−c
+Therefore the probability that xi ∈/ F for all i ∈ {1, . . . , m} is at most
+(1−µn−c )m ; since there are at most 2(c−1)n subspaces F of codimension
+c − 1, it follows that
+                                                             −c m
+                                                              
+           E(ζ(X)) ≤ 2(c−1)n (1 − µn−c )m ≤ 2(c−1)n 2−µn          ,
+Now, using m ≥ cµ−1 nc+1 , we have (c − 1)n − mµn−c ≤ −n ≤ −1.
+Therefore E(ζ(X)) ≤ 21 . This gives E(γ(X) + ζ(X)) < 1, so the
+required tuple X0 with γ(X0 ) = ζ(X0 ) = 0 exists.          
+
+                       5. Critical thresholds
+   We now formulate a conjecture predicting the critical threshold for
+every simple binary matroid, and prove that this prediction is a correct
+lower bound. To state the conjecture, we use a piece of new terminol-
+ogy. If k ≥ 0 is an integer and M is a simple rank-n binary matroid,
+viewed as a restriction of G ∼   = PG(n − 1, 2), then a k-codimensional
+subspace of M is a set of the form F ∩ E(M ), where F is a rank-(n − k)
+flat of G. Such a set is a flat of M and has rank at most n − k, but can
+also have smaller rank; for example, ∅ is a 1-codimensional subspace
+of any simple binary matroid of critical number 1.
+   Let N denote the class of simple binary matroids of critical number
+2; we partition N into three subclasses as follows:
+10                        GEELEN AND NELSON
+
+      • Let N0 denote the class of all N ∈ N having a 1-codimensional
+        subspace S such that S is independent in N , and each odd
+        circuit of N contains at least four elements of E(N ) − S.
+      • Let N1/4 denote the class of all N ∈ N − N0 so that some
+        1-codimensional subspace of N is independent in N .
+      • Let N1/2 = N − (N0 ∪ N1/4 ).
+   We know from Corollary 1.5 that binary matroids of critical number
+1 have critical threshold 0. Our first conjecture predicts the threshold
+for the binary matroids of critical number 2.
+Conjecture 5.1. For δ ∈ {0, 14 , 21 }, each matroid in Nδ has critical
+threshold δ.
+  Note that every simple binary matroid N of critical number c ≥ 2 has
+a (c − 2)-codimensional subspace F such that χ(N |F ) = 2. Thus, the
+minimum in the following conjecture is well-defined, and the conjecture,
+which clearly implies Conjecture 1.7, predicts the critical threshold for
+every simple binary matroid of critical number at least 2.
+ Conjecture 5.2. If N is a simple binary matroid of critical number
+c ≥ 2, then the critical threshold for N is 1 − (1 − δ)22−c , where δ ∈
+  0, 14 , 12 is minimal such that N |S ∈ Nδ for some (c−2)-codimensional
+ subspace S of N .
+   Theorem 5.4 will show that the value given by the above conjecture
+is a correct lower bound for the critical threshold. The next lemma
+deals with the case when N has critical number 2.
+Lemma 5.3. Let δ ∈ 0, 14 , 12 . For all integers c, r ≥ 0 and ε > 0,
+                        
+there is a simple binary matroid M of critical number at least c such
+that |M | ≥ (δ − ε)2r(M ) and every restriction of M of rank at most r
+either has critical number at most 1, or is in Nδ0 for some δ 0 < δ.
+Proof. We consider the three values of δ separately. For δ = 0, a
+matroid M given by Lemma 4.2 with critical number at least c and
+girth at least r + 2 will do, since every rank-r restriction of M is a free
+matroid and thus has critical number at most 1. For the other values
+of δ we require slightly more technical constructions.
+   Case 1: δ = 41 . Let g =1 r +2n2 and let s = 2cg. By Stirling’s
+                                                                   approx-
+                    2n                                         2n     2ε 2n
+imation we have n ∼ √πn 2 . Let n ∈ N be such that n ≤ gs               2 ,
+                                                2n
+and such that there exists a set X ⊆ GF(2) , given by Lemma 4.2, for
+which wt(x) ≥ 2n − s for each x ∈ X, and M (X) has rank 2n, girth
+at least g, and critical number at least c. Let
+                  Y = y ∈ GF(2)2n : wt(y) ≤ n − gs .
+                        
+                      TRIANGLE-FREE BINARY MATROIDS                                 11
+
+          0       0                                0
+                                                            0
+Let
+  1  X    , Y     ⊆ GF(2)   n+1
+                                  be defined  by X   =  {    x
+                                                                 : x ∈ X} and Y 0 =
+{ y : y ∈ Y }. Let M = M (X 0 ∪ Y 0 ). First note that χ(M ) ≥
+              0
+χ(M    (X 2n   ))≥ c. By symmetry of binomial coefficients and the fact that
+ 2n
+   i
+        ≤ n for each i, we have
+                        n−gs 
+                         X 2n 1                      
+                                                      2n                1
+                                                                             
+                                           2n
+     |M | ≥ |Y | ≥                  ≥     2 − 2gs                ≥        − ε 22n+1 ,
+                         i=0
+                                i     2                n                4
+
+so |M | ≥ 14 − ε 2r(M ) . Finally, let R be a restriction of M with
+                           
+r(R) ≤ r. The set E(R) ∩ X 0 contains a 1-codimensional subspace S
+of R, and since M (X 0 ) = M (X) has girth at least g = r(R) + 2, the
+set S is independent in R; it follows that χ(R) ≤ 2. We argue that if
+χ(R) = 2 then R ∈ N0 .
+     Let C be an odd circuit of R with |C − X 0 | ≤ 2, and let CX , CY ⊆
+GF(2)2n be the subsets of         PX and PY corresponding to C ∩ X 0 and C ∩ Y 0
+respectively. Note that             CX = CY , and |CX | + |CY | ≤ r(R) + 1 =
+g −P   1, with |CY | ∈ {0, 2} and |CX | odd. By choice of Y we know that
+wt( CY ) ≤ 2(n−gs). Since every x ∈ CX hasPthe form j+ x̂ where j is
+the all-ones vector      Pand wt(x̂) ≤ s, we have wt( CX ) ≥ 2n−(g −1)s >
+2(n − gs) ≥ wt( CY ), a contradiction. Therefore each odd circuit of
+R contains at least four elements of E(R) − S, so R ∈ N0 .
+     Case 2: δ = 21 . Let g = r + 2 and n be an integer such that there
+is a set X ⊆ GF(2)n , given by Lemma 4.2, so that M                 (X) has girth at
+                                                        0         0
+least g and        critical number  at least c. Let  X     =  {  x
+                                                                      : x ∈ X} and let
+   0          1                                   0       0
+                              n
+Y = { y : y ∈ GF(2) }. Let M = M (X ∪ Y ).
+     Clearly χ(M ) ≥ χ(M (X)) ≥ c and |M | ≥ 2n ≥ 21 − ε 2r(M ) . If R
+                                                                           
+is a restriction of M with r(R) ≤ r, then the set E(N ) ∩ X 0 contains a
+1-codimensional subspace S of R and, since M (X 0 ) has girth at least
+g ≥ r(R) + 2, the set S is independent in R. It follows that χ(R) ≤ 2
+and R ∈     / N1/2 .                                                                  
+  We can now show that Conjecture 5.2 provides a valid lower bound.
+Theorem 5.4. If N is a simple rank-r binary matroid with critical
+number c ≥2, then the critical threshold for N is at least 1−(1−δ)22−c ,
+where δ ∈ 0, 41 , 12 is minimal so that N |S ∈ Nδ for some (c − 2)-
+codimensional subspace S of N .
+Proof. Let t ∈ Z and let ε > 0. By Lemma 5.3 there exists a rank-n
+matroid M0 for which χ(M0 ) ≥ t and |M0 | ≥ (δ − ε)2n , and such that
+every restriction R0 of M0 with r(R0 ) ≤ r satisfies either χ(R0 ) ≤ 1
+or R0 ∈ Nδ0 for some δ 0 < δ. Let G ∼  = PG(n + c − 3, 2) have M0 as a
+restriction, and let F0 = clG (M0 ). Set M = G\(F0 − E(M0 )).
+12                          GEELEN AND NELSON
+
+     Since M0 is a restriction of M , we have χ(M ) ≥ t. Moreover,
+                 |M | = |G| − |F0 | + |M0 |
+                      ≥ (2n+c−2 − 1) − (2n − 1) + (δ − ε)2n
+                      = (1 − (1 − δ + ε)22−c )2n+c−2
+                      ≥ (1 − (1 − δ)22−c − ε)2r(M ) .
+Finally, suppose for a contradiction that M has a restriction R ∼
+                                                                = N.
+The set E(R) ∩ F0 contains a (c − 2)-codimensional subspace S of R,
+and χ(R|S) ≥ χ(R) − (c − 2) = 2. However, R|S is also a restriction
+of M0 of rank at most r, so either χ(R|S) = 1 or R|S ∈ Nδ0 for some
+δ 0 < δ. The former contradicts χ(R|S) ≥ 2 and the latter contradicts
+the minimality of δ.                                               
+     Finally, we restate and prove Theorem 1.6.
+Theorem 5.5. If N is a simple binary matroid of critical number c ≥ 1
+so that χ(N \I) = c for every rank-(r(N ) − c + 1) independent set I of
+N , then the critical threshold for N is 1 − 21−c .
+Proof. The upper bound is given by Corollary 1.5, which also gives the
+theorem when c = 1. It thus suffices by Theorem 5.4 to show that N
+has no (c−2)-codimensional subspace in N0 ∪N1/4 . Indeed, if S is such
+a subspace then N |S has an independent 1-codimensional subspace I,
+so χ((N |S)\I) = 1. Moreover, rN (I) ≤ rN (S) − 1 = r(N ) − c + 1, and
+χ(N \I) ≤ 1 + (c − 2) < c, a contradiction.                          
+
+                           Acknowledgements
+   We thank the referees for their careful reading of the manuscript and
+for their useful comments.
+
+                                References
+     [1] P. Allen, J. Böttcher, S. Griffiths, Y. Kohayakawa, R. Morris, The
+         chromatic thresholds of graphs, Adv. Math, 235 (2013): 261–295.
+     [2] J.E. Bonin, H. Qin, Size functions of subgeometry-closed classes
+         of representable combinatorial geometries, Discrete Math. 224,
+         (2000) 37–60.
+     [3] S. Brandt, S. Thomassé, Dense triangle-free graphs are four-
+         colorable, to appear, JCTb.
+     [4] H.H. Crapo, G.-C. Rota, On the foundations of combinatorial the-
+         ory: Combinatorial geometries, M.I.T. Press, Cambridge, Mass.,
+         1970.
+                TRIANGLE-FREE BINARY MATROIDS                     13
+
+ [5] P. Erdős, Graph theory and probability, Canad. J. Math. 11
+     (1959) 34–38.
+ [6] P. Erdős, M. Simonovits, On a valence problem in extremal graph
+     theory, Discrete Math. 5 (1973), 323–334.
+ [7] P. Erdős, A.H. Stone, On the structure of linear graphs, Bull.
+     Amer. Math. Soc. 52, (1946) 1087-1091.
+ [8] H. Furstenberg, Y. Katznelson, An ergodic Szemeredi theorem for
+     IP-systems and combinatorial theory, Journal d’Analyse Mathématique
+     45, (1985) 117–168.
+ [9] W. Goddard, J. Lyle, Dense graphs with small clique number, J.
+     Graph Theory 66 (2011) no. 4, 319–331.
+[10] B. Green, Finite field models in additive combinatorics, Sur-
+     veys in combinatorics 2005, London Mathematical Society Lec-
+     ture Note Series 327 (Cambridge University Press, Cambridge,
+     2005), pp. 1–27.
+[11] B. Green, A Szemerédi-type regularity lemma in abelian groups,
+     with applications, Geometric & Functional Analysis GAFA 15
+     (2005), 340–376.
+[12] J. Geelen, P. Nelson, An analogue of the Erdős-Stone theorem for
+     finite geometries, Combinatorica, in press.
+[13] J. Geelen, P. Nelson, Odd circuits in dense binary matroids, Com-
+     binatorica, to appear.
+[14] R. Häggkvist, Odd cycles of specified length in nonbipartite graphs,
+     Graph theory (Cambridge, 1981), 89–99.
+[15] F. Jaeger, A constructive approach to the critical problem for
+     matroids, Eur. J. Combin. 2 (1981), 137–144.
+[16] T. Luczak, S. Thomassé, Coloring dense graphs via VC-dimension,
+     arXiv:1007.1670 [math.CO]
+[17] J. G. Oxley, Matroid Theory, Oxford University Press, New York
+     (2011).
+[18] T. C. Tao, V. H. Vu, Additive Combinatorics, Cambridge Stud-
+     ies in Advanced Mathematics, 105, Cambridge University Press,
+     Cambridge (2006).
+[19] C. Thomassen, On the chromatic number of triangle-free graphs
+     of large minimum degree, Combinatorica 22 (2002), 591–596
+[20] D.J.A. Welsh, Matroid Theory, Academic Press, London (1976).
+     Reprinted 2010, Dover, Mineola.
+  Department of Combinatorics and Optimization, University of Wa-
+terloo, Waterloo, Canada
+

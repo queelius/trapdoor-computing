@@ -1,0 +1,649 @@
+                              Cipher Rekeying via Closures
+                                          Alexander Towell
+                                        lex@metafunctor.com
+
+                                              June 3, 2026
+
+
+                                                 Abstract
+          A cipher value is opaque to anyone without the trapdoor secret that encoded it. Existing
+      trapdoor-computing frameworks treat the secret as a fixed parameter: one secret per system,
+      established at setup, never changed. Real systems rotate keys, share data across trust bound-
+      aries, and retire old secrets without going through plaintext. We develop cipher rekeying: a
+      transformation that maps a cipher value encoded under one secret to a cipher value encoded
+      under another, preserving the latent value. We frame the problem through the closures-as-
+      data-structures lens of Abelson and Sussman [1]: cipher values, cipher maps, and cipher data
+      structures are all closures parameterized by a secret, and rekeying is a natural transformation
+      between such closures. The construction is straightforward when the trusted machine knows
+      both secrets: the rekeying functor is itself a cipher map, and once constructed it can be ap-
+      plied by the untrusted machine to any cipher value. The information-theoretic cost is precise:
+      rekeying introduces correlation leakage across cipher spaces, and the orbit-closure bound of [11]
+      extends directly to bound the residual confidentiality. We prove that rekeying commutes with
+      arbitrary cipher operations (naturality), characterize the leakage of an n-step rekeying chain,
+      and show how multiple representations recover confidentiality at the cost of representation mul-
+      tiplicity. The contribution is the rekeying primitive plus its information-theoretic accounting,
+      neither of which appear in the existing trapdoor-computing literature.
+
+
+1    Introduction
+In Abelson and Sussman’s classic exposition [1], the pair (x, y) is implementable as a closure:
+
+             cons(x, y) = λm. m(x, y),         car(p) = p(λx y.x),        cdr(p) = p(λx y.y).
+
+The data structure is a function that captures its components and exposes operations. This duality,
+between data structures and functions that implement them, is the conceptual move that lets us
+speak about cipher data structures without first having to build a separate theory of cipher storage.
+    Trapdoor computing [12] provides the cipher machinery: a cipher value c ∈ {0, 1}n is an opaque
+bit string that encodes some latent value x under a secret s, decodable only by a holder of s. A
+cipher map fˆ : {0, 1}n → {0, 1}n is an opaque function that realizes a latent function f : X → Y
+over cipher values: it can be evaluated by an untrusted machine without revealing x, f , or s.
+Algebraic cipher types [11] extend this to products, sums, and exponentials, with confidentiality
+bounds via orbit closure.
+    What’s missing, in the existing trapdoor-computing literature, is the secret as a first-class object.
+The current papers treat the secret as a fixed parameter: encoded into enc, dec, fˆ at construction
+time and never thought about again. Real systems do not work this way. They rotate keys on a
+schedule. They share cipher values across organizational boundaries where the two parties hold
+
+
+                                                     1
+different secrets. They retire old keys without going through plaintext. None of these operations
+is supported by the current formalism.
+    This paper develops the missing piece: cipher rekeying, the operation that takes a cipher value
+c ∈ Cs1 (X) encoded under one secret s1 and produces a cipher value c′ ∈ Cs2 (X) encoded under a
+different secret s2 , such that c and c′ encode the same latent value x. We frame rekeying through the
+SICP closure abstraction, treating cipher values, cipher maps, and cipher data structures uniformly
+as closures over a secret. Rekeying is a natural transformation between such closures: it commutes
+with the operations the closures expose.
+
+Contributions.
+
+  1. Cipher closures (Section 2). We use the cipher-closure view: cipher values, cipher maps,
+     and cipher data structures are all procedures that capture a secret, so the secret is captured
+     state that rekeying re-parameterizes. The general code–data duality of cipher closures (the
+     dispatch pattern, cipher data structures, designed orbits) is developed separately [13].
+
+  2. The rekeying functor (Section 3). We define the rekeying functor rs1 →s2 as a transforma-
+     tion between cipher closures with different secrets. The functor is sound when it preserves
+     the underlying latent values through both decoders.
+
+  3. Cipher-map-mediated rekeying (Section 4). We give a concrete construction: rs1 →s2 is
+     itself a cipher map, constructed by the trusted machine from both secrets, and applied by
+     the untrusted machine to any cipher value needing rekeying. Construction cost is one cipher
+     map; per-rekeying cost is one cipher map evaluation.
+
+  4. Naturality (Section 5). We prove that rekeying commutes with arbitrary cipher operations
+     (Theorem 5.1): for any latent function f , the diagram rs1 →s2 ◦ Cs1 (f ) = Cs2 (f ) ◦ rs1 →s2
+     holds, where Csi (f ) is the cipher map realizing f under secret si . This means rekeying can
+     be performed before, after, or between cipher operations without affecting the result.
+
+  5. Information-theoretic cost (Section 6). We characterize the leakage rekeying introduces:
+     the cross-cipher-space correlation between c and rs1 →s2 (c) is observable to the untrusted
+     machine and reduces confidentiality. We extend the orbit-closure bound of [11, Thm. 5.3] to
+     rekeying chains, and show that multiple representations smear the correlation at the cost of
+     representation multiplicity.
+
+  6. Applications (Section 7). We sketch four applications: scheduled key rotation, multi-tenant
+     cipher systems, forward secrecy via key retirement, and rekeying chains for evolving trust
+     boundaries.
+
+What this is not. This paper does not develop a public-key proxy re-encryption scheme [2]. The
+rekeying construction here requires the trusted machine to know both secrets at the moment of
+construction: it is not a third-party operation. The advantages over public-key PRE are different:
+information-theoretic guarantees instead of computational ones, no algebraic key structure required,
+and a clean composition with the rest of the trapdoor-computing framework. Section 8 addresses
+the comparison in detail.
+
+
+
+
+                                                  2
+2     Preliminaries
+We recall the cipher map abstraction from [12] and the algebraic-types extension from [11], and fix
+the closure notation we use throughout.
+
+2.1    Cipher maps
+Definition 2.1 (Cipher map [12, Def. 3.1]). A cipher map for a latent function f : X → Y
+is a tuple (fˆ, enc, dec, s) where fˆ : {0, 1}n → {0, 1}n is a total function on n-bit strings, enc :
+X × {0, . . . , K(x)−1} → {0, 1}n is an encoding function, dec : {0, 1}n → Y ∪ {⊥} is a decoding
+function, and s is the trapdoor secret. The untrusted machine holds fˆ. The trusted machine holds
+enc, dec, and s.
+     A cipher map satisfies four properties parameterized by (η, ε, µ, δ) [12, Sec. 4]: totality, repre-
+sentation uniformity (δ-bounded), correctness (η-bounded), and composability. We write Cs (·) for
+the cipher functor at secret s, dropping the subscript to C(·) when s is clear from context. On
+a latent type X it returns the cipher space Cs (X), the set of cipher values that encode elements
+of X under s. On a latent function f : X → Y it returns the cipher map realizing f , which we
+also write fˆ; the two names denote the same arrow, Cs (f ) = fˆ. The two faces cohere, because the
+cipher exponential Cs (X → Y ) is exactly the space of cipher maps Cs (X) → Cs (Y ) [11, Prop. 4.3]:
+the bit-string function fˆ : {0, 1}n → {0, 1}n is at once the functor’s value Cs (f ) and a point of the
+cipher type Cs (X → Y ). We default to fˆ for cipher maps and Cs (X) for cipher spaces, reserving
+the functor form Cs (f ) for when its action on morphisms is the point. When two distinct secrets
+s1 , s2 are in play, we abbreviate the encoder and decoder at si to enci and deci .
+
+2.2    Closures over a secret
+A closure, in the SICP sense [1], is a function that has captured (closed over) values from its lexical
+environment. Throughout this paper we work with closures that capture a secret s and expose an
+operation interface.
+Definition 2.2 (Cipher closure). A cipher closure over secret s is a function
+
+                                             κs : O → R
+
+where O is a set of operations and R is the union of result types associated with each operation.
+The closure has access to s and any auxiliary state captured at construction time. The signature
+of κs is determined by the operations it supports; we write κs : O → R abstractly, with the
+understanding that each operation o ∈ O has its own input and output types.
+Example 2.1 (Cipher Boolean as closure). The cipher Boolean type C(Bool) of [11, Sec. 7.1] is a
+partition of {0, 1}n into True, False, and Noise regions. A cipher Boolean value b is realized as a
+closure that captures the secret s (which determines the partition) and the bit string itself, exposing
+operations such as
+    • decode(): maps the captured cipher value to its underlying Boolean. This operation is
+      invocable only by a party that holds the secret s (the trusted machine), since it requires the
+      partition; the untrusted machine, which does not hold s, simply does not have access to a
+      working decode at all.
+    • and(b′ ) → C(Bool): cipher Boolean AND with another cipher Boolean, realized by a cipher
+      map.
+
+                                                   3
+   • not() → C(Bool): cipher Boolean NOT, realized by a cipher map.
+
+The and and not operations are exposed to the untrusted machine and inherit the orbit-closure
+leakage of cipher Boolean operations [11, Ex. 5.1]: an adversary that computes and(b, not(b))
+obtains a cipher encoding of False, usable to partition other cipher Booleans by value.
+Example 2.2 (Cipher pair via SICP construction). Following Abelson and Sussman, a cipher pair
+of cipher values a ∈ C(A) and b ∈ C(B) can be implemented as the closure
+
+                                   cipher cons(a, b) = λm. m(a, b).
+
+The projections are
+
+                  cipher first(p) = p(λa b. a),         cipher second(p) = p(λa b. b).
+
+This realizes the componentwise product C(A)×C(B) of [11, Sec. 4.2]: projections are operationally
+free (no cipher map is invoked to extract a or b, the closure simply returns its captured component).
+They are not leakage-free: the adversary now has both cipher values from one closure, and the
+joint distribution of cipher pairs across many closures converges, in the large-sample limit, to
+the joint distribution of latent values (a, b) [11, Prop. 4.1]. The joint product C(A × B) instead
+encodes the pair as a single cipher value, hiding the correlation at the cost of cipher-map-mediated
+projections. This is the encoding-granularity trade-off of [12, Sec. 8.1], made visible in closure form:
+componentwise captures two cipher values, joint captures one plus the projection maps.
+Example 2.3 (Mutable cipher counter). A closure can capture mutable state. A cipher counter
+starting at 0 is the closure
+                                                      (
+                                                       c              op = read
+         cipher counter() = let c = enc(0, 0) in λop.
+                                                       c ← succ(c);
+                                                           d        c op = increment
+
+where succ
+        d is the cipher successor map. The closure mutates the captured cipher value c in place.
+This shows that closures are not restricted to pure functions: with captured mutable state, they
+realize mutable cipher data structures.
+Remark 2.1 (The counter leaks its orbit). Example 2.3 illustrates closure-based mutability, not
+confidentiality. An adversary with active access to the closure’s operations and a known initial
+state (zero is plaintext) can call increment repeatedly from the known starting cipher value, re-
+covering the orbit {c0 , succ(c    d 2 (c0 ), . . .}, and pair each cipher value with its plaintext index.
+                         d 0 ), succ
+This is exactly the orbit-closure leakage of [11, Ex. 5.2] (successor on a bounded type). The closure
+abstraction does not weaken or strengthen this leakage; it packages the operations through which
+the orbit is reached, and [11, Thm. 5.3] bounds the resulting confidentiality. Mitigations are the
+standard ones for orbit-closure leakage: randomize the initial cipher value (so the orbit’s starting
+point is not pinned to plaintext zero), use multiple representations per plaintext (so succ    d is ran-
+domized and the orbit fans out instead of forming a single chain), or cap the orbit through typed
+composition chains ([11, Sec. 5.5], distinct cipher spaces per counter level). None of these affect
+mutability; they reduce per-operation leakage.
+   These examples illustrate that cipher values, cipher maps, and cipher data structures are all
+cipher closures over a secret. The general theory — the dispatch pattern by which a multi-operation
+data structure becomes a single cipher map, designed orbits, and the code–data duality — is
+developed separately [13]. For rekeying we need only the simplest reading: a cipher object is
+parameterized by the secret it captured at construction, and rekeying re-parameterizes that secret.
+
+                                                    4
+3     The Rekeying Functor
+We now define cipher rekeying. The setup: two secrets s1 , s2 , two cipher spaces Cs1 (X) and Cs2 (X),
+and the question of how to move between them.
+
+3.1   Definition
+Definition 3.1 (Rekeying functor). Let X be a latent value type, s1 and s2 two distinct secrets,
+and Cs1 (X), Cs2 (X) the corresponding cipher spaces. A rekeying functor from s1 to s2 is a function
+
+                                     rs1 →s2 : Cs1 (X) → Cs2 (X)
+
+such that for every c ∈ Cs1 (X),
+                                                               
+                                    dec1 (c) = dec2 rs1 →s2 (c) .
+
+That is, rs1 →s2 takes any cipher value encoded under s1 to a cipher value encoded under s2 that
+decodes to the same latent value.
+
+   We call rs1 →s2 a functor because it sends each cipher space Cs1 (X) to Cs2 (X) and commutes
+with cipher operations, the natural-transformation condition Theorem 5.1 establishes [8]. The
+categorical reading organizes the discussion but is not needed for the results.
+
+3.2   Three regimes for rekeying
+The definition is implementable in three distinct regimes, distinguished by who knows what at
+construction time.
+
+Regime 1: trusted-machine rekeying. rs1 →s2 is computed by the trusted machine, which holds
+    both secrets. For each c, the trusted machine computes dec1 (c), then enc2 (·) on the result.
+    This works in all cases but is expensive: every cipher value passes through plaintext on the
+    trusted machine.
+
+Regime 2: cipher-map-mediated rekeying. The trusted machine constructs a cipher map r̂
+    that realizes rs1 →s2 . Once constructed, r̂ is handed to the untrusted machine, which can
+    apply it to any cipher value in Cs1 (X) without knowing either secret. Construction cost is
+    one cipher map (over the domain X); per-rekeying cost is one cipher map evaluation.
+
+Regime 3: third-party rekeying. r̂ is constructable by a third party who holds neither secret.
+    This is proxy re-encryption [2] in the classical literature. Information-theoretically it is im-
+    possible: if a third party can produce a function from Cs1 (X) to Cs2 (X) that preserves latent
+    values, the third party effectively has a decoder for s1 and an encoder for s2 . Public-key con-
+    structions sidestep this with computational hardness assumptions, which we do not adopt.
+
+   This paper develops Regime 2 in full. Regimes 1 and 3 appear only in the related-work com-
+parison (Section 8).
+
+
+4     Cipher-Map-Mediated Rekeying
+We give the construction for Regime 2 and analyze its cost.
+
+
+                                                  5
+4.1   Construction
+Definition 4.1 (Rekeying cipher map). Let s1 , s2 be distinct secrets and let enc1 , enc2 and dec1 , dec2
+be the corresponding encoder/decoder pairs. The rekeying cipher map for the latent identity func-
+tion idX : X → X is the cipher map
+
+                                         r̂ : {0, 1}n → {0, 1}n
+
+constructed as follows. For each x ∈ X and each representation index k ∈ {0, . . . , K(x)−1}, set
+
+                                   r̂ enc1 (x, k) = enc2 (x, k ′ ),
+                                                 
+
+
+for some choice of representation index k ′ in Cs2 (X). Cipher values not in Cs1 (X) (noise inputs)
+map to noise outputs in Cs2 (X), per the totality property.
+
+Proposition 4.1 (Soundness of rekeying cipher map). The rekeying cipher map r̂ from Defini-
+tion 4.1 realizes the rekeying functor rs1 →s2 : for every c ∈ Cs1 (X),
+
+                                        dec1 (c) = dec2 (r̂(c)).
+
+Proof. Let c ∈ Cs1 (X). Since c is in the cipher space, c = enc1 (x, k) for some x ∈ X and some
+representation index k, and dec1 (c) = x. By construction, r̂(c) = enc2 (x, k ′ ) for some k ′ , so
+dec2 (r̂(c)) = x. Equality follows.
+
+   The construction uses the trusted machine’s knowledge of both secrets: it enumerates Cs1 (X),
+decodes each cipher value to its latent, and re-encodes under s2 . Once constructed, r̂ is just a
+cipher map of the form {0, 1}n → {0, 1}n , and the untrusted machine evaluates it like any other
+cipher map.
+
+4.2   Construction and per-rekeying cost
+Proposition 4.2 (Cost of rekeying cipher map). The rekeying cipher map r̂ has space O(|X|)
+entries, the same as a generic cipher map for a latent function over X [12, Sec. 6]. Per-rekeying
+cost is one cipher map evaluation, O(1) in the cipher map’s evaluation time.
+
+Proof. The cipher map r̂ has one entry per latent value x ∈ X (possibly multiplied by representation
+count K(x) if multiple input representations need distinct outputs), matching the size of any cipher
+map for a function with domain X. Per-rekeying cost is one lookup in r̂, which is the same as any
+cipher map evaluation.
+
+Remark 4.1 (Comparison with trusted-machine rekeying). Trusted-machine rekeying (Regime 1)
+has O(1) space (no stored cipher map) and O(dec + enc) time per rekeying. Cipher-map-mediated
+rekeying (Regime 2) has O(|X|) space and O(1) time per rekeying. The trade-off is the standard
+cipher-map vs. on-the-fly trade-off [12, Sec. 3.3]: the lookup table costs space but saves time per
+evaluation.
+
+
+5     Naturality: Rekeying Commutes with Operations
+The categorical view of rekeying suggests it should commute with cipher operations. We make this
+precise.
+
+
+                                                   6
+5.1    The naturality square
+Suppose f : X → Y is a latent function, with cipher maps Cs1 (f ) : Cs1 (X) → Cs1 (Y ) and
+Cs2 (f ) : Cs2 (X) → Cs2 (Y ) realizing f under each secret. Then we can either rekey first and apply
+f , or apply f first and rekey. Naturality says these give the same result.
+Theorem 5.1 (Naturality of rekeying). For any latent function f : X → Y with cipher map
+realizations Cs1 (f ), Cs2 (f ) under secrets s1 , s2 , the diagram
+                                                    1 Cs (f )
+                                       Cs1 (X)
+                                                 −−− −→ Cs1 (Y )
+                                        X                Y
+                                       yrs1 →s2          yrs1 →s2
+                                                    2 Cs (f )
+                                        Cs2 (X)   −−− −→        Cs2 (Y )
+commutes up to representation equivalence: writing c ∼ c′ when dec2 (c) = dec2 (c′ ), we have, for
+all c ∈ Cs1 (X),
+                           Cs2 (f ) rsX1 →s2 (c) ∼ rsY1 →s2 Cs1 (f )(c) .
+                                                                      
+
+Under perfect correctness (η = 0) both sides decode to f (x) with certainty; for η > 0 they agree
+with probability at least 1 − ηtotal , the accumulated correctness of Cs1 (f ), Cs2 (f ) along the two paths.
+Here rsX1 →s2 and rsY1 →s2 denote the rekeying functors for the type X and the type Y respectively.
+Proof. Let c ∈ Cs1 (X) with dec1 (c) = x. We compute both compositions.
+   Top-right path: apply Cs1 (f ) first, then rekey.
+                         dec1 (Cs1 (f )(c)) = f (x)     (by correctness of Cs1 (f )).
+Applying rsY1 →s2 to Cs1 (f )(c) gives a cipher value c′ ∈ Cs2 (Y ) with dec2 (c′ ) = f (x) (by soundness
+of the rekeying functor, Proposition 4.1).
+    Bottom-left path: rekey first, then apply Cs2 (f ). rsX1 →s2 (c) ∈ Cs2 (X) with dec2 (·) = x. Applying
+Cs2 (f ) gives a cipher value c′′ ∈ Cs2 (Y ) with dec2 (c′′ ) = f (x) (by correctness of Cs2 (f )).
+    Both c′ and c′′ are cipher values in Cs2 (Y ) that decode to f (x), hence c′ ∼ c′′ . This is the
+standard sense in which cipher map diagrams commute: up to the equivalence relation that identifies
+cipher values with the same latent value, the two paths agree.
+
+Corollary 5.2 (Operational consequence). A computation pipeline fˆn ◦ · · · ◦ fˆ1 on cipher values
+in Cs1 (X) can be rekeyed to s2 at any point in the pipeline (including before, between any two
+operations, or after the last operation), and the final cipher value’s decoded latent value is the
+same.
+Proof. Iterated application of Theorem 5.1: insert rs1 →s2 at any point and use naturality to move
+it to the beginning (or end) of the pipeline.
+
+5.2    Rekeying chains
+A sequence of rekeyings s0 → s1 → s2 → . . . → sn is a rekeying chain. Naturality and composition
+give a clean compositional account.
+Proposition 5.3 (Composition of rekeying functors). For any three secrets s1 , s2 , s3 ,
+                                        rs1 →s3 = rs2 →s3 ◦ rs1 →s2 ,
+in the sense that decoding under s3 after applying both rekeyings agrees with decoding under s3 after
+applying the direct rs1 →s3 .
+
+                                                        7
+Proof. Let c ∈ Cs1 (X) with dec1 (c) = x. By soundness of each rekeying: dec2 (rs1 →s2 (c)) = x,
+dec3 (rs2 →s3 (rs1 →s2 (c))) = x. Direct application: dec3 (rs1 →s3 (c)) = x. Both yield cipher values in
+Cs3 (X) with decoded value x, so they agree up to representation choice.
+
+
+6     Information-Theoretic Cost
+Rekeying is not free. Each application of r̂ produces a cipher value in a new cipher space that
+decodes to the same latent value as the input. The pair (c, r̂(c)) is observable to any party that
+sees both cipher values, and that pair carries information. We characterize this leakage and show
+how to mitigate it.
+
+6.1    Cross-cipher-space correlation
+Proposition 6.1 (Rekeying as orbit expansion). Let F be a set of cipher maps including r̂. Then
+for any cipher value c ∈ Cs1 (X), the orbit orbitF (c) includes both c and r̂(c), plus any further
+images under operations in F . The orbit-closure bound [11, Thm. 5.3] applies to the expanded F .
+
+Proof. Direct: by the orbit-closure definition of [11], the orbit under F is the smallest set containing
+c that is closed under all operations in F . Including r̂ in F adds r̂(c) to the orbit. Since r̂(c) ∈
+Cs2 (X) rather than Cs1 (X), subsequent operations from F that land in Cs2 (X) further expand the
+orbit; and so on.
+
+Remark 6.1 (The leakage shape). What rekeying specifically leaks is the cross-cipher-space correla-
+tion: an adversary observing many pairs (ci , r̂(ci )) can build the joint distribution over (Cs1 (X), Cs2 (X))
+pairs. This distribution converges, in the limit of many samples, to a mixture of the joint (enc1 (x, ·), enc2 (x, ·))
+for x ∼ D. The adversary does not learn x directly, but they do learn the paired structure of the
+two cipher spaces. This is the cross-space analogue of the shared-variable correlation leakage in [11,
+Rem. 6.1].
+
+6.2    Quantification: rekeying chain leakage
+Theorem 6.2 (Rekeying chain confidentiality bound). Let c0 ∈ Cs0 (X) encode latent value x ∈ X,
+and let ci = r̂i (ci−1 ) ∈ Csi (X) for i = 1, . . . , n be the result of an n-step rekeying chain. Let
+F = {r̂1 , . . . , r̂n } be the set of rekeying maps, and let VF = {c0 , c1 , . . . , cn } be the adversary’s view.
+Then the residual entropy of X given VF satisfies
+
+                                    H(X | VF ) ≥ H(X) − log2 (n + 1).
+
+Proof. The chain is a typed composition chain in the sense of [11, Sec. 5.5]: each r̂i maps between
+the distinct cipher spaces Csi−1 (X) and Csi (X), so the only cipher values reachable from the single
+starting value c0 are c0 , c1 , . . . , cn . By the single-value-start case of [11, Prop. 5.4] (one initial
+cipher value, m = 1, depth k = n), the orbit therefore satisfies |orbitF (c0 )| ≤ n + 1. Applying the
+entropy-form confidentiality bound of [11, Thm. 5.3] gives H(X | VF ) ≥ H(X) − log2 |orbitF (c0 )| ≥
+H(X) − log2 (n + 1).
+
+    The inequality is the orbit-closure specialization of the standard equivalence-class bound from
+quantitative information flow [10]: resolving the latent value only up to a reachable set of size n + 1
+leaves at least H(X) − log2 (n + 1) bits of uncertainty. The novel content is not the inequality but
+the identification of the (n + 1)-element orbit produced by an n-step rekeying chain.
+
+
+                                                        8
+   The bound is loose for small n but tight as n → ∞ when the cipher maps in the chain are
+independent. For practical key-rotation policies (e.g., one rekeying per day for a year, n = 365),
+the bound gives H(X | VF ) ≥ H(X) − log2 366 ≈ H(X) − 8.5 bits. For a latent type with
+H(X) > 8.5 bits the bound is meaningful; for smaller types more care is needed.
+
+6.3   Sub-Turing computation as a security feature
+Theorem 6.2 ties the confidentiality guarantee to a complexity restriction. The chain length n is
+bounded by the number of rekeying maps the trusted machine has provisioned, and the trusted
+machine controls whether to provision more; programs whose composition depth grows with in-
+put size therefore cannot run without its cooperation. The framework as developed here is thus
+not Turing-complete: it offers bounded-depth straight-line composition over the cipher spaces
+Cs0 (X), Cs1 (X), . . ., with depth n fixed at provisioning time. In return, each unit of depth car-
+ries an explicit, hardness-free information-theoretic price of log2 (n + 1) bits per chain.
+    We read this as a feature, the same stance cipher maps takes toward bounded composition depth
+within a single secret [12, Sec. 9.4], here lifted to chains across secrets. Sub-Turing models recur in
+security and verification (capability machines, total functional languages, structurally recursive type
+theories, primitive-recursive complexity classes), each trading expressivity for a static guarantee;
+cipher rekeying makes the analogous trade information-theoretically, with n the expressivity dial
+and log2 (n+1) the leakage cost. The envelope matches the workloads cipher maps target (encrypted
+search, fixed-depth classification cascades, bounded-depth encrypted inference, pre-scheduled key
+rotation); workloads needing unbounded computation fall outside it, requiring fully homomorphic
+encryption [6] or a computational security argument instead.
+
+Connection to cipher maps composition. Within a single cipher space, the cipher maps
+framework [12] permits unbounded composition: any chain fˆ1 ◦ · · · ◦ fˆm is again a cipher map ([12,
+Thm. 7.2]). But same-secret composition accumulates correlation leakage that Theorem 6.2 does
+not capture: shared inputs reveal correlation structure even when each map has uniform marginal
+output ([12, §8]). Rekeying breaks this accumulation at the cost of log2 (n + 1) bits per step. The
+two are complementary: same-secret composition is bounded by error accumulation, cross-secret
+rekeying by the chain bound, and together they bound what an adversary observing a multi-secret
+program learns.
+
+6.4   Mitigation: randomized rekeying
+The bound in Theorem 6.2 treats each rekeying as a deterministic operation that adds exactly one
+cipher value to the adversary’s orbit. Multiple representations smear this.
+Definition 6.1 (Randomized rekeying). A randomized rekeying functor r̃s1 →s2 is a function from
+Cs1 (X) to Cs2 (X) that, on input c = enc1 (x, k), outputs enc2 (x, k ′ ) where k ′ is drawn uniformly at
+random from the representation indices of x in Cs2 (X).
+Proposition 6.3 (Randomized rekeying breaks representation linkage). Let c = enc1 (x, k) and
+let r̃s1 →s2 be a randomized rekeying (Definition 6.1) with target representation count K2 (x). Then
+the output representation index k ′ is independent of the input index k given the latent value x:
+I(k; k ′ | x) = 0, and the conditional distribution of r̃s1 →s2 (c) given c is uniform on the K2 (x)
+representations of x in Cs2 (X).
+Proof. By construction k ′ is drawn uniformly from the representation indices of x in Cs2 (X), inde-
+pendently of k, so k ′ ⊥ k | x and I(k; k ′ | x) = 0. The conditional distribution of r̃s1 →s2 (c) given c
+
+                                                    9
+is then uniform on those K2 (x) representations — the maximum-entropy choice, in the sense of the
+representation-uniformity property [12, Sec. 4.2] (the randomized-encoding defense of [12, Sec. 8.3]
+is the same mechanism applied to rekeying).
+
+Remark 6.2 (Unlinkability is a different lever from the chain bound). Proposition 6.3 reduces cross-
+space linkability: an adversary cannot match an input representation to its output representation
+beyond what the latent value already forces. This is a different lever from the orbit-size bound
+of Theorem 6.2. Fanning each latent value out over K2 (x) target representations can in fact
+enlarge the orbit (more distinct cipher values become reachable), so randomized rekeying buys
+unlinkability without tightening — and potentially loosening — the chain bound itself. The two
+are complementary: Theorem 6.2 governs how tightly the number of reachable cipher values pins
+down the latent value, while Proposition 6.3 governs how much the pairing between successive
+cipher spaces leaks.
+   The cost of randomized rekeying is the number of representations K2 (x) in Cs2 (X). The space
+accounting is the multiple-representations trade-off of [14]: more representations cost more space;
+here they buy cross-space unlinkability (Proposition 6.3) rather than marginal uniformity.
+
+6.5   When is rekeying-induced leakage acceptable?
+The leakage bound is an upper bound; for many applications the practical cost is much lower.
+Three regimes deserve mention.
+
+    • Few rekeyings, large latent type. When n rekeyings are performed and H(X) ≫ log2 (n+
+      1), the bound is comfortably satisfied. Standard key rotation (a few rekeyings per cipher
+      value’s lifetime) on rich latent types (file contents, database records) falls here.
+    • Many rekeyings, randomized. With randomized rekeying and many representations per
+      latent value, the per-rekeying leakage drops below 1 bit, and chains of length Ω(2H(X) ) are
+      required before the bound becomes a practical concern.
+    • Adversarial rekeying. An adversary that can request rekeyings on chosen cipher values
+      (chosen-input attack) can probe the rekeying functor in ways that passive observation cannot.
+      This is outside the scope of the orbit-closure analysis and deserves separate treatment.
+
+
+7     Applications
+We sketch four applications that motivate the rekeying primitive.
+
+7.1   Scheduled key rotation
+A long-running system rotates its secret on a schedule. At rotation time the trusted machine gener-
+ates snew , constructs the rekeying cipher map r̂ : Csold (X) → Csnew (X), and the untrusted machine
+applies r̂ to all stored cipher values; the trusted machine then retires sold (deleting encold , decold
+and the secret). The leakage cost is one orbit step per rotation (Theorem 6.2).
+
+7.2   Multi-tenant cipher systems
+Two parties with their own secrets wish to share cipher values without sharing secrets. A trusted
+intermediary holding both constructs a rekeying cipher map r̂ : CsA (X) → CsB (X); thereafter the
+rekeying runs on untrusted infrastructure, and neither party learns the other’s secret.
+
+                                                  10
+   The benefit is secret isolation and operational independence, not plaintext-level confidentiality
+between A and B: party B holds sB and can decode any value in CsB (X), rekeyed ones included.
+What the construction buys is that A and B each operate within their own cipher machinery
+without exchanging secrets, with the intermediary’s role limited to the one-time construction of r̂.
+The leakage cost per value transferred is one orbit step (Proposition 6.1).
+
+7.3   Forward secrecy via key retirement
+Retiring an old secret sold provides forward secrecy for archived cipher values: values that existed
+only as Csold (X) encodings (offline backups or external archives the rotation did not touch) cannot
+be decoded by an adversary who compromises snew , provided sold and the intermediate rekeying
+maps r̂old→new were deleted at rotation time. Those maps are themselves cipher maps; deleting
+them severs the path from Csold (X) to Csnew (X), so an adversary holding only snew cannot bring
+archived values into decodable form.
+    This does not cover values that were rekeyed and remain in Csnew (X): those are exactly what
+snew decodes, and its compromise exposes them. Forward secrecy here is a property of the retire-
+ment, not of rekeying: once a cipher space is retired (secret and live-space rekeying maps deleted),
+the values it held become unreachable from any later cipher machinery.
+
+7.4   Rekeying chains for evolving trust boundaries
+A cipher value may pass through several trust domains over its lifetime, each with its own secret.
+The rekeying-chain composition (Proposition 5.3) lets the value’s lineage be tracked as a sequence
+s0 → s1 → · · · → sn of secrets, with the cipher value at each step in the corresponding cipher
+space. The total leakage is bounded by Theorem 6.2. This supports use cases like data shared
+across organizational boundaries with hand-offs at each boundary.
+
+
+8     Related Work
+Proxy re-encryption. Proxy re-encryption (PRE), originating with Blaze, Bleumer, and Strauss [3],
+addresses the same shape of problem as cipher rekeying: convert a ciphertext under one key to a ci-
+phertext under another key without decrypting. Modern PRE constructions (Ateniese et al. [2] and
+successors) achieve this with computational hardness assumptions and a re-encryption key that’s
+distributable to a third-party proxy. Cipher rekeying, by contrast, makes information-theoretic
+guarantees and requires the trusted machine to know both secrets at construction time. The two
+approaches sit at different points in the design space:
+
+    • PRE is asymmetric and computationally secure; rekeying is symmetric and information-
+      theoretic.
+
+    • PRE supports public-key proxy operation; rekeying assumes the rekeying map is constructed
+      by a trusted party.
+
+    • PRE composes within an algebraic key structure; rekeying composes by orbit-closure analysis.
+
+For applications where computational hardness is acceptable and public-key proxy operation is
+desired, PRE is the right primitive. For applications already using the trapdoor-computing frame-
+work, where information-theoretic guarantees are required and a trusted party is available, rekeying
+is more direct.
+
+
+                                                11
+Functional encryption. Functional encryption [4] allows computing f (x) on an encrypted x
+using a function-specific key. A function-specific decryption key is conceptually similar to a rekeying
+map specialized to a particular function: both are tools for changing the relationship between a
+ciphertext and its decoded output. The information-theoretic vs. computational distinction applies
+here as well: FE is computational, cipher operations in [12] and rekeying here are information-
+theoretic.
+
+Key-homomorphic PRFs. Key-homomorphic PRFs [5] allow combining keys algebraically:
+F (k1 + k2 , x) = F (k1 , x) + F (k2 , x) for a suitable group operation +. This supports a form of
+distributed key management where multiple parties contribute key shares. The rekeying functor
+in this paper is structurally similar to a key-rotation operation that could be implemented with a
+key-homomorphic PRF, though the trapdoor-computing setting offers a different security guarantee
+(information-theoretic, with a representation-uniformity property) than KH-PRF (computational,
+with pseudorandomness).
+
+Information flow types. The closures-as-data-structures framing of cipher data echoes the
+type-systems-for-information-flow approach of Sabelfeld and Myers [9]: types annotate values with
+security levels, and a type system enforces non-interference. Cipher closures take this further by
+parameterizing types by a secret: each cipher closure type carries its secret as a parameter, and
+rekeying changes the parameter. This is a structural type-level operation that information-flow
+type systems do not directly express.
+
+ORAM and access patterns. Oblivious RAM [7] hides access patterns between an untrusted
+storage server and a trusted client. Rekeying is orthogonal: it changes the secret a cipher value is
+encoded under, not the access pattern to the cipher value. A system can use both: ORAM to hide
+which cipher values are accessed, and rekeying to rotate the secret used to encode them.
+
+
+9    Conclusion
+We have developed cipher rekeying: a transformation between cipher values encoded under different
+secrets, framed through the closures-as-data-structures lens of SICP. The construction is straightfor-
+ward when the trusted machine knows both secrets: the rekeying functor is itself a cipher map, with
+O(|X|) space and O(1) time per rekeying. The functor commutes with arbitrary cipher operations
+(naturality), composes cleanly into chains, and admits a precise information-theoretic accounting
+via the orbit-closure framework of [11].
+    The closure framing is more than rhetorical. It exhibits rekeying as one instance of treating
+the secret as captured state, the secret-as-data corner of a broader code–data duality for cipher
+closures (cipher data structures as cipher maps, and cipher maps as cipher data) developed sepa-
+rately [13]. For the trapdoor-computing program more broadly, treating the secret as data (rather
+than parameter) opens a class of operations, including but not limited to rekeying, that are missing
+from the current literature. A natural sequel is to push this further: index cipher operations by
+secret, allow multiple secrets to coexist within a single closure, and analyze leakage with respect to
+secret-equality queries.
+    The primary practical contribution is a rekeying primitive with information-theoretic guarantees
+that fits the trapdoor-computing framework directly. Applications include scheduled key rotation,
+multi-tenant cipher systems, forward secrecy via key retirement, and rekeying chains for evolving
+trust boundaries.
+
+
+                                                  12
+Acknowledgments
+The cipher-rekeying construction grew out of the author’s earlier unpublished work on algebraic
+cipher types; this paper develops and formalizes it in the language of the cipher-map framework [12]
+and the algebraic cipher types extension [11].
+
+
+References
+ [1] Harold Abelson, Gerald Jay Sussman, and Julie Sussman. Structure and Interpretation of
+     Computer Programs. MIT Press, 2 edition, 1996.
+
+ [2] Giuseppe Ateniese, Kevin Fu, Matthew Green, and Susan Hohenberger. Improved proxy re-
+     encryption schemes with applications to secure distributed storage. volume 9, pages 1–30,
+     2006.
+
+ [3] Matt Blaze, Gerrit Bleumer, and Martin Strauss. Divertible protocols and atomic proxy
+     cryptography. In International Conference on the Theory and Applications of Cryptographic
+     Techniques (EUROCRYPT), pages 127–144, 1998.
+
+ [4] Dan Boneh, Amit Sahai, and Brent Waters. Functional encryption: Definitions and challenges.
+     In Theory of Cryptography Conference (TCC), pages 253–273, 2011.
+
+ [5] Dan Boneh, Kevin Lewi, Hart Montgomery, and Ananth Raghunathan. Key homomorphic
+     PRFs and their applications. In Annual International Cryptology Conference (CRYPTO),
+     pages 410–428, 2013.
+
+ [6] Craig Gentry. Fully homomorphic encryption using ideal lattices. In Proceedings of the 41st
+     Annual ACM Symposium on Theory of Computing, pages 169–178, 2009.
+
+ [7] Oded Goldreich and Rafail Ostrovsky. Software protection and simulation on oblivious RAMs.
+     Journal of the ACM, 43(3):431–473, 1996.
+
+ [8] Saunders Mac Lane. Categories for the Working Mathematician. Springer, 2 edition, 1978.
+
+ [9] Andrei Sabelfeld and Andrew C. Myers. Language-based information-flow security. IEEE
+     Journal on Selected Areas in Communications, 21(1):5–19, 2003.
+
+[10] Geoffrey Smith. On the foundations of quantitative information flow. In Proceedings of the 12th
+     International Conference on Foundations of Software Science and Computational Structures
+     (FoSSaCS), pages 288–302, 2009.
+
+[11] Alexander Towell. Algebraic cipher types: Confidentiality trade-offs in type constructors over
+     trapdoor computing, 2026. Manuscript in preparation.
+
+[12] Alexander Towell. Cipher maps: Total functions as trapdoor approximations, 2026. Manuscript
+     in preparation.
+
+[13] Alexander Towell. Cipher closures: Cipher data structures and the code-data duality in trap-
+     door computing, 2026. Manuscript in preparation.
+
+[14] Alexander Towell. Maximizing confidentiality under trapdoor computing: Encoding granular-
+     ity and optimal space, 2026. Manuscript in preparation.
+
+
+                                                13
+

@@ -1,0 +1,52 @@
+\paragraph{What prior work already covers.}
+Ribbon's homogeneous-filter analysis already connects nonmember constraint dependence
+to false positives and uses randomized free variables; an all-zero solution is an
+explicit failure case \citep[Sections 5.1 and 5.4]{DietzfelbingerEtAl2026Ribbon}.
+Our local diagnostic describes the realized solution through a chosen decoder, while
+the empirical question compares two nonhomogeneous profiles using repeated output counts.
+Neither dependencies nor the remedy originate here.
+
+RB-OKVS separates correctness for arbitrary values from obliviousness and random-decoding
+guarantees with uniformly sampled values \citep[Definitions 3--4 and Appendix A.2]{BienstockEtAl2023RBOKVS}.
+Its whole-encoding guarantee, under its assumptions, also protects computations of
+query transcripts. Our canonical biased-label, zero-filled setting is outside that
+model; the result is not a break of RB-OKVS. Representation prerequisites also matter
+in repeated private membership queries \citep{VosEtAl2024Membership}. Protocols for
+oblivious key-value retrieval support arbitrary values using masking and interaction
+\citep{HaoEtAl2024OKVR}; that is a different access and trust model from this unmasked
+static table. We do not claim the first observation of structured-value leakage or
+the first treatment of repeated use.
+
+\paragraph{Relationship to companion models.}
+Two related manuscripts by the same author provide additional context. The
+Bernoulli-map manuscript develops a per-input-independent approximation model and
+its compositional algebra \citep{Towell2026BernoulliMaps}. The cipher-map manuscript
+studies acceptance partitions, homophonic allocation and nonmember output laws;
+it explicitly cautions that marginal uniformity does not control joint
+distributions \citep{Towell2026CipherMaps}. Those abstractions and that general
+caution are not new here. This article examines the concrete gap between such
+distributional premises and repeated queries to one zero-filled ribbon build,
+using the archived profile-inference experiment, conditional window analysis and
+an established mitigation. It does not inherit a transcript-security guarantee
+from either companion model.
+
+\paragraph{The contribution and its boundary.}
+The useful finding is a concrete, held-out distinction between two stored profiles
+that share the same global codec geometry, together with a build-specific local
+diagnostic and measured response to an established mitigation. The conditional
+codec formulas explain why ideal support control was tempting; the transcript
+counterexample identifies the logical error; the experiment shows that the gap
+matters in one real implementation. These pieces form one argument. Combining them
+does not make the underlying linear algebra or random filling novel.
+
+The evidence covers one implementation, band width and three-class codec family,
+synthetic key strings, shuffled exact counts, and noncryptographic pseudorandomness.
+Permutations are correlated variants, not unrelated codec families. Failed minority
+transfer and retry selection prevent a universal parameter claim. The unresolved
+assignment-moment residual limits explanatory validation and extrapolation to fresh
+builds even though the observed classification counts are directly verifiable. No empirical measurement here bounds
+the optimal attacker or arbitrary adaptive transcripts, and no realistic deployment
+or query-rate feasibility study has been supplied. The literature audit found no exact
+matching experiment, but two recent adjacent preprints were not available in full;
+no exhaustive priority claim is made.
+

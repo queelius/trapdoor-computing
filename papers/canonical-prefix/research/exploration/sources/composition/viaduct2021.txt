@@ -1,0 +1,1016 @@
+                                                                      Viaduct
+                An Extensible, Optimizing Compiler for Secure Distributed Programs
+                  Coşku Acay∗                                           Rolph Recto∗                             Joshua Gancher
+               Cornell University                                     Cornell University                          Cornell University
+                 Ithaca, NY, USA                                       Ithaca, NY, USA                             Ithaca, NY, USA
+              cacay@cs.cornell.edu                                    rr729@cornell.edu                          jrg358@cornell.edu
+
+                                         Andrew C. Myers                                      Elaine Shi
+                                          Cornell University                                Cornell University
+                                           Ithaca, NY, USA                                   Ithaca, NY, USA
+                                         andru@cs.cornell.edu                              runting@gmail.com
+
+Abstract                                                                          ACM Reference Format:
+Modern distributed systems involve interactions between                           Coşku Acay, Rolph Recto, Joshua Gancher, Andrew C. Myers,
+                                                                                  and Elaine Shi. 2021. Viaduct: An Extensible, Optimizing Com-
+principals with limited trust, so cryptographic mechanisms
+                                                                                  piler for Secure Distributed Programs. In Proceedings of the 42nd
+are needed to protect confidentiality and integrity. At the                       ACM SIGPLAN International Conference on Programming Language
+same time, most developers lack the training to securely em-                      Design and Implementation (PLDI ’21), June 20–25, 2021, Virtual,
+ploy cryptography. We present Viaduct, a compiler that trans-                     Canada. ACM, New York, NY, USA, 16 pages. https://doi.org/10.
+forms high-level programs into secure, efficient distributed                      1145/3453483.3454074
+realizations. Viaduct’s source language allows developers to
+declaratively specify security policies by annotating their                       1   Introduction
+programs with information flow labels. The compiler uses                          Modern distributed applications such as federated systems
+these labels to synthesize distributed programs that use cryp-                    and decentralized blockchains typically involve parties from
+tography efficiently while still defending the source-level                       multiple administrative domains each with its own security
+security policy. The Viaduct approach is general, and can be                      policy. Companies might be required by law (such as the
+easily extended with new security mechanisms.                                     European Union’s GDPR [21]) to protect user privacy when
+   Our implementation of the Viaduct compiler comes with                          they process user data or share it with other companies. The
+an extensible runtime system that includes plug-in support                        lack of full trust among parties makes it difficult to develop
+for multiparty computation, commitments, and zero-know-                           such systems, especially when the security requirements
+ledge proofs. We have evaluated the system on a set of bench-                     necessitate the use of cryptographic mechanisms. Recent
+marks, and the results indicate that our approach is feasible                     efforts from the cryptography community have pushed these
+and can use cryptography in efficient, nontrivial ways.                           mechanisms from theory to practical deployment [5], but
+CCS Concepts: • Security and privacy → Information                                a gap remains: they still require too much expertise to use
+flow control; Cryptography; Domain-specific security and                          successfully [15, 17, 22].
+privacy architectures.                                                               We introduce Viaduct, a system that makes it easier for
+                                                                                  non-expert programmers to develop secure distributed pro-
+Keywords: information flow, multiparty computation, zero                          grams that employ cryptography. It puts a variety of sophisti-
+knowledge                                                                         cated cryptographic mechanisms in the hands of developers,
+                                                                                  including secure multiparty computation (MPC) protocols,
+                                                                                  zero-knowledge proofs (ZKP), and commitment schemes.
+∗ Equal contribution.
+                                                                                  Viaduct’s security-typed language allows developers to anno-
+                                                                                  tate programs with information-flow labels to specify fine-
+Permission to make digital or hard copies of part or all of this work for         grained security policies regarding the confidentiality and
+personal or classroom use is granted without fee provided that copies are         integrity of data and computation. An inference algorithm
+not made or distributed for profit or commercial advantage and that copies        allows these annotations to be lightweight, and enables Via-
+bear this notice and the full citation on the first page. Copyrights for third-   duct to reject inherently insecure programs. Viaduct then
+party components of this work must be honored. For all other uses, contact        enforces these policies by compiling high-level source code
+the owner/author(s).
+PLDI ’21, June 20–25, 2021, Virtual, Canada
+                                                                                  to secure distributed programs, automatically choosing effi-
+© 2021 Copyright held by the owner/author(s).                                     cient use of cryptography without sacrificing security. The
+ACM ISBN 978-1-4503-8391-2/21/06.                                                 compiler supports a range of cryptographic protocols whose
+https://doi.org/10.1145/3453483.3454074                                           security guarantees are characterized using information-flow
+PLDI ’21, June 20–25, 2021, Virtual, Canada                      Coşku Acay, Rolph Recto, Joshua Gancher, Andrew C. Myers, and Elaine Shi
+
+
+                  Source                           Extension
+                                                                 1   host alice : {A ∧ B← }
+                 Program                            Points
+                                                                 2   host bob : {B ∧ A← }
+                                                                 3
+                           Label                    Protocol
+                         Inference                  Factory      4   val a1 , a2 , a3 = input int alice
+                                                                 5   val b1 , b2 , b3 = input int bob
+                                                                 6   val a = min (a1 , a2 , a3 )
+                         Protocol                    Cost        7   val b = min (b1 , b2 , b3 )
+                         Selection                 Estimator
+                                                                 8   val b_richer = declassify a < b to {A ⊓ B}
+                                                                 9   output b_richer to alice , bob
+            Distributed                             Protocol
+                Program                             Composer
+                                                                     Figure 2. Implementation of the historical millionaires’ prob-
+                                                                     lem in Viaduct. Viaduct uses MPC for the comparison a < b,
+                          runtime                   Protocol         but computes the minima locally.
+                           Runtime
+                                                    Back End
+
+
+               Figure 1. Architecture of Viaduct.                    2   Overview of Viaduct
+                                                                     Figure 1 gives a high-level overview of Viaduct. Its compiler
+                                                                     takes a high-level source program partially annotated with
+labels. New protocols can be added to Viaduct by specifying          information-flow labels. The compiler infers labels consis-
+their security properties and by implementing well-defined           tent with programmer-supplied annotations to determine
+interfaces.                                                          security requirements for all program components. Then for
+   Although prior efforts have attempted to bridge this gap,         each component the compiler selects a protocol that matches
+most existing work focuses on compiling programs to a                these requirements, guiding the selection with a cost model.
+fixed set of cryptographic mechanisms. For example, some             The output is a secure and efficient distributed program,
+focus on compiling programs to MPC (e.g., Wysteria [40],             which hosts execute using the Viaduct runtime system. The
+ObliVM [33], SCALE-MAMBA [3]); others focus on ZKP (e.g.,            Viaduct architecture has a small set of well-defined extension
+Pinocchio [37], Buffet [46], xjSNARK [31]). To our knowl-            points, allowing developers to add support for new protocols
+edge, by providing a unified abstraction to both specify secu-       with relative ease.
+rity policies of programs and to specify security guarantees            We give two examples to motivate and describe the Via-
+of cryptographic mechanisms, Viaduct is the first system to          duct compilation process.
+compile secure, distributed programs with an extensible suite
+                                                                        Historical Millionaires’ Problem. Our first example is a
+of cryptography.
+                                                                     slightly modified version of the “millionaires’ problem” [47].
+   We make the following contributions:
+                                                                     As in the classic formulation, two individuals, Alice and Bob,
+    • An algorithm to infer minimum consistent security
+                                                                     want to determine who has more money without revealing
+       requirements of data storage and computation for pro-
+                                                                     how much money they have to the other person. Rather than
+       grams written in a security-typed language. (§3)
+                                                                     comparing their current wealth, in our “historical” variant
+    • A technique to compile secure distributed programs,            Alice and Bob want to see who was richer at their poorest.
+       deploying an extensible set of cryptographic protocols        Figure 2 shows an implementation of the historical million-
+       while minimizing a customizable notion of cost. (§4)          aires’ problem in Viaduct. The program compares Alice’s
+    • An extensible runtime system for running compiled              lowest wealth with Bob’s, and outputs the answer (b_richer)
+       programs. Cryptographic mechanisms are added as               to both Alice and Bob.
+       plug-ins to the runtime. (§5, §6)                                Viaduct programs must specify the hosts that participate
+    • An evaluation that shows that the Viaduct compiler             in the program, along with the authority that each host has,
+       can synthesize a wide variety of secure and efficient         as shown in lines 1–2. All security policies in Viaduct are
+       distributed programs, that the compilation technique is       represented using security labels (in blue), which are defined
+       scalable, and that the annotation burden of the source        formally in §2.1. Security labels capture both confidentiality
+       language is minimal. (§7)                                     and integrity. For example, host alice is given label A ∧ B ← .
+    • An open-source implementation of the Viaduct com-              Here, B ← is the integrity component of B (similarly, B → is
+       piler and runtime system.1                                    the confidentiality component of B). This label means that
+                                                                     Alice fully trusts host alice (with both confidentiality and
+                                                                     integrity), while Bob trusts host alice to execute the program
+1 Available at https://github.com/apl-cornell/viaduct.               correctly, but does not trust the host with his secret data.
+     Viaduct                                                                                       PLDI ’21, June 20–25, 2021, Virtual, Canada
+
+
+                                                                         locally on Alice’s machine. Using its cost estimator, Viaduct
+1    host alice : {A}
+                                                                         compiles the optimal program described above.
+2    host bob : {B}
+                                                                            After protocol selection, Viaduct outputs a distributed
+3
+                                                                         program which captures the required cryptography to exe-
+4    val n : {B ∧ A← } =
+                                                                         cute the source program. Hosts can execute this distributed
+5      endorse ( input int bob ) from {B}
+                                                                         program using Viaduct’s runtime system.
+6    var tries : {A ⊓ B} = 5
+7    var win : {A ⊓ B} = false                                              Guessing Game. Figure 3 presents a contrasting example.
+8    while (0 < tries ∧ ! win ) {                                        Here, Alice and Bob have security labels A and B respectively,
+9      val guess =                                                       modeling a malicious corruption scenario. Since they do
+10       declassify ( input int alice ) to {A ⊓ B→ }                     not trust each other to execute the program correctly, semi-
+11     val tguess : {A ⊓ B} =                                            honest MPC is not applicable. Bob inputs a number n, and
+12       endorse guess from {A ⊓ B→ }                                    Alice has five attempts to guess the number. Since Bob’s
+13     win = declassify (n == tguess ) to {A ⊓ B}                        input initially has label B, it must first be endorsed to the
+14     tries -= 1                                                        label B ∧A← , raising integrity so that Bob cannot unilaterally
+15   }                                                                   modify the value. This endorsement requires a cryptographic
+16   output win to alice , bob                                           mechanism to protect the integrity and secrecy of variable n
+                                                                         throughout program execution.
+                                                                            Viaduct synthesizes a program in which Bob commits to n
+     Figure 3. Guessing game, where Alice attempts to guess              so that its value remains secret to Alice but Bob cannot later
+     Bob’s secret number. Viaduct uses zero-knowledge proofs             lie about the committed value. The statement n == tguess is
+     so Alice learns nothing more than whether her guesses are           computed by having Bob send a zero-knowledge proof (ZKP)
+     correct. Most labels in this code can be inferred automatically.    to Alice, so that Alice can trust the outcome but learns no
+                                                                         additional information. All other variables are replicated in
+                                                                         plaintext across the two hosts.
+        All variables and expressions in Viaduct carry a security           These examples show that Viaduct is general, as it treats
+     label, which is derived from the possible flows of information      protocols such as MPC and ZKP uniformly.
+     in the program. The variables in lines 4–7 carry the same
+     label as their respective hosts, since they only involve data       2.1   Specifying Security Policies
+     local to that host. However, the comparison a < b involves          In Viaduct, security policies capture a notion of authority.
+     both hosts’ private data, so has the higher security label A∧B.     Policies are represented by principals, formulas composed of
+     This label corresponds to data that is secret to and trusted by     conjunctions and disjunctions over a set of base principals
+     both principals. Since A ∧ B corresponds to secret data, we         {A, B, C, . . .} and two special principals 0 and 1. Principal 0
+     require an explicit declassification to the label A ⊓ B, which      represents maximal authority and corresponds to the con-
+     describes data that both hosts can see and trust.                   junction of all base principals; principal 1 represents minimal
+        During protocol selection (§4), Viaduct chooses crypto-          authority and corresponds to the disjunction of all base prin-
+     graphic protocols to securely and efficiently execute our           cipals. We distinguish authority over confidentiality and over
+     example. The central idea that allows Viaduct to select proto-      integrity. The security requirements of information are thus
+     cols automatically is that the security guarantees of protocols     characterized by labels consisting of pairs ⟨pc, pi ⟩ of two prin-
+     can also be captured by labels. Neither Alice nor Bob alone         cipals pc and pi , for confidentiality and integrity respectively.
+     has enough authority to be responsible for the comparison,             A conjunction of principals p1 ∧ p2 represents combined
+     so Viaduct generates the following distributed implementa-          authority. For confidentiality, this means the principal is
+     tion: Alice and Bob compute their respective minima locally         allowed to read data that p1 may read and also data that
+     but perform the comparison a < b in semi-honest MPC. A              p2 may read. For integrity, the conjunction may influence
+     semi-honest MPC protocol works here because the authority           data that p1 may influence, and also data p2 may influence. A
+     labels assigned to the hosts indicate that Alice and Bob trust      disjunction p1 ∨ p2 corresponds to common authority, which
+     each other’s hosts for integrity. Without that assumption,          may read or influence exactly the data that either p1 and p2
+     Viaduct is instead forced to select another protocol such as        may individually.
+     maliciously secure MPC.                                                Principals carry a natural partial order based on their
+        There are typically multiple ways to assign protocols to         authority. We write p1 ⇒ p2 to mean p1 “acts for”, or is at
+     a given program expression. For example, the computation            least as trusted as, p2 . This relation coincides with logical
+     of Alice’s minimum on line 6 could be securely performed            implication: for example, p1 ∧ p2 ⇒ p1 and p1 ⇒ p1 ∨ p2 .
+     in MPC, but since the computation requires the authority of            It is convenient to have syntax that works over both com-
+     Alice alone, it is cheaper yet still secure to do the computation   ponents of labels simultaneously. So, we extend 0, 1, ∧, ∨,
+PLDI ’21, June 20–25, 2021, Virtual, Canada                                  Coşku Acay, Rolph Recto, Joshua Gancher, Andrew C. Myers, and Elaine Shi
+
+
+and ⇒ pointwise, and write one principal to mean that the                      attacker label is at least as trusted as that of the host. We do
+two components are the same. For example, the annotation                       not consider unreasonable attack scenarios in which a host
+{A} denotes the label ⟨A, A⟩. To talk about confidentiality                    has compromised integrity but still enforces confidentiality.2
+and integrity separately, we use projections, writing ℓ → for                     For example, in the historical millionaires’ problem, there
+the confidentiality projection of ℓ and ℓ ← for its integrity.                 are five interesting corruption scenarios: no corrupted hosts;
+Thus, {B ∧ A← } expands to ⟨B, B ∧ A⟩, meaning Bob’s sole                      alice has corrupted confidentiality; bob has corrupted confi-
+confidentiality and the combined integrity of Alice and Bob.                   dentiality; both have corrupted confidentiality; or both alice
+These projections are defined formally as follows:                             and bob are fully corrupted. The full corruption of a single
+        ⟨pc, pi ⟩ → ≜ ⟨pc, 1⟩                 ⟨pc, pi ⟩ ← ≜ ⟨1, pi ⟩.          host is not possible because the hosts trust each other, so if
+                                                                               the integrity of one is corrupted then the other’s integrity
+The reflection operator [48] swaps the two components:                         must be corrupted also.
+                        JJ   (⟨pc, pi ⟩) ≜ ⟨pi, pc ⟩
+                                                                               2.3    Label Inference
+  Viaduct programs assign labels to hosts to indicate the
+                                                                               Viaduct selects a protocol for every piece of data and compu-
+amount of trust placed in them, but there are also labels on
+                                                                               tation in the program based on their authority requirements,
+data. The important insight, borrowed from FLAM [4], is that
+                                                                               represented as labels. Intuitively, program components must
+the same set of labels can be used to talk about both authority
+                                                                               be executed by protocols with enough authority to defend
+and information flow. When placed on data, a label takes on
+                                                                               the confidentiality of host inputs and the integrity of host
+an information flow interpretation, specifying the minimum
+                                                                               outputs. These authority requirements are captured formally
+authority required to read and influence that data. As in
+                                                                               by a type system (§3.1), and Viaduct uses a novel inference
+FLAM, standard operations from information flow literature
+                                                                               algorithm (§3.2) to compute for all program components the
+can be reformulated in terms of authority:
+                                                                               minimum-authority labels that still respect the information-
+  ℓ1 ⊑ ℓ2 ⇐⇒ ℓ2→ ⇒ ℓ1→                and ℓ1← ⇒ ℓ2←            (flows to)      flow constraints on the program.
+   ℓ1 ⊔ ℓ2 ≜ (ℓ1 ∧ ℓ2 )   →
+                               ∧ (ℓ1 ∨ ℓ2 )   ←
+                                                                    (join)        The only required label annotations on Viaduct programs
+                                                                               are the authority labels on host declarations and labels on
+   ℓ1 ⊓ ℓ2 ≜ (ℓ1 ∨ ℓ2 )→ ∧ (ℓ1 ∧ ℓ2 )←                             (meet)
+                                                                               declassify/endorse expressions—all labels on variables can
+   The flows-to relation ℓ1 ⊑ ℓ2 orders information flow                       be elided, making annotation burden low. As we show in
+policies: it means label ℓ1 is more permissive about the use                   our evaluation, in practice these required annotations are
+of information than ℓ2 . The join ℓ1 ⊔ ℓ2 is more restrictive                  enough to capture programmer intent: minimally annotated
+than both ℓ1 and ℓ2 , and the meet ℓ1 ⊓ ℓ2 is more permissive                  programs compile to the same distributed programs as their
+than either ℓ1 or ℓ2 . The most restrictive label—that of com-                 fully annotated versions.
+pletely secret, untrusted data—is 0→ = ⟨0, 1⟩, and the least
+restrictive (public, trusted data) is 0← = ⟨1, 0⟩.                             2.4 Protocol Selection
+                                                                               After label inference, Viaduct performs protocol selection,
+2.2   Threat Model
+                                                                               which assigns a protocol to compute and store each subex-
+Compiled programs run in a distributed setting in which each                   pression and variable. Protocols encompass storage and com-
+host executes a single thread concurrently with other hosts.                   putation performed “in the clear” as well as cryptographic
+Hosts communicate via message passing over secure, private,                    mechanisms such as commitments, MPC and zero-knowledge
+asynchronous channels. There is no shared memory that                          proofs.
+spans multiple hosts. We assume the attacker cannot observe                       Each protocol P carries an associated authority label L(P),
+wall-clock timing. Additionally, we are not concerned with                     which approximates the security guarantees the protocol
+availability, so the attacker can halt execution at any time.                  provides. Given a program component with minimum au-
+   In the setting of Viaduct, there is no single notion of an                  thority requirement ℓ, protocol selection only assigns P to
+attacker. For example, in the historical millionaires problem,                 execute that component if L(P) ⇒ ℓ—that is, if P meets the
+neither Alice nor Bob fully trust the other. To Alice, Bob is a                authority requirement for the program component.
+potential attacker; Alice expects her security requirements to                    Intuitively, given a program s and protocol P, we may
+be met as long as the behavior of Bob’s (partially trusted) host               imagine an ideal functionality P s (in the style of UC [9])
+is accurately described by the label assigned to it (B ∧ A← ).                 which executes the program fragments of s that are assigned
+Conversely, to Bob, Alice is a potential attacker. Hence, we                   to P. The fragments of s that are assigned to P may depend
+are concerned with security versus all possible attackers.                     on the computational abilities of P. For example, if P is a
+   We model the power of an attacker using a label. The
+attacker can read the data on a host if the confidentiality of                 2 The semi-honest and malicious threat models common in cryptography
+the attacker label is at least as trusted as that of the host, and             correspond to corrupting only hosts’ confidentiality and corrupting both
+can change data and code on the host if the integrity of the                   hosts’ confidentiality and integrity respectively.
+Viaduct                                                                                             PLDI ’21, June 20–25, 2021, Virtual, Canada
+
+
+    Protocol                        Authority label                   provide the same authority as commitments, for essentially
+    Local(h)                                                          the same reason: the prover holds all secret information
+                                          . L(h)                      and performs all computation, while the verifier only holds
+    Replicated(H )                          h ∈H L(h)
+    Commitment(h p, h v )              L(h p ) ∧ L(h v )←             information which allows it to believe in the correctness of
+    ZKP(h p, h v )                     L(h p ) ∧ L(h v )←             the result, but nothing more.
+    MAL-MPC(H )
+                                          Ó
+                                            hÔ∈H L(h)
+                                                                         MAL-MPC(H ). A corrupt-majority, maliciously secure
+                                    let I =Ó h ∈H L(h)←               multiparty computation protocol [8, 10, 24] performed by
+    SH-MPC(H )                                                        hosts H . The protocol allows hosts to jointly perform a com-
+                               ( JJ (I ) ∨ h ∈H L(h)→ ) ∧ I
+                                                                      putation over their private inputs, keeping these inputs se-
+Figure 4. Example protocols and security labels that repre-           cret to the other hosts and revealing only the result. The
+                                                                            Ó
+sent their authority.                                                 label h ∈H L(h) reflects that the confidentiality (resp., in-
+                                                                      tegrity) of data computed in MPC is compromised only if all
+                                                                      participating hosts have compromised confidentiality (resp.
+                                                                      integrity).
+commitment protocol, then P s is only able to store values
+but not perform any computations. If P is an MPC protocol,               SH-MPC(H ). A corrupt-majority, semi-honest secure mul-
+then P s can execute computations that can be translated into         tiparty computation protocol performed by hosts H . While
+circuits—the standard interface for MPC implementations.              the combined authority label is complex, its confidential-
+   P s guarantees that the storage and computation it per-            ity and integrity projections  are easy to understand. The
+                                                                      integrity is equal to h ∈H L(h)← , since the integrity of the
+                                                                                           Ô
+forms are protected at label L(P). In particular, the adversary
+cannot observe storage or computation performed by P s un-            MPC computation may be compromised if any host behaves
+less its confidentiality is at least L(P); dually, the adversary      maliciously. The confidentiality is equal to
+cannot influence storage or computation performed by P s                                                !                  !
+unless its integrity is at least L(P).
+                                                                                     Ü                         Û
+                                                                                            JJ   (L(h)← ) ∨          L(h)→ .
+   Examples of protocols and their corresponding authority                           h ∈H                     h ∈H
+labels are given in Figure 4. Following the above intuition
+for the security of functionalities P s , the authority label of         The first disjunct captures the fact that confidentiality
+protocols are determined to be the least authority required           guarantees are discarded if the integrity of any host is com-
+of the adversary to corrupt the protocol (in confidentiality          promised. The second disjunct states that, if all hosts follow
+or integrity). We explain the example protocols below:                the protocol correctly, the adversary can only learn the state
+   Local(h). No cryptography is performed, and data is stored         of intermediate MPC computations if all hosts have cor-
+and computations performed on host h in the clear. It pro-            rupted confidentiality. Overall, this means that in order to
+vides exactly the authority of h.                                     compromise confidentiality guarantees of semi-honest MPC,
+   Replicated(H ). Data and computations are replicated on            either the integrity of any host or the confidentiality of all
+all hosts in set H , and replicated data is checked for equal-        hosts must be compromised.
+ity                                                                      In particular, for the historical millionaires’ example, the
+Ô when necessary.       This protocol provides confidentiality
+   h ∈H L(h)→ since all hosts hold the plaintext value. It pro-       label of SH-MPC(alice, bob) is A ∧ B. This is because hosts
+vides integrity h ∈H L(h)← since all hosts must corrupt their         alice and bob are both assumed to have the high integrity
+                  Ó
+local values for the value to.be globally corrupted. Together,        of (A ∧ B)← . If alice and bob only have their own integrity,
+these labels form the label h ∈H L(h).                                however, then the label is computed to be A∨B. The protocol
+   Commitment(h p, h v ). Data is stored on h p and commit-           only has enough authority to perform computations over
+ments are placed on h v . Commitments are computationally             data public to both hosts, and neither host trusts the result.
+inexpensive but usually no computations can be performed              Indeed, semi-honest MPC offers little to no benefit if any
+with them. Commitments increase integrity without sacrific-           host has lower integrity than any other.
+ing confidentiality. Its confidentiality is L(h p )→ since only h p
+holds the plaintext value, while h v only holds a commitment.         2.5   Runtime
+Its integrity is (L(h p ) ∧ L(h v ))← for the same reason as for      Viaduct provides a modular runtime system for executing
+replication.                                                          compiled distributed programs, implemented as an inter-
+   ZKP(h p, h v ). A zero-knowledge proof protocol where h p          preter. All hosts run the interpreter with the same compiled
+is the prover and h v is the verifier. The prover computes over       program, which then executes each host’s portion of the
+its private data and sends the result to the verifier, along          program. During execution, the interpreter calls out to back
+with a proof that attests the value computed is correct. The          ends implementing the cryptographic mechanisms used in
+proof reveals nothing about the private data except what              the program. Back ends translate computations in the source
+can be gleaned from the result itself. Zero-knowledge proofs          language into their cryptographic realizations. For instance,
+PLDI ’21, June 20–25, 2021, Virtual, Canada                        Coşku Acay, Rolph Recto, Joshua Gancher, Andrew C. Myers, and Elaine Shi
+
+
+    Alice (a)             cleartext                          MPC     Bob (b)                cleartext                                MPC
+   val a1, a2, a3 = input int  val t_am = recv (Local(a),a)      val b1, b2, b3 = input int              val am = DummyInputGate()
+ 1 val am = min(a1, a2, a3)    val am = InputGate(t_am)        1 val bm = min(b1, b2, b3)                val t_bm = recv (Local(b),b)
+   send am to (MPC(a,b),a)     val bm = DummyInputGate()         send bm to (MPC(a,b),b)                 val bm = InputGate(t_bm)
+                                                             2                                                                         2
+                               val lt = LTGate(am, bm)                                                   val lt = LTGate(am, bm)
+ 3 val res = recv (MPC(a,b),a) val v = ExecuteCircuit(lt)      3 val res = recv (MPC(a,b),b)             val v = ExecuteCircuit(lt)
+   output res                  send v to (Replicated(a,b),a)     output res                              send v to (Replicated(a,b),b)
+
+
+Figure 5. Execution of the compiled distributed program for the historical millionaires’ problem using a cleartext back end
+and an MPC back end. Sends and receives are over protocol–host pairs (P, h). These messages are processed by the back end
+for protocol P at host h.
+
+the back ends for MPC and ZKP in our implementation build              Temporaries              t        ∈     T
+a circuit representation of the program as it executes.                Assignables              x        ∈     X
+   Protocol back ends can send data to and receive data from           Hosts                    h        ∈     H
+each other, supporting the composition of protocols. Source-           Labels                   ℓ        ∈     L
+level declassification and endorsement induce this commu-
+nication. For example, in Figure 2 on line 8, the computation          Base Types               β       ::=    unit | bool | int
+a < b is declassified from label A ∧ B to A ⊓ B. This declassi-        Data Types               D       ::=    Cellβ | Arrayβ
+fication causes the MPC protocol between Alice and Bob to              Values                   v       ::=    () | true | false | i ∈ Z
+execute its stored circuit for this comparison, and to output          Unary Operators          op1     ::=    not | − | . . .
+the result in cleartext.                                               Binary Operators         op2     ::=    ∧ | ∨ | + | × | = | ...
+   Figure 5 shows the execution of the program compiled                Methods                  m       ::=    get | set | . . .
+by Viaduct for the historical millionaires’ problem. The pro-          Atomic Expr.           a        ::= v | t
+gram runs as follows. (1) First, the cleartext back ends on            Expressions            e        ::=
+Alice and Bob’s machines receive input locally and compute                  | a | opn (a 1, . . . , an ) | x .m(a 1, . . . , an )
+their respective minima. The back ends send the minima                      | declassify a to ℓ | endorse a from ℓ
+as secret inputs to their respective MPC back ends, which                   | inputβ h | output a to h
+create input gates for these inputs. (2) Next, the MPC back
+ends on Alice and Bob’s machines each create an operation              Statements              s    ::=
+gate that compares Alice and Bob’s secret inputs. The back                  | let t = e in s | new x = D(a 1, . . . , an ) in s
+ends jointly execute the circuit with the comparison result                 | if a then s 1 else s 2 | b : loop s | break b
+as output, which they send to their respective cleartext back               | s 1 ; s 2 | skip
+ends. (3) Finally, the cleartext back ends on Alice and Bob’s
+machines both receive from their MPC back ends and output               Figure 6. Abstract syntax of Viaduct’s source language
+the result.
+
+                                                                        We distinguish between fully evaluated atomic expres-
+                                                                     sions a, and expressions e that evaluate to values and may
+3    Source Language                                                 have side effects. Methods include get and set operations
+The syntax for Viaduct’s source language, a simplified ver-          for both mutable cells and arrays (for which they take an
+sion of the surface language, is given in Figure 6. The lan-         index as an extra argument). Input/output expressions allow
+guage supports base types such as booleans and integers,             programs to interact with hosts. The declassify expression
+along with their usual operators. Surface-level assignables          marks locations where private data is explicitly allowed to
+(val and var declarations) and arrays are uniformly rep-             flow to public data, while the endorse expression marks loca-
+resented as data types, a restricted form of objects. Like           tions where untrusted data is explicitly allowed to influence
+regular objects, they are created using constructors (new            trusted data.
+declarations) and contain methods. For simplicity, we only              Statements consist of let-bindings, assignable declarations,
+include three data types: immutable/mutable cells, which             as well as the usual conditionals, loops, and sequential com-
+model surface-level assignables, and arrays. Arrays are dy-          position. Temporaries bind values while assignables bind
+namically sized but statically allocated: the size of an array       instances of data types. We require all intermediate compu-
+can depend on values known only at run time, but array               tations to be let-bound by a temporary, enforcing a variant
+references cannot be rebound to different names or stored            of A-normal form [18]. We use the more general loop-until-
+in arrays.                                                           break statements instead of the more traditional while loops,
+Viaduct                                                                                        PLDI ’21, June 20–25, 2021, Virtual, Canada
+
+
+simplifying the conversion to A-normal form. A break state-         allows untrusted information to be treated as trusted infor-
+ment (break b) includes an identifier b that names the loop         mation, but might enable a corrupted host to trick an honest
+it breaks out of.                                                   one into accepting mauled secrets.
+                                                                       The property of nonmalleable information flow control
+3.1   Label Checking                                                (NMIFC) [11] prevents both of these abuses of downgrad-
+                                                                    ing by combining two properties: robust declassification [50]
+Viaduct’s type system enforces secure information flow in a
+                                                                    and transparent endorsement [11]. Robust declassification
+standard way. The type system serves two purposes. First, it
+                                                                    requires that principals to which data is declassified could
+helps programmers ensure there are no unintended informa-
+                                                                    not have influenced either the decision to declassify or the
+tion flows: secrets are not leaked to and data is not corrupted
+                                                                    data itself. Meanwhile, transparent endorsement prevents
+by unauthorized principals. Second, it specifies what labels
+                                                                    trusting mauled secrets by ensuring that information can
+can be assigned to variables and expressions that the user
+                                                                    only be endorsed if the providing principal can read it.
+did not explicitly annotate.
+                                                                       The declassification and endorsement rules in Figure 7 en-
+   Figure 7 presents label checking rules for expressions and
+                                                                    force NMIFC using the reflection operator JJ (§2.1). The rules
+selected statements. Expressions are checked by the judg-
+                                                                    prevent the program from downgrading information with
+ment Γ; pc ⊢ e : ℓ, which means that e has label ℓ under
+                                                                    compromised labels [48], in which confidentiality exceeds
+the context on the left. Here, Γ is a finite partial map from
+                                                                    integrity. These rules generate authority requirements that
+temporaries, assignables, or loop names to labels:
+                                                                    prevent the Viaduct compiler from placing data and com-
+                                                                    putation on insufficiently trustworthy hosts. For example,
+ Label Contexts     Γ   ::=   · | Γ, t : ℓ | Γ, x : ℓ | Γ, b : ℓ    consider a program where a server releases secret informa-
+                                                                    tion to a client when the client guesses the correct password:
+The program counter label pc is a standard way to prevent
+implicit flows of information via control flow [43]. The rules      host server : {S}, client : {1}
+for method calls and input/output expressions differ from           val info : int{S}, pw : int{S}, guess : int{1}
+those in standard security-typed languages in that they also        if ( declassify ( pw == guess ) to {1})
+include premises with pc checks. These checks are required            output ( declassify info to {1}) to client
+because these expressions may induce communication be-
+tween hosts, and hosts may learn secrets based on which             This program violates robust declassification, because the
+requests they receive. Prior work that targets the distributed      decision to declassify info depends on (low-integrity) guess.
+setting contains similar checks to control read channels [51].      Without the restrictions on downgrading, Viaduct could com-
+   Statement checking rules have the form Γ; pc ⊢ s; they are       pile the program to store the guard pw == guess (with label
+largely standard [43]. Because we assume attackers cannot           1) on the client. The client could simply claim to the server
+observe timing nor analyze traffic, the rule for conditional        that its guess is correct! For this program to type-check with
+statements does not require branches to have the same timing        NMIFC, endorsement is needed to make the guard high-
+behavior or effects (e.g., method calls, input/output).             integrity. A naive programmer might think to endorse the
+                                                                    entire guard, but this (nontransparent) endorsement could
+   Nonmalleable Information Flow Control. Information               still be compiled in a way that lets an untrusted host supply
+flow type systems typically aim to enforce a compositional          its value. The correct solution is to explicitly endorse guess
+security property such as noninterference [23]. Noninterfer-        before declassifying the comparison; since guess is not se-
+ence is a strong property but it is too restrictive for practical   cret, the endorsement is transparent. The resulting labels
+applications, which usually have a more nuanced policy for          correctly force Viaduct to put the comparison on the server.
+secure information flow. Hence, like most languages support-
+ing information flow control (e.g., [6, 36, 39]), Viaduct allows    3.2   Label Inference
+programmers to signify the exceptions to a noninterference          Checking secure information flow is not enough; for protocol
+policy through downgrading expressions.                             selection, the compiler also needs the labels of all expressions.
+   Downgrading enables information flows that would vio-            We present an algorithm to infer these labels.
+late noninterference, so it can be dangerous. This is especially        As in prior work on inferring information flow labels [36,
+true in the distributed setting, where storage and computa-         39], information flow checking reduces to a system of flows-
+tion can be performed by hosts that one does not fully trust.       to (⊑) constraints over label constants and label variables.
+Downgrading confidentiality (declassification) allows secret        Type inference collects these premises from Figure 7, and
+information to be treated as public information—a necessity         generates fresh label variables for labels that appear in a
+for many applications, but doing so might allow a corrupted         premise of a rule but not its conclusion (e.g., pc ′ in the rule for
+host to control when information is released or what infor-         if statements). The inference algorithm finds a label-variable
+mation is released. Downgrading integrity (endorsement)             assignment that satisfies all the constraints, if possible.
+PLDI ’21, June 20–25, 2021, Virtual, Canada                                 Coşku Acay, Rolph Recto, Joshua Gancher, Andrew C. Myers, and Elaine Shi
+
+
+
+         Γ⊢a:ℓ                   Γ; pc ⊢ e : ℓ                               Γ(t) = ℓt       ℓt ⊑ ℓ                        Γ ⊢ ai : ℓ
+                                                         Γ ⊢v :ℓ                     Γ ⊢t :ℓ                    Γ; pc ⊢ opn (a 1, . . . , an ) : ℓ
+
+         Γ(x) = ℓx          pc ⊑ ℓx              pc ⊑ ℓt     Γ ⊢ a : ℓf         ℓf← = ℓt←             pc ⊑ ℓt     Γ ⊢ a : ℓf          ℓf→ = ℓt→
+         Γ ⊢ ai : ℓx         ℓx ⊑ ℓ                 ℓf→ ⊑ ℓt→ ⊔ JJ (ℓf← )       ℓt ⊑ ℓ                   ℓf← ⊑ ℓt← ⊔ JJ (ℓf→ )        ℓt ⊑ ℓ
+       Γ; pc ⊢ x .m(a 1, . . . , an ) : ℓ              Γ; pc ⊢ declassify a to ℓt : ℓ                      Γ; pc ⊢ endorse a from ℓf : ℓ
+
+                                    pc ⊑ L(h)      L(h) ⊑ ℓ                          pc ⊑ L(h)         Γ ⊢ a : L(h)
+                                      Γ; pc ⊢ inputβ h : ℓ                              Γ; pc ⊢ output a to h : ℓ
+
+      Γ; pc ⊢ s             Γ; pc ⊢ e : ℓ      pc ⊑ ℓ                   Γ ⊢ ai : ℓ      pc ⊑ ℓ                     pc ⊑ pc ′         Γ ⊢ a : pc ′
+                                (Γ, t : ℓ); pc ⊢ s                        (Γ, x : ℓ); pc ⊢ s                       Γ; pc ′ ⊢ s 1      Γ; pc ′ ⊢ s 2
+                              Γ; pc ⊢ let t = e in s            Γ; pc ⊢ new x = D(a 1, . . . , an ) in s          Γ; pc ⊢ if a then s 1 else s 2
+
+                          Figure 7. Selected information flow checking rules for expressions and statements.
+
+                                                                                  However, the rules in Figure 8 can also generate con-
+                   ℓ1 ⊑ ℓ2 { C(ℓ2 ) ⇒ C(ℓ1 ), I(ℓ1 ) ⇒ I(ℓ2 )
+                                                                               straints of the form L 1 ∧p2 ⇒ L 3 , arising from the typing rule
+     ℓf→ ⊑ ℓt→ ⊔ JJ (ℓf← ) { I(ℓf ) ∧ C(ℓt ) ⇒ C(ℓf )                          for robust declassification. The term p2 is always a constant
+     ℓf← ⊑ ℓt← ⊔ JJ (ℓf→ ) { I(ℓf ) ⇒ C(ℓf ) ∨ I(ℓt )                          since Viaduct requires annotations on declassify operations,
+                                                                               so the value of L 1 can be updated safely to p2 → L 3 , which
+                                                                               denotes the weakest authority p such that p ∧ p2 ⇒ L 3 .
+Figure 8. Translating flows-to constraints over labels to acts-
+                                                                               When a lattice supports the → operation, it is a Heyting
+for constraints over label components.
+                                                                               algebra [42], allowing each update rule to lower the left-
+                                                                               hand-side variable to the minimum authority satisfying the
+              Constraint          Update rule                                  constraint. Any free distributive lattice, such as our lattice of
+                  L1 ⇒ L2        Li+1    i     i
+                                   1 := L 1 ∧ L 2                              principals, is a Heyting algebra. We prove this fact, as well
+            L 1 ∧ p2 ⇒ L 3       L 1 := L 1 ∧ (p2 → Li3 )
+                                  i+1    i                                     as the fact that iterative analysis always terminates with the
+            L1 ⇒ L2 ∨ L3         Li+1    i       i    i
+                                   1 := L 1 ∧ (L 2 ∨ L 3 )                     minimum-authority solution, in the supplemental technical
+                                                                               report [2].
+  Figure 9. Update rules for solving acts-for constraints.
+                                                                               4     Protocol Selection
+   The algorithm computes the minimum-authority solution,                      The protocol selection phase of Viaduct assigns a protocol to
+the choice of labels requiring the least amount of confiden-                   each program component. Formally, a protocol assignment is
+tiality and integrity for each component. Minimum-authority                    a function Π : (T∪X) → P from temporaries and assignables
+labels are desirable because higher authority is achieved only                 to protocols. For a temporary t, Π(t) is the protocol that
+through more trust or costly cryptography.                                     executes the expression associated with t. Similarly, Π(x) is
+   First, we translate the flows-to (⊑) constraints over labels,               the protocol that stores and responds to method calls on the
+which appear in rule premises, to acts-for (⇒) constraints                     data type instance bound to x.
+over the underlying label components as shown in Figure 8.
+Here, C(ℓ) and I(ℓ) are functions that project the confidential-
+ity and integrity components, respectively, of label ℓ. These                  4.1    Validity of Protocol Assignments
+components are constants p when the label is known, and                        Figure 10 outlines the conditions under which a protocol
+variables L otherwise.                                                         assignment is valid. The judgement Π |= e : P means that
+   We then adapt the algorithm of Rehof and Mogensen [41]                      expression e can be executed by protocol P under assignment
+for iteratively solving semilattice constraints. All principal                 Π. Similarly, the judgement Π |= s means that Π is a valid
+variables are initialized to 1 and unsatisfied constraints are                 assignment for statement s.
+used to update variables repeatedly, until a fixed point is                      We now describe the rules for validity. The rule for tem-
+reached, according to the rules in Figure 9. Constraints of                    poraries states that t can only be read by protocol P if Π(t),
+the form L 1 ⇒ L 2 or L 1 ⇒ L 2 ∨ L 3 are used to perform the                  the protocol storing t, can communicate with P, written
+corresponding update.                                                          comm(Π(t), P). Not all pairs of protocols can communicate;
+Viaduct                                                                                                    PLDI ’21, June 20–25, 2021, Virtual, Canada
+
+
+
+                                                     Π |= e : P                              Π |= s
+
+    comm(Π(t), P)                           Π |= ai : Π(x)                                                           Π |= a : Local(h)
+          Π |= t : P             Π |= x .m(a 1, . . . , an ) : Π(x)        Π |= inputβ h : Local(h)           Π |= output a to h : Local(h)
+
+                                                                                                 H = hosts(Π, s 1 ) ∪ hosts(Π, s 2 )
+     L(Π(t)) ⇒ L(t)                               L(Π(x)) ⇒ L(x)                     ∀h ∈ H . L(a)→ ⊑ L(h)→         ∀h ∈ H . Π |= a : Local(h)
+ Π |= e : Π(t)   Π |= s                       Π |= ai : Π(x)  Π |= s                                  Π |= s 1       Π |= s 2
+     Π |= let t = e in s               Π |= new x = D(a 1, . . . , an ) in s                          Π |= if a then s 1 else s 2
+
+                                    Figure 10. Selected rules for the validity of a protocol assignment.
+
+                                                                               in §3.2 (and similarly for assignables). Labels L(Π(t)) are the
+                Π(s) : 2P                   hosts(Π, s) : 2H                   ones explained in Figure 4.
+                                                                                  The rule for conditional statements ensures that all hosts
+                       Π(let t = e in s) = Π(t) ∪ Π(s)                         involved in the execution of a conditional statement (Fig-
+          Π(new x = D(a 1, . . . , an ) in s) = Π(x) ∪ Π(s)                    ure 11) can learn which branch is taken. The first premise
+                                                                               requires that involved hosts have enough confidentiality to
+                 Π(if a then s 1 else s 2 ) = Π(s 1 ) ∪ Π(s 2 )                read the value of the conditional guard, while the second
+                           Π(b : loop s) = Π(s)                                premise ensures that the protocol computing the value of the
+                              Π(break b) = Π(b : loop s)                       guard can forward it to all involved hosts. Both premises are
+                                                                               trivially satisfied when the guard is a constant expression.
+                   hosts(Π, s) =                                                  Where necessary, the Viaduct compiler removes these
+                                   Ð
+                                       P ∈Π(s) hosts(P)
+                                                                               guard visibility constraints by multiplexing [34] conditional
+                                                                               statements into straight-line code. This allows, for exam-
+Figure 11. Protocols and hosts involved in the execution of
+                                                                               ple, the compilation of conditionals with secret guards that
+a statement. Here, hosts(P) is the set of hosts that protocol
+                                                                               require execution in MPC.
+P runs on, which is specified individually for each protocol.
+
+
+ cost(Π, let t = e in s) =
+   cexec (Π(t), e) +                        ccomm (Π(t), P) + cost(Π, s)
+                          Í
+                                                                               4.2    Cost of Protocol Assignments
+                       P ∈readers(Π,t ,s)
+ cost(Π, if a then s 1 else s 2 ) = max(cost(Π, s 1 ), cost(Π, s 2 ))          There can be many valid protocol assignments that securely
+                                                                               realize a source program. To select an optimal assignment,
+           cost(Π, b : loop s) = Wloop × cost(Π, s)
+                                                                               Viaduct attributes a cost to each assignment using an ab-
+                cost(Π, s 1 ; s 2 ) = cost(Π, s 1 ) + cost(Π, s 2 )            stract cost model, shown in Figure 12. Developers can instan-
+                    cost(Π, s) = 0 otherwise                                   tiate the abstract model by modifying the customizable cost
+                                                                               estimator, which specifies cexec (P, s), the cost of executing
+                  Figure 12. Abstract cost model.                              statement s in protocol P; ccomm (P1, P2 ), the cost of commu-
+                                                                               nicating between P 1 and P 2 ; and the global constant Wloop ,
+                                                                               the number of times a loop is assumed to execute when its
+the customizable protocol composer, discussed further in §5.1,                 iteration count is not statically known.
+defines the valid set of protocol compositions.                                   Our implementation configures cexec to assign a small
+  Other rules restrict where certain expressions can be ex-                    cost to executing “in the clear” and a large cost to the use of
+ecuted. A method call on x must be executed by Π(x), the                       cryptography, so the compiler avoids the use of cryptography
+protocol that stores x. Similarly, input/output expressions                    except when required for security. We also configure the
+must be executed locally on the relevant host.                                 communication cost ccomm to minimize data movement. For
+  The rules for temporary and assignable declarations en-                      example, a frequently accessed public variable would be
+sure that the protocol selected for a temporary or assignable                  replicated on two hosts so that each host has a local copy.
+has enough authority to securely store it. Formally, the label                 Placing the variable only on one of the hosts could reduce
+L(Π(t)) of the protocol storing temporary t must act for (⇒)                   storage cost but entails frequently sending its value to the
+the minimum required authority label L(t) computed for t                       other host.
+PLDI ’21, June 20–25, 2021, Virtual, Canada                            Coşku Acay, Rolph Recto, Joshua Gancher, Andrew C. Myers, and Elaine Shi
+
+
+4.3   Computing an Optimal Protocol Assignment                           Then the compiler constructs the problem of minimizing
+To compute an optimal protocol assignment given a program                cost β 1 + β 2 while satisfying the following constraints:
+s, the Viaduct compiler constructs a constrained optimization
+                                                                         (α 1 = P1 ∨ α 1 = P 3 ) ∧ (α 2 = P1 ∨ α 2 = P2 )
+problem over the following sets of variables:
+                                                                         α 1 = P1 → (γ 1,a ∧ ¬γ 1,b ∧ β 1 = 5)
+     • Assignment variables (α i ). These represent the proto-
+       cols that execute let-bindings or declarations.                   α 1 = P3 → (γ 1,a ∧ γ 1,b ∧ β 1 = 3)
+     • Cost variables (βi ). These represent the cost of execut-         α 2 = P1 → (γ 2,a ∧ ¬γ 2,b ∧ α 1 , P3 ∧ (α 1 = P1 → β 2 = 5 + 0))
+       ing let-bindings or declarations.                                 α 2 = P2 → (¬γ 2,a ∧ γ 2,b ∧ α 1 , P1 ∧ (α 1 = P3 → β 2 = 3 + 2))
+     • Participating host variables (γi,j ). These are true if host
+       j is participating in the execution of a statement i.             Note that α 1 , β 1 , γ 1,a , and γ 1,b are variables associated with
+The compiler generates a set of constraints {ϕ 1, . . . , ϕ n } over     t 1 while α 2 , β 2 and γ 2,a , γ 2,b are variables associated with t 2 .
+these assignment, cost, and participating host variables, as             The first constraint bounds the possible values of assignment
+well as an expression βs capturing the cost of s as in Figure 12.        variables α 1 and α 2 and is generated from the viable protocols
+These constraints are drawn from a grammar consisting of                 returned by the protocol factory. Viable protocols that do
+logical connectives, an equality predicate between assign-               not meet authority requirements are filtered out, so P 4 is not
+ment variables and protocols, and an equality predicate be-              a possible value for α 1 . The rest of the constraints describe
+tween cost variables and cost expressions. The compiler uses             the relationship between protocol assignments, participating
+an off-the-shelf solver to find a solution for assignment vari-          hosts, possible protocol compositions, and cost.3 From this
+ables α i and participating host variables γi,j such that all            optimization problem the compiler then computes the opti-
+constraints {ϕ 1, . . . , ϕ n } are satisfied and βs is minimized.       mal assignment Π opt where Π opt (t 1 ) = P 3 and Π opt (t 2 ) = P2 .
+Given the set of valid protocol assignments VA for s such
+that VA = {Π | Π |= s}, this solution for the assignment                 5     Viaduct Runtime
+variables corresponds to a protocol assignment Π opt such                Once it has computed a protocol assignment, the Viaduct
+that                                                                     compiler outputs a program where every let-binding and as-
+                   Π opt = arg min cost(Π, s).                           signable declaration is annotated with the protocol that will
+                               Π ∈VA
+                                                                         execute it. This annotated program can be executed by the
+   Protocol Factory. To construct the optimization problem,              Viaduct runtime, which consists of an extensible interpreter
+the compiler draws the set of available protocols from the               that interacts with a set of protocol back ends, each of which
+customizable protocol factory. Developers wishing to add                 implement a set of protocols. The interface for protocol back
+new protocols to Viaduct must extend the protocol factory                ends is straightforward: back ends must implement meth-
+so that the compiler can generate assignments with these                 ods to execute let-bindings and assignable declarations, and
+protocols during protocol selection.                                     methods to communicate with other protocol back ends.
+   The protocol factory defines a function viable : T ∪ X →                 Each host runs a copy of the interpreter with the annotated
+2P that returns a set of viable protocols that can execute a             program as input. For each statement, the interpreter checks
+let-binding or declaration. This allows developers to specify            whether the host participates in its execution, as defined by
+limitations regarding the use of particular protocols. For               hosts(Π, ·)—if not, the statement is treated like skip. If a host
+example, commitment protocols may be unable to compute                   participates in executing a let-binding or a declaration, the
+over commitments. Other protocols may lack support for                   interpreter calls the back end for the protocol assigned to the
+certain operators.                                                       statement. To execute a conditional, the host retrieves the
+  Example. Consider the following source program to be                   cleartext value of the guard from the protocol back end that
+executed by hosts a and b:                                               stores it, and executes the appropriate branch. The validity
+                                                                         rules for protocol assignments ensure the host is allowed to
+             let t 1 = 1 + 1 in let t 2 = t 1 × 2 in skip                see the cleartext value, and that it is able to retrieve it.
+and the following data from the compiler’s label inference
+phase and extension points:                                              5.1    Protocol Composition
+   1. viable(t 1 ) = {P 1, P3, P4 }, viable(t 2 ) = {P1, P 2 }           The protocol back end executing a let-binding must send
+   2. L(P1 ) ⇒ L(t 1 ), L(P 3 ) ⇒ L(t 1 ), L(P4 ) ̸⇒ L(t 1 )             the computed value to back ends executing statements that
+   3. L(P1 ) ⇒ L(t 2 ), L(P 2 ) ⇒ L(t 2 )                                read the bound temporary. How one back end sends a value
+   4. hosts(P1 ) = {a}, hosts(P2 ) = {b}, hosts(P3 ) = {a, b}            to another depends on the protocols involved. For exam-
+   5. cexec (P1, _) = 5, cexec (P2, _) = 5, cexec (P 3, _) = 3           ple, a statement executed in Replicated(h 1, h 2 ) reading a
+   6. ccomm (P1, P 1 ) = 0, ccomm (P 3, P2 ) = 2
+   7. comm(P1, P 1 ), ¬ comm(P3, P1 )                                    3 Note that participating host variables are unused here, but in general they
+
+   8. comm(P3, P 2 ), ¬ comm(P1, P2 )                                    encode the guard visibility constraint for conditionals.
+Viaduct                                                                                                  PLDI ’21, June 20–25, 2021, Virtual, Canada
+
+
+ Sending protocol (s)      Receiving protocol (r )                  Communication                        Explanation
+                                                                                  in
+           Local(h 1 )         SH-MPC(h 1, h 2 )                         (s, h 1 ) −→ (r, h 1 )          create input gate for MPC circuit
+                                                                                    cc
+           Local(h p )       Commitment(h p, h v )                       (s, h p ) −→ (r, h p )          create commitment
+                                                                    ct                        ct
+   Replicated(h 1, h 2 )        SH-MPC(h 1, h 2 )         (s, h 1 ) −
+                                                                    → (r, h 1 ), (s, h 2 ) −
+                                                                                           → (r, h 2 )   read replicated data
+                                                                    ct                        ct
+    SH-MPC(h 1, h 2 )          Replicated(h 1, h 2 )      (s, h 1 ) −
+                                                                    → (r, h 1 ), (s, h 2 ) −
+                                                                                           → (r, h 2 )   execute circuit and reveal output
+                                                                 occ                          ohc
+  Commitment(h p, h v )            Local(h v )          (s, h p ) −−→ (r, h v ), (s, h v ) −−→ (r, h v ) open commitment
+                                                                                  ct
+          ZKP(h p, h v )           Local(h v )                           (s, h v ) −
+                                                                                   → (r, h v )           send result and proof to verifier
+
+Figure 13. Selected examples of protocol composition. The ct port of various protocols stands for cleartext input; the in
+port of the MPC protocol represents secret input from a host; the cc port of the Commitment protocol represents creating a
+commitment; the occ and ohc ports of the Local protocol respectively represent receiving the cleartext value of an opened
+commitment and the commitment itself.
+
+temporary computed in SH-MPC(h 1, h 2 ) corresponds to ex-                      Figure 13 shows a table of selected compositions and the
+ecuting an MPC circuit and revealing the output to the                       messages that constitute them. The table illustrates our in-
+hosts. On the other hand, a temporary computed in Local(h 3 )                sight that protocol composition is a general abstraction to
+might not meaningfully be read by a statement executed un-                   represent the use of cryptographic mechanisms. The creation
+der SH-MPC(h 1, h 2 ) as it is unclear how the MPC back end                  of a commitment and its opening; the execution of an MPC
+should read local data from an unrelated host.                               circuit and the revealing of its output; a prover sending a
+    Viaduct uses the customizable protocol composer to define                zero-knowledge proof to a verifier—all of these are captured
+the set of source and destination protocols that can communi-                by a composition of one protocol with another.
+cate. The composer translates communication between two
+protocols to a set of messages between hosts participating                   6      Implementation
+in the protocols. Developers who want to extend Viaduct                      We implemented the Viaduct compiler in about 20 KLoC
+with support for a new protocol must enumerate the set of                    of Kotlin code, which includes code for the parser, the la-
+allowed compositions for the protocol and ensure that such                   bel constraint solver, protocol selection, and the runtime
+compositions are secure.                                                     system. The code written against the compiler’s extension
+    Formally, the protocol composer translates communica-                    points—the protocol factory, the protocol composer, the cost
+tion between two protocols P1 and P2 to a set of messages,                   estimator, and the protocol back ends—runs to about 4 KLoC.
+                             a
+each of the form (P1, h 1 ) →
+                            − (P2, h 2 ), where the back end for             Viaduct uses the Z3 SMT solver [14] to solve the optimization
+protocol P 1 at host h 1 sends a message to the back end for                 problem generated during protocol selection.
+protocol P 2 at host h 2 along port a. For a pair (P, h), it must               The compiler supports the more liberal surface syntax seen
+be the case that h ∈ hosts(P). The Viaduct runtime handles                   in Figure 2 and Figure 3, as well as functions with bounded
+the delivery of these messages between back ends.                            polymorphism on parameter labels. The compiler special-
+    Each protocol provides a set of ports that define how its                izes functions at each call site, allowing different compiled
+back end processes input from another protocol back end.                     implementations for the same function.
+The ZKP protocol, for instance, has two ports: a secret input                   We implemented four protocol back ends for Viaduct:
+port, and a public input port. The ZKP back end treats data
+from the secret input port as the secret input of the prover,                   Local/Replicated. The cleartext back end executes code
+while it treats data from its public input port as data known                in Local and Replicated protocols. It maintains a store for ob-
+to both the prover and verifier.                                             jects that directly represent the temporaries and assignables
+    Recalling the previous example, when SH-MPC(h 1, h 2 )                   of the source program. Computations performed by the clear-
+sends a value to Replicated(h 1, h 2 ), the MPC back ends in                 text back end are executed directly.
+h 1 and h 2 jointly execute a circuit in an MPC protocol. The
+                                                                                SH-MPC. This back end links Viaduct to ABY, a library
+MPC back end at h 1 then sends the revealed circuit output
+                                                                             for two-party semi-honest MPC [16]. It maintains a store
+to the cleartext back end (which implements the Replicated
+                                                                             of gate objects that represent circuit components executed
+protocol) at h 1 along its cleartext port. There is a correspond-
+                                                                             by ABY. Computations performed by the back end build
+ing message between the MPC and cleartext back ends at h 2 .
+                                                                             gate objects that represent the operation performed (e.g., an
+Step (3) in Figure 5, which depicts execution of the historical
+                                                                             addition in the source program creates an ADD gate).
+millionaires’ problem, shows this protocol composition in
+                                                                                The ABY framework supports execution of circuits in three
+the context of a larger program.
+                                                                             different schemes—arithmetic sharing, boolean sharing, and
+PLDI ’21, June 20–25, 2021, Virtual, Canada                                 Coşku Acay, Rolph Recto, Joshua Gancher, Andrew C. Myers, and Elaine Shi
+
+
+Yao’s garbled circuits—as well as conversions between these,                     RQ1 - Expressiveness. Figure 14 shows the benchmarks
+allowing for execution of mixed-protocol circuits. Viaduct                    used for the experiments and the cryptography synthesized
+represents each scheme as a separate protocol, but all three                  by Viaduct for each benchmark. Several are from prior work,
+are implemented by a single back end. To generate efficient                   rewritten in the Viaduct source language. Host configura-
+mixed circuits, we follow Demmler et al. [16] and Ishaq et al.                tions are either semi-honest, as in Figure 2, where hosts A
+[28] and estimate inputs to the cost estimator by measuring                   and B trust each other for integrity; mutually distrusting as
+execution time of individual operations under a particular                    in Figure 3; or are “hybrid” configurations where A and B
+scheme and conversions between schemes. We perform mea-                       trust each other but host C is trusted by neither.
+surements for two settings: low-latency, high-bandwidth                          Our benchmarks show that Viaduct can compile programs
+(LAN), and high-latency, low-bandwidth (WAN).4 Thus the                       whose security demands a variety of cryptographic mech-
+cost estimator has two modes, each of which optimizes com-                    anisms. With hybrid configurations (interval, bet), Viaduct
+piled programs for a specific network environment.                            combines MPC and ZKP to implement different components
+                                                                              of a single distributed program. Code for selected bench-
+   Commitment. This back end manages commitments, im-
+                                                                              marks can be found in the supplemental technical report [2].
+plemented using SHA-256 hashes of data along with a nonce.
+The back end for the commitment creator maintains a store
+of cleartext values along with metadata for commitments.                         RQ2 - Scalability of Compilation. The two main phases
+The back end for the commitment receiver maintains the                        of the Viaduct compiler are label inference and protocol
+set of commitments, as hashes. The commitment back end                        selection. Our benchmarks indicate that the overhead of label
+cannot support computation.                                                   inference is negligible: at most several hundred milliseconds.
+                                                                              As seen in Figure 14, the overhead for protocol selection is
+   ZKP. This back end links to libsnark [1], a library for                    more significant, but still on the order of several seconds for
+zkSNARKs (zero-knowledge Succinct Non-interactive AR-                         most benchmarks. The longest running benchmark, k-means,
+guments of Knowledge). This back end maintains a store of                     performs most of its computations in MPC. In this case, it
+circuit gate objects. The prover and verifier both manage                     may be harder to converge to the optimal solution since the
+cleartext values for the public inputs to the proof, while only               solver generates a large mixed circuit, choosing between the
+the prover manages cleartext values for the secret inputs. To                 three MPC schemes supported by ABY.
+ensure the prover cannot modify secret inputs mid-execution,
+all secret inputs are “committed” by sending their hash to
+the verifier. All proofs that use a secret input then include a                  RQ3 - Cost of Compiled Programs. To show that Via-
+clause that equates the input to the pre-image of the hash                    duct can compile efficient distributed programs, we chose
+held by the verifier.                                                         a subset of our benchmarks requiring the use of MPC and
+   The libsnark library requires proving and verifying keys                   compared the execution of optimal programs generated by
+to be generated for each unique circuit before the protocol                   Viaduct—for each benchmark, one optimized for local area
+is executed. The current prototype requires a “dummy” run                     networks (LAN) and another for wide area networks (WAN)
+of the compiled program to generate these keys.                               —with naive protocol assignments that perform all computa-
+                                                                              tion in MPC. The naive ABY assignments use either boolean
+7    Evaluation                                                               sharing or Yao garbled circuits, since arithmetic sharing can
+To evaluate Viaduct, we address these research questions:                     only perform arithmetic operations. We measured executions
+                                                                              in a 1 Gbps LAN and simulated WAN (100 Mbps bandwidth
+    • RQ1: Is Viaduct expressive enough?                                      and 50 ms latency). We configured ABY to use 32-bit integers
+    • RQ2: Is its compilation performance acceptable?                         and set its security parameter to 128 bits.
+    • RQ3: Does it generate efficient distributed programs?                      Figure 15 summarizes our results. For some benchmarks
+    • RQ4: How much does label inference reduce the anno-                     (HHI score, hist. millionaires, median, two-round bidding),
+       tation burden for programmers?                                         computation can be securely moved from MPC to cleart-
+    • RQ5: What is the overhead of the runtime system?                        ext protocols, making execution much more efficient. Even
+   Experiments used Dell OptiPlex 7050 machines with an                       for benchmarks that require computations to be almost en-
+8-core Intel Core i7 7th Gen CPU and 16 GB of RAM. Note                       tirely in MPC (bio. match, k-means), Viaduct chooses efficient
+that for experiments involving time measurements (RQ2,                        mixed circuits that perform much better than the naive as-
+RQ3, RQ5), the numbers reported are over 5 trials and the                     signments entirely in boolean sharing or Yao circuits. Viaduct
+relative standard error is at most 6% of the sample mean.                     replicates the result in Büscher et al. [7] (which specifically
+4 Existing work such as Büscher et al. [7] and Ishaq et al. [28] focus on     targets the ABY framework) in choosing a mix of arithmetic
+optimizing mixed circuits for ABY specifically, and as such these employ      and Yao circuits as optimal assignments for the two bench-
+more sophisticated reasoning about cost for ABY circuits. We consider it      marks from that paper, with the exception of the k-means
+future work to incorporate such techniques into Viaduct.                      benchmark in the WAN setting.
+Viaduct                                                                                            PLDI ’21, June 20–25, 2021, Virtual, Canada
+
+
+                                                                                     Protocols                             Selection
+   Benchmark                   Description                                          LAN / WAN           LoC     Ann      Vars     Time
+   battleship              model of the board game                                   RZ / RZ             79       12     1022       1.0
+   bet                     C bets who wins hist. millionaires b/w A & B            CLRY / CLRY           79       7      1022       1.0
+   biometric match         min distance b/w sample & database (from [7])           ALRY / ALRY           40       8       708       2.0
+   guessing game           same as in fig. 3                                         RZ / RZ             16       6       193       0.4
+   HHI score               compute market concentration index (from [45])          ALRY / LRY            22       3       285       1.1
+   historical millionaires same as in fig. 2 but with arrays                        LRY / LRY            17       3       187       0.7
+   interval                A & B compute interval of combined points,               RYZ / RYZ            45       9       660       2.8
+                           C attests point is in interval
+   k-means                 cluster secret points from A & B (from [7])               ARY / RY            82         3    1684        7.9
+   k-means (unrolled)      k-means w/ 3 unrolled iterations                          ARY / RY           174         3    3629       29.0
+   median                  compute median of A & B’s lists (from [30])                RY / RY            36         6     386        1.0
+   rock-paper-scissors     A & B commit to moves then reveal                          CR / CR            56         6     741        1.0
+   two-round bidding       A & B bid for a list of items                             LRY / LRY           34         4     575        1.7
+
+Figure 14. Benchmark programs. Protocols give the protocols used in the compiled program for either the LAN or WAN
+setting. Legend for protocols used: A, B, Y–ABY arithmetic/boolean/Yao sharing; C–Commitment; L–Local; R–Replicated;
+Z–ZKP. Ann gives the minimum number of label annotations needed to write the program. Selection gives the number of
+symbolic variables and run time in seconds for protocol selection, averaged across five runs.
+
+                               Bool                         Yao                     Opt-LAN                         Opt-WAN
+   Benchmark          LAN     WAN      Comm       LAN     WAN     Comm      LAN      WAN        Comm          LAN       WAN     Comm
+   bio. match         3.6     95.9     56.0       2.8     7.1     52.3      1.0      2.2        3.9           same as Opt-LAN
+   HHI score          0.8     9.7      7.0        0.5     1.6     2.7       0.3      1.1        0.5           0.3    0.9    0.6
+   hist. million.     1.0     90.6     4.8        0.6     1.6     3.1       0.3      0.7        0.005         same as Opt-LAN
+   k-means            56.5    696.1    1273.1     44.4    117.4   1051.3    17.7     35.8       180.0         same as Yao
+   median             11.5    1098.7   197.1      12.8    35.4    327.8     0.7      31.7       1.0           same as Opt-LAN
+   2-R bidding        17.3    184.7    233.0      17.8    184.5   233.0     3.1      155.5      4.7           same as Opt-LAN
+
+Figure 15. Run time (in seconds) and communication (in MB) of select benchmark programs, averaged across five runs. Bool
+and Yao are naive assignments using boolean sharing and Yao sharing respectively to execute MPC computations. Opt-LAN
+and Opt-WAN are optimal assignments generated by Viaduct for the LAN and WAN setting respectively. Optimal time and
+communication for a benchmark and execution setting pair are in bold.
+
+                             LAN                  WAN                downgrading operations suffice to specify intended security
+ Benchmark          Time Slowdown         Time Slowdown              policies in Viaduct programs. To substantiate this claim, we
+                                                                     created two versions of each benchmark program. In one,
+ bio. match         0.4      150%         1.5      50%               every variable has a label annotation; in the other, “erased”
+ HHI score          0.3      0%           1.0      10%               version, all such labels are omitted.
+ hist. million.     0.3      0%           0.7      0%                   For all benchmarks, Viaduct generates the same compiled
+ k-means            1.2      1380%        4.1      770%              program for the fully labeled and the erased versions. Al-
+ median             0.5      40%          31.5     0%                though the inferred labels for the erased programs are not
+ 2-R bidding        1.6      90%          154.7    0%                exactly the same as in their manually labeled counterparts,
+                                                                     the differences do not affect the protocols chosen.5 The Ann
+Figure 16. Run time (in seconds) of LAN-optimized bench-             column in Figure 14 counts label annotations on erased pro-
+marks hand-written to use ABY directly and the slowdown of           grams. This is the minimum number of annotations needed
+running the same benchmarks through the Viaduct runtime              to write the program: effectively, the number of downgrades
+in LAN and WAN settings.
+                                                                     5 This mostly occurs with data publicly known to hosts (e.g. loop indices,
+
+  RQ4 - Annotation Burden of Security Labels. Security-              array lengths). Given hosts Alice and Bob, a fully-annotated benchmark
+                                                                     might have label A ⊓ B for the data, but Viaduct infers label (A ∧ B)← in
+typed languages add some annotation burden when writ-                the erased version.
+ing programs. In practice, labels on host declarations and
+PLDI ’21, June 20–25, 2021, Virtual, Canada                             Coşku Acay, Rolph Recto, Joshua Gancher, Andrew C. Myers, and Elaine Shi
+
+
+plus the number of host declarations, each of which need an                  Program Partitioning. Another line of related work [19,
+authority label. The table shows that the annotation burden               20, 51, 52] describes distributed computations using sequen-
+is low: most benchmarks need only a few label annotations.                tial programs and captures security requirements using in-
+                                                                          formation-flow labels. The Jif/split compiler [51, 52] synthe-
+   RQ5 - Overhead of Runtime System. The Viaduct run-                     sizes simple cryptographic primitives such as cryptographic
+time introduces some overhead compared to using crypto-                   commitments to satisfy security constraints that would oth-
+graphic libraries like ABY directly. To measure this overhead,            erwise be impossible without relying on trusted principals.
+we translated Viaduct’s LAN-optimized outputs for the MPC                 Unlike Viaduct, Jif/split is not extensible to new protocols.
+benchmarks in Figure 15 to directly use the ABY frame-                    Later work [19, 20] proves computational soundness for a
+work’s API. We then measured the performance of these                     similar system under a strong attacker that controls the net-
+hand-written programs in the LAN and WAN settings.6                       work and some of the hosts. However, this work does not
+   Figure 16 gives running times for the hand-written pro-                support replicating computations (only data replication is
+grams and the overhead of using the Viaduct runtime. For                  supported), or the other protocols that Viaduct supports.
+most benchmarks, the Viaduct runtime incurs an overhead of
+at most 150% in the LAN setting; the overhead is reduced to at            9     Conclusion
+most 50% in the WAN setting where network delay is a more
+                                                                          The prototype implementation of the Viaduct compiler com-
+significant factor. This overhead is due to the cost of interpre-
+                                                                          piles high-level, security-typed programs into efficient dis-
+tation and dynamic circuit generation, and can be eliminated
+                                                                          tributed programs that employ a variety cryptographic mech-
+by moving circuit generation to compile time [7, 33].
+                                                                          anisms to ensure security. And the compiler is agnostic to
+   The markedly larger overhead of the k-means benchmark
+                                                                          the set of available protocols, making it easily extensible.
+is due to Viaduct recomputing intermediate results. The
+                                                                             Promising avenues for future work remain. The label
+benchmark has 8 outputs; while Viaduct evaluates 8 smaller
+                                                                          model could be extended with availability policies [53], guid-
+MPC circuits each with one output, the hand-written version
+                                                                          ing selection of fault-tolerant protocols like quorum repli-
+evaluates one larger circuit with 8 outputs, taking advantage
+                                                                          cation [54] and MPC with guaranteed output delivery [26].
+of shared intermediate computations. The compiler could,
+                                                                          A more full-fledged implementation of Viaduct could sup-
+with additional analysis, determine when output gates can
+                                                                          port executing code on trusted execution environments like
+be grouped and executed in the same circuit. We leave this
+                                                                          hardware enclaves [25, 29, 35], the use of special-purpose
+to future work.
+                                                                          protocols like private set intersection [12, 38] and Oblivi-
+                                                                          ous RAM [44], and the incorporation of a more detailed and
+8    Related Work                                                         accurate cost model [28].
+   Compilation to Cryptographic Protocols. The idea of                       Finally, a full correctness proof for the Viaduct compiler
+compiling a high-level program to a cryptographic proto-                  would be a significant research achievement, bridging se-
+col has been explored in the context of multiparty com-                   curity notions defined by the programming-languages and
+putation [27] (e.g., Fairplay [34], SCVM [32], ObliVM [33],               cryptography communities. One can see Viaduct source pro-
+OblivC [49], Wysteria [40], HyCC [7], SCALE-MAMBA [3]),                   grams as ideal functionalities and the distributed programs
+and that of zero-knowledge proofs (e.g., Pinocchio [37], Gep-             generated by the compiler as hybrid protocols using ideal
+petto [13], Buffet [46], xjSNARK [31]). Earlier work is gener-            functionalities implemented by cryptographic mechanisms.
+ally limited to the domain of a particular fixed cryptographic            The conjectured correctness statement for Viaduct is a sim-
+task (e.g., MPC or ZKP); Viaduct’s novelty is synthesizing ef-            ulation proof in the Universal Composability (UC) frame-
+ficient protocols across cryptographic tasks. Like SCVM [32],             work [9], relating a Viaduct source program to the distributed
+Viaduct can synthesize “hybrid” programs that perform com-                implementation generated by the compiler.
+putations locally, replicated between hosts, or under MPC.
+This is impossible in the simple two-point label model that               Acknowledgments
+many MPC compilers [3, 33] use, which only distinguish
+                                                                          This work was supported by the National Science Foundation
+between public (low) and secret (high) information. Via-
+                                                                          under grant CNS-1704788, and by the IARPA HECTOR pro-
+duct also does not fix the number of hosts in a program
+                                                                          gram under a subcontract from IBM. Any opinions, findings,
+(unlike [32–34]), nor fix compiling programs only under a
+                                                                          and conclusions or recommendations expressed in this ma-
+semi-honest or malicious setting (unlike [31–33, 37, 40, 46]).
+                                                                          terial are those of the authors and do not necessarily reflect
+                                                                          the views of any of these funders.
+                                                                             We thank our shepherd Mike Hicks and our anonymous
+6 Running LAN-optimized programs in the WAN setting does not skew         reviewers for their insightful suggestions. We also thank
+the results since Figure 15 shows that LAN-optimized programs perform     Alexa van Hattum, Tobias Kappe, Ralph Recto, and Drew
+roughly the same as WAN-optimized programs in the WAN setting.            Zagieboylo for feedback during the drafting of this paper.
+Viaduct                                                                                                        PLDI ’21, June 20–25, 2021, Virtual, Canada
+
+
+References                                                                            Society. https://doi.org/10.14722/ndss.2015.23113
+ [1] [n. d.]. https://github.com/scipr-lab/libsnark.                             [17] Manuel Egele, David Brumley, Yanick Fratantonio, and Christopher
+ [2] Coşku Acay, Rolph Recto, Joshua Gancher, Andrew Myers, and Elaine                Kruegel. 2013. An Empirical Study of Cryptographic Misuse in Android
+     Shi. 2021. Viaduct: An Extensible, Optimizing Compiler for Secure                Applications. In ACM Conf. on Computer and Communications Security
+     Distributed Programs (Technical Report). https://eprint.iacr.org/2021/           (CCS). 73–84. http://doi.acm.org/10.1145/2508859.2516693
+     468                                                                         [18] Cormac Flanagan, Amr Sabry, Bruce F. Duba, and Matthias Felleisen.
+ [3] Abdelrahaman Aly, Daniele Cozzo, Marcel Keller, Emmanuela Orsini,                1993. The Essence of Compiling With Continuations. In ACM SIGPLAN
+     Dragos Rotaru, Peter Scholl, Nigel P. Smart, and Tim Wood. 2019.                 Conf. on Programming Language Design and Implementation (PLDI)
+     SCALE–MAMBA v1.6 : Documentation. https://homes.esat.kuleuven.                   (PLDI ’93). 237–247. https://doi.org/10.1145/155090.155113
+     be/~nsmart/SCALE                                                            [19] Cédric Fournet, Guervan le Guernic, and Tamara Rezk. 2009.
+ [4] Owen Arden, Jed Liu, and Andrew C. Myers. 2015. Flow-Limited                     A Security-Preserving Compiler for Distributed Programs: From
+     Authorization. In 28th IEEE Computer Security Foundations Symp. (CSF).           Information-Flow Policies to Cryptographic Mechanisms. In 16th
+     569–583. https://doi.org/10.1109/CSF.2015.42                                     ACM Conf. on Computer and Communications Security (CCS). 432–441.
+ [5] Peter Bogetoft, Dan Lund Christensen, Ivan Damgård, Martin Geisler,              https://doi.org/10.1145/1653662.1653715
+     Thomas Jakobsen, Mikkel Krøigaard, Janus Dam Nielsen, Jesper Buus           [20] Cédric Fournet and Tamara Rezk. 2008. Cryptographically sound
+     Nielsen, Kurt Nielsen, Jakob Pagter, Michael Schwartzbach, and Tomas             implementations for typed information-flow security. In 35th ACM
+     Toft. 2009. Financial Cryptography and Data Security. Springer-Verlag,           Symp. on Principles of Programming Languages (POPL). 323–335. https:
+     Berlin, Heidelberg, Chapter Secure Multiparty Computation Goes Live,             //doi.org/10.1145/1328438.1328478
+     325–343. https://doi.org/10.1007/978-3-642-03549-4_20                       [21] GDPR 2016. General Data Protection Regulation. https://gdpr-info.eu
+ [6] Niklas Broberg, Bart van Delft, and David Sands. 2013. Paragon              [22] Martin Georgiev, Subodh Iyengar, Suman Jana, Rishita Anubhai, Dan
+     for Practical Programming with Information-Flow Control. In 11th                 Boneh, and Vitaly Shmatikov. 2012. The most dangerous code in the
+     ASIAN Symposium on Programming Languages and Systems, APLAS                      world: validating SSL certificates in non-browser software. In 19th
+     2013. Springer, 217–232. https://doi.org/10.1007/978-3-319-03542-0_16            ACM Conf. on Computer and Communications Security (CCS), Ting
+ [7] Niklas Büscher, Daniel Demmler, Stefan Katzenbeisser, David Kretzmer,            Yu, George Danezis, and Virgil D. Gligor (Eds.). ACM, 38–49. https:
+     and Thomas Schneider. 2018. HyCC: Compilation of Hybrid Protocols                //doi.org/10.1145/2382196.2382204
+     for Practical Secure Computation. In 25th ACM Conf. on Computer and         [23] Joseph A. Goguen and Jose Meseguer. 1982. Security Policies and
+     Communications Security (CCS). ACM, New York, NY, USA, 847–861.                  Security Models. In IEEE Symp. on Security and Privacy. 11–20. https:
+     https://doi.org/10.1145/3243734.3243786                                          //doi.org/10.1109/SP.1982.10014
+ [8] Ran Canetti. 2000. Security and Composition of Multiparty Cryp-             [24] Oded Goldreich, Silvio Micali, and Avi Wigderson. 1987. How to
+     tographic Protocols. Journal of Cryptology (2000), 143–202. https:               Play any Mental Game. In 19th Annual ACM Symposium on Theory
+     //doi.org/10.1007/s001459910006                                                  of Computing, Alfred V. Aho (Ed.). 218–229. https://doi.org/10.1145/
+ [9] Ran Canetti. 2001. Universally Composable Security: A New Par-                   28395.28420
+     adigm for Cryptographic Protocols. In 42nd Annual IEEE Sympo-               [25] Anitha Gollamudi, Stephen Chong, and Owen Arden. 2019. Informa-
+     sium on Foundations of Computer Science. IEEE, 136–145. https:                   tion Flow Control for Distributed Trusted Execution Environments. In
+     //doi.org/10.1109/SFCS.2001.959888                                               32nd IEEE Computer Security Foundations Symp. (CSF). IEEE, 304–318.
+[10] Ran Canetti, Yehuda Lindell, Rafail Ostrovsky, and Amit Sahai. 2002.             https://doi.org/10.1109/CSF.2019.00028
+     Universally composable two-party and multi-party secure computa-            [26] S. Dov Gordon, Feng-Hao Liu, and Elaine Shi. 2015. Constant-Round
+     tion. In 34th Annual ACM Symposium on Theory of Computing. ACM,                  MPC with Fairness and Guarantee of Output Delivery. , 63–82 pages.
+     494–503. https://doi.org/10.1145/509907.509980                                   https://doi.org/10.1007/978-3-662-48000-7_4
+[11] Ethan Cecchetti, Andrew C. Myers, and Owen Arden. 2017. Non-                [27] Marcella Hastings, Brett Hemenway, Daniel Noble, and Steve
+     malleable Information Flow Control. In 24th ACM Conf. on Com-                    Zdancewic. 2019. SoK: General Purpose Compilers for Secure Multi-
+     puter and Communications Security (CCS). ACM, 1875–1891. https:                  Party Computation. In IEEE Symp. on Security and Privacy. 1220–1237.
+     //doi.org/10.1145/3133956.3134054                                                https://doi.org/10.1109/SP.2019.00028
+[12] Hao Chen, Kim Laine, and Peter Rindal. 2017. Fast Private Set Inter-        [28] Muhammad Ishaq, Ana Milanova, and Vassilis Zikas. 2019. Efficient
+     section from Homomorphic Encryption. In 24th ACM Conf. on Com-                   MPC via Program Analysis: A Framework for Efficient Optimal Mixing.
+     puter and Communications Security (CCS), Bhavani M. Thuraising-                  In 26th ACM Conf. on Computer and Communications Security (CCS).
+     ham, David Evans, Tal Malkin, and Dongyan Xu (Eds.). 1243–1255.                  ACM, 1539–1556. https://doi.org/10.1145/3319535.3339818
+     https://doi.org/10.1145/3133956.3134061                                     [29] David Kaplan, Jeremy Powell, and Tom Woller. 2016. AMD memory
+[13] Craig Costello, Cédric Fournet, Jon Howell, Markulf Kohlweiss, Ben-              encryption.
+     jamin Kreuter, Michael Naehrig, Bryan Parno, and Samee Zahur. 2015.         [30] Florian Kerschbaum. 2011. Automatically Optimizing Secure Compu-
+     Geppetto: Versatile verifiable computation. In IEEE Symp. on Security            tation. In 18th ACM Conf. on Computer and Communications Security
+     and Privacy. IEEE, 253–270. https://doi.org/10.1109/SP.2015.23                   (CCS). https://doi.org/10.1145/2046707.2046786
+[14] Leonardo de Moura and Nikolaj Bjørner. 2008. Z3: an efficient SMT           [31] Ahmed Kosba, Charalampos Papamanthou, and Elaine Shi. 2018. xJs-
+     solver. In Proceedings of the Theory and Practice of Software, 14th Int’l        nark: A Framework for Efficient Verifiable Computation. In IEEE
+     Conf. on Tools and Algorithms for the Construction and Analysis of               Symp. on Security and Privacy. IEEE, 944–961. https://doi.org/10.
+     Systems. Springer-Verlag, Berlin, Heidelberg, 337–340. https://doi.org/          1109/SP.2018.00018
+     10.1007/978-3-540-78800-3_24                                                [32] Chang Liu, Yan Huang, Elaine Shi, Jonathan Katz, and Michael Hicks.
+[15] Christian Decker and Roger Wattenhofer. 2014. Bitcoin transaction                2014. Automating efficient RAM-model secure computation. In IEEE
+     malleability and MtGox. In 19th European Symposium on Research in                Symp. on Security and Privacy. IEEE, 623–638. https://doi.org/10.1109/
+     Computer Security. Springer, 313–326. https://doi.org/10.1007/978-3-             SP.2014.46
+     319-11212-1_18                                                              [33] Chang Liu, Xiao Shaun Wang, Kartik Nayak, Yan Huang, and Elaine Shi.
+[16] Daniel Demmler, Thomas Schneider, and Michael Zohner. 2015. ABY -                2015. ObliVM: A Programming Framework for Secure Computation. In
+     A Framework for Efficient Mixed-Protocol Secure Two-Party Compu-                 25th ACM Symp. on Operating System Principles (SOSP). IEEE, 359–376.
+     tation. In Network and Distributed System Security Symp. The Internet            https://doi.org/10.1109/SP.2015.29
+PLDI ’21, June 20–25, 2021, Virtual, Canada                                    Coşku Acay, Rolph Recto, Joshua Gancher, Andrew C. Myers, and Elaine Shi
+
+
+[34] Dahlia Malkhi, Noam Nisan, Benny Pinkas, and Yaron Sella. 2004.                  Virgil D. Gligor, and Moti Yung (Eds.). 299–310. https://doi.org/10.
+     Fairplay - A Secure Two-Party Computation System. In 13th Usenix                 1145/2508859.2516660
+     Security Symposium. 287–302. http://www.usenix.org/publications/            [45] Nikolaj Volgushev, Malte Schwarzkopf, Ben Getchell, Mayank Varia,
+     library/proceedings/sec04/tech/malkhi.html                                       Andrei Lapets, and Azer Bestavros. 2019. Conclave: secure multi-
+[35] Frank McKeen, Ilya Alexandrovich, Alex Berenzon, Carlos Rozas,                   party computation on big data. In ACM SIGOPS/EuroSys European
+     Hisham Shafi, Vedvyas Shanbhogue, and Uday Savagaonkar. 2013.                    Conference on Computer Systems, George Candea, Robbert van Renesse,
+     Innovative Instructions and Software Model for Isolated Execution.               and Christof Fetzer (Eds.). 3:1–3:18. https://doi.org/10.1145/3302424.
+     In Workshop on Hardware and Architectural Support for Security and               3303982
+     Privacy. https://doi.org/10.1145/2487726.2488368                            [46] Riad S. Wahby, Srinath Setty, Zuocheng Ren, Andrew J. Blumberg, and
+[36] Andrew C. Myers. 1999. JFlow: Practical Mostly-Static Information                Michael Walfish. 2015. Efficient RAM and Control Flow in Verifiable
+     Flow Control. In 26th ACM Symp. on Principles of Programming Lan-                Outsourced Computation. In Network and Distributed System Security
+     guages (POPL). 228–241. https://doi.org/10.1145/292540.292561                    Symp. The Internet Society. https://doi.org/10.14722/ndss.2015.23097
+[37] Bryan Parno, Jon Howell, Craig Gentry, and Mariana Raykova. 2013.           [47] Andrew C. Yao. 1982. Protocols for Secure Computations. In 23rd
+     Pinocchio: Nearly practical verifiable computation. In IEEE Symp. on             annual IEEE Symposium on Foundations of Computer Science. 160–164.
+     Security and Privacy. IEEE, 238–252. https://doi.org/10.1109/SP.2013.47          https://doi.org/10.1109/SFCS.1982.38
+[38] Benny Pinkas, Mike Rosulek, Ni Trieu, and Avishay Yanai. 2019. SpOT-        [48] Drew Zagieboylo, G. Edward Suh, and Andrew C. Myers. 2019. Using
+     Light: Lightweight Private Set Intersection from Sparse OT Extension.            Information Flow to Design an ISA that Controls Timing Channels. In
+     In Advances in Cryptology – CRYPTO 2019. Springer, 401–431. https:               32nd IEEE Computer Security Foundations Symp. (CSF). https://doi.org/
+     //doi.org/10.1007/978-3-030-26954-8_13                                           10.1109/CSF.2019.00026
+[39] François Pottier and Vincent Simonet. 2002. Information flow inference      [49] Samee Zahur and David Evans. 2015. Obliv-C: A Language for Exten-
+     for ML. In 29th ACM Symp. on Principles of Programming Languages                 sible Data-Oblivious Computation. IACR Cryptol. ePrint Arch. (2015).
+     (POPL). 319–330. https://doi.org/10.1145/503272.503302                           http://eprint.iacr.org/2015/1153
+[40] Aseem Rastogi, Matthew A. Hammer, and Michael Hicks. 2014. Wys-             [50] Steve Zdancewic and Andrew C. Myers. 2001. Robust Declassification.
+     teria: A Programming Language for Generic, Mixed-Mode Multi-                     In 14th IEEE Computer Security Foundations Workshop (CSFW). 15–23.
+     party Computations. In IEEE Symp. on Security and Privacy. 655–670.              https://doi.org/10.1109/CSFW.2001.930133
+     https://doi.org/10.1109/SP.2014.48                                          [51] Steve Zdancewic, Lantian Zheng, Nathaniel Nystrom, and Andrew C.
+[41] Jakob Rehof and Torben Æ. Mogensen. 1996. Tractable Constraints in               Myers. 2002. Secure Program Partitioning. ACM Trans. on Computer
+     Finite Semilattices. In 3rd International Symposium on Static Analysis           Systems 20, 3 (Aug. 2002), 283–328. https://doi.org/10.1145/566340.
+     (Lecture Notes in Computer Science). Springer-Verlag, 285–300. https:            566343
+     //doi.org/10.1007/3-540-61739-6_48                                          [52] Lantian Zheng, Stephen Chong, Andrew C. Myers, and Steve
+[42] Daniel Edwin Rutherford. 1965. Introduction to Lattice Theory. Oliver            Zdancewic. 2003. Using Replication and Partitioning to Build Secure
+     and Boyd.                                                                        Distributed Systems. In IEEE Symp. on Security and Privacy. 236–250.
+[43] Andrei Sabelfeld and Andrew C. Myers. 2003. Language-Based                       https://doi.org/10.1109/SECPRI.2003.1199340
+     Information-Flow Security. IEEE Journal on Selected Areas in Commu-         [53] Lantian Zheng and Andrew C. Myers. 2005. End-to-End Availability
+     nications 21, 1 (Jan. 2003), 5–19. https://doi.org/10.1109/JSAC.2002.            Policies and Noninterference. In 18th IEEE Computer Security Founda-
+     806121                                                                           tions Workshop (CSFW). 272–286. https://doi.org/10.1109/CSFW.2005.
+[44] Emil Stefanov, Marten van Dijk, Elaine Shi, Christopher W. Fletcher,             16
+     Ling Ren, Xiangyao Yu, and Srinivas Devadas. 2013. Path ORAM:               [54] Lantian Zheng and Andrew C. Myers. 2014. A Language-Based Ap-
+     an extremely simple oblivious RAM protocol. In 20th ACM Conf. on                 proach to Secure Quorum Replication. In 9th ACM SIGPLAN Work-
+     Computer and Communications Security (CCS), Ahmad-Reza Sadeghi,                  shop on Programming Languages and Analysis for Security (PLAS).
+                                                                                      https://doi.org/10.1145/2637113.2637117
+

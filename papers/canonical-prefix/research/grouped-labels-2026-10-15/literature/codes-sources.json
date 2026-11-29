@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "record_type": "bounded-primary-source-prior-art-gate",
+  "research_date": "2026-10-15",
+  "baseline_commit": "9186ad6",
+  "report": "literature/codes.md",
+  "scope": "Fixed complete explicit binary prefix tree, fixed two-label map, rational p, uniform unknown binary linear subspace containing zero, rank zero permitted; minimum rank and unrestricted feasibility.",
+  "status": "substantive gate complete; two families recommended, selection owned by parent",
+  "source_count": 6,
+  "sources": [
+    {
+      "id": "gluesing-luerssen2013",
+      "title": "Fourier-Reflexive Partitions and MacWilliams Identities for Additive Codes",
+      "authors": [
+        "Heide Gluesing-Luerssen"
+      ],
+      "year": 2013,
+      "primary_urls": [
+        "https://arxiv.org/abs/1304.1207",
+        "https://arxiv.org/pdf/1304.1207"
+      ],
+      "version": "arXiv:1304.1207v1, deposited 2013-04-03; saved PDF carries the same v1 stamp but an internal date of 2018-10-09. These dates are reported separately.",
+      "reading_depth": "Relevant definition, theorem, and full proof read in extracted text.",
+      "inspected_locations": [
+        "Section 2, equation (2.12), PDF/printed p.6",
+        "Theorem 2.4, equation (2.13), and its full Poisson-summation proof, pp.6-7",
+        "Equation (2.14) and compatibility/refinement discussion, p.7"
+      ],
+      "precise_relevant_statement": "Partition-enumerator coefficients are |C intersect P_i|. For compatible partitions P=dual(Q), the MacWilliams transformation of the P-enumerator of C, divided by |C|, is the Q-enumerator of C-perp.",
+      "matched_assumptions": [
+        "binary linear source is an additive code",
+        "grouped output cells form a partition",
+        "intersection counts are the required probabilities times code size"
+      ],
+      "mismatches": [
+        "Code C is supplied to the identity.",
+        "A specified grouped enumerator does not automatically produce an unknown code.",
+        "An arbitrary two-cell partition need not be Fourier-reflexive."
+      ],
+      "local_copy": {
+        "path": "sources/codes/gluesing-luerssen-partitions-2013.pdf",
+        "bytes": 349504,
+        "sha256": "b4c209af402fcd3b94234b7b762615f36dac343d26cb090147452841f18f6102",
+        "download_url": null,
+        "resolved_url": null,
+        "copied_from": "research/exploration/sources/prefix/gluesing-luerssen-partitions-2013.pdf"
+      },
+      "access_failures": []
+    },
+    {
+      "id": "rameshwar-kashyap2023",
+      "title": "Estimating the Sizes of Binary Error-Correcting Constrained Codes",
+      "authors": [
+        "V. Arvind Rameshwar",
+        "Navin Kashyap"
+      ],
+      "year": 2023,
+      "primary_urls": [
+        "https://arxiv.org/abs/2301.05098v4",
+        "https://arxiv.org/pdf/2301.05098"
+      ],
+      "version": "arXiv:2301.05098v4, 2023-04-19; printed manuscript date 2023-04-20. PDF has six leading figure-placeholder pages, so printed p.8 is PDF p.14.",
+      "reading_depth": "Section III-A theorem and full proof read in text and visually verified; introduction and design discussion inspected. LP proof sections were not audited.",
+      "inspected_locations": [
+        "Introduction, statement of counting and LP approaches",
+        "Section III-A, equation (1), printed p.7",
+        "Theorem III.1, full proof, equations (2)-(3), printed p.8/PDF p.14",
+        "Post-theorem paragraph explicitly mentioning construction of codes with many or few constrained codewords"
+      ],
+      "precise_relevant_statement": "For any binary linear code C and arbitrary constraint set A, |C intersect A| = |C| times the sum of normalized Fourier coefficients of 1_A over C-perp.",
+      "matched_assumptions": [
+        "binary linear C",
+        "arbitrary accepting set A",
+        "exact constrained-codeword counts"
+      ],
+      "mismatches": [
+        "The theorem counts for a supplied C.",
+        "Potential design use is acknowledged, but no general inverse solver for exact target density is supplied by the theorem.",
+        "C intersect A is not required to be linear.",
+        "The LP bounding constrained code sizes adds a minimum-distance objective and allows nonlinear constrained codes."
+      ],
+      "local_copy": {
+        "path": "sources/codes/rameshwar-kashyap-2301.05098.pdf",
+        "bytes": 393830,
+        "sha256": "9013a43dd58b917ea20ba57f6085cf6266a1f1e04e57fd209d9d2bd6341c605f",
+        "download_url": "https://arxiv.org/pdf/2301.05098",
+        "resolved_url": "https://arxiv.org/pdf/2301.05098",
+        "copied_from": null
+      },
+      "visual_checks": [
+        "sources/codes/rameshwar-checked-14.png"
+      ],
+      "access_failures": []
+    },
+    {
+      "id": "geelen-nelson2015-author",
+      "title": "The critical number of dense triangle-free binary matroids",
+      "authors": [
+        "Jim Geelen",
+        "Peter Nelson"
+      ],
+      "year": 2016,
+      "primary_urls": [
+        "https://www.math.uwaterloo.ca/~apnelson/trianglethreshold.pdf",
+        "https://arxiv.org/abs/1406.2588",
+        "https://doi.org/10.1016/j.jctb.2015.08.003"
+      ],
+      "version": "Author PDF dated 2015-05-12. Journal publication: Journal of Combinatorial Theory, Series B 116 (January 2016), 238-249. ArXiv record has v1 2014-06-10 and v2 2016-04-15; downloaded author PDF is not asserted identical to either.",
+      "reading_depth": "Introduction pp.1-2 read; critical-number definition and graphic relation checked, including visual verification of p.2. Main density theorem proofs not used or audited.",
+      "inspected_locations": [
+        "Introduction p.1, definition as minimum codimension of a disjoint flat",
+        "Introduction p.2, attribution to Crapo-Rota critical exponent",
+        "Introduction p.2, critical number of cycle matroid equals ceil(log2 graph chromatic number)"
+      ],
+      "precise_relevant_statement": "For a simple binary matroid represented by nonzero points, the critical number is the minimum codimension of a flat disjoint from its ground set. For M(G), it equals ceil(log2 chi(G)).",
+      "matched_assumptions": [
+        "linear subspaces through zero",
+        "explicit nonzero forbidden vectors",
+        "unknown subspace avoidance",
+        "dimension/codimension optimization"
+      ],
+      "mismatches": [
+        "The paper does not state the stopped-tree probability formulation.",
+        "Its triangle-free density theorems are unnecessary for this comparison."
+      ],
+      "local_copy": {
+        "path": "sources/codes/geelen-nelson-critical-2015.pdf",
+        "bytes": 301603,
+        "sha256": "6f508997fc94f37f4c4bfdfcd923f432a2a61ca56c932a4d9eca3c0f38c7cbb6",
+        "download_url": "https://www.math.uwaterloo.ca/~apnelson/trianglethreshold.pdf",
+        "resolved_url": "https://www.math.uwaterloo.ca/~apnelson/trianglethreshold.pdf",
+        "copied_from": null
+      },
+      "visual_checks": [
+        "sources/codes/geelen-checked-02.png"
+      ],
+      "access_failures": []
+    },
+    {
+      "id": "canteaut-daum-dobbertin-leander2006",
+      "title": "Finding nonnormal bent functions",
+      "authors": [
+        "Anne Canteaut",
+        "Magnus Daum",
+        "Hans Dobbertin",
+        "Gregor Leander"
+      ],
+      "year": 2006,
+      "primary_urls": [
+        "https://www.rocq.inria.fr/secret/Anne.Canteaut/Publications/Canteaut_et_al06.pdf",
+        "https://doi.org/10.1016/j.dam.2005.03.027"
+      ],
+      "version": "Published article, Discrete Applied Mathematics 154(2), 202-218; online 2005-09-21.",
+      "reading_depth": "Introduction/definition and selected algorithm sections read in text. Not the entire paper or all bent-function constructions.",
+      "inspected_locations": [
+        "Introduction and Definition 5, normality as constancy on an affine flat",
+        "Section 4.1 and Algorithm 1, printed p.211",
+        "Section 4.2, Gauss-Jordan basis and coset representation, p.212",
+        "Section 4.3, Definition 29, Lemma 30, Corollary 31 and its proof, Lemma 32 and first proof directions, pp.212-213",
+        "Section 4.4 opening expected-complexity assumptions and exhaustive-search estimate, p.215"
+      ],
+      "precise_relevant_statement": "The normality algorithms enumerate unknown affine flats of a designated dimension on which a supplied Boolean function is constant or affine, by combining smaller constant flats. Complexity estimates in Section 4.4 assume a random Boolean function.",
+      "matched_assumptions": [
+        "fixed Boolean function",
+        "unknown subspace/flat search",
+        "prescribed restriction behavior"
+      ],
+      "mismatches": [
+        "Affine translates are allowed.",
+        "Dimension is designated rather than freely minimized.",
+        "Endpoint p=f(0) collapses to rank zero in our model.",
+        "Expected random-function complexity does not imply worst-case polynomial time in explicit-tree size."
+      ],
+      "local_copy": {
+        "path": "sources/codes/canteaut-et-al-nonnormal-2006.pdf",
+        "bytes": 257881,
+        "sha256": "1ebc57914b36d3ae302efae42569e8cb9aae29d4bf08dddde11ec868a917f0c5",
+        "download_url": "https://www.rocq.inria.fr/secret/Anne.Canteaut/Publications/Canteaut_et_al06.pdf",
+        "resolved_url": "https://www.rocq.inria.fr/secret/Anne.Canteaut/Publications/Canteaut_et_al06.pdf",
+        "copied_from": null
+      },
+      "access_failures": []
+    },
+    {
+      "id": "carlet-monograph-preliminary",
+      "title": "Boolean Functions for Cryptography and Coding Theory",
+      "authors": [
+        "Claude Carlet"
+      ],
+      "year": 2021,
+      "primary_urls": [
+        "https://www.math.univ-paris13.fr/~carlet/book-fcts-Bool-vect-crypt-codes.pdf",
+        "https://www.math.univ-paris13.fr/~carlet/pubs.html",
+        "https://doi.org/10.1017/9781108606806"
+      ],
+      "version": "Author-hosted preliminary version linked by author publication list entry 19 to the Cambridge 2021 monograph. No precise revision date is asserted for this PDF.",
+      "source_type": "Author monograph with self-contained proof of classical quadratic-weight law; not claimed to be the historical original of that law.",
+      "reading_depth": "Relevant weight-law proof and Dickson-form derivation read; pages 194-195 visually checked. Other chapters not audited.",
+      "inspected_locations": [
+        "Section 5.2.1, equation (5.10), radical interpretation and proof preceding Proposition 55, p.194",
+        "Proposition 55, p.194",
+        "Corollary 9 and weight spectrum, p.195",
+        "Dickson form discussion, completing-products proof, Theorem 10 and equations (5.12)-(5.14), pp.195-196",
+        "Author publication list entry 19, monograph date and preliminary-version link"
+      ],
+      "precise_relevant_statement": "For an r-variable quadratic with polar radical dimension h, nonconstancy on the radical means weight 2^(r-1); otherwise weight is 2^(r-1) plus or minus 2^((r+h)/2-1). Polar rank r-h is even. The Dickson alternatives distinguish the signs and balanced case.",
+      "matched_assumptions": [
+        "restriction of a quadratic along a linear basis remains quadratic",
+        "exact rational densities follow from exact weight counts",
+        "polar-rank bound constrains minimum source dimension"
+      ],
+      "mismatches": [
+        "General Dickson classification uses affine equivalence; affine translations are not allowed source transformations here.",
+        "The source weight law is classical, so its denominator/rank corollary is not an independent novelty claim.",
+        "A short polynomial is not a short explicit prefix tree."
+      ],
+      "local_copy": {
+        "path": "sources/codes/carlet-boolean-functions-book.pdf",
+        "bytes": 3632540,
+        "sha256": "e554d3d08e92d8b44107f9628d68ecfb3c16b869621be88178803eeebc08992f",
+        "download_url": "https://www.math.univ-paris13.fr/~carlet/book-fcts-Bool-vect-crypt-codes.pdf",
+        "resolved_url": "https://www.math.univ-paris13.fr/~carlet/book-fcts-Bool-vect-crypt-codes.pdf",
+        "copied_from": null
+      },
+      "visual_checks": [
+        "sources/codes/carlet-checked-194.png",
+        "sources/codes/carlet-checked-195.png"
+      ],
+      "access_failures": []
+    },
+    {
+      "id": "garey-johnson-stockmeyer1976-handoff",
+      "title": "Some simplified NP-complete graph problems",
+      "authors": [
+        "M. R. Garey",
+        "D. S. Johnson",
+        "L. Stockmeyer"
+      ],
+      "year": 1976,
+      "primary_urls": [
+        "https://doi.org/10.1016/0304-3975(76)90059-1",
+        "https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/JohnsonDavid2.pdf"
+      ],
+      "version": "Original article scan, Theoretical Computer Science 1(3), 237-267.",
+      "reading_depth": "This branch downloaded and extracted the article, then handed it to the parent without reading its proof. Parent reports visual inspection of Theorem 2.1, pp.248-249; see literature/hardness.md and hardness-sources.json.",
+      "inspected_locations": [
+        "Publisher metadata by this branch; theorem/proof reading belongs to parent record."
+      ],
+      "precise_relevant_statement": "No proof-level statement independently attributed by this branch; parent owns 3-colorability NP-completeness and universal-vertex bridge to 4-colorability.",
+      "local_copy": {
+        "path": "sources/codes/garey-johnson-stockmeyer-1976.pdf",
+        "bytes": 1363210,
+        "sha256": "bce55c73d1a2714f332cafb51e27d024ab18749d2fe5a0a1db53ba717a687137",
+        "download_url": "https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/JohnsonDavid2.pdf",
+        "resolved_url": "https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/JohnsonDavid2.pdf",
+        "copied_from": null
+      },
+      "access_failures": []
+    }
+  ],
+  "local_inputs_read": [
+    "CLAUDE.md",
+    "research/exploration/prefix-sources.json",
+    "research/exploration/prefix-prior-art.md",
+    "research/paper-priority-2026-10-15/hardness.md"
+  ],
+  "search_log": [
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "Boolean function normality computational complexity largest linear subspace contained set"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"linear subspace\" \"contained\" \"NP-hard\" Boolean"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"constrained\" \"linear codes\" \"existence\" forbidden codewords"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"normality\" \"Boolean functions\" algorithm Canteaut Charpin"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"critical number\" \"binary matroid\" \"chromatic number\""
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"Normal Boolean functions\" Charpin pdf site:inria.fr"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"Estimating the Sizes of Binary Error-Correcting Constrained Codes\" arxiv"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "Carlet Boolean Functions Cryptography Coding Theory quadratic functions pdf"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"The critical number of dense triangle-free binary matroids\" arxiv"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"Normal Boolean functions\" \"Charpin\" filetype:pdf -site:doczz.net -site:researchgate.net"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"Finding nonnormal bent functions\" pdf Canteaut"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"critical problem\" \"Crapo\" \"Rota\" pdf"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "Garey Johnson Stockmeyer 1976 Some simplified NP complete graph problems pdf"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"graph\" \"4-colorability\" \"NP-complete\" original paper"
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web search tool",
+      "query": "\"critical number\" \"log\" \"|M|\" bound"
+    }
+  ],
+  "discarded_leads": [
+    {
+      "lead": "Charpin, Normal Boolean functions (2004)",
+      "coverage": "Publisher metadata and search excerpts only; original full text not obtained.",
+      "reason": "Canteaut et al. supplied an accessible primary algorithm statement directly matching unknown-flat search; no seventh source was needed."
+    },
+    {
+      "lead": "Support-constrained generator matrices",
+      "coverage": "Search discovery only.",
+      "reason": "Constraints on the supports of generator rows are a different input problem; not used as theorem evidence."
+    },
+    {
+      "lead": "Crapo-Rota original critical-exponent chapter",
+      "coverage": "Attribution and bibliographic lead in Geelen-Nelson only.",
+      "reason": "Original chapter not obtained/read; historical priority beyond the inspected attribution is not asserted."
+    }
+  ],
+  "access_and_processing_notes": [
+    {
+      "event": "All six PDF acquisitions succeeded. Gluesing-Luerssen was copied from the prior repository source archive with matching SHA-256; other five were public HTTP downloads.",
+      "result": "No source-access restriction encountered or bypassed."
+    },
+    {
+      "event": "A web click using the author URL plus link id failed with invalid arguments.",
+      "resolution": "Retried using returned web reference id; author publication list retrieved."
+    },
+    {
+      "event": "Optional pypdf import was unavailable.",
+      "resolution": "Used existing Poppler pdftotext/pdftoppm; page boundaries and rendered pages supplied the needed checks. No package installed."
+    }
+  ],
+  "mathematical_provenance": [
+    {
+      "claim": "Sparse-forbidden-set threshold equivalence at target 1-2^-k",
+      "origin": "Codes branch recognized the critical-number match and denominator-forced rank-k threshold.",
+      "priority_status": "Local derivation from established subspace avoidance; no historical novelty asserted."
+    },
+    {
+      "claim": "Higher-rank realizations imply a rank-k avoiding subspace",
+      "origin": "Parent supplied random-linear-map first-moment argument; codes branch independently checked all ranks including r=k.",
+      "proof": "If r-dimensional U realizes target, |E intersect U|=2^(r-k)-1. A uniform linear map U to F2^(r-k) kills each nonzero point with probability 2^-(r-k), so some kernel avoids E intersect U and contains a k-subspace."
+    },
+    {
+      "claim": "Quadratic restriction weight law and denominator-rank gap",
+      "origin": "Classical weight law read in Carlet; parent proposed q=x1x2+x3x4 example; codes branch verified it and the q_m generalization.",
+      "priority_status": "Corollary of established quadratic weights, not a new classification."
+    }
+  ],
+  "recommended_families": [
+    {
+      "id": "sparse-forbidden-near-one",
+      "description": "f=1 outside E union {0}; p=1-2^-k",
+      "known_equivalence": "Critical number <= D-k; unrestricted feasibility and rank-k feasibility equivalent; feasible optimum k.",
+      "input_cost": "Trie O(D(|E|+1)) nodes; rational O(k) bits.",
+      "purpose": "Classical-equivalence and exact complexity boundary."
+    },
+    {
+      "id": "full-depth-quadratic",
+      "description": "Quadratic Boolean grouping, with hyperbolic q_m=sum_i x_(2i-1)x_(2i) as a particularly controlled benchmark.",
+      "known_equivalence": "Classical restriction weight laws controlled by polar rank, radical, and quadratic sign.",
+      "input_cost": "Full-depth tree has 2^D leaves; no succinct-to-tree polynomial reduction claimed.",
+      "purpose": "Structured spectrum and denominator-rank-gap benchmark."
+    }
+  ],
+  "coverage_limits": [
+    "No new algorithm or experiment added.",
+    "No general characterization of arbitrary quadratic embedding types claimed.",
+    "No original Crapo-Rota or Dickson priority proof read.",
+    "No broad historical novelty inference from searches or terminology.",
+    "No source outside the owned report/catalog/source paths was edited.",
+    "No publication, push, contact, spending, or commit."
+  ]
+}

@@ -1,0 +1,655 @@
+{
+  "schema_version": 1,
+  "record_type": "bounded_sampling_equivalence_audit",
+  "research_date": "2026-10-15",
+  "baseline_commit": "300ebe6",
+  "observed_head": "300ebe676e5fb00dab7a392c02401dfdeae5a3f6",
+  "branch": "codex/finite-trapdoor-framework",
+  "report": "sampling.md",
+  "scope": {
+    "input": "Explicit finite complete binary prefix tree with distinct leaf identities; exact rational masses; unknown uniform binary linear subspace",
+    "objectives": [
+      "feasibility",
+      "minimum rank",
+      "optional canonical zero-padded original leaf generators"
+    ],
+    "excluded": [
+      "coarsened output labels",
+      "succinct trees",
+      "experimental evaluation",
+      "new approximation/hardness work",
+      "manuscript edits",
+      "historical-first claim"
+    ]
+  },
+  "assessment": {
+    "direct_ddg_equivalence": "Feasible laws contract to literal finite distinct-label DDG trees with fair depth -log2 q(v), expected fair-bit cost H(q), maximum depth k. This is a derivation in the audit, not a theorem attributed to a searched source.",
+    "missing_step": "Embedding the sampled labels into fixed physical words requires layer synchronization and homogeneous parity consistency. Stopped-path induction proves arbitrary consistent extensions are safe.",
+    "lemma_status": "A real additional proof obligation relative to inspected statements, but elementary completion from standard finite-linear-source algebra; historical novelty unresolved.",
+    "minimum_rank": "The numerical seed lower bound is standard denominator counting. Achieving it within fixed-decoder linear realizations and canonical generators is the constrained content.",
+    "historical_novelty": "Unresolved; original Knuth-Yao not recovered/read; no novelty inference from missing hits.",
+    "publication_significance": "Modest focused source-realization note may be defensible if the fixed-decoder/free-label model has a clear use. No new entropy efficiency and no venue-acceptance prediction."
+  },
+  "local_inputs_read": [
+    {
+      "path": "CLAUDE.md",
+      "sha256": "a929743b3fae3438d7e83025793613a573c6a7238c2bf13120ae441cc956c0d3"
+    },
+    {
+      "path": "research/papers/canonical-prefix/revision-2026-10-15/paper.tex",
+      "sha256": "3525845efac03c89e2d7b81651b443362966bc24248386492b1ff92578d9e7ce"
+    },
+    {
+      "path": "research/exploration/prefix-prior-art.md",
+      "sha256": "1b15a3d85ed27e3443298aa5f99272de5055d97b21b27b62904ce8daa395d927"
+    },
+    {
+      "path": "research/exploration/prefix-sources.json",
+      "sha256": "aae6368cfe3a060109c6e409ea0aebeeead43b889179f088b86d21bc4dd250fc"
+    },
+    {
+      "path": "/home/spinoza/github/trapdoor-computing-oai/AGENTS.md",
+      "sha256": "4086ba1cf4376a0e835c280aeebd88aad52b2c0b245084d0a924e20faac03b9a",
+      "note": "Read-only original-checkout instructions. No AGENTS.md exists in audit worktree and none was created."
+    }
+  ],
+  "sources": [
+    {
+      "id": "knuth-yao1976-original",
+      "title": "The Complexity of Nonuniform Random Number Generation",
+      "authors": [
+        "Donald E. Knuth",
+        "Andrew C. Yao"
+      ],
+      "year": 1976,
+      "publication": {
+        "book": "Algorithms and Complexity",
+        "editor": "J. F. Traub",
+        "publisher": "Academic Press",
+        "pages": "357-428"
+      },
+      "primary_urls": [
+        "https://cs.stanford.edu/~knuth/vita.pdf",
+        "https://cs.stanford.edu/~knuth/aa.html"
+      ],
+      "reading_depth": "Original chapter not recovered or read; author bibliography and reprint/publisher metadata only.",
+      "verified_locations": [
+        {
+          "source": "Knuth CV, updated 16 July 2026",
+          "pdf_page": 21,
+          "entry": "P80"
+        }
+      ],
+      "unverified_original_locations": [
+        "Theorem 2.1 (number attributed by Draper-Saad2026 Theorem1)",
+        "Theorem 2.2 and Corollary (numbers attributed by Draper-Saad2026 Theorem2)"
+      ],
+      "reprint": {
+        "year": 2000,
+        "book": "Selected Papers on Analysis of Algorithms",
+        "publisher": "CSLI",
+        "chapter": 34,
+        "start_page": 545,
+        "status": "Not obtained/read; author metadata says additional material; not treated as identical to original1976 version."
+      },
+      "download_evidence": [
+        "sources/sampling/knuth-vita-2026-07-16.pdf",
+        "sources/sampling/knuth-aa.html",
+        "sources/sampling/knuth-preprints.html",
+        "sources/sampling/knuth-csli-catalog.html"
+      ],
+      "access_limit": "No original full text recovered from inspected author/publisher routes; no claim that an open copy does not exist.",
+      "claims_supported": "Original bibliographic identity and existence of a later augmented reprint only."
+    },
+    {
+      "id": "devroye1986-ch15",
+      "title": "Non-Uniform Random Variate Generation, Chapter XV: The Random Bit Model",
+      "authors": [
+        "Luc Devroye"
+      ],
+      "year": 1986,
+      "version": "Author-hosted scanned chapter, 38 PDF pages, retrieved2026-10-15",
+      "primary_urls": [
+        "https://luc.devroye.org/chapter_fifteen_1.pdf",
+        "https://luc.devroye.org/rnbookindex.html",
+        "https://luc.devroye.org/errors.pdf"
+      ],
+      "source_role": "Author-controlled original monograph presentation; exposition credits the underlying DDG results to Knuth-Yao1976. Does not substitute for reading the original1976 chapter.",
+      "reading_depth": "DDG definition, lower-bound theorem and proof, optimality theorem and proof read. Mathematical formulas visually checked on printed pp.772,773,778,779; unrelated algorithms/exercises not audited.",
+      "inspected_locations": [
+        {
+          "section": "XV.1.1",
+          "printed_pages": [
+            768
+          ],
+          "purpose": "random-bit input model"
+        },
+        {
+          "section": "XV.2.1",
+          "printed_pages": [
+            771
+          ],
+          "purpose": "DDG model"
+        },
+        {
+          "section": "XV.2.2",
+          "theorem": "2.1",
+          "printed_pages": [
+            772,
+            773
+          ],
+          "purpose": "lower bound and full proof"
+        },
+        {
+          "section": "XV.3.2",
+          "theorem": "3.1",
+          "printed_pages": [
+            778,
+            779
+          ],
+          "purpose": "optimal DDG existence/equivalence and full proof"
+        }
+      ],
+      "matched_assumptions": [
+        "Independent fair input bits",
+        "Exact discrete target probabilities",
+        "Stopping at a leaf"
+      ],
+      "mismatches": [
+        "DDG tree is designed, not fixed as physical-coordinate decoder",
+        "Output labels may repeat",
+        "No homogeneous linear embedding requirement",
+        "No canonical original-leaf generators"
+      ],
+      "mechanism": "Binary-expansion leaf multiplicities and nonnegative internal-node recurrence; no supplied word vectors or parity consistency constraints.",
+      "local_copy": "sources/sampling/devroye-1986-chapter15.pdf",
+      "errata_checked": {
+        "url": "https://luc.devroye.org/errors.pdf",
+        "pdf_page": 7,
+        "outcome": "No correction listed to the inspected theorem/proof pages772-773,778-779."
+      }
+    },
+    {
+      "id": "saad2020-fldr-publisher",
+      "title": "The Fast Loaded Dice Roller: A Near-Optimal Exact Sampler for Discrete Probability Distributions",
+      "authors": [
+        "Feras A. Saad",
+        "Cameron E. Freer",
+        "Martin C. Rinard",
+        "Vikash K. Mansinghka"
+      ],
+      "year": 2020,
+      "version": "PMLR108 publisher PDF, 10 PDF pages; differs from the previously cataloged arXiv copy.",
+      "publication": {
+        "series": "Proceedings of Machine Learning Research",
+        "volume": 108,
+        "pages": "1036-1046",
+        "conference": "AISTATS2020"
+      },
+      "primary_urls": [
+        "https://proceedings.mlr.press/v108/saad20a.html",
+        "https://proceedings.mlr.press/v108/saad20a/saad20a.pdf"
+      ],
+      "reading_depth": "§2 model, Theorem2.1, Example2.2, Definition2.4, §3 Theorem3.2 statement, relevant references read; FLDR correctness proof and experiments not audited.",
+      "inspected_locations": [
+        {
+          "section": "2",
+          "pdf_pages": [
+            2,
+            3
+          ],
+          "theorems": [
+            "2.1"
+          ],
+          "other": [
+            "Example2.2",
+            "Definition2.4"
+          ]
+        },
+        {
+          "section": "3",
+          "pdf_pages": [
+            3
+          ],
+          "theorems": [
+            "3.2"
+          ],
+          "reading": "statement only"
+        }
+      ],
+      "matched_assumptions": [
+        "Exact sampling",
+        "Finite rational target probability list",
+        "Independent fair entropy bits"
+      ],
+      "mismatches": [
+        "Free DDG design and repeated output labels",
+        "Expected bit objective",
+        "Back-edge compressed depth differs from bounded finite seed dimension",
+        "No unknown binary-linear source fitting"
+      ],
+      "local_copy": "sources/sampling/saad-fldr-2020-pmlr.pdf"
+    },
+    {
+      "id": "draper-saad2026-author",
+      "title": "Efficient Rejection Sampling in the Entropy-Optimal Range",
+      "authors": [
+        "Thomas L. Draper",
+        "Feras A. Saad"
+      ],
+      "year": 2026,
+      "version": "Author-hosted 28-page PDF with online supplement; PDF creation24April2026; retrieved15October2026. ArXiv metadata lists v2 24April2026, but no bitwise identity asserted.",
+      "doi": "10.1109/TIT.2026.3658044",
+      "primary_urls": [
+        "https://www.cs.cmu.edu/~fsaad/assets/papers/2026-DraperEtAl-TIT.pdf",
+        "https://arxiv.org/abs/2504.04267"
+      ],
+      "reading_depth": "Problem1 p.2, §I-B relevant context p.4, §II-A–B pp.5–6, equations(1)–(4), Theorems1–2 and entropy-bound proof sketch read. New ALDR/rejection proofs and experiments not audited.",
+      "inspected_locations": [
+        {
+          "section": "II-A",
+          "numbered_pdf_pages": [
+            5
+          ],
+          "equations": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "purpose": "DDG definitions and costs"
+        },
+        {
+          "section": "II-B",
+          "numbered_pdf_pages": [
+            5,
+            6
+          ],
+          "theorems": [
+            "1",
+            "2"
+          ],
+          "purpose": "later exact attribution of KY theorem numbers and optimality conditions"
+        }
+      ],
+      "matched_assumptions": [
+        "Exact finite target distribution",
+        "Independent fair bits"
+      ],
+      "mismatches": [
+        "Optimization over all DDG trees",
+        "No fixed physical prefix words",
+        "No linear-source or padded-generator requirement"
+      ],
+      "attribution_limit": "The original KY theorem numbers are reported as this later primary article attributes them; original wording and pages remain unverified.",
+      "local_copy": "sources/sampling/draper-saad-2026-author.pdf"
+    },
+    {
+      "id": "chan-et-al2019-v1",
+      "title": "One-Shot Perfect Secret Key Agreement for Finite Linear Sources",
+      "authors": [
+        "Chung Chan",
+        "Navin Kashyap",
+        "Praneeth Kumar Vippathalla",
+        "Qiaoqiao Zhou"
+      ],
+      "year": 2019,
+      "version": "arXiv:1901.05817v1,17January2019",
+      "primary_urls": [
+        "https://arxiv.org/abs/1901.05817",
+        "https://arxiv.org/pdf/1901.05817v1"
+      ],
+      "reading_depth": "§II source model; selected AppendixA uniformity passage p.6; AppendixB equal-fiber passage and AppendixC basis representation p.7 read. Full secret-key results not audited or transferred.",
+      "inspected_locations": [
+        {
+          "section": "II",
+          "pdf_page": 2,
+          "equation": "1"
+        },
+        {
+          "section": "Appendix B",
+          "pdf_page": 7,
+          "purpose": "equal-cardinality linear fibers"
+        },
+        {
+          "section": "Appendix C",
+          "pdf_page": 7,
+          "purpose": "full-rank source representation and invertible basis change"
+        }
+      ],
+      "matched_assumptions": [
+        "Finite-field uniform seed",
+        "Deterministic linear image",
+        "Binary specialization",
+        "Uniform fibers"
+      ],
+      "mismatches": [
+        "Source matrix supplied",
+        "Secret-key communication objective",
+        "No fixed stopped decoder or unknown-source synthesis"
+      ],
+      "no_transfer": [
+        "No privacy/security statement imported",
+        "No source-realization or canonical-image theorem attributed"
+      ],
+      "local_copy": "sources/sampling/chan-finite-linear-2019-v1.pdf"
+    }
+  ],
+  "search_log": [
+    {
+      "date": "2026-10-15",
+      "engine": "web.search_query",
+      "query": "\"The Complexity of Nonuniform Random Number Generation\" Knuth Yao 1976 pdf",
+      "outcome": "Original bibliographic records, later DDG literature, and an author slide excerpt; no original chapter download recovered."
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web.search_query",
+      "query": "\"Knuth\" \"Yao\" \"nonuniform\" site:cs.stanford.edu",
+      "outcome": "Knuth author bibliography and book page; no original full text."
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web.search_query",
+      "query": "\"Knuth\" \"Yao\" \"1976\" \"DDG\" source pdf",
+      "outcome": "Later DDG sources, including Devroye author-hosted chapter and later Saad work."
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web.search_query",
+      "query": "\"The Complexity of Nonuniform Random Number Generation\" pdf Knuth Yao -site:researchgate.net -site:scribd.com -site:baidu.com -site:rankless.org",
+      "outcome": "Author/publisher bibliographic material and later work; no original chapter download recovered."
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web.search_query",
+      "query": "Knuth Yao 1976 nonuniform Stanford report CS-TR pdf",
+      "outcome": "No verified original technical-report copy recovered."
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web.search_query",
+      "query": "\"The Complexity of Nonuniform Random Number Generation\" \"pdf\" \"357\"",
+      "outcome": "Original page-span metadata and later citations; no original download recovered."
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web.search_query",
+      "query": "\"Algorithms and Complexity\" \"1976\" \"Knuth\" \"pdf\" Traub",
+      "outcome": "Book and citation references; no original chapter full text recovered."
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web.search_query",
+      "query": "\"The Complexity of Nonuniform Random Number Generation\" \"ky\" download",
+      "outcome": "No verified original chapter download recovered."
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web.search_query",
+      "query": "\"The Complexity of Nonuniform Random Number Generation\" site:yao.cs.tsinghua.edu.cn",
+      "outcome": "No verified original chapter download recovered."
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web.search_query",
+      "query": "\"The Complexity of Nonuniform Random Number Generation\" \"sciencedirect\"",
+      "outcome": "Citing articles, not a verified original chapter endpoint."
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web.search_query",
+      "query": "\"Knuth\" \"Yao\" \"nonuniform\" \"pdf\" \"stanford\" \"1976\" -site:scribd.com",
+      "outcome": "Stanford author metadata; no original text."
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web.search_query",
+      "query": "\"Selected Papers on Analysis of Algorithms\" \"pdf\" site:stanford.edu",
+      "outcome": "Author bibliography/reprint metadata; no full-text reprint recovered."
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web.search_query",
+      "query": "Kozen Soloviev 2018 random number generation coin source",
+      "outcome": "No directly relevant result selected; exact title was subsequently identified in FLDR references. Not followed further because the audit retained the closest DDG/linear-source formulations."
+    },
+    {
+      "date": "2026-10-15",
+      "engine": "web.search_query",
+      "query": "\"Efficient Rejection Sampling in the Entropy-Optimal Range\" Saad",
+      "outcome": "Author-hosted 2026 PDF and arXiv record recovered; relevant model and DDG theorem statements inspected."
+    }
+  ],
+  "access_log": [
+    {
+      "url": "https://cs.stanford.edu/~knuth/papers.html",
+      "mechanism": "web.open",
+      "outcome": "HTTP 404; guessed author-page route only; no source downloaded."
+    },
+    {
+      "url": "https://cs.stanford.edu/~knuth/aa.html",
+      "mechanism": "web.open and HTTP download",
+      "outcome": "Author book page read; chapter 34/P80 verified; no original full-text link identified on inspected page."
+    },
+    {
+      "url": "https://cs.stanford.edu/~knuth/vita.html",
+      "mechanism": "web.click",
+      "outcome": "Author bibliography navigation; linked PDF current version described as updated 16 July 2026."
+    },
+    {
+      "url": "https://cs.stanford.edu/~knuth/vita.pdf",
+      "mechanism": "web.click/find and HTTP download",
+      "outcome": "PDF obtained; P80 on PDF p.21 verifies original venue/year/pages and reprint with additional material."
+    },
+    {
+      "url": "https://cs.stanford.edu/~knuth/preprints.html",
+      "mechanism": "web.click/find and HTTP download",
+      "outcome": "Page obtained; no matching Nonuniform entry; no original download recovered."
+    },
+    {
+      "url": "https://web.stanford.edu/group/cslipublications/cslipublications/site/KNUTH.shtml",
+      "mechanism": "web.click",
+      "outcome": "Publisher catalog navigation to book page succeeded."
+    },
+    {
+      "url": "https://web.stanford.edu/group/cslipublications/cslipublications/site/1575862123.shtml",
+      "mechanism": "web.click/open and HTTP download",
+      "outcome": "Publisher contents obtained: chapter34 starts p.545; index starts p.605. Full reprint not obtained."
+    },
+    {
+      "url": "https://www.press.uchicago.edu/",
+      "mechanism": "web.click",
+      "outcome": "Author-page distributor link redirected to https://press.uchicago.edu/index.html; generic distributor homepage only; no chapter access."
+    },
+    {
+      "url": "https://www.prismmodelchecker.org/bibitem.php?key=KY76",
+      "mechanism": "web.open",
+      "outcome": "Bibliographic record only; Downloads lists bib, no original PDF."
+    },
+    {
+      "url": "https://proceedings.mlr.press/v108/saad20a.html",
+      "mechanism": "web.open",
+      "outcome": "Publisher metadata verified and linked PDF obtained separately."
+    },
+    {
+      "url": "https://proceedings.mlr.press/v108/saad20a/saad20a.pdf",
+      "mechanism": "web.open and HTTP download",
+      "outcome": "HTTP 200; 10-page publisher PDF; relevant model and statements read."
+    },
+    {
+      "url": "https://arxiv.org/abs/1901.05817",
+      "mechanism": "web.open",
+      "outcome": "Primary arXiv metadata inspected; explicit v1 PDF downloaded separately."
+    },
+    {
+      "url": "https://arxiv.org/pdf/1901.05817v1",
+      "mechanism": "HTTP download and pdftotext",
+      "outcome": "HTTP 200; model and selected proof passages read; no PDF parser package installed."
+    },
+    {
+      "url": "https://arxiv.org/abs/2504.04267",
+      "mechanism": "web.open/find",
+      "outcome": "Version history inspected: v1 5 April 2025, v2 24 April 2026. Author-hosted 2026 PDF used for page citations; bitwise identity with arXiv v2 not asserted."
+    },
+    {
+      "url": "https://www.cs.cmu.edu/~fsaad/assets/papers/2026-DraperEtAl-TIT.pdf",
+      "mechanism": "web.open and HTTP download",
+      "outcome": "HTTP 200; 28-page author file includes supplement; §II-A–B and Theorems1–2 read."
+    },
+    {
+      "url": "https://luc.devroye.org/chapter_fifteen_1.pdf",
+      "mechanism": "web.open, HTTP download, pdftoppm visual inspection in memory",
+      "outcome": "HTTP 200; 38-page chapter scan; DDG lower-bound and optimality proofs read. Visual inspection verified printed pp.772,773,778,779 because OCR lost equations."
+    },
+    {
+      "url": "https://luc.devroye.org/rnbookindex.html",
+      "mechanism": "web.open",
+      "outcome": "Author book index consulted; original book publication identified as 1986."
+    },
+    {
+      "url": "https://luc.devroye.org/errors.pdf",
+      "mechanism": "web.click/open",
+      "outcome": "Author errata read through chapterXV entries on PDFp.7; no correction listed for the inspected theorems on printedpp.772-773 or778-779."
+    }
+  ],
+  "downloads": [
+    {
+      "url": "https://proceedings.mlr.press/v108/saad20a/saad20a.pdf",
+      "final_url": "https://proceedings.mlr.press/v108/saad20a/saad20a.pdf",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "filename": "saad-fldr-2020-pmlr.pdf",
+      "bytes": 1285651,
+      "sha256": "f2fda7e3772ffda86751d5c0908fd486f261191bd44315126aadb7386749b4f5",
+      "path": "sources/sampling/saad-fldr-2020-pmlr.pdf",
+      "accessed_on": "2026-10-15"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1901.05817v1",
+      "final_url": "https://arxiv.org/pdf/1901.05817v1",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "filename": "chan-finite-linear-2019-v1.pdf",
+      "bytes": 225736,
+      "sha256": "b8b5dd6d320220ff2383ba59b4a5d44bd443b22daf6236926b02861bb88f9da6",
+      "path": "sources/sampling/chan-finite-linear-2019-v1.pdf",
+      "accessed_on": "2026-10-15"
+    },
+    {
+      "url": "https://cs.stanford.edu/~knuth/vita.pdf",
+      "final_url": "https://cs.stanford.edu/~knuth/vita.pdf",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "filename": "knuth-vita-2026-07-16.pdf",
+      "bytes": 330116,
+      "sha256": "5b53e469a33094cce5a776c91c7297108b08249cb3b1dd043494a0b6db320ae4",
+      "path": "sources/sampling/knuth-vita-2026-07-16.pdf",
+      "accessed_on": "2026-10-15"
+    },
+    {
+      "url": "https://cs.stanford.edu/~knuth/aa.html",
+      "final_url": "https://cs.stanford.edu/~knuth/aa.html",
+      "http_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "filename": "knuth-aa.html",
+      "bytes": 22172,
+      "sha256": "5b00db9582e60dc8c6ede3b8f5a1cf88a19933228f9afc776b61a3add3c7112e",
+      "path": "sources/sampling/knuth-aa.html",
+      "accessed_on": "2026-10-15"
+    },
+    {
+      "url": "https://cs.stanford.edu/~knuth/preprints.html",
+      "final_url": "https://cs.stanford.edu/~knuth/preprints.html",
+      "http_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "filename": "knuth-preprints.html",
+      "bytes": 13827,
+      "sha256": "13389d214c3772b2c2e2ea26d955d24773a8b7fb4e626439b515f6f6ce0399d5",
+      "path": "sources/sampling/knuth-preprints.html",
+      "accessed_on": "2026-10-15"
+    },
+    {
+      "url": "https://web.stanford.edu/group/cslipublications/cslipublications/site/1575862123.shtml",
+      "final_url": "https://web.stanford.edu/group/cslipublications/cslipublications/site/1575862123.shtml",
+      "http_status": 200,
+      "content_type": "text/html",
+      "filename": "knuth-csli-catalog.html",
+      "bytes": 23591,
+      "sha256": "f7ea7157a76a9b322d2a7d86e69093a3fec97cb711bda3622bfd81f7659a027e",
+      "path": "sources/sampling/knuth-csli-catalog.html",
+      "accessed_on": "2026-10-15"
+    },
+    {
+      "url": "https://www.cs.cmu.edu/~fsaad/assets/papers/2026-DraperEtAl-TIT.pdf",
+      "final_url": "https://www.cs.cmu.edu/~fsaad/assets/papers/2026-DraperEtAl-TIT.pdf",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 2107785,
+      "sha256": "849325af9ae976cf0af52d33567d7111d8b5504bea532426e55bc08cf6ffeee3",
+      "path": "sources/sampling/draper-saad-2026-author.pdf",
+      "accessed_on": "2026-10-15"
+    },
+    {
+      "url": "https://luc.devroye.org/chapter_fifteen_1.pdf",
+      "final_url": "https://luc.devroye.org/chapter_fifteen_1.pdf",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 2272280,
+      "sha256": "a47ca9380083a3d405469829afd578b7138255ffdc7c8c9342faf0d14e4bcb09",
+      "path": "sources/sampling/devroye-1986-chapter15.pdf",
+      "accessed_on": "2026-10-15"
+    }
+  ],
+  "citation_following": [
+    {
+      "from": "saad2020-fldr-publisher",
+      "to": "knuth-yao1976-original",
+      "direction": "backward",
+      "outcome": "Author/publisher metadata recovered; original full text not recovered."
+    },
+    {
+      "from": "knuth-yao1976-original",
+      "to": "devroye1986-ch15",
+      "direction": "later author exposition",
+      "outcome": "Relevant lower-bound and optimality proofs read, source relationship explicitly marked."
+    },
+    {
+      "from": "saad2020-fldr-publisher",
+      "to": "draper-saad2026-author",
+      "direction": "close forward work",
+      "outcome": "DDG model and exact KY theorem attributions read; new rejection results outside audit."
+    },
+    {
+      "from": "local prefix-sources.json",
+      "to": "chan-et-al2019-v1",
+      "direction": "closest linear-source model",
+      "outcome": "Pinned v1 model and relevant elementary linear-algebra passages inspected."
+    }
+  ],
+  "verification": {
+    "method": "Analytical assumption matching and reduction; extracted text plus visual inspection of Devroye equations; JSON/hash/path validation",
+    "experiments": "None",
+    "tests": "No code or algorithm implementation changed; unit/integration experiments outside assigned audit scope.",
+    "visual_pages": [
+      {
+        "source": "devroye1986-ch15",
+        "printed_pages": [
+          772,
+          773,
+          778,
+          779
+        ],
+        "method": "pdftoppm to in-memory JPEG, inspected through tool image output; no image files created"
+      }
+    ]
+  },
+  "limits": [
+    "No full original1976 Knuth-Yao chapter or augmented2000 reprint read.",
+    "No exhaustive literature or alternate-terminology coverage.",
+    "Devroye is a later authored exposition, not original-source priority evidence.",
+    "Statements read in later papers are distinguished from proofs read.",
+    "No existing research records, paper sources, or original-checkout files changed.",
+    "No experiments, commit, push, publication, contact, or spending."
+  ]
+}

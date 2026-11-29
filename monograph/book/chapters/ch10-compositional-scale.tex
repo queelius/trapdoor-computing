@@ -1,0 +1,92 @@
+\chapter{The Compositional Scale}\label{ch:compositional-scale}
+Shared observations can reveal statistical dependence, but estimating a
+visible histogram is not the same as recovering its semantic labels. This
+chapter corrects the June draft's unconditional latent-recovery claim. The
+partition-learning step remains unproved and its sample cost uncharged.
+
+\section{Three Ways Operations Leak}\label{sec:compositional-measures}
+An active observer may explore operations on one token, compare instances,
+or collect shared-input output pairs. These are different observations and
+need different assumptions. Chapter~\ref{ch:orbit-closure} now bounds only
+an explicitly bounded transcript alphabet; orbit size alone is insufficient.
+
+The companion Cipher Maps paper \cite{towell2026cipher} proposes a
+multi-instance coincidence calculation $1-\tfrac12\sum_y\alpha(y)^t$.
+Its applicability requires its precise hypothesis test, priors, independent
+instance laws and acceptance regions. This pass has not re-established those
+conditions for the book's constructions. Neither that expression nor
+randomized encodings supply a universal defense against an unspecified
+observer.
+
+\begin{table}[t]\centering
+\caption{Observations and the assumptions their analysis requires.}\label{tab:measures}
+\begin{tabular}{@{}p{.24\textwidth}p{.64\textwidth}@{}}\toprule
+Observation & Required distinction \\\midrule
+Operations on a token & full labeled transcript versus reachable token set \\
+Coincidences across instances & specified test and joint instance/key law \\
+Shared-input pairs & observable cells versus hidden semantic partition \\\bottomrule
+\end{tabular}\end{table}
+
+\section{The Joint-Recovery Rate}\label{sec:joint-recovery}
+If two outputs are exact deterministic injective encodings of $f_1(X)$ and
+$f_2(X)$, then relabeling preserves mutual information:
+\[
+ I(\fhat_1(C);\fhat_2(C))=I(f_1(X);f_2(X)).
+\]
+This restricted fact does not extend automatically to approximate maps or
+multiple-representation outputs with additional correlated randomness.
+Even in the injective case, an observer can estimate an unlabeled table
+without knowing which semantic value names its rows and columns.
+
+\begin{remark}[Conditional histogram estimation; latent recovery unresolved]
+\label{thm:joint-recovery}
+For $m=|Y_1||Y_2|$ known observable cells and independent identically
+distributed observations, ordinary discrete-distribution estimation has
+sample scale $m/\xi^2$ for total-variation error $\xi$ at fixed confidence
+in the nondegenerate regime. The empirical estimator estimates those cells.
+Interpreting them as named semantic outcomes requires a supplied or learned
+partition. No general proof or cost for learning that hidden partition is
+provided here. The June theorem claiming unconditional latent recovery at
+$\Theta(m/\xi^2)$ is withdrawn.
+\end{remark}
+For example, even exact canonical outputs can identify a table only up to
+unknown relabelings without anchors that associate tokens with meanings.
+Multiple representations may require grouping several observed tokens into
+one latent value, an additional identification problem.
+
+\begin{remark}[Scope of the lower-bound method]\label{rem:assouad-not-lecam}
+Assouad's method can establish dimension-dependent minimax lower bounds for
+ordinary distribution estimation. Its applicability to an observable
+histogram does not prove a reduction from the cipher observer's data to a
+latent semantic table. Small-sample regimes must truncate risks at their
+maximum; bounds growing above one are not valid TV-risk lower bounds.
+\end{remark}
+
+\section{Why No Single Parameter Suffices}\label{sec:irreducibility}
+\begin{remark}[Different quantities]\label{rem:irreducibility}
+A small $\delta$ gives high support-relative token entropy, as in
+\Cref{prop:fannes}. It does not by itself bound $I(X;V\mid Z)$ for a
+semantic variable and a system transcript. Conversely, a histogram sample
+bound does not determine secrecy without specifying what its cells mean and
+what the observer already knows.
+\end{remark}
+The former assertion that no map parameter could affect latent recovery
+relied on the unproved reduction and is withdrawn. A complete analysis must
+fix the key/artifact law, query law, observer information, errors and
+representation randomization together.
+
+\section{System-Level Defenses}\label{sec:defenses}
+Limiting observations, changing encoding granularity and mixing in filler
+are possible design choices, not established universal defenses. A hidden
+mixture label changes the observation law; repeated samples can still
+separate distinct fixed laws. The Fisher-information dilution calculation
+requires the mixture and parameter model in which it was derived. Any
+operational claim must charge bandwidth, storage, retained encodings and
+partition-learning information under the same experiment.
+
+\section{Notes and Provenance}\label{sec:ch10-notes}
+The June presentation summarized \cite{towell2026maxconf} and treated its
+latent-recovery claim as established. This revision withdraws that inference.
+It retains the distinction between marginal laws and joint observations,
+without certifying the deeper claims of that companion draft. A reference
+to a proof location is not an audit of that proof's assumptions.

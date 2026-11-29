@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-10-14",
+  "scope": "Three bounded research-paper routes; primary public sources only; no submission, login, contact or spending.",
+  "source_checkout": "4655d2b",
+  "recommendation": {
+    "first_conditional_target": "ipl",
+    "ordinary_paper_fallback": "computer-journal-a",
+    "condition": "Internal contribution gate supports one modest canonical prefix-realization theorem note; external significance and historical priority remain editorial/research judgments.",
+    "submission_readiness": "No route is certified completely submission-ready by this policy pass.",
+    "acceptance_speed_or_institutional_credit_guaranteed": false,
+    "theory_alternative": "rairo-ita",
+    "selection_basis": "IPL best concise format; RAIRO stronger subject match for the selected theory note but narrower AI-writing policy; Computer Journal Section A broader ordinary-paper fallback with clearer instructions."
+  },
+  "sources": [
+    {
+      "id": "ipl-shop",
+      "url": "https://shop.elsevier.com/journals/information-processing-letters/0020-0190",
+      "access": "retrieved",
+      "inspected": "Description and subscription sections",
+      "supports": [
+        "scope",
+        "short original research",
+        "normally nine printed pages",
+        "reviewing process",
+        "reader subscription availability"
+      ],
+      "limits": "Does not establish initial submission formatting, anonymity, author charges or detailed peer-review policy."
+    },
+    {
+      "id": "ipl-guide",
+      "url": "https://www.sciencedirect.com/journal/information-processing-letters/publish/guide-for-authors",
+      "access": "retrieval_failed",
+      "alternate_attempt": "https://www.sciencedirect.com/science/journal/00200190/publish/guide-for-authors",
+      "alternate_access": "retrieval_failed",
+      "inspected": "No guide body obtained",
+      "supports": [],
+      "limits": "Current journal-specific requirements remain unresolved; no aggregator substituted."
+    },
+    {
+      "id": "ipl-insights",
+      "url": "https://www.sciencedirect.com/journal/information-processing-letters/about/insights",
+      "access": "http_403",
+      "inspected": "No body obtained",
+      "supports": [],
+      "limits": "No fee or review-duration claim extracted."
+    },
+    {
+      "id": "elsevier-ai",
+      "url": "https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals",
+      "access": "retrieved",
+      "inspected": "Author overview, disclosure, authorship and research/code FAQs",
+      "supports": [
+        "supportive AI with human oversight",
+        "manuscript declaration",
+        "research/code AI use in Methods",
+        "no AI authorship"
+      ],
+      "limits": "Publisher-wide policy; journal guide not retrieved."
+    },
+    {
+      "id": "elsevier-sharing",
+      "url": "https://www.elsevier.com/about/policies-and-standards/sharing",
+      "access": "retrieved",
+      "inspected": "Preprint definition, sharing permission and exceptions",
+      "supports": [
+        "preprints generally shareable anywhere at any time",
+        "journal-specific exceptions exist"
+      ],
+      "limits": "IPL-specific exception status unverified."
+    },
+    {
+      "id": "comjnl-scope",
+      "url": "https://academic.oup.com/comjnl/pages/About",
+      "access": "retrieved",
+      "inspected": "Journal aims and Sections A-D",
+      "supports": [
+        "Section A algorithm/theory/methods scope",
+        "Section D excludes fundamental mathematical cryptography"
+      ],
+      "limits": "Scope match is an assessment, not editorial acceptance."
+    },
+    {
+      "id": "comjnl-authors",
+      "url": "https://academic.oup.com/comjnl/pages/Manuscript_Preparation_Submission",
+      "access": "retrieved",
+      "inspected": "Submission, author identity, preparation, figures, data, preprints and licence options",
+      "supports": [
+        "named manuscript",
+        "ORCID",
+        "template or alternative layout",
+        "AI disclosure",
+        "data availability and alt text",
+        "preprints permitted",
+        "standard licence plus optional paid OA"
+      ],
+      "limits": "Numeric length cap and dedicated current short-note category not found; blanket absence of all production charges not established."
+    },
+    {
+      "id": "comjnl-reviewers",
+      "url": "https://academic.oup.com/comjnl/pages/reviewer_guidelines",
+      "access": "retrieved",
+      "inspected": "Peer review, reviewer identities and evaluation criteria",
+      "supports": [
+        "peer review",
+        "reviewer identities withheld",
+        "originality and significant contribution assessed"
+      ],
+      "limits": "No guaranteed decision time; named submission combined with this policy supports the single-anonymous interpretation."
+    },
+    {
+      "id": "ita-nestor",
+      "url": "https://ita.nestor-edp.org/",
+      "access": "retrieved",
+      "inspected": "Scope, original papers, linked editorial rules, S2O statement",
+      "supports": [
+        "original theoretical-CS research",
+        "current free author publication under S2O",
+        "CC BY 4.0"
+      ],
+      "limits": "Linked Instructions to the authors and Ethical standards failed retrieval; future S2O status not guaranteed."
+    },
+    {
+      "id": "ita-migration",
+      "url": "https://articlestatus.edpsciences.org/is/ita/home.php",
+      "access": "official_search_result_retrieved",
+      "inspected": "Publisher notice dated July 1, 2025",
+      "supports": [
+        "journal submission and peer-review system",
+        "current system is Nestor"
+      ],
+      "limits": "Does not specify anonymity or initial manuscript package."
+    },
+    {
+      "id": "elsevier-pricing",
+      "url": "https://www-prod.elsevier.com/about/policies-and-standards/pricing/journals",
+      "access": "retrieved",
+      "inspected": "Open Access publishing section and link to APC workbook",
+      "supports": [
+        "Official APC price list exists as linked XLSX",
+        "Prices subject to change"
+      ],
+      "limits": "Pricing page itself does not give the IPL author price or establish a free author route."
+    },
+    {
+      "id": "elsevier-apc-workbook",
+      "url": "https://legacyfileshare.elsevier.com/els_com_pricing/article-publishing-charge.xlsx",
+      "access": "http_403",
+      "method": "Normal Python urllib HTTPS download, timeout 30 seconds; intended in-memory ZIP/XML XLSX parsing without package installation.",
+      "target": {
+        "journal": "Information Processing Letters",
+        "issn": "0020-0190"
+      },
+      "inspected": "No workbook bytes or rows obtained",
+      "supports": [],
+      "limits": "Download failed before structured parsing; no APC value extracted. Bounded access attempt complete."
+    },
+    {
+      "id": "edp-central-ethics-ai",
+      "url": "https://www.edpsciences.org/fr/politique-de-publication-et-ethique",
+      "access": "retrieved",
+      "inspected": "Peer Reviewing Policy and AI and Ethics author sections; English policy text on French navigation page",
+      "stated_ai_policy_update": "2025-09",
+      "supports": [
+        "Expert peer review; journals choose single/double anonymity",
+        "Writing assistance for language/grammar/clarity with human oversight",
+        "Disclosure of tool/version/role at submission",
+        "No AI authorship or AI as cited source",
+        "Writing policy excludes research and data-analysis use"
+      ],
+      "limits": "Does not expressly authorize substantive agent drafting; journal-specific instructions inaccessible."
+    },
+    {
+      "id": "edp-copyright-archiving",
+      "url": "https://www.edpsciences.org/fr/authors/copyright-and-licensing",
+      "access": "retrieved",
+      "inspected": "Open-access articles and Self-Archiving Policy sections",
+      "supports": [
+        "All versions including submitted manuscript may be deposited for OA articles without embargo",
+        "Journal-specific policies may apply"
+      ],
+      "limits": "RAIRO-specific preprint-under-review and anonymity conditions not verified."
+    }
+  ],
+  "venues": [
+    {
+      "id": "ipl",
+      "name": "Information Processing Letters",
+      "route_type": "short research journal paper",
+      "scope_sources": [
+        "ipl-shop"
+      ],
+      "length": {
+        "status": "verified_print_norm_only",
+        "normal_maximum_printed_pages": 9,
+        "initial_file_limit": null
+      },
+      "peer_review": {
+        "status": "publisher_reviewing_process_verified_detailed_policy_unresolved",
+        "sources": [
+          "ipl-shop"
+        ],
+        "anonymity": null
+      },
+      "initial_requirements": {
+        "status": "unverified",
+        "sources": [
+          "ipl-guide"
+        ]
+      },
+      "fees": {
+        "status": "author_route_unverified",
+        "reader_subscription_available": true,
+        "mandatory_author_charge": null,
+        "optional_apc": null,
+        "sources": [
+          "ipl-shop",
+          "ipl-insights",
+          "elsevier-pricing",
+          "elsevier-apc-workbook"
+        ],
+        "bounded_followup": "Official workbook download HTTP 403; amount and zero-charge author route remain unverified."
+      },
+      "ai": {
+        "status": "publisher_policy_verified",
+        "sources": [
+          "elsevier-ai"
+        ]
+      },
+      "preprints": {
+        "status": "publisher_permission_verified_journal_exceptions_unresolved",
+        "sources": [
+          "elsevier-sharing",
+          "ipl-guide"
+        ]
+      },
+      "deadline": {
+        "status": "no_deadline_identified_in_inspected_general_pages",
+        "date": null
+      },
+      "fit": "First concise-format target for the selected canonical prefix-realization theorem, sharp count and witness construction; no historical-priority or acceptance claim."
+    },
+    {
+      "id": "rairo-ita",
+      "name": "RAIRO - Theoretical Informatics and Applications",
+      "route_type": "original research journal paper",
+      "scope_sources": [
+        "ita-nestor"
+      ],
+      "length": {
+        "status": "unverified",
+        "maximum_pages": null
+      },
+      "peer_review": {
+        "status": "verified_publisher_and_system_notice",
+        "sources": [
+          "ita-migration",
+          "edp-central-ethics-ai"
+        ],
+        "anonymity": null
+      },
+      "initial_requirements": {
+        "status": "unverified",
+        "sources": [
+          "ita-nestor"
+        ]
+      },
+      "fees": {
+        "status": "current_s2o_free_author_publication_verified",
+        "mandatory_author_charge": 0,
+        "currency": null,
+        "licence": "CC BY 4.0",
+        "sources": [
+          "ita-nestor"
+        ]
+      },
+      "ai": {
+        "status": "publisher_policy_verified_workflow_fit_unresolved",
+        "sources": [
+          "edp-central-ethics-ai"
+        ],
+        "permitted_writing_use": "Language, grammar or clarity under human oversight.",
+        "disclosure": "Tool, version and role at submission.",
+        "unresolved": "Substantive agent drafting is not expressly authorized; disclosure alone does not establish compliance. Research activities are outside the stated writing policy."
+      },
+      "preprints": {
+        "status": "publisher_submitted_manuscript_archiving_verified_journal_conditions_unresolved",
+        "sources": [
+          "edp-copyright-archiving"
+        ],
+        "unresolved": "RAIRO-specific preprint-under-review and anonymity conditions."
+      },
+      "deadline": {
+        "status": "no_deadline_identified_in_inspected_general_pages",
+        "date": null
+      },
+      "fit": "Stronger direct theory alternative for the selected prefix-realization note; initial journal requirements and compatibility with the actual AI-writing workflow need resolution."
+    },
+    {
+      "id": "computer-journal-a",
+      "name": "The Computer Journal, Section A",
+      "route_type": "ordinary research journal paper",
+      "scope_sources": [
+        "comjnl-scope"
+      ],
+      "length": {
+        "status": "numeric_limit_and_current_short_note_type_not_found",
+        "maximum_pages": null
+      },
+      "peer_review": {
+        "status": "verified",
+        "sources": [
+          "comjnl-reviewers",
+          "comjnl-authors"
+        ],
+        "anonymity": "Reviewers anonymous; authors required in manuscript. Single-anonymous model inferred from these explicit requirements."
+      },
+      "initial_requirements": {
+        "status": "core_requirements_verified",
+        "sources": [
+          "comjnl-authors"
+        ],
+        "unresolved": [
+          "article type and any limit imposed in current submission system"
+        ]
+      },
+      "fees": {
+        "status": "standard_licence_route_verified_optional_oa_is_paid",
+        "sources": [
+          "comjnl-authors"
+        ],
+        "optional_apc": null,
+        "all_possible_charges_absent": null
+      },
+      "ai": {
+        "status": "verified",
+        "sources": [
+          "comjnl-authors"
+        ]
+      },
+      "preprints": {
+        "status": "permitted_verified",
+        "sources": [
+          "comjnl-authors"
+        ]
+      },
+      "deadline": {
+        "status": "no_deadline_identified_in_inspected_general_pages",
+        "date": null
+      },
+      "fit": "Broader theory/algorithm fallback for the selected normal-form theorem and construction; ordinary research paper, not a verified short-paper track."
+    }
+  ],
+  "excluded_from_shortlist": [
+    {
+      "name": "JOSS",
+      "reason": "Prior triage records development-history eligibility issue; no new eligibility audit, and this is a research-result paper task."
+    },
+    {
+      "name": "IACR ePrint or a standalone DOI",
+      "reason": "Does not by itself satisfy peer-reviewed-paper target."
+    }
+  ],
+  "validation": {
+    "method": "JSON parse and scoped diff check after writing",
+    "scientific_experiments_rerun": false,
+    "reason": "Venue-policy assessment only; no research code or manuscript changed."
+  },
+  "selected_paper": {
+    "working_title": "Canonical Realizations of Prefix-Decoded Linear Sources",
+    "internal_gate": "bounded_go",
+    "gate_record": "2026-10-14-paper-contribution-gate.md",
+    "lead": "Decoder-preserving linear map, sharp realization dimension and polynomial construction from an explicit witnessing uniform linear subspace.",
+    "scope_limits": [
+      "Distinct decoder leaves",
+      "Canonical zero padding in decoder coordinate order",
+      "Explicit witnessing subspace and leaf list",
+      "No inverse-law synthesis or native-retrieval optimization claim"
+    ],
+    "historical_priority": "unresolved",
+    "native_rebuilding_study": "no_go_as_lead"
+  },
+  "bounded_followup": {
+    "date": "2026-10-14",
+    "complete": true,
+    "scope": "Retarget selected theorem note; one official APC-workbook download and direct EDP central policy check; no new venues.",
+    "outcome": "IPL fee gap remains after HTTP 403; RAIRO central AI and archiving rules now verified with journal-specific caveats."
+  }
+}

@@ -1,0 +1,133 @@
+001 [p] Consider a map from a set of keys to a set of values, where the keys are search keys (or relations between search keys) and the values are information about those keys that can be used to compute rank-ordering, things like frequency or proximity data.
+002 [p] Encrypted search lets an untrusted system search documents on behalf of an authorized user without learning the query, the document contents, or the results. The query, documents, and results are all oblivious values , meaning they reveal nothing about the underlying plaintext. An oblivious Boolean value might be true or false (or, if noisy, neither with certainty).
+003 [p] In practice, these guarantees are never perfectly met. The search results might reveal the number of search keys in the query, for instance (though this can be mitigated too). The goal is to minimize what the untrusted system learns.
+004 [p] One of the earlier papers on encrypted search observed that people want to outsource storage to cloud providers but do not trust them with confidentiality (Son00). To let an untrusted system search a confidential document, it needs a searchable representation we call a secure index .
+005 [p] In rank-ordered encrypted search, a confidential document has a degree-of-relevance to a hidden query. This degree can be based on many criteria: multiplicity of search keys, proximity between them, and so on. To support rank-ordered search, we need a data structure that stores arbitrary information about search keys in a document.
+006 [p] In what follows, I consider secure indexes represented by an oblivious entropy map, which permits nearly any kind of search: Boolean, rank-ordered, set-theoretic, proximity, and more. As a special case, I consider secure indexes represented by an oblivious set, which permits only set-theoretic Boolean search.
+007 [h2] Oblivious entropy map: theory and implementation
+008 [p] The basic idea behind an entropy map is to map values in the domain to values in the codomain by hashing to a prefix-free code. We store nothing related to the domain since we just hash it, and a prefix of that hash serves as a code for a codomain value.
+009 [p] We allow many different codes for each codomain value. For example, a code for value a might be 00 , 01 , 10 , and 11 . We can efficiently decode this as a if the hash is less than 4.
+010 [p] Suppose $\Pr\lbrace f(X) = y\rbrace = p_y$, $X \sim p_X$. Then the optimally space-efficient code, assuming a uniform hash function $h$, assigns prefix-free codes for $y$ whose probability of being mapped to by $h$ sums to $p_y$. The expected bit length is
+011 [p] which, if we sample $x$ from $\mathcal{X}$ with $p_X$, map to $y = f(x)$, and observe the sequence of $y$’s, gives the entropy of that sequence. Hence the name entropy map .
+012 [p] If $\mathcal{X}$ is finite, we can implicitly encode the domain and store the prefix-free code for each element, giving an average bit length of $\ell$ and a total bit length of $|X| \ell$.
+013 [p] We can also allow rate distortion by failing to code some elements properly. A common choice: if one value $y’$ is extremely common (say $p_{y’} > .99$), give it a prefix-free code summing to $p_{y’}$ and do not explicitly code for it in the entropy map. Then for a randomly selected $x \in \mathcal{X}$, the map returns $y’$ with probability $p_{y’}$ (large enough, and tunable if we want to trade space for accuracy). The remaining domain values get correct codes (or also allow errors, but only after trying to find correct codes first).
+014 [p] For instance, suppose we have a set-indicator function $1_{\mathcal{A}} : \mathcal{X} \to \lbrace 0,1\rbrace$, where $\mathcal{A} \subseteq \mathcal{X}$ and $\mathcal{X}$ is very large. We give $0$ a set of prefix codes summing to $p_0 = 1-\varepsilon > .99$, then only find codes for $1$ in $\mathcal{A}$, with probability $p_1 = \varepsilon \leq .01$. For any $x \in \mathcal{X}$, we test if $1_{\mathcal{A}}(x) = 1$ by checking whether $h(x)$ is a code for $0$ or $1$. If it is a code for $0$, then $x$ is definitely not in $\mathcal{A}$. If it is a code for $1$, then $x$ is in $\mathcal{A}$ with a false positive rate of $\varepsilon$ and a true positive rate of $1$, since any element in $\mathcal{A}$ maps to $1$ by explicit coding. In this formulation, the entropy map is a rate-distorted approximation of a set-indicator function, which I call a Bernoulli set-indicator function (or more generally a Bernoulli map over X -> bool ).
+015 [p] The Bloom filter is an entropy map where, implicitly, the probability of a negative membership test is $\varepsilon$. It is a special case of the entropy map over set-indicator functions.
+016 [p] The oblivious entropy map is an entropy map where the hash function is applied to trapdoors of $\mathcal{X}$ and the prefix-free codes for $\mathcal{Y}$ have no discernible pattern.
+017 [h2] Oblivious set: Boolean search
+018 [p] In Boolean encrypted search, a confidential document is relevant to a hidden query if the secure index contains every trapdoor search key in the query. The secure index is modeled as an oblivious set .
+019 [p] Sets enable queries about the presence of a trapdoor. Let
+020 [pre] contains : ( secure_index , trapdoor ) -> bool
+021 [p] be a set-membership test (set-indicator function). contains(S,x) tests if trapdoor x (which may be a trapdoor of a unigram, bigram, stemmed phrase, etc.) is a member of secure index S .
+022 [p] This supports Boolean search and set-theoretic queries (intersection, union, difference). But it is not sufficient for rank-ordered search, which needs more information about the relation between query trapdoors and documents.
+023 [h2] Oblivious multi-sets
+024 [p] Multi-sets enable queries about the multiplicity of a trapdoor, which in turn enables rank-ordered searches that consider word frequency, like BM25.
+025 [p] We need a data structure storing the multiplicity of search keys in a document. An oblivious multi-set does this, with keys as search keys and values as multiplicities. The expected bit length is
+026 [p] bits per trapdoor, assuming word frequency is uniformly distributed between $f_{\rm{min}}$ and $f_{\rm{max}}$.
+027 [p] Let
+028 [pre] contains : ( secure_index , unigram ) -> bool
+029 [p] be a set-membership test. contains(S,x) tests if unigram $x$ is a member of secure index $s$. This is the bare minimum and only supports Boolean search.
+030 [p] The interface provides a multiplicity function: $\text{Multiplicity}(s, x) \mapsto \mathbb{Z}$ counts the multiplicity of unigram $x$ in secure index $s$.
+031 [h3] Secure postings list
+032 [p] A secure postings list uses a variable-length perfect map filter. Keys are unigrams and map to array elements. The first bit indicates the initial position and the gaps are encoded in the remaining bits. If the data cannot fit, the remaining bits serve as a pointer into a larger bit string where the first sequence (using a universal coder) indicates starting position.
+033 [p] The interface elements for a secure postings list include:
+034 [li] contains(s, x) -> bool : Test unigram $x$ for membership in secure index $s$. Bare minimum, Boolean search only.
+035 [li] multiplicity(s, x) -> int : Count the multiplicity of unigram $x$ in secure index $s$.
+036 [li] locations(s, x) : Retrieve the locations of unigram $x$ in secure index $s$.
+037 [li] containsSequence(s, x_1 x_2 \cdots x_k) : Test ordered $k$-gram $x_1 x_2 \cdots x_k$ for membership in secure index $s$. If a biword model is used, contains can implement containsSequence .
+038 [li] locationsSequence(s, x_1 x_2 \cdots x_k) : Retrieve the locations of $k$-gram $x_1 x_2 \cdots x_k$ in secure index $s$.
+039 [p] These can implement other interfaces like rank-ordered search (BM25, MinDistX) or set-theoretic queries. If locations is supported, minimum distance and multiplicity can be computed from the location data.
+040 [h3] Secure rank
+041 [p] The secure index does not disclose which plaintext words are in a document, nor any information attached to them, until a hidden query is submitted. At that point, while the plaintext word is not necessarily disclosed, the information attached to it is.
+042 [p] That information may be sufficient for an adversary to estimate (with better-than-random probability) which plaintext word corresponds to a trapdoor. Depending on the information, the adversary may also estimate other characteristics of the document. With a secure postings list and minimal error, the adversary could potentially estimate much of the plaintext of an entire document.
+043 [p] One way to combat this: precompute the results of queries (at least plausible ones) for a given document. Then the untrusted system does not need any information about individual words. It only needs to know how a document relates to particular queries.
+044 [p] Suppose the query model is a bag-of-words and the maximum number of words in a query is $p$. Since a document may only contain some of the query words, we must code all $2^p-1$ subsets (excluding the empty set).
+045 [p] Given a bag-of-words query, we canonically order the bag and map it to a precomputed ranking. This has a high up-front and storage cost.
+046 [p] If the document has $k$ unique words, there are
+047 [p] canonical keys. If $p$ is unbounded, there are
+048 [p] canonical keys, which is impractical for most documents with even a modest number of unique words. If $k=30$, that is roughly a billion keys.
+049 [p] In either case, the expected lower-bound on bit length for the oblivious map is
+050 [p] where $\mu$ is the average bit length of the ranking coder representing some rank-ordered metric (BM25, MinDist, proximity, or multiple metrics).
+051 [p] Suppose the maximum query is $p=3$. The map has on the order of
+052 [p] keys and the oblivious map has a lower-bound of
+053 [p] or
+054 [p] If $k \approx 100$ (reasonable for a large document after removing common words and stemming), the lower-bound is around
+055 [h2] Rank-ordered search
+056 [p] Rank-ordered information retrieval maps queries to degree-of-relevancy for each document in a collection.
+057 [p] In information retrieval, measuring relevancy effectively is the central problem. Many algorithms and heuristics exist for rank-ordering documents by estimated relevance to a query. Here I look at term weighting and term proximity weighting heuristics in the context of secure indexes.
+058 [h3] Precision and recall
+059 [p] Precision and recall apply to Boolean searches. They do not rank retrieved documents like BM25 or MinDistX; a document is either relevant (contains all query terms) or not.
+060 [p] Precision measures the proportion of retrieved documents that are relevant:
+061 [p] where $R$ is the set of relevant documents and $A$ is the set of retrieved documents. Range is $[0, 1]$.
+062 [p] Recall measures the proportion of relevant documents that were retrieved:
+063 [p] Also in $[0, 1]$. It is trivial to achieve recall of $1$ by retrieving every document, but that kills precision. There is always a trade-off.
+064 [h3] Mean average precision
+065 [p] Mean average precision (MAP) is a standard way to measure IR system performance with respect to relevancy, however defined. I use MAP to measure how closely the rank-ordered output of secure indexes (using BM25 or MinDistX) matches the output of non-secure, canonical indexes with perfect location and frequency information.
+066 [p] The more approximate a secure index, the less information an adversary can infer, but the less useful the search. The trade-off between approximation and acceptable MAP is the key question.
+067 [p] MAP is the mean of average precisions over $n$ queries. Precision at $k$:
+068 [p] This measures how many of the top $k$ retrieved documents are actually in the top $k$ most relevant.
+069 [p] Average precision for the top $n$ documents:
+070 [p] This averages precision across all cutoff points from 1 to $n$, giving higher weight to systems that return relevant documents earlier.
+071 [p] MAP for the top $n$ documents over query set $Q$:
+072 [p] To estimate a document’s MAP score, we need a document set $D$ and query set $Q$. We construct secure indexes $SI$ for $D$, rank-order both $SI$ and $D$ according to each $q \in Q$, and calculate MAP using the $D$ rankings as ground truth.
+073 [h3] Example
+074 [p] Suppose the true rank-ordered list of relevant documents to a query is $(3, 0, 1, 2, 4)$, and the retrieved list (from a secure index) is $(2, 4, 3, 0, 1)$.
+Precision at $k=1$:
+\begin{equation*}
+\frac{|\lbrace 3 \rbrace \cap \lbrace 2 \rbrace|}{1}=\frac{|\emptyset|}{1}=0,,
+\end{equation*}
+precision at $k=2$:
+075 [p] precision at $ k=3 $:
+076 [p] precision at $k=4$:
+077 [p] and precision at $k=5$:
+078 [p] So average precision is
+079 [p] MAP is just the mean of average precisions for $M$ queries.
+080 [p] Note that average precision at the last $k$ is necessarily $1$ if the relevant set and retrieved set contain the same elements by that iteration. But in general this is not the case. If the relevant ranked list is $(A, B)$ and the retrieved list is $(D, C, B, A)$, then mean average precision from $k=1$ to $k=2$ is $0$.
+081 [p] In our simulations, we do a variation. Suppose the relevant ranked list is $(A=0.9, B=0.85, C=0, D=0)$ and the retrieved list is $(A=0.9, C=0.85, D=0.5, B=0)$. I calculate average precision for top $k=3$ rather than $k=4$ or $k=2$. Document $B$ is not included in any of the precision-at-$k$ calculations.
+082 [p] In one experiment, we ran a “page one” MAP test using only the top 10 results. The randomized algorithm does much worse here: with over 85% probability, the mean average precision is less than 0.05.
+083 [h2] Term importance: BM25
+084 [p] BM25, a well-established tf-idf variant, is one of the relevancy measures in our experiments:
+085 [p] where $\text{avgdl}$ is the average document size (in words) in $D$.
+086 [p] Parameters $b$ and $k_1$ are free. In our experiments, $b = 0.75$ and $k_1 = 1.2$, which are typical values. Ideally these would be automatically tuned per secure index. $\text{tf}$ is term frequency (count of term $t$ in document $d$). $\text{idf}$ is inverse document frequency:
+087 [p] where $|D|$ is the number of documents and $\text{count}(t, D)$ counts documents containing term $t$.
+088 [p] To rank documents, each document $d$ gets a score $\text{BM25Score}(d, Q) = \sum_{t \in Q} \text{BM25}(d, t, D)$, then results are sorted in descending order.
+089 [p] Note that most real-world IR systems do not use BM25Score directly. Instead, they build a vector $v(d)$ for each document where each dimension corresponds to a word $t$ weighted by $\text{BM25}(d, t, D)$, then rank by cosine similarity. This vector space approach is problematic for secure indexes because of the limited information available (by design, for confidentiality).
+090 [h3] Term proximity: MinDistX
+091 [p] MinDist ranks documents by proximity relevance. It is less established than BM25, but performed well in experiments compared to other proximity heuristics. I added additional tunable parameters and call the variant MinDistX.
+092 [p] MinDistX sums the minimum distance between each existent pair of query terms in a document.
+093 [p] Example: Consider a document
+094 [p] and a query
+095 [p] where $A$, $B$, $C$, and $D$ are searchable terms. The minimum pairwise distances are
+096 [p] and their sum is $s = 1 + 2 + 5 = 8$.
+097 [p] MinDistX scores based on this sum $s$, so the secure index must represent distances between terms. The most obvious way: store approximate location information.
+098 [p] The more concentrated the query terms, the more relevant the document. But only up to a point.
+099 [p] Example: Consider a query
+100 [p] and two documents $A$ and $B$. $A$ contains both computer and science on page 7. $B$ contains computer on page 7 and science on page 20. Obviously $A$ is more relevant since the keywords are closer.
+101 [p] But consider a third document $C$ with computer on page 7 and science on page 100. This is not much worse than $B$. Both documents are not that relevant, and $B$ is only marginally better.
+102 [p] MinDistX has the following form.
+103 [p] Definition: Let $\mathbb{Q}$ be the set of query terms, $\mathbb{Q’}$ the subset that exist in document $\vec{d}$, and $s$ the sum of minimum pairwise distances between terms in $\mathbb{Q}^{\ast}$.
+104 [p] where $\alpha, \gamma, \beta, \theta, s > 0$.
+105 [p] To check that MinDistX has the right shape (strictly decreasing, flattening as $s$ grows), consider the limits. As $s \to 0$:
+106 [p] As $s \to \infty$:
+107 [p] The partial derivative:
+108 [p] where
+109 [p] This partial is negative for all valid inputs. As $s \to 0$ it approaches $-\frac{1}{|Q’|^{\theta}} \left(\frac{\beta \gamma}{\alpha + \gamma}\right)$, and as $s \to \infty$ it approaches $0$. This matches the intuition: small increases in $s$ hurt a lot when terms are close, but barely matter when they are already far apart.
+110 [p] For large $|Q^{\ast}|$, MinDistX decreases less rapidly, which is the desired behavior. We do not want to penalize a document too harshly for spreading out more query terms across a larger region compared to a document that matches fewer terms but clusters them tightly.
+111 [p] MinDistX can add proximity sensitivity to existing scoring methods. For instance, a linear combination with BM25:
+112 [h2] Uncertainty vs mean average precision
+113 [p] In Encrypted Boolean Search (EBS), the only information disclosed to the untrusted system about a document collection is which objects are relevant to obfuscated search keys.
+114 [p] Encrypted Rank-Ordered Search (ERS) requires more information to compute a degree-of-relevance . The key insight: a significant amount of error is acceptable if the rank-ordering remains useful. The trade-off between information leakage and search utility is the fundamental design problem for secure indexes.
+115 [p] False positives from approximate sets and maps are one kind of error. We can also deliberately inject others:
+116 [li] Quantization noise : Storing only approximate term frequencies or positions
+117 [li] Random perturbation : Adding noise to stored values
+118 [li] Truncation : Limiting precision of stored information
+119 [li] Aggregation : Combining information in ways that obscure individual values
+120 [p] The key metric is how these approximations affect MAP. Empirically, secure indexes tolerate substantial approximation while maintaining acceptable MAP scores, especially when the goal is ranking rather than exact retrieval.
+121 [h2] Conclusion
+122 [p] Rank-ordered encrypted search extends Boolean encrypted search by enabling relevance scoring without revealing document contents. The core data structures, oblivious entropy maps and their specializations, trade off between storage efficiency, information leakage, and search quality.
+123 [p] The important points:
+124 [li] Entropy maps provide the theoretical foundation for space-optimal approximate function representation
+125 [li] Oblivious variants apply trapdoor functions to prevent content disclosure
+126 [li] BM25 and MinDistX can be computed from secure indexes with acceptable accuracy
+127 [li] MAP scores give a principled way to evaluate the quality-privacy trade-off
+128 [p] The central challenge is balancing how much information a secure index stores against the privacy guarantees it needs to provide. More information means better ranking but also more room for inference attacks. The frameworks here give us a way to reason about this quantitatively.

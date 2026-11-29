@@ -1,0 +1,138 @@
+\subsection{Study sequence and fixed decision rule}
+The experiment tests whether output counts identify which of the two stored profiles
+in Table~\ref{tab:profiles} produced a build. All stages use the same three labels;
+Table~\ref{tab:sequence} separates threshold development from the primary evaluation.
+Sample sizes were fixed design choices in the retained local records; no prospective
+power or precision calculation is claimed. Exploratory and diagnostic results are
+not pooled into the primary endpoint.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Study sequence. A profile instance is one built table. Counts in the first
+three rows concern zero filling; the primary row counts each filling method separately.}
+\label{tab:sequence}
+\begin{tabular}{@{}p{0.21\textwidth}p{0.25\textwidth}p{0.46\textwidth}@{}}
+\toprule
+Stage & Size & Purpose\\
+\midrule
+Pilot training & 32 instances on one fixed keyset & First 16 paired repetitions per profile select thresholds.\\
+Pilot holdout & 32 instances, same keyset & Remaining 16 paired repetitions per profile; no threshold refit.\\
+Confirmation pilot & 256 instances, one new keyset & 128 paired repetitions per profile; unchanged rule, separate from primary study.\\
+Primary evaluation & 24 new keysets; 8 paired repetitions each; 384 instances per fill & Frozen primary endpoint: zero-fill accuracy at 100,000 queries. Other budgets and random-fill comparison retained.\\
+Exploratory transfer & 8 further keysets; 4 paired repetitions per condition & Probe size, minority count, codeword permutation and slack with the same rule.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $q$ answers, let $\widehat P_q(v)$ be the fraction equal to label $v$. The score is
+\[
+ d_q=\TV(\widehat P_q,\alpha)
+     =\tfrac12\sum_{v=0}^{2}|\widehat P_q(v)-\alpha(v)|.
+\]
+The pilot used keys \texttt{stored\_0} through \texttt{stored\_4999}. At each budget,
+candidate thresholds were 0, 1, and midpoints between consecutive distinct training
+scores. The smallest candidate attaining the most training correct classifications
+was selected; in fact, each maximum was unique. Training hits were 25/32, 28/32 and
+30/32 at 5,000, 20,000 and 100,000 queries; the same-keyset pilot holdout gave 20/32,
+23/32 and 26/32. The separate confirmation pilot yielded
+224/256 at 100,000 queries. Neither pilot contributes to the primary counts.
+
+The rule predicts rare-minority for $d_q>\tau_q$ and balanced otherwise, including
+equality. Thresholds are approximately 0.0118, 0.006875 and 0.00424 at the three budgets.
+Reported predictions retain the archived NumPy binary64 evaluation order and full
+thresholds, rather than recomputing against rounded decimals.\footnote{The function
+\texttt{histogram\_tv} in \texttt{analyze.py} and thresholds in
+\path{results/primary_summary.json} specify the computation. Exact rational TV with
+strict comparison to the displayed decimals changes random-fill counts to 197/384
+at 5,000 and 191/384 at 100,000; other primary counts are unchanged. The original
+computational result is retained, and both conventions remain near chance.}
+Query budgets are nested prefixes of each 100,000-key sequence. No rank, reference
+distribution, timing or query-identity feature enters the rule.
+
+The retained protocol and logs record freezing before primary evaluation, and the
+run manifest fixes all jobs before execution. This is local provenance, not external
+preregistration or independently certified pre-outcome timing. Pilot data reproduce
+the thresholds; execution records identify the analysis source. The primary cohort
+has since been examined and cannot serve as unseen confirmation for a newly tuned rule.
+
+\subsection{Generation, pairing and build acceptance}
+The C++23 library base is Lapidary revision
+\texttt{df273bcb2a7dbe5d400be34ec5b01100cd612988}; archived research sources have separate
+hashes. The primary parameters are 5,000 keys, band width 64 and slack 0.08, giving
+5,400 solution rows. The workflow for each keyset is:
+generate keys, assign each profile's fixed label counts, solve a matrix, apply the
+chosen filling method, verify every member, then query and count decoded answers.
+
+For the primary and subsequent harness studies, build and key/assignment generation
+use seeded \texttt{std::mt19937\_64}, not a
+cryptographic generator. SHA-256 of a tagged, serialized job identity supplies named
+64-bit seeds for keys, assignment, matrix selection, queries and free filling.
+The exact tag, serialization and seeds are preserved in \texttt{study.py} and
+\mbox{\texttt{results/primary\_manifest.json}} (Data S1). Key seeds depend on the keyset; other
+streams also depend on the repetition. Distinct 64-bit numeric suffixes become decimal
+key strings in the disjoint \texttt{stored\_} and \texttt{unseen\_} namespaces.
+Duplicate suffixes are rejected. A descending Fisher--Yates shuffle with
+rejection-sampled integer draws assigns the fixed label counts to keys. The earlier
+pilots instead used \texttt{std::shuffle}; their preserved sources specify that procedure.
+
+Within a repetition, both profiles and both fills share key, assignment, matrix,
+query and fill seeds. Thus profiles share the shuffle schedule, not independently
+drawn label placements; filling treatments query the same keys. Only random filling
+uses the fill stream. Distinct stream names separate seed-derivation inputs but do not prove
+statistical independence of generator outputs. The exploratory conditions also
+share streams, so parameter variants are correlated.
+
+Matrix selection tries up to 50 hash seeds, drawn successively from the requested
+matrix-seed generator. The production builder accepts the first solved table that
+passes all-member verification; it does not explicitly require full row rank.
+Consistent rank-deficient systems can be accepted, and verification can make selection
+depend on stored values. Random filling uses the accepted matrix and randomizes its
+free words, followed by back-substitution. Failed jobs remain in the records and make
+an analysis group incomplete; no failed job is silently replaced or dropped.
+
+\subsection{Experimental unit and uncertainty}
+Each of 24 separately seeded keysets has eight paired repetitions. Two profiles give
+16 classification indicators per keyset and 384 per fill; two fills give 768 records.
+The resampling unit is the keyset, preserving within-keyset profile, repetition and
+fill dependencies. The intended workload estimand is accuracy of this fixed rule on
+keysets, assignments and builds generated by the specified synthetic procedure.
+Treating the 24 keysets as independent workload replicates is a sampling assumption,
+not a consequence proved by seed hashing.
+
+For each fill and budget, we average the 16 correctness indicators within each keyset,
+then average the 24 keyset means. Equal profile counts make this both ordinary and
+balanced accuracy. Percentile intervals use 20,000 bootstrap samples of 24 whole
+keysets with replacement, NumPy's default linear 2.5/97.5 percentiles and generator
+seed equal to the query budget. Paired random-minus-zero differences use seed
+20261013. The analysis environment records NumPy 2.2.6. Queries and individual builds
+are never separately bootstrapped. Intervals condition on the fitted rule and do not
+include pilot-selection uncertainty. They are descriptive workload estimates, not
+distribution-free guarantees for fresh builds, all workloads or all attackers.
+
+\subsection{Controls and explanatory diagnostics}
+Same-profile controls assign two artificial group IDs to builds with identical stored
+counts, retaining equal group sizes and the frozen classification rule. The group ID
+enters only the assignment seed, giving different assignments with paired matrix/query
+streams; it is the prediction target, not a stored label. These controls test whether
+the score separates nominal groups without a true profile contrast. Each stored-profile/fill condition uses eight keysets, four repetitions and two
+group IDs: 64 records, with eight indicators per whole-keyset bootstrap cluster.
+There are 256 such control executions across two profiles and two fills. Their
+bootstrap uses the query budget as seed.
+
+A second control bypasses retrieval and draws multinomial count increments directly
+from $\alpha$ with NumPy's default generator. It checks sampling-noise scale. Its
+384 records form 24 synthetic seed groups with eight repetitions and two artificial
+IDs each; these are not actual keysets. Budgets remain nested. Its interval resamples
+the 24 seed-group means 20,000 times with seed 20261013.
+
+Local diagnostics compute Equation~\eqref{eq:window} exactly for each solved table
+and compare it with its finite-query histogram. They are not inputs to the classifier.
+A post-primary assignment-moment diagnostic uses the full-rank first-attempt matrices
+of 191 of the 192 primary keyset/repetition pairs and the original assignments.
+It excludes only the deficient first attempt at keyset 21, repetition 4; the primary
+accuracy analysis retains that repetition's successfully retried build. Diagnostic
+predictions use 50,000 marginal queries and 50,000 query pairs; observed means use
+the original 100,000-query batches. Appendix~\ref{app:moments} states the conditional
+estimands, follow-ups and unresolved residual. These checks cannot certify the
+generator ensemble merely by replaying observed counts.
+

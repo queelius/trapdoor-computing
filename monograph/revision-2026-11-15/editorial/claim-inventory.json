@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "assessment_date": "2026-11-15",
+  "baseline_git_head": "dd4b763b5d4f202298a0fe786c21d66021346741",
+  "scope": "Readiness/dependency inventory of current book; dispositions are proposals, not completed repairs. Status describes stated claim at inspected source. Supported means written/AI checked at declared finite scope, not formal or human peer review.",
+  "status_enum": [
+    "supported",
+    "conditional",
+    "disproved",
+    "unresolved",
+    "expository"
+  ],
+  "source_locator_convention": "chapter slug or number plus stable LaTeX label/section, resolved in monograph/book; avoid line drift during parallel editing",
+  "source_sha256": {
+    "monograph/book/preamble.tex": "93e451e2dae79a42e916d0d9c64c68589ac000a816e71b9baa5ac4c11dd6132e",
+    "monograph/book/book.tex": "1ee96aeaa0f0aa6f47dc877edffa6283106851f7e8e06324d318f25a6291e962",
+    "monograph/book/parts/part5.tex": "079424afb95e086ec73ea79083be8b3958bdd6dbd5bba7fa836f4cece8439927",
+    "monograph/book/parts/part4.tex": "94cce337840afc677e1155297c6b1078b048e101c0d6a15a8ab155d1f616b622",
+    "monograph/book/parts/part3.tex": "9939e6d9dec2c72b541db2849acad397abfd7eea4d9d1d8f3a5ac3c411ac4770",
+    "monograph/book/parts/part2.tex": "979e2dd8515d71c4cb7d5e3d3bb70f6412f9b78ebc08173150890ac5d8b5a96e",
+    "monograph/book/parts/part1.tex": "b1248268ef3d173ab18e59fa167c9fefe1780c016867563eac8a12e7d50d4cf2",
+    "monograph/book/parts/part6.tex": "5f47f45eaff1fdddcd60927ac455ae17469a628bf077bc092f621544f57e065b",
+    "monograph/book/frontmatter/correction.tex": "3fc1a652a0f4f13f936f967586b0a25a35e26f1ea914877b9e4f37a4a27ff417",
+    "monograph/book/frontmatter/copyright.tex": "8b0721d3b6bdaa7cb7af7ae2515dda59e4d82f20e5be4047784a4b7d927e0b01",
+    "monograph/book/frontmatter/titlepage.tex": "80098ffafb703c1fe8e4b799fc10c5f6259cf12bc46e46800f4304699c873198",
+    "monograph/book/frontmatter/preface.tex": "cf068bcf12c242fbba08ddae81d3fe0d5f9a8f4a99660cbf74b01371228f69a0",
+    "monograph/book/chapters/ch12-gf2-retrieval.tex": "4394fbf97bd39df273c27381243f1f374f02a156c9f4bd381aaf18270a5bbbf2",
+    "monograph/book/chapters/ch09-marginal-scale.tex": "a6bee01f07c49eb9aa92cf8adc8f3330a4eb7dbdbcad2173a5891ac9348655f1",
+    "monograph/book/chapters/ch03-cipher-maps.tex": "5c2f363f88d9be9de3df8b538a4b1e00e4e51f7ba3f765cab081dc8051762efe",
+    "monograph/book/chapters/ch11-hash-constructions.tex": "5c91f4e6ef6fca5b2b24099c6b3706042615d3832a2c6e8fb232206dcece827f",
+    "monograph/book/chapters/ch13-rekeying-closures-programs.tex": "8bc24b5d50eb1cae6ab99db8a2bbbe1c3c6a0813249d9ccb401ef9434720c17a",
+    "monograph/book/chapters/ch02-what-it-is-not.tex": "c1ab7ac97c0f03182d0472de1c02c4f5bf3ff6e16b0f0a66988234ce186d2c28",
+    "monograph/book/chapters/ch06-boolean-algebra.tex": "07791913446d13a6b3907640f247c9dd287e2f547a41f899bdbed78f3674a6d5",
+    "monograph/book/chapters/ch05-constructions-abstract.tex": "9435a39caafbcd0faed89a22132edd75fa5c3e867e26a64b11e06284a0740c07",
+    "monograph/book/chapters/ch10-compositional-scale.tex": "a9fe3d5f2f3d40531a40d82489f574fd7d856672921a66659eb5f8eed898c328",
+    "monograph/book/chapters/ch14-open-problems.tex": "9c17c0b8dff0b0e30e357d3168052cff1ed1a0ddee07824852da99693e14c985",
+    "monograph/book/chapters/ch08-orbit-closure.tex": "ca0173b34e0314324781cbdf2949f7afc2a7b493613993a563b9070609d5ce93",
+    "monograph/book/chapters/ch07-algebraic-types.tex": "712f940ede5c1c18e23f3a823c045657089b76748624f400c32071aaa7e78a50",
+    "monograph/book/chapters/ch01-opaque-encodings.tex": "43417364958ac92c2feae3fd4583ffc43c7113d5871934544e13d83ab682be5c",
+    "monograph/book/chapters/ch04-four-properties.tex": "042556eee26400e4b13d47f2dca266dfa6af752d95b6258efc0bd4607e317e11",
+    "monograph/book/appendices/app-c-proof-locations.tex": "59f03e962d670500e11eebbc5cf98f02cfc3e79100a823962c986ee13f4cc2c7",
+    "monograph/book/appendices/app-b-notation.tex": "f07a5e97c4377c1ac36430785fee7638a8025573e841374d58171d994617a437",
+    "monograph/book/appendices/app-a-bernoulli.tex": "588ff5b7f00a4a0d8b83d6673e71635615af1b4410e1465092493e1e33c888dd"
+  },
+  "claims": [
+    {
+      "id": "E01",
+      "source_locators": [
+        "ch01:sec:oblivious-service",
+        "ch03:ex:watchlist",
+        "ch03:sec:machines"
+      ],
+      "claim": "Opaque computation automatically prevents recovery of query, answer or meaning.",
+      "status": "disproved",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Rewrite as protocol mechanics and intended goal; state observer experiment before any guarantee.",
+      "evidence": "Visible-tag and labeled-orbit counterexamples in correction dossier refute the implication from totality and flatness.",
+      "depends_on": []
+    },
+    {
+      "id": "E02",
+      "source_locators": [
+        "ch02:sec:not-oram",
+        "ch02 comparison table"
+      ],
+      "claim": "Framework comparison and QIF motivation.",
+      "status": "expository",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Keep brief contextual comparison, remove categorical exact-FHE versus approximate-cipher-map dichotomy and universal cost/secrecy claims.",
+      "evidence": "Comparisons require matched observer and cost models; no novelty ranking follows.",
+      "depends_on": []
+    },
+    {
+      "id": "E03",
+      "source_locators": [
+        "ch03:def:cipher-map",
+        "ch03:sec:three-transformations"
+      ],
+      "claim": "Finite total evaluator, encoder, decoder and secret organize opaque computation.",
+      "status": "expository",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Make encoder domain a dependent set of (x,k); give explicit secret/build/query randomness. Treat derived capabilities separately.",
+      "evidence": "Definition is useful; totality is a domain property.",
+      "depends_on": []
+    },
+    {
+      "id": "E04",
+      "source_locators": [
+        "ch03:sec:totality-support",
+        "ch04:def:totality"
+      ],
+      "claim": "Totality prevents real/filler discrimination.",
+      "status": "disproved",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Retain only totality removes explicit undefined output; delete remaining stronger statements in Ch3.",
+      "evidence": "Constant total maps and differing input laws defeat the implication; corrected Ch4 already states limitation.",
+      "depends_on": []
+    },
+    {
+      "id": "E05",
+      "source_locators": [
+        "ch04:sec:uniformity"
+      ],
+      "claim": "TV(Q,U_image)=TV(D,K/N).",
+      "status": "conditional",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Require injectivity of enc on all (x,k), uniform representation choice, N=sum K, finite reference support. Supply grouping proof.",
+      "evidence": "Disjoint groups each contribute K(x)|D(x)/K(x)-1/N|. Without injectivity N need not equal image size.",
+      "depends_on": []
+    },
+    {
+      "id": "E06",
+      "source_locators": [
+        "ch04:sec:uniformity, allocation bound"
+      ],
+      "claim": "TV(D,K/N)<(|X|-1)/N for arbitrary multiplicities.",
+      "status": "disproved",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Restrict to ceiling allocation K(x)=ceil(cD(x)), positive-demand finite X, c>0, |X|>=2; separate zero demand. Or omit quantitative rounding bound.",
+      "evidence": "Arbitrary K=(99,1), D=(1/2,1/2) gives .49 > .01. Companion prop:homophonic states injectivity and ceiling allocation explicitly.",
+      "depends_on": [
+        "E05"
+      ]
+    },
+    {
+      "id": "E07",
+      "source_locators": [
+        "ch04:def:correctness",
+        "ch04:thm:composition",
+        "app-a:sec:bernoulli-cipher-link"
+      ],
+      "claim": "Composition error <=1-product(1-eta_i).",
+      "status": "conditional",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Use stage-wise conditional success bounds on actual histories and representation compatibility; include proof and counterexample to marginal-only composition.",
+      "evidence": "Root assigned independent composition audit; earlier independent correction review explicitly excluded this dependency.",
+      "depends_on": []
+    },
+    {
+      "id": "E08",
+      "source_locators": [
+        "ch05:def:acceptance"
+      ],
+      "claim": "Acceptance regions partition output-token alphabet; epsilon is uniform-token acceptance fraction.",
+      "status": "supported",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Keep finite definition; distinguish input occupancy, output acceptance and actual nonmember output probability.",
+      "evidence": "Disjoint decoder preimages; uniform probability is cardinality divided by alphabet size.",
+      "depends_on": []
+    },
+    {
+      "id": "E09",
+      "source_locators": [
+        "ch05:prop:space-duality",
+        "ch05:rem:lower-bound",
+        "ch11:sec:realized-cost",
+        "app-a:sec:bernoulli-cipher-link"
+      ],
+      "claim": "Every cipher map costs exactly at least -log2 epsilon+H(Y) bits per element.",
+      "status": "disproved",
+      "essential_to_minimal_edition": false,
+      "required_disposition": "Replace with ideal independent seed-constraint self-information identity under an explicit storage model; remove universal lower bound/attainment and privacy-price language.",
+      "evidence": "Definition charges no encoding/decoder storage and permits structure/compressible f. Decoder acceptance density alone does not bound evaluator storage. Shannon average coding equality also needs ideal/asymptotic qualifications.",
+      "depends_on": []
+    },
+    {
+      "id": "E10",
+      "source_locators": [
+        "ch05:sec:acceptance"
+      ],
+      "claim": "Acceptance allocation alpha_y=epsilon p_y minimizes ideal constraint cost.",
+      "status": "conditional",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Derive sum p_y[-log2 alpha_y]=-log2 epsilon+H(p)+KL(p||alpha/epsilon); state positive p, budget sum alpha=epsilon and integer-region feasibility. Do not equate with actual memory.",
+      "evidence": "Gibbs inequality establishes ideal optimum; finite region cardinalities cause rounding.",
+      "depends_on": [
+        "E08"
+      ]
+    },
+    {
+      "id": "E11",
+      "source_locators": [
+        "ch06:def:bit-image",
+        "ch06:sec:union-intersection"
+      ],
+      "claim": "Bit images preserve unions, and image intersection is contained in bitwise AND.",
+      "status": "supported",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Keep elementary set-image proof; equality condition is absence of spurious buckets outside F(A intersection B), not absence of every cross-collision.",
+      "evidence": "A bucket hit by A intersection B can also have cross-collisions without breaking equality.",
+      "depends_on": []
+    },
+    {
+      "id": "E12",
+      "source_locators": [
+        "ch06:thm:not-approximate"
+      ],
+      "claim": "|Universe|>width ensures every bucket populated, complement gap grows with |A|.",
+      "status": "disproved",
+      "essential_to_minimal_edition": false,
+      "required_disposition": "Use occupied universe image J=F(U); prove J minus F(A) subset F(U minus A), with gap exactly buckets hit on both sides. Delete monotone-size and all-constructions claims.",
+      "evidence": "Constant hash leaves empty buckets despite large universe. For two colliding elements, split occupancy gap is one at a singleton and zero at full universe.",
+      "depends_on": []
+    },
+    {
+      "id": "E13",
+      "source_locators": [
+        "ch06:sec:complement-approximate",
+        "ch06:sec:boolean-chains"
+      ],
+      "claim": "Complement error scales as |A|/2^n for n-bit bit image; no finite-width construction can make complement exact.",
+      "status": "disproved",
+      "essential_to_minimal_edition": false,
+      "required_disposition": "Use number of buckets n for this construction, state query/hash experiment for any error probability, remove universal obstruction.",
+      "evidence": "Here h targets n positions, not 2^n positions; an injective finite-universe representation realizes exact complements.",
+      "depends_on": []
+    },
+    {
+      "id": "E14",
+      "source_locators": [
+        "ch06:sec:equality-channel",
+        "ch06:rem:equality-channel"
+      ],
+      "claim": "Deterministic images reveal semantic equality iff, and multiple representations necessarily buy it back.",
+      "status": "conditional",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Say equal latent inputs imply equal deterministic images; collisions prevent converse. Randomizing representations alone does not establish semantic hiding.",
+      "evidence": "Constant/saturated bit image merges distinct sets; pooled marginal flatness does not settle joint leakage.",
+      "depends_on": []
+    },
+    {
+      "id": "E15",
+      "source_locators": [
+        "ch07:prop:product-tradeoff",
+        "ch07:ex:product-pair",
+        "ch07:rem:granularity"
+      ],
+      "claim": "Joint encoding gives delta-bounded semantic distinguishing; component encodings reveal labeled joint distribution at O(|A||B|/xi^2).",
+      "status": "disproved",
+      "essential_to_minimal_edition": false,
+      "required_disposition": "Replace by representation interface tradeoff; retain only observable known-cell estimation and explicitly unresolved semantic identification.",
+      "evidence": "Visible-tag witness defeats delta implication; Ch10 correctly withdraws latent-partition step.",
+      "depends_on": []
+    },
+    {
+      "id": "E16",
+      "source_locators": [
+        "ch07:thm:sum-impossibility"
+      ],
+      "claim": "Visible exact correct branch selector reveals branch tag.",
+      "status": "conditional",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "State observable selector, correctness and nontrivial tag-hiding experiment; prove selector itself reads tag. Remove claim this follows from totality and no construction escapes.",
+      "evidence": "Logical obstruction is correct under visible correct routing. Hidden dispatch mechanisms and restricted observation models are outside its assumptions.",
+      "depends_on": []
+    },
+    {
+      "id": "E17",
+      "source_locators": [
+        "ch07:sec:type-algebra",
+        "ch13:sec:code-data-duality"
+      ],
+      "claim": "Every total bitstring function is an available cipher exponential; values equal functions.",
+      "status": "expository",
+      "essential_to_minimal_edition": false,
+      "required_disposition": "Describe finite representation/programming interpretation, not categorical closure theorem or existence proof.",
+      "evidence": "A type notation does not provide encoders/evaluators for arbitrary functions, nor resource bounds.",
+      "depends_on": []
+    },
+    {
+      "id": "E18",
+      "source_locators": [
+        "ch08:def:orbit",
+        "ch08:thm:monotonicity"
+      ],
+      "claim": "Orbit reachability grows with available operations.",
+      "status": "supported",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Keep proof inline; distinguish reachability from labeled transcript.",
+      "evidence": "Every old operation word is a new operation word.",
+      "depends_on": []
+    },
+    {
+      "id": "E19",
+      "source_locators": [
+        "ch08:thm:orbit-bound"
+      ],
+      "claim": "Conditional transcript-support bound H(X|V,Z)>=H(X|Z)-E log M(Z).",
+      "status": "supported",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Keep explicit finite/discrete support and finite log expectation; use complete transcript.",
+      "evidence": "I(X;V|Z)<=H(V|Z)<=E log M(Z); independently checked correction review.",
+      "depends_on": []
+    },
+    {
+      "id": "E20",
+      "source_locators": [
+        "ch08:ex:orbit-names"
+      ],
+      "claim": "Two reachable tokens may disclose three of four bits.",
+      "status": "supported",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Keep written permutation argument and provenance; cite finite tests accurately without claiming exhaustive 16! enumeration.",
+      "evidence": "Independent correction review verified algebra and lower-dimensional enumerations.",
+      "depends_on": []
+    },
+    {
+      "id": "E21",
+      "source_locators": [
+        "ch09:def:entropy-ratio",
+        "ch09:prop:fannes"
+      ],
+      "claim": "Support-relative entropy/KL identity and continuity inequality.",
+      "status": "supported",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Include short self-contained coupling proof and common support; singleton undefined; actual TV versus upper bound distinguished.",
+      "evidence": "Independent correction review approved finite-alphabet statement; source pointer alone is unnecessary for elementary proof.",
+      "depends_on": []
+    },
+    {
+      "id": "E22",
+      "source_locators": [
+        "ch09:sec:delta-levers"
+      ],
+      "claim": "Mixing token law Q with common-support uniform filler contracts TV by rho.",
+      "status": "conditional",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Specify actual filler law and shared alphabet; retain exact mixture and Fisher information denominator. Remove granularity as automatic delta lever.",
+      "evidence": "TV(rho Q+(1-rho)U,U)=rho TV(Q,U); corrected Fisher calculation is model-dependent.",
+      "depends_on": []
+    },
+    {
+      "id": "E23",
+      "source_locators": [
+        "ch09:sec:case-study",
+        "ch11:sec:phf-backend"
+      ],
+      "claim": "20 Newsgroups and library observations support current claims.",
+      "status": "unresolved",
+      "essential_to_minimal_edition": false,
+      "required_disposition": "Either pin exact code/data/configuration/outputs and reproduce, or remove empirical numbers and label example illustrative.",
+      "evidence": "No integrated book reproduction packet or version-specific empirical provenance is yet established.",
+      "depends_on": []
+    },
+    {
+      "id": "E24",
+      "source_locators": [
+        "ch10:thm:joint-recovery"
+      ],
+      "claim": "Known-cell iid histogram estimation has m/xi^2 scale.",
+      "status": "conditional",
+      "essential_to_minimal_edition": false,
+      "required_disposition": "Optional standard background: name confidence/nondegenerate regime and supply source; do not make semantic-recovery claim.",
+      "evidence": "Repaired Ch10 distinguishes unlabeled cells, unknown partition and named meanings.",
+      "depends_on": []
+    },
+    {
+      "id": "E25",
+      "source_locators": [
+        "ch10:sec:compositional-measures",
+        "app-c coincidence row"
+      ],
+      "claim": "Coincidence expression 1-1/2 sum alpha(y)^t applies to current construction.",
+      "status": "unresolved",
+      "essential_to_minimal_edition": false,
+      "required_disposition": "Remove formula from minimal edition unless complete hypothesis test, priors and joint instance law are provided.",
+      "evidence": "Correction explicitly did not reestablish applicability; dangling formula teaches no validated operational consequence.",
+      "depends_on": []
+    },
+    {
+      "id": "E26",
+      "source_locators": [
+        "ch11:sec:phf-backend",
+        "ch11:ex:watchlist-hashset"
+      ],
+      "claim": "MPHF array of valid codewords rejects random nonmembers at epsilon\u224810^-3.",
+      "status": "disproved",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Replace by a complete finite table example with stated fill law, or exact pinned implementation containing a genuine verification/fingerprint mechanism.",
+      "evidence": "Bare slot lookup always returns a stored valid codeword, so output acceptance is one; an MPHF provides no membership test by itself.",
+      "depends_on": []
+    },
+    {
+      "id": "E27",
+      "source_locators": [
+        "ch12:thm:span-output"
+      ],
+      "claim": "Fixed-build query output law is coefficient-law pushforward.",
+      "status": "supported",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Keep proof and exact conditioning. Include small explicit nonuniform-source example to make rank limitation concrete.",
+      "evidence": "Partition by coefficient vector. Uniform row-span law iff fiber masses equal.",
+      "depends_on": []
+    },
+    {
+      "id": "E28",
+      "source_locators": [
+        "ch12:rem:rank-threshold"
+      ],
+      "claim": "Uniform binary subspace projected linearly is uniform on its image.",
+      "status": "conditional",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Keep uniform-source assumption and distinguish built-table span from payload span.",
+      "evidence": "Equal fibers of finite linear maps.",
+      "depends_on": []
+    },
+    {
+      "id": "E29",
+      "source_locators": [
+        "ch12:sec:structural-hiding"
+      ],
+      "claim": "Fixed-profile successor experiment establishes universal/query-unbounded hiding.",
+      "status": "disproved",
+      "essential_to_minimal_edition": false,
+      "required_disposition": "Keep only scoped successor finding if exact source and evidence pin included; omit numerical result otherwise.",
+      "evidence": "Old June claim withdrawn; successor bounded two-profile result and unresolved assignment-moment discrepancy do not establish general hiding.",
+      "depends_on": []
+    },
+    {
+      "id": "E30",
+      "source_locators": [
+        "ch13:rem:designed-orbit"
+      ],
+      "claim": "Payload-XOR recurrence correctly realizes arbitrary lists.",
+      "status": "disproved",
+      "essential_to_minimal_edition": false,
+      "required_disposition": "Retain as counterexample or replace with explicit per-occurrence finite states plus terminal convention and proof.",
+      "evidence": "[a,a,b] causes k2=k0 for every hash; root assigned independent closure repair.",
+      "depends_on": []
+    },
+    {
+      "id": "E31",
+      "source_locators": [
+        "ch13:rem:rekeying-functor"
+      ],
+      "claim": "Rekeying naturally commutes with all operations.",
+      "status": "conditional",
+      "essential_to_minimal_edition": false,
+      "required_disposition": "Restrict to exact compatible finite encodings and commuting target operations; distinguish semantic decoded equality from literal token equality and charge table construction.",
+      "evidence": "Approximate maps and independently chosen output representations do not establish categorical naturality.",
+      "depends_on": []
+    },
+    {
+      "id": "E32",
+      "source_locators": [
+        "ch13:sec:rekeying"
+      ],
+      "claim": "Number of distinct keys bounds rekeying-chain leakage.",
+      "status": "disproved",
+      "essential_to_minimal_edition": false,
+      "required_disposition": "Use explicit joint-key/table experiment; retain correlated-key counterexample or remove generalized bound.",
+      "evidence": "Correction dossier independent review supports two-bit joint recovery witness; independent-key theorem unresolved.",
+      "depends_on": []
+    },
+    {
+      "id": "E33",
+      "source_locators": [
+        "ch13:sec:programs",
+        "ch13:rem:control-flow"
+      ],
+      "claim": "Ciphering necessarily propagates to all siblings and no third control-flow option exists.",
+      "status": "unresolved",
+      "essential_to_minimal_edition": false,
+      "required_disposition": "Scope to declared finite circuit compiler with only encoded interfaces; remove universal necessity. Keep fused function evaluation as one option.",
+      "evidence": "Mixed interfaces, trusted conversion boundaries and other observation models fall outside visible-selector argument.",
+      "depends_on": []
+    },
+    {
+      "id": "E34",
+      "source_locators": [
+        "app-a:sec:bernoulli-axioms"
+      ],
+      "claim": "Element-wise assumptions imply every claimed temporal composition law and general map eta is FNR.",
+      "status": "conditional",
+      "essential_to_minimal_edition": false,
+      "required_disposition": "Replace with independent-channel Kronecker identity only; describe general eta as semantic error, FNR only for defined membership experiment.",
+      "evidence": "Temporal conditional success differs from independent errors across distinct elements.",
+      "depends_on": []
+    },
+    {
+      "id": "E35",
+      "source_locators": [
+        "frontmatter",
+        "references.bib",
+        "app-c:app:proofs"
+      ],
+      "claim": "Companion citations certify claims and identify current implementation.",
+      "status": "unresolved",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Replace stale software/manuscript URLs, June codec status and vague family citations; cite exact versions, date and claim status. Author uses canonical full name.",
+      "evidence": "towell2026cipher points to library; towell2026codec says ACM TOPS; exact monograph DOI absent in prior bounded audit.",
+      "depends_on": []
+    },
+    {
+      "id": "E36",
+      "source_locators": [
+        "ch14:sec:next-program"
+      ],
+      "claim": "A tutorial organizing constructions and limits is a coherent reader contribution.",
+      "status": "expository",
+      "essential_to_minimal_edition": true,
+      "required_disposition": "Lead with reusable method: define semantics, build evaluator, specify observer, compute supported quantities, test failure controls. Keep frontier optional.",
+      "evidence": "Surviving definitions, constructive examples, conditional laws and counterexamples support a complete tutorial without a general secrecy theorem.",
+      "depends_on": []
+    }
+  ]
+}

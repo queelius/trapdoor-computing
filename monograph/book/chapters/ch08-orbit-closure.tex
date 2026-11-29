@@ -1,0 +1,94 @@
+\chapter{Orbit Closure and the Active Adversary}
+\label{ch:orbit-closure}
+Operations can reveal information absent from a token's marginal law. The
+reachable set is useful for describing computation, but its size does not
+bound the information in the full labeled transcript. The June draft's
+contrary inference is withdrawn in this revision.
+
+\section{The Active Adversary}\label{sec:active-adversary}
+Specify a joint experiment before measuring leakage. Let $X$ be the latent
+value, let the secret and public artifact have their specified joint law,
+and let $Z$ contain the observer's prior information, including exposed
+artifacts. Let $V$ contain the entire additional transcript: chosen operation
+names, returned tokens, equality tests, timing or stopping information when
+visible. Residual uncertainty is $H(X\mid V,Z)$. Averaging over a fresh
+secret and conditioning on a fixed published artifact are different laws;
+neither can silently replace the other.
+
+\section{Orbit Closure}\label{sec:orbit-closure-def}
+\begin{definition}[Orbit closure]\label{def:orbit}
+For operations $F=\{\fhat_1,\ldots,\fhat_k\}$ on $\B^n$, the orbit
+$\orbitF(c)$ is the smallest set containing $c$ and closed under every
+operation in $F$. It is the set of tokens reachable by finite compositions.
+\end{definition}
+For finite token spaces this set can be computed by breadth-first expansion.
+It describes possible token values, not all possible observations.
+\begin{theorem}[Monotonicity]\label{thm:monotonicity}
+If $F\subseteq G$, then $\orbitF(c)\subseteq\mathrm{orbit}_G(c)$.
+\end{theorem}
+\begin{proof}
+Every composition of operations from $F$ is also a composition from $G$.
+\end{proof}
+This is a reachability statement. It supplies no secrecy bound by itself.
+
+\section{The Residual-Entropy Bound}\label{sec:residual-entropy}
+\begin{theorem}[Conditional transcript-support bound]\label{thm:orbit-bound}
+Suppose the entire discrete observation $V$, conditional on $Z=z$, has
+support size at most $M(z)$ almost surely, with finite expected log-size.
+Then
+\[
+ H(X\mid V,Z)\ge H(X\mid Z)-\mathbb E[\log_2 M(Z)].
+\]
+\end{theorem}
+\begin{proof}
+$I(X;V\mid Z)\le H(V\mid Z)\le\mathbb E[\log_2 M(Z)]$.
+Subtract this from $H(X\mid Z)$.
+\end{proof}
+For a single observation from a fixed alphabet of size $m$, with no side
+information, this gives $H(X\mid V)\ge H(X)-\log_2m$. Applying it to an
+active transcript requires a bound on that transcript's support. The
+pointwise orbit of the realized token is not such an alphabet. The former
+``equivalent set form'' $\mathrm{conf}\ge1-|\orbitF(c)|/|X|$ is withdrawn;
+it does not follow from the entropy inequality.
+
+\begin{example}[Two reachable tokens disclose three bits]\label{ex:orbit-names}
+Let $X$ be uniform on $\mathrm{GF}(2)^4$, and independently choose a
+uniform secret permutation $P$ of the sixteen strings. Put $C=P(X)$ and
+expose $F_j=P f_jP^{-1}$ for $j=1,2,3$, where
+\[
+ f_j(x)=x\mathbin{\oplus}(x_j e_0).
+\]
+Here $e_0$ toggles coordinate zero. Each $f_j$ is a permutation, because
+$x_j$ is unchanged and a second application restores $x$. The operations
+are exact, total, and preserve a uniform input law. Every reachable set is
+contained in $\{P(x),P(x\oplus e_0)\}$, hence has size at most two.
+Nevertheless, the labeled test $[F_j(C)\ne C]$ equals $x_j$. Three tests
+reveal three independent bits, so residual entropy is at most one bit.
+The withdrawn orbit inference would assert at least $4-\log_2 2=3$ bits.
+$C$ alone is independent of $X$ after averaging over $P$; the observer's
+operations and equality tests supply the additional channel. Conditioning
+on exposed tables may reveal further information and cannot rescue the
+unconditional inference.
+\end{example}
+
+\begin{remark}[Marginal and active observations]\label{rem:active-vs-marginal}
+Marginal flatness and active leakage answer different questions. Neither
+small $\delta$ nor a small reachable set bounds a full labeled transcript.
+A valid active bound needs its observation model and its own argument.
+\end{remark}
+
+\section{Typed Composition Chains}\label{sec:typed-chains}
+A typed chain supplies further observable operations and intermediate
+values. Its leakage must be analyzed jointly, including artifact
+correlations and repeated observations. Reachability monotonicity remains
+valid; the June claims of a general residual-entropy guarantee and automatic
+latent joint recovery do not follow from it. Chapter~\ref{ch:compositional-scale}
+separates observable histogram estimation from recovery of semantic labels.
+
+\section{Notes and Provenance}\label{sec:ch8-notes}
+The orbit definition and monotonicity come from the algebraic-cipher-types
+work \cite{towell2026algebraic}. The conditional support lemma above is an
+elementary entropy argument, not a new privacy theorem. The dated correction
+note records the source dossier. The label \texttt{thm:orbit-bound} is
+retained for cross-reference continuity, but its old full-view interpretation
+and numerical example have been withdrawn.

@@ -1,0 +1,675 @@
+                The Fast Loaded Dice Roller: A Near-Optimal
+             Exact Sampler for Discrete Probability Distributions
+
+
+
+     Feras A. Saad               Cameron E. Freer               Martin C. Rinard              Vikash K. Mansinghka
+      MIT EECS                      MIT BCS                        MIT EECS                          MIT BCS
+
+
+                      Abstract                                of random bits consumed from the source, uses be-
+                                                              tween H(p)
+                                                                       Pn and H(p) + 2 bits in expectation, where
+                                                              H(p) := i=1 pi log(1/pi ) is the Shannon entropy of p.
+    This paper introduces a new algorithm for
+                                                              This entropy-optimal sampler is obtained by building
+    the fundamental problem of generating a ran-
+                                                              a decision tree using the binary expansions of the pi .
+    dom integer from a discrete probability dis-
+    tribution using a source of independent and               Despite the fact that the Knuth and Yao algorithm
+    unbiased random coin flips. We prove that                 provides the most time-efficient sampler for any prob-
+    this algorithm, which we call the Fast Loaded             ability distribution, this paper shows that its construc-
+    Dice Roller (FLDR), is highly efficient in                tion can require exponentially larger space than the
+    both space and time: (i) the size of the sam-             number of bits needed to encode the input instance p
+    pler is guaranteed to be linear in the number             and may thus be infeasible to construct in practice. In
+    of bits needed to encode the input distribu-              light of this negative result, we aim to develop a sam-
+    tion; and (ii) the expected number of bits of             pling algorithm whose entropy consumption is close to
+    entropy it consumes per sample is at most                 the optimal rate and whose space scales polynomially.
+    6 bits more than the information-theoreti-
+                                                              This paper presents a new sampling algorithm where,
+    cally optimal rate. We present fast imple-
+                                                              instead of using an entropy-optimal sampler to simu-
+    mentations of the linear-time preprocessing
+                                                              late (p1 , . . . , pn ) directly, we define a proposal distribu-
+    and near-optimal sampling algorithms using
+                                                              tion (q1 , . . . , qn , qn+1 ) on an extended domain whose
+    unsigned integer arithmetic. Empirical eval-
+                                                              probabilities qi are dyadic rationals that are “close”
+    uations on a broad set of probability distribu-
+                                                              to the probabilities pi and then simulate the proposal
+    tions establish that FLDR is 2x–10x faster in
+                                                              with an entropy-optimal sampler followed by an ac-
+    both preprocessing and sampling than multi-
+                                                              cept/reject step. We prove that this sampling al-
+    ple baseline algorithms, including the widely-
+                                                              gorithm, which we call the Fast Loaded Dice Roller
+    used alias and interval samplers. It also uses
+                                                              (FLDR), is efficient in both space and time: its size
+    up to 10000x less space than the information-
+                                                              scales linearly in the number of bits needed to encode
+    theoretically optimal sampler, at the expense
+                                                              the input instance p and it consumes between H(p)
+    of less than 1.5x runtime overhead.
+                                                              and H(p) + 6 bits in expectation, which is near the op-
+                                                              timal rate and does not require exponential memory.
+1    INTRODUCTION                                             We present an implementation of FLDR using fast in-
+                                                              teger arithmetic and show empirically that it is 2x–10x
+The problem of generating a discrete random vari-             faster than several exact baseline samplers, and uses
+able is as follows: given a probability distribution          up to 10000x less space than the entropy-optimal sam-
+p := (p1 , . . . , pn ) and access to a random source         pler of Knuth and Yao. To the best of our knowledge,
+that outputs an independent stream of fair bits, re-          this paper presents the first theoretical characteriza-
+turn integer i with probability pi . A classic theo-          tion and practical implementation of using entropy-
+rem from Knuth and Yao (1976) states that the most            optimal proposal distributions for accept-reject sam-
+efficient sampler, in terms of the expected number            pling, as well as benchmark measurements that high-
+                                                              light the space and runtime benefits of FLDR over
+Proceedings of the 23rd International Conference on Artifi-   multiple existing exact sampling algorithms. A proto-
+cial Intelligence and Statistics (AISTATS) 2020, Palermo,     type implementation in C is released with the paper.
+Italy. PMLR: Volume 108. Copyright 2020 by the au-
+thor(s).                                                      The remainder of this paper is structured as follows.
+    The Fast Loaded Dice Roller: A Near-Optimal Exact Sampler for Discrete Probability Distributions
+
+
+Section 2 formally introduces the random bit model          discrete Gaussian (Folláth, 2014), geometric (Bring-
+of computation for studying the sampling algorithms         mann and Panagiotou, 2017), random graph (Blanca
+used throughout the paper. Section 3 establishes the        and Mihail, 2012), and general categorical (Knuth and
+worst-case exponential space of the entropy-optimal         Yao, 1976; Uyematsu and Li, 2003) distributions. The
+Knuth and Yao sampler. Section 4 presents a system-         model has also been generalized to the setting of us-
+atic study of the space–time complexity of three com-       ing a biased or non-i.i.d. source of coin flips for sam-
+mon baseline rejection algorithms. Section 5 presents       pling (von Neumann, 1951; Elias, 1972; Blum, 1986;
+FLDR and establishes its linear memory and near-            Roche, 1991; Peres, 1992; Abrahams, 1996; Pae and
+optimal entropy consumption. Section 6 presents mea-        Loui, 2006; Kozen and Soloviev, 2018).
+surements of the preprocessing time, sampling time,
+and memory consumption of FLDR and demonstrates             Problem Formulation Given a list (a1 , . . . , an ) of
+improvements over existing exact samplers.                  n positive integers which sum to m and access to a
+                                                            stream of independent fair bits (i.e., Flip), sample in-
+                                                            teger i with probability ai /m (i = 1, . . . , n).
+2     PRELIMINARIES
+                                                            Designing algorithms and data structures for this
+Algebraic model Many algorithms for sampling                problem of “dice rolling” has received widespread at-
+discrete random variables (Walker, 1977; Vose, 1991;        tention in the computer science literature; see Schwarz
+Smith, 2002; Bringmann and Panagiotou, 2017) oper-          (2011) for a survey. We next describe a framework for
+ate in a model of computation where the space–time          describing the computational behavior of any sampling
+complexity of both preprocessing and sampling are an-       algorithm implemented in the random bit model.
+alyzed assuming a real RAM model (Blum et al., 1998)
+(i.e., storing and arithmetically manipulating infinitely   Discrete distribution generating trees Knuth
+precise numbers can be done in constant time (De-           and Yao (1976) present a computational framework for
+vroye, 1986, Assumptions I, III)). Algorithms in this       expressing any sampling algorithm in the random bit
+model apply a sequence of transformations to a uni-         model in terms of a (possibly infinite) rooted binary
+form random variable U ∈ [0, 1], which forms the ba-        tree T , called a discrete distribution generating (DDG)
+sic unit of randomness (Devroye, 1986, Assumption           tree, which has the following properties: (i) each inter-
+II). While often useful in practice, this model does        nal node has exactly two children (i.e., T is full); and
+not permit a rigorous study of either the complex-          (ii) each leaf node is labeled with one outcome from the
+ity, entropy consumption, or sampling error of differ-      set {1, 2, . . . , n}. The algorithm is as follows: starting
+ent samplers. More specifically, real RAM sampling          at the root, obtain a random bit B ∼ Flip. Proceed
+algorithms typically generate random variates which         to the left child if B = 0 and proceed to the right child
+are only approximately distributed according to the         if B = 1. If the child node is a leaf, return the label
+target distribution when implemented on physically-         assigned to that leaf and halt. Otherwise, draw a new
+existing machines due to limited numerical precision,       random bit B and repeat the process. For any node
+e.g., IEEE double-precision floating-point (Bringmann       x ∈ T , let l(x) denote its label and d(x) its level (by
+and Friedrich, 2013). This sampling error is challeng-      convention, the root is at level 0 and all internal nodes
+ing to quantify in practice (Devroye, 1982; Monahan,        are labeled 0). Since Flip returns fair bits, the output
+1985). In addition, the real RAM model does not ac-         probability distribution (p1 , . . . , pn ) is
+count for the complexity of drawing and manipulating                                      X
+                                                             pi := P[T returns i] =             2−d(x) (i = 1, . . . , n).
+the random variable U from the underlying source (a
+                                                                                      x | l(x)=i
+single uniform random variate has the same amount
+of entropy as countably infinitely many such variates)      The number of coin flips LT used when simulating T
+and thus ignores a key design constraint for samplers.      is, in expectation, the average depth of the leaves, i.e.,
+                                                                                      X
+                                                                          E[LT ] =         d(x)2−d(x) .
+Random bit model This paper focuses on exact
+                                                                                     x | l(x)>0
+sampling (i.e., with zero sampling error) in a word
+RAM model of computation where the basic unit of            The operators P and E are defined over the sequence
+randomness is an independent, unbiased bit B ∈ {0, 1}       b ∈ {0, 1}∞ of bits from the random source, finitely
+returned from a primitive operation Flip. The ran-          many of which are consumed during a halting execu-
+dom bit model is widely used, both in information           tion (which occurs with probability one). The follow-
+theory (Han and Verdú, 1993) and in formal descrip-        ing classic theorem establishes tight bounds on the
+tions of sampling algorithms for discrete distributions     minimal expected number of bits consumed by any
+that use finite precision arithmetic and random fair        sampling algorithm for a given distribution p, and pro-
+bits. Examples include the uniform (Lumbroso, 2013),        vides an explicit construction of an optimal DDG tree.
+                   Feras A. Saad, Cameron E. Freer, Martin C. Rinard, Vikash K. Mansinghka
+
+
+Theorem 2.1 (Knuth and Yao (1976)). Let p :=                  In this paper, we do not consider distributions with
+(p1 , . . . , pn ), where n > 1. Any sampling algorithm       irrational entries, as their DDG trees are infinite and
+with DDG tree T and output distribution p whose ex-           cannot be finitely encoded. Thm. 2.1 settles the prob-
+pected number of input bits is minimal (among all             lem of constructing the most “efficient” sampler for a
+trees T 0 whose output distribution equals p) satisfies       target distribution, when efficiency is measured by the
+H(p) ≤ E[LT ] < H(p) + 2. These bounds are the                expected number of bits consumed.
+tightest possible. In addition, T contains exactly 1 leaf
+                                                              However, designing an entropy-efficient sampler that
+node labeled i at level j if and only if pij = 1, where
+                                                              is also space-efficient remains an open problem. In
+(0.pi1 pi2 . . . )2 denotes the binary expansion of each pi
+                                                              particular, as we show in Section 3, the size of the
+(which ends in 0̄ whenever pi is dyadic).
+                                                              optimal DDG tree T is exponentially larger than the
+We now present examples of DDG trees.                         number of bits needed to encode p and is therefore of-
+                                                              ten infeasible to construct in practice. Knuth and Yao
+Example 2.2. Let p := (1/2, 1/4, 1/4). By Thm. 2.1,           (1976) allude to this issue, saying “most of the algo-
+an entropy-optimal DDG tree for p can be constructed          rithms which achieve these optimum bounds are very
+directly from the binary expansions of the pi , where         complex, requiring a tremendous amount of space”.
+pij corresponds to the jth bit in the binary expan-
+sion of pi (i = 1, 2, 3; j ≥ 0). Since p1 = (0.10)2
+and p2 = p3 = (0.01)2 are all dyadic, the entropy-
+                                                              3    COMPLEXITY OF ENTROPY-
+optimal tree has three levels, and the sampler always              OPTIMAL SAMPLING
+halts after consuming at most 2 bits. Also shown is
+an entropy-suboptimal tree for p, which always halts          This section recounts background results from Saad
+after consuming at most 3 bits.                               et al. (2020, Section 3) about the class of entropy-
+                                                              optimal samplers given in Thm. 2.1. These results
+                                                              establish the worst-case exponential space of entropy-
+                                                              sampling and formally motivate the need for space-
+                       1            1          1              efficient and near-optimal samplers developed in Sec-
+             3 2                        2 3        3 2        tion 5. For completeness, the proofs are presented in
+     Optimal DDG tree              Suboptimal DDG tree        Appendix A.
+                                                              For entropy-optimal DDG trees that have depth k ≥ 1
+Example 2.3. Let p := (3/10, 7/10). Although p1               (Definition 2.4), the output probabilities are described
+and p2 have infinite binary expansions, they are ra-          by a fixed-point k-bit number. The fixed-point k-
+tional numbers which can be encoded using a finite            bit numbers x are those such that for some inte-
+prefix and a bar atop a finite repeating suffix; i.e.,        ger l satisfying 0 ≤ l ≤ k, there is an element
+p1 = (0.01001)2 , p2 = (0.10110)2 . While any DDG             (x1 , . . . , xk ) ∈ {0, 1}l × {0, 1}k−l , where the first l
+tree for p has infinitely many levels, it can be finitely     bits correspond to a finite prefix and the final k − l
+encoded by using back-edges (shown in red). The               bits correspond to an infinitely repeating suffix, i.e.,
+entropy-optimal tree has five levels and a back-edge          x = (0.x1 . . . xl xl+1 . . . xk )2 . Write Bkl for the set of
+from level 4 to level 1, corresponding to the binary ex-      rationals in [0, 1] describable in this way.
+pansions of the pi , where the suffixes have four digits      Proposition 3.1. For integers k and l with 0 ≤ l ≤ k,
+and prefixes have one digit.                                  define Zkl := 2k − 2l 1l<k . Then
+                                                                                                                   
+                                                                                    0   1          Zkl − 1 Zkl
+                                                                        Bkl =         ,    ,...,          ,     1l<k .
+                                                                                   Zkl Zkl          Zkl     Zkl
+                               2
+                           1
+                   2                                 2        The next result establishes that the number systems
+              2                                2 1            Bkl (k ∈ N, 0 ≤ l ≤ k) from Prop. 3.1 describe the out-
+         1                                 2                  put probabilities of optimal DDG trees with depth-k.
+     Optimal DDG tree               Suboptimal DDG tree       Theorem 3.2. Let T be an entropy-optimal DDG tree
+                                                              with a non-degenerate output distribution (pi )ni=1 for
+Definition 2.4 (Depth of a DDG tree). Let T be                n > 1. The depth of T is the smallest integer k such
+a DDG tree over {1, . . . , n} with output distribution       that there exists an integer l ∈ {0, . . . , k} for which all
+(p1 , . . . , pn ), where each pi ∈ Q. We say that T has      the pi are integer multiples of 1/Zkl (hence in Bkl ).
+depth k if the longest path from the root node to any         Corollary 3.3. Every back-edge in an entropy-
+leaf node in the shortest finite tree encoding of T (using    optimal depth-k DDG tree originates at level k − 1 and
+back-edges, as in Example 2.2) consists of k edges.           ends at the same level l, where 0 ≤ l < k − 1.
+    The Fast Loaded Dice Roller: A Near-Optimal Exact Sampler for Discrete Probability Distributions
+
+
+The next result, Thm. 3.4, implies that an entropy-               (i = 1, . . . , n). Alg. 1 presents an implementation
+optimal DDG tree for a coin with weight 1/m has                   where (i) simulating the uniform proposal (line 3), and
+depth at most m − 1. Thm. 3.5 shows that this bound               (ii) accepting/rejecting the proposed sample (line 4),
+is tight for many m, and Rem. 3.6 notes that it is likely         are both achieved using the two entropy-optimal sam-
+tight for infinitely many m.                                      plers in Lumbroso (2013) for uniform and Bernoulli
+                                                                  generation. The only extra storage needed by Alg. 1
+Theorem 3.4. Suppose     Pn p is defined by pi = ai /m            is in computing the maximum D during preprocessing
+(i = 1, . . . , n), where i=1 ai = m. The depth of any
+entropy-optimal sampler for p is at most m − 1.                   (line 1). For runtime, A = nD trials occur on average;
+                                                                  each trial uses log n bits for sampling Uniform(n) and
+Theorem 3.5. Let p be as in Thm. 3.4. If m is prime               2 bits for sampling Bernoulli(ai /D) on average. The
+and 2 is a primitive root modulo m, then the depth of             entropy is therefore order n(m − n) log n ≥ n log n 
+an entropy-optimal DDG tree for p is m − 1.                       log n bits. Thus, despite its excellent space and pre-
+Remark 3.6. The bound in Thm. 3.4 is likely the tight-            processing characteristics, the method can be expo-
+est possible for infinitely many m. Assuming Artin’s              nentially wasteful of bits.
+conjecture, there are infinitely many primes m for
+which 2 is a primitive root, which by Thm. 3.5 im-                Algorithm 1 Rejection sampler (uniform)
+plies any entropy-optimal DDG tree has depth m.                       // PREPROCESS
+                                                                   1: Let D ← max(a1 , . . . , an );
+Holding n fixed, the tight upper bound m on the depth                 // SAMPLE
+of an entropy-optimal DDG tree for any distribution                2: while true do
+having an entry 1/m is thus exponentially larger (in               3:    i ∼ FastDiceRoller(n); (Lumbroso (2013, p. 4))
+m) than the n log(m) bits needed to encode the input               4:    x ∼ Bernoulli(ai , D); (Lumbroso (2013, p. 21))
+instance (each of a1 , . . . , an requires a word of size at       5:    if (x = 1) then return i;
+least log(m) bits). Fig. 2 shows a plot of the scaling
+characteristics from Thm. 3.4 and provides evidence
+for the tightness conjectured in Rem. 3.6.                        Dyadic Proposal Consider the following proposal
+                                                                  distribution. Let k ∈ N be such that 2k−1 < m ≤ 2k
+                                                                  (i.e., k − 1 < log(m) ≤ k so that k = dlog me) and set
+4     REJECTION SAMPLING
+                                                                             q := (a1 /2k , . . . , an /2k , 1 − m/2k ).     (1)
+We now present several alternative algorithms for ex-
+                                                                  The tightest rejection bound A = 2k /m, since pi =
+act sampling based on the rejection method (Devroye,
+                                                                  ai /m = (2k /m)ai /2k = Aqi (i = 1, . . . , n) and pn+1 =
+1986, II.3), which lead to the Fast Loaded Dice Roller
+                                                                  0 ≤ (2k − m)/2k = qn+1 . Thus, i is always accepted
+presented in Section 5. Rejection sampling operates
+                                                                  when 1 ≤ i ≤ n and always rejected when i = n + 1.
+as follows: given a target distribution p := (p1 , . . . , pn )
+and proposal distribution q := (q1 , . . . , ql ) (with n ≤ l),   Lookup-table Implementation. Devroye (1986) imple-
+first find a rejection bound A > 0 such that pi ≤ Aqi             ments the rejection sampler with proposal Eq. (1) us-
+(i = 1, . . . , n). Next, sample Y ∼ q and flip a coin            ing a length-m lookup table T , which has exactly ai
+with weight pY /(AqY ) (where pn+1 = . . . = pl = 0): if          elements labeled i (i = 1, . . . , n), shown in Alg. 2.
+the outcome is heads accept Y , otherwise repeat. The             The sampler draws k random bits (b1 , . . . , bk ), forms
+                                                                                     Pk
+probability of halting in any given round is:                     an integer W :=       i=1 bi 2
+                                                                                                i−1
+                                                                                                    , and returns T [W ] if
+                           X  n                               0 ≤ W < m or repeats if m ≤ W ≤ 2k −1. For fixed n,
+                    pY                                            the m log m space required by T is exponentially larger
+  Pr Bernoulli            =1 =        pi /(Aqi ) qi = 1/A.
+                    AqY          i=1                              (in m) than the n log m bits needed to encode the in-
+                                                                  put. Further, the number of bits per trial is always k,
+The number of trials thus follows a geometric distri-             so k2k /m ≥ k ≈ log m bits are used on average, which
+bution with rate 1/A, whose mean is A. We next re-                (whenever n  m) can be much higher than the opti-
+view common implementations of random-bit rejection               mal rate, which is at most H(p) + 2 ≤ log n + 2.
+samplers and their space–time characteristics. All al-
+gorithms take n positive integers (a1 , . . . , an ) and the      Algorithm 2 Rejection sampler (dyadic + lookup table)
+sum m as input, and return i with probability ai /m.
+                                                                      // PREPROCESS
+                                                                   1: Let k ← dlog me;
+Uniform Proposal Consider the uniform proposal                     2: Make size-m table T with ai entries i (i = 1, . . . , n);
+distribution q := (1/n, . . . , 1/n). Set D := maxi (ai )             // SAMPLE
+and set A := Dn/m, which gives a tight rejection                   3: while true do
+                                                                   4:    Draw k bits, forming integer W ∈ {0, . . . , 2k−1 };
+bound since pi ≤ maxi (pi ) = D/m = (Dn/m)(1/n) =
+                                                                   5:    if (W < m) then return T [W ];
+Aqi , so that i is accepted with probability ai /D
+                 Feras A. Saad, Cameron E. Freer, Martin C. Rinard, Vikash K. Mansinghka
+
+
+Binary Search Implementation. The exponential mem-               Theorem 5.1. The DDG tree T of FLDR in Alg. 4
+ory of the lookup table in Alg. 2 can be eliminated              has at most 2(n + 1)dlog me nodes.
+by inversion sampling the proposal Eq. (1) using bi-
+nary search on the cumulative frequencies, as shown              Proof. Suppose the DDG tree Tq of the entropy-
+in Alg. 3. This algorithm consumes the same num-                 optimal sampler for q in Step 2 of Alg. 4 has N total
+ber of bits k as Alg. 2. Its exponential improvement             nodes, s < N leaf nodes, and depth k. Since Tq is a
+in space from m log m to n log m introduces a loga-              full binary tree it has N − 1 edges. Moreover, the root
+rithmic runtime factor the inner loop of the sampler,            has degree two, the s leaves have degree one, and the
+i.e., line 5 of Alg. 3 sometimes uses Ω(log n) time as           N − s − 1 internal nodes have degree three. Equating
+opposed to the constant indexing time from line 5 of             the degrees and solving 2(N −1) = 2+s+3(N − s − 1)
+Alg. 2, representing a typical space–runtime tradeoff.           gives N = 2s − 1. Next, since q is a dyadic distribu-
+                                                                 tion over {1, . . . , n+1} with base dlog me, Tq has depth
+Algorithm 3 Rejection sampler (dyadic + binary search)           k = dlog me (Thm. 3.2). From the entropy-optimality
+    // PREPROCESS                                                of the depth-k tree Tq over {1, . . . , n + 1}, we have
+ 1: Let k ← dlog me;                                             s ≤ (n + 1)k, since each of the k levels has at most 1
+ 2: Define array T , where T [j] := ji=1 ai (j = 1, . . . , n)
+                                   P
+                                                                 leaf node labeled i (i = 1, . . . , n + 1) (Thm. 2.1). Thus
+    // SAMPLE
+                                                                 N = 2s − 1 ≤ 2(n + 1)k − 1 ≤ 2(n + 1)dlog me. Finally,
+ 3: while true do
+ 4:    Draw k bits, forming integer W ∈ {0, . . . , 2k−1 };      the DDG tree T of FLDR is identical to Tq , except for
+ 5:    if (W < m) then return min{j | W < T [j]};                additional back-edges from each leaf node labeled n+1
+                                                                 to the root (i.e., the rejection branch when X = n + 1
+                                                                 in Step 3).
+5      FAST LOADED DICE ROLLER
+                                                                 Theorem 5.2. The DDG tree T of FLDR in Alg. 4
+                                                                 satisfies
+Section 4 shows that for rejection sampling using the
+dyadic proposal Eq. (1), a lookup table requires expo-                            0 ≤ E[LT ] − H(p) < 6.                (2)
+nential memory and constant lookup time, whereas bi-
+nary search uses linear memory but log n lookup time.
+Moreover, these methods use k bits/sample, which is              Proof. Let Tq be an entropy-optimal DDG tree for
+highly wasteful for low-entropy distributions. The key           the proposal distribution q defined in Step 1, so that
+idea of the Fast Loaded Dice Roller (FLDR) presented             E[LTq ] = H(q) + tq for some tq satisfying 0 ≤ tq < 2
+in this section is to eliminate these memory, runtime,           (by Thm. 2.1). Since the expected number of trials
+and entropy inefficiencies by simulating the proposal            of Alg. 4 is 2k /m and the number of trials is inde-
+distribution q using an entropy-optimal sampler.                 pendent of the bits consumed in each round, we have
+                                                                 E[LT ] = (2k /m)E[LTq ].
+Algorithm 4 Fast Loaded Dice Roller (sketch)                     If m = 2k then p = q, and we have E[LT ] − H(p) = tq ,
+                                                                 so Eq. (2) holds. Now suppose m < 2k . Then
+    1. Let k := dlog me and define the proposal distribution
+       q := (a1 /2k , . . . , an /2k , 1 − m/2k ).                 E[LT ] − H(p)
+    2. Simulate X ∼ q, using an entropy-optimal sampler as
+       described in Thm. 2.1.                                       = (2k /m)(H(q) + tq ) − H(p)
+    3. If X ≤ n, then return X, else go to Step 2.                  = (2k /m)H(q) − H(p) + 2k tq /m
+                                                                            Pn
+                                                                    = 2k /m i=1 ai /2k log(2k /ai )
+                                                                               + (2k − m)/2k log(2k /(2k − m))
+                                                                                                                  
+                                                                       Pn
+                                                                      − i=1 ai /m log(m/ai ) + 2k tq /m
+                        4                                             Pn
+                    4                                4                                k
+                                                                    =  i=1 ai /m[log(2 /ai ) − log(m/ai )]
+                1
+            1                                   1                      + (2k − m)/m log(2k /(2k − m)) + 2k tq /m
+     (a) Optimal DDG tree            (b) FLDR DDG tree              = log(2k /m) + (2k − m)/m log(2k /(2k − m))         (3)
+                                                                           k
+Figure 1: Comparison of DDG trees for p = (1/5, 4/5).                  + 2 tq /m.
+
+                                                                 We now bound Eq. (3) under our restriction 2k−1 <
+Fig. 1 shows a comparison of an entropy-optimal DDG              m < 2k . All three terms are monotonically decreasing
+tree and a FLDR DDG tree. We next establish the                  in m ∈ {2k−1 , . . . , 2k −1}, hence maximized when m =
+linear space and near-optimal entropy of Alg. 4.                 2k−1 +1, achieving a value less than that for m = 2k−1 .
+  The Fast Loaded Dice Roller: A Near-Optimal Exact Sampler for Discrete Probability Distributions
+
+
+Hence the first term is less than log(2k /2k−1 ) = 1, the
+second term less than
+
+  (2k − 2k−1 )           2k
+                                         k 
+                                             2
+        k−1
+               log    k     k−1
+                                    = log    k−1
+                                                   = 1,
+      2              2 − (2     )          2
+
+and the third term less than 2tq < 4. All three terms
+are positive, thus establishing bound Eq. (2).
+
+
+Thms. 5.1 and 5.2 together imply that Alg. 4 uses
+O(n log m) space on a size n log m input instance and
+guarantees an entropy gap of at most 6 bits sample, for       Figure 2: Depth of DDG tree for a distribution having an
+any target distribution p. Fig. 2 compares the asymp-         entry 1/m, using the Knuth and Yao entropy-optimal sam-
+                                                              pler (black) and FLDR (red) for m = 3, . . . , 105 (computed
+totic scaling of the size of the FLDR DDG tree from           analytically). The y-axis is on a logarithmic scale: the
+Thm. 5.1 with that of the entropy-optimal sampler,            entropy-optimal sampler scales exponentially (Thm. 3.5)
+and Fig. 3 decomposes the entropy gap from Thm. 5.2           and FLDR scales linearly (Thm. 5.1).
+according to the three terms in Eq. (3).
+Alg. 5 provides one of many possible implementations
+
+
+
+                                                                  FLDR Entropy Gap (Upper Bound)
+                                                                                                   6     Eq (3); Total
+of FLDR (sketched in Alg. 4) that uses unsigned in-                                                      Eq (3), Term 3
+                                                                                                   5
+teger arithmetic to preprocess and sample an encod-                                                      Eq (3), Term 2
+ing of the underlying DDG tree. This algorithm uses                                                4     Eq (3), Term 1
+
+two data structures to eliminate the O(n) inner-loop                                               3
+of the DDG tree sampler in Roy et al. (2013, Alg. 1)
+                                                                                                   2
+(at the expense of more memory), where array h stores
+the number of leaf nodes at each level and matrix H                                                1
+
+stores their labels in increasing order. (A sparse ma-                                             0
+trix can often be used for H, as most of its entries are                                                       21    22    23     24     25     26     27   28   29   210
+zero.) Alternative DDG tree preprocessing and sam-                                                                  Sum of Integers in Input Instance (m)
+
+pling algorithms that operate on an explicit tree data        Figure 3: Plot of the three terms in Eq. (3) in the entropy
+structure can be found in Saad et al. (2020, Section 5).      gap (y-axis) from Thm. 5.2, for varying m (x-axis).
+
+
+Algorithm 5 Implementation of the Fast Loaded Dice            6                                        EMPIRICAL EVALUATION
+Roller using unsigned integer arithmetic
+Input: Positive integers (a1 , . . . , an ), m := n
+                                                 P
+                                                   i=1 ai .   We next empirically evaluate the memory, runtime,
+Output: Random integer i with probability ai /m.              preprocessing, and entropy properties of the Fast
+    // PREPROCESS
+ 1: k ← dlog(m)e;                                             Loaded Dice Roller from Section 5 and compare them
+ 2: an+1 ← 2k − m;                                            to the following six baseline algorithms which, like
+ 3: initialize h int[k];                                      FLDR, all produce exact samples from the target dis-
+ 4: initialize H int[n + 1][k];                               tribution and operate in the random bit model:
+ 5: for j = 0, . . . , k − 1 do
+ 6:    d ← 0;                                                  (i) entropy-optimal sampler (Knuth and Yao, 1976),
+ 7:    for i = 1, . . . , n + 1 do
+ 8:        bool w ← (ai >> (k − 1) − j)) & 1;                      using a variant of Alg. 5 (lines 13–21);
+ 9:        h[j] ← h[j] + w;                                   (ii) rejection sampler with uniform proposal (Alg. 1);
+10:        if w then
+11:            H[d, j] ← i;                                   (iii) rejection sampler with dyadic proposal (Devroye,
+12:            d ← d + 1;                                           1986), using a lookup table (Alg. 2);
+    // SAMPLE                                                 (iv) rejection sampler with dyadic proposal (Devroye,
+13: d ← 0, c ← 0;                                                  1986), using binary search (Alg. 3);
+14: while true do
+15:    b ∼ Flip();                                            (v) exact interval sampler (Han and Hoshi, 1997), us-
+16:    d ← 2 · d + (1 − b);                                       ing Alg. 1 of Devroye and Gravel (2015);
+17:    if d < h[c] then
+18:        if H[d, c] ≤ n then                                (vi) exact alias sampler (Walker, 1977), using entropy-
+19:            return H[d, c];                                     optimal uniform and Bernoulli sampling (Lum-
+20:        else {d ← 0; c ← 0;}                                    broso, 2013) and the one-table implementa-
+21:    else {d ← d − h[c]; c ← c + 1;}                             tion (Vose, 1991).
+                                        Feras A. Saad, Cameron E. Freer, Martin C. Rinard, Vikash K. Mansinghka
+
+
+                                                                                                                                                2−16
+
+
+
+
+                                                                                                         Sampler Runtime (Seconds per Sample)
+                          222                                                                                                                              Rejection Sampler (Uniform)
+                          221      Entropy-Optimal Sampler                                                                                      2−17       Exact Interval Sampler
+ Sampler Memory (Bytes)
+                          220                                                                                                                              Rejection Sampler (Dyadic; Binary Search)
+                                                                                                                                                2−18       Rejection Sampler (Dyadic; Lookup Table)
+                          219                  Rejection Sampler                                                                                           Exact Alias Sampler
+                                                                                                                                                2−19       Fast Loaded Dice Roller (FLDR)
+                          218              (Dyadic; Lookup Table)
+                                                                                                                                                           Entropy-Optimal Sampler
+                          217                                                                                                                   2−20
+                                Fast Loaded Dice
+                          216                                                                                                                   2−21
+                                  Roller (FLDR)
+                          215                           Exact
+                                                    Alias Sampler      Exact                                                                    2−22
+                          214
+                          213                                    Interval Sampler                                                               2−23
+                          212
+                                       Rejection Sampler                                                                                        2−24
+                          211                                                Rejection Sampler
+                                   (Dyadic; Binary Search)                                                                                      2−25
+                          210                                                    (Uniform)
+                           29                                                                                                                   2−26
+                              −26    −25     −24    −23     −22   −21    −20     −19
+                            2      2       2      2       2     2      2       2      2−18 2−17   2−16                                                 0     1     2      3     4         5   6   7    8   9   10
+                                       Sampler Runtime (Seconds per Sample)                                                                                            Entropy of Target Distribution
+                                                           (a)                                                                                                                      (b)
+Figure 4: Comparison of memory and runtime performance for sampling 500 random frequency distributions over n = 1000
+dimensions with sum m = 40000, using FLDR and six baseline exact samplers. (a) shows a scatter plot of the sampler
+runtime (x-axis; seconds per sample) versus sampler memory (y-axis; bytes); and (b) shows how the sampler runtime
+varies with the entropy of the target distribution, for each method and each of the 500 distributions.
+
+
+All algorithms were implemented in C and compiled                                                                 FLDR, since it draws a constant k = 16 bits/sample
+with gcc level 3 optimizations, using Ubuntu 16.04 on                                                             and uses a large size-m table—the memory improve-
+AMD Opteron 6376 1.4GHz processors.1                                                                              ment of FLDR again grows at an exponential rate as
+                                                                                                                  m increases. The binary search rejection sampler (red)
+6.1                         Sampler Memory and Runtime                                                            uses up to 32x less than FLDR since it only stores run-
+                                                                                                                  ning sums, but has up to 16x slower runtime due to the
+We defined 100 frequency distributions (a1 , . . . , an )                                                         cost of binary search—this runtime factor grows at a
+over n = 100 dimensions which sum to m = 40000,                                                                   logarithmic rate as n increases. Rejection sampling
+randomly chosen with entropies equally spaced from                                                                with a uniform proposal (pink) performs poorly at
+0.034 to 6.64 ≈ log 100 bits. For each sampling al-                                                               low-entropy distributions (many rejections) and mod-
+gorithm and each distribution, we measured (i) the                                                                erately at higher entropies where the target distribu-
+size of the data structure created during preprocess-                                                             tion is more uniform.
+ing; and (ii) the wall-clock time taken to generate one                                                           It is worthwhile to note that the Han and Hoshi in-
+million random samples. Fig. 4a shows a scatter plot                                                              terval sampler (orange) has a tighter theoretical up-
+of the sampler memory (y-axis, in bytes) and sampler                                                              per bound on entropy gap than FLDR (3 bits versus
+runtime (x-axis, in seconds per sample) for each al-                                                              6 bits). However, FLDR is up to 16x faster in our
+gorithm and for each of the 100 distributions in the                                                              experiments, since we can directly simulate the un-
+benchmark set, and Fig. 4b shows a scatter plot of the                                                            derlying DDG tree using Alg. 5. In contrast, imple-
+sampler runtime (y-axis, in seconds per sample) with                                                              mentations of the interval sampler in the literature for
+the entropy of that target distribution (x-axis, in bits).                                                        unbiased sources do not sample the underlying DDG
+The runtime of FLDR (purple) most closely follows the                                                             tree, instead using expensive integer divisions and bi-
+runtime of the optimal sampler (green), while using up                                                            nary search in the main sampling loop (Han and Hoshi,
+to 16000x less memory—the memory improvement of                                                                   1997; Uyematsu and Li, 2003; Devroye and Gravel,
+FLDR grows at an exponential rate as m increases                                                                  2015). In addition, the array on which binary search
+(Fig. 2.4). In addition, for low-entropy distributions                                                            is performed changes dynamically over the course of
+(bottom-left part of purple curve), FLDR uses even                                                                sampling. To the best of our knowledge, unlike with
+less memory than the linear bound from Thm. 5.1.                                                                  FLDR, there is no existing implementation of interval
+                                                                                                                  sampling that directly simulates the underlying DDG
+The lookup table rejection sampler (brown) uses up                                                                tree so as to fully leverage its entropy efficiency.
+to 256x more memory and is up to 4x slower than
+                                                                                                                  The alias method (blue) is the most competitive base-
+              1
+     All experiments in this section use target distributions                                                     line, which is up to 2x slower than FLDR (at low en-
+with integer weights. We note that the reference implemen-                                                        tropies) while using between 1x (at low-entropy dis-
+tations of FLDR in C and Python additionally contain pre-
+processing algorithms for exact sampling given IEEE 754
+                                                                                                                  tributions) and 8x less memory (at high entropies) to
+floating-point weights. All samplers and experiments are                                                          store the alias table. While the alias method is com-
+at https://github.com/probcomp/fast-loaded-dice-roller.                                                           monly said to require constant runtime, this analysis
+            The Fast Loaded Dice Roller: A Near-Optimal Exact Sampler for Discrete Probability Distributions
+
+                                                                                                                                                                             Table 1: Number of PRNG calls and wall-clock time when
+                                                m = 1000                                    m = 10000                                    m = 1000000
+ Preprocessing Time (Sec)                                                                                                                                                    drawing 106 samples from n = 1000 dimensional distribu-
+                            2−7                 GNU GSL
+                                                Floating-Point                                                                                                               tions, using FLDR & approximate floating-point samplers.
+                            2−9                 Alias Sampler
+                                                FLDR
+                                                                                                                                                                                              Entropy     Number of    PRNG Wall
+                            2−11                                                                                                                                             Method
+                                −13
+                                                                                                                                                                                                (bits)   PRNG Calls     Time (ms)
+                            2
+
+                            2−15                                                                                                                                                                    1        123,607           3.69
+                                                                                                                                                                                                    3        182,839           4.27
+                            2−17                                                                                                                                             FLDR
+                                                                                                                                                                                                    5        258,786           5.66
+                            2−19
+                                      10   0
+                                               10   1
+                                                        10   2
+                                                                 10   3
+                                                                          10   4
+                                                                                   10   0
+                                                                                            10   1
+                                                                                                     10   2
+                                                                                                              10   3
+                                                                                                                       10   4
+                                                                                                                                10   0
+                                                                                                                                         10   1
+                                                                                                                                                  10   2
+                                                                                                                                                           10   3
+                                                                                                                                                                    10   4                          7        325,781           7.90
+                                               Dimension n                                  Dimension n                                  Dimension n                                                9        383,138           8.68
+Figure 5: Comparison of the preprocessing times (y-axes;                                                                                                                     Floating Point        all     1,000,000          21.51
+wall-clock seconds) of FLDR with those of the alias sam-
+pler, for distributions with dimension ranging from n =
+100 , . . . 2 × 104 (x-axes) and normalizers m = 1000, 10000,
+and 1000000 (left, center, and right panels, respectively).                                                                                                                  6.3    Calls to Random Number Generator
+
+                                                                                                                                                                             This paper has emphasized exact sampling in the
+only holds in the real RAM model and typical floating-                                                                                                                       random bit model, where the sampling algorithm
+point implementations of the alias method have non-                                                                                                                          lazily draws a random bit B ∼ Flip on demand. As
+zero sampling error. For producing exact samples in                                                                                                                          discussed in Section 2, most sampling algorithms
+the random bit model, the alias method requires (on                                                                                                                          in existing software libraries operate under the real
+average) between log n and log n + 1 bits to sample                                                                                                                          RAM model and approximate an ideal uniform vari-
+a uniform over {1, . . . , n} and two bits to sample a                                                                                                                       ate U ∼ Uniform([0, 1]) using a high-precision floating-
+Bernoulli, which gives a total of log n + 3 bits/sample,                                                                                                                     point number. Floating-point samplers produce non-
+independently of H(p) (horizontal blue line in Fig. 4b).                                                                                                                     exact samples—both as U is not exactly uniform and
+In contrast, FLDR requires at most H(p) + 6 bits on                                                                                                                          as arithmetic operations involving U (such as division)
+average, which is less than alias sampling whenever                                                                                                                          are non-exact. Further, these implementations can be
+H(p)  log n. For fixed n, the constant rate of the                                                                                                                          highly wasteful of computation. (As an illustrative ex-
+alias sampler corresponds to the “worst-case” runtime                                                                                                                        ample, sampling a fair coin requires only one random
+of FLDR: in Fig. 4b, the gap between purple (FLDR)                                                                                                                           bit, but comparing U < 0.5 in floating-point consumes
+and blue (alias) curves is largest at lower entropies and                                                                                                                    a full machine word, e.g., 64 pseudo-random bits, to
+narrows as H(p) increases.                                                                                                                                                   generate U .) Following Lumbroso (2013), our imple-
+                                                                                                                                                                             mentation of Flip maintains a buffer of 64 pseudo-
+                                                                                                                                                                             random bits. Table 1 shows a comparison of the num-
+6.2                                   Preprocessing Time
+                                                                                                                                                                             ber of calls to the pseudo-random number generator
+We next compared the preprocessing time of FLDR                                                                                                                              (PRNG) and wall-clock time for generating 106 sam-
+(Alg. 5, lines 1–12) for varying (n, m) with that of                                                                                                                         ples from 1000-dimensional distributions with various
+the alias sampler (Walker, 1977), which is the most                                                                                                                          entropies, using FLDR and floating-point samplers (we
+competitive baseline method. To measure the prepro-                                                                                                                          have conservatively assumed that the latter makes ex-
+cessing time of the alias method, we used the open-                                                                                                                          actly one PRNG call per sample). The results in
+source implementation in the C GNU Scientific Li-                                                                                                                            Table 1 highlight that, by calling the PRNG nearly
+brary (GSL)2 . Fig. 5 shows a log-log plot of the pre-                                                                                                                       as many times as is information-theoretically optimal
+processing time (y-axis; wall-clock seconds) and di-                                                                                                                         (Thm. 5.2), FLDR spends significantly less time call-
+mensions (x-axis; n) for distributions with m = 1000,                                                                                                                        ing the PRNG than do floating-point samplers (with
+10000, 1000000 (panels left to right). Our C imple-                                                                                                                          the added benefit of producing exact samples).
+mentation of FLDR (orange) has a lower preprocess-
+ing time than the GSL alias sampler (blue) in all these                                                                                                                      7     CONCLUSION
+regimes. Since the matrix H constructed during FLDR
+preprocessing has n + 1 rows and log m columns, the                                                                                                                          This paper has presented the Fast Loaded Dice Roller,
+gap between the two curves narrows (at a logarithmic                                                                                                                         a new method for generating discrete random variates.
+rate) as m increases. On a 64-bit architecture we may                                                                                                                        The sampler has near-optimal entropy consumption,
+assume that m < 264 (i.e., unsigned long long in C)                                                                                                                          uses a linear amount of storage, and requires linear
+and so the n log m ≈ 64n preprocessing time of FLDR                                                                                                                          setup time. Due to its theoretical efficiency, ease-of-
+is highly scalable, growing linearly in n.                                                                                                                                   implementation using fast integer arithmetic, guaran-
+                       2
+    The gsl ran discrete preproc function from the                                                                                                                           tee of generating exact samples, and high performance
+gsl randist GSL library implements the O(n) alias table                                                                                                                      in practice, we expect FLDR to be a valuable addition
+preprocessing algorithm from Vose (1991).                                                                                                                                    to the suite of existing sampling algorithms.
+             Feras A. Saad, Cameron E. Freer, Martin C. Rinard, Vikash K. Mansinghka
+
+
+References                                              Donald E. Knuth and Andrew C. Yao. 1976. The Com-
+                                                         plexity of Nonuniform Random Number Generation.
+Julia Abrahams. 1996. Generation of Discrete Distri-
+                                                         In Algorithms and Complexity: New Directions and
+  butions from Biased Coins. IEEE Trans. Inf. Theory
+                                                         Recent Results, Joseph F. Traub (Ed.). Academic
+  42, 5 (Sept. 1996), 1541–1546. https://doi.org/10.
+                                                         Press, Inc., Orlando, FL, 357–428.
+  1109/18.532895
+Antonio Blanca and Milena Mihail. 2012. Efficient       Dexter Kozen and Matvey Soloviev. 2018. Coal-
+ Generation -close to G(n, p) and Generalizations.       gebraic Tools for Randomness-Conserving Proto-
+ (April 2012). arXiv:1204.5834                            cols. In RAMiCS 2018: Proceedings of the 17th
+                                                          International Conference on Relational and Alge-
+Lenore Blum, Felipe Cucker, Michael Shub, and Steve       braic Methods in Computer Science (Groningen,
+  Smale. 1998. Complexity and Real Computation.           The Netherlands). Lecture Notes in Computer Sci-
+  Springer-Verlag, New York.                              ence, Vol. 11194. Springer, Cham, 298–313. https:
+Manuel Blum. 1986. Independent Unbiased Coin Flips        //doi.org/10.1007/978-3-030-02149-8 18
+ from a Correlated Biased Source: A Finite State        Jérmie Lumbroso. 2013. Optimal Discrete Uniform
+ Markov Chain. Combinatorica 6, 2 (June 1986),             Generation from Coin Flips, and Applications.
+ 97–108. https://doi.org/10.1007/BF02579167                (April 2013). arXiv:1304.1916
+Karl Bringmann and Tobias Friedrich. 2013. Ex-          John F. Monahan. 1985. Accuracy in Random Number
+ act and Efficient Generation of Geometric Ran-           Generation. Math. Comput. 45, 172 (Oct. 1985),
+ dom Variates and Random Graphs. In ICALP                 559–568. https://doi.org/10.2307/2008146
+ 2013: Proceedings of the 40th International Collo-
+ quium on Automata, Languages and Programming           Sung-il Pae and Michael C Loui. 2006. Randomizing
+ (Riga, Latvia). Lecture Notes in Computer Science,       Functions: Simulation of a Discrete Probability Dis-
+ Vol. 7965. Springer, Heidelberg, 267–278. https:         tribution Using a Source of Unknown Distribution.
+ //doi.org/10.1007/978-3-642-39206-1 23                   IEEE Trans. Inf. Theory 52, 11 (Nov. 2006), 4965–
+                                                          4976. https://doi.org/10.1109/TIT.2006.883555
+Karl Bringmann and Konstantinos Panagiotou. 2017.
+ Efficient Sampling Methods for Discrete Distribu-      Yuval Peres. 1992. Iterating von Neumann’s Proce-
+ tions. Algorithmica 79, 2 (Oct. 2017), 484–508.          dure for Extracting Random Bits. Ann. Stat. 20,
+ https://doi.org/10.1007/s00453-016-0205-0                1 (March 1992), 590–597. https://doi.org/10.1214/
+                                                          aos/1176348543
+Luc Devroye. 1982. A Note on Approximations in Ran-
+  dom Variate Generation. J. Stat. Comput. Simul.       James R. Roche. 1991. Efficient Generation of Random
+  14, 2 (1982), 149–158.                                  Variables from Biased Coins. In ISIT 1991: Proceed-
+Luc Devroye. 1986. Non-Uniform Random Variate             ings of the IEEE International Symposium on Infor-
+  Generation. Springer-Verlag, New York.                  mation Theory (Budapest, Hungary). IEEE Press,
+                                                          Piscataway, 169–169. https://doi.org/10.1109/ISIT.
+Luc Devroye and Claude Gravel. 2015. Sampling with        1991.695225
+  Arbitrary Precision. (Feb. 2015). arXiv:1502.02539
+                                                        Sinha S. Roy, Frederik Vercauteren, and Ingrid Ver-
+Peter Elias. 1972. The Efficient Construction of an       bauwhede. 2013. High Precision Discrete Gaus-
+  Unbiased Random Sequence. Ann. Math. Stat. 43,          sian Sampling on FPGAs. In SAC 2013: Proceed-
+  3 (June 1972), 865–870. https://doi.org/10.1214/        ings of the 20th International Conference on Se-
+  aoms/1177692552                                         lected Areas in Cryptography (Burnaby, Canada).
+János Folláth. 2014. Gaussian Sampling in Lattice       Lecture Notes in Computer Science, Vol. 8282.
+   Based Cryptography. Tatra Mount. Math. Pub.            Springer, Berlin, 383–401. https://doi.org/10.1007/
+   60, 1 (Sept. 2014), 1–23. https://doi.org/10.2478/     978-3-662-43414-7 19
+   tmmp-2014-0022                                       Feras A. Saad, Cameron E. Freer, Martin C. Rinard,
+Te Sun Han and Mamoru Hoshi. 1997. Interval Al-           and Vikash K. Mansinghka. 2020. Optimal Approx-
+  gorithm for Random Number Generation. IEEE              imate Sampling from Discrete Probability Distribu-
+  Trans. Inf. Theory 43, 2 (March 1997), 599–611.         tions. Proc. ACM Program. Lang. 4, POPL, Article
+  https://doi.org/10.1109/18.556116                       36 (Dec. 2020), 31 pages. https://doi.org/10.1145/
+                                                          3371104
+Te Sun Han and Sergio Verdú. 1993. Approxima-
+  tion Theory of Output Statistics. IEEE Trans.         Keith Schwarz. 2011. Darts, Dice, and Coins. Re-
+  Inf. Theory 39, 3 (May 1993), 752–772.  https:          trieved Oct 5, 2019 from http://www.keithschwarz.
+  //doi.org/10.1109/18.256486                             com/darts-dice-coins/
+  The Fast Loaded Dice Roller: A Near-Optimal Exact Sampler for Discrete Probability Distributions
+
+
+Warren D. Smith. 2002. How To Sample from a Proba-
+ bility Distribution. Technical Report DocNumber17.
+ NEC Research.
+Tomohiko Uyematsu and Yuan Li. 2003. Two Al-
+  gorithms for Random Number Generation Imple-
+  mented by Using Arithmetic of Limited Precision.
+  IEICE Trans. Fund. Elec. Comm. Comp. Sci 86, 10
+  (Oct. 2003), 2542–2551.
+John von Neumann. 1951. Various Techniques Used
+  in Connection with Random Digits. In Monte
+  Carlo Method, A. S. Householder, G. E. Forsythe,
+  and H. H. Germond (Eds.). National Bureau of
+  Standards Applied Mathematics Series, Vol. 12.
+  U.S. Government Printing Office, Washington, DC,
+  Chapter 13, 36–38.
+Michael D. Vose. 1991. A Linear Algorithm for Gener-
+ ating Random Numbers with a Given Distribution.
+ IEEE Trans. Softw. Eng. 17, 9 (Sept. 1991), 972–
+ 975. https://doi.org/10.1109/32.92917
+Alastair J. Walker. 1977. An Efficient Method for
+  Generating Discrete Random Variables with Gen-
+  eral Distributions. ACM Trans. Math. Softw. 3,
+  3 (Sept. 1977), 253–256. https://doi.org/10.1145/
+  355744.355749
+

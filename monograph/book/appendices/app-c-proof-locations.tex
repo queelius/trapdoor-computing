@@ -1,0 +1,41 @@
+% Appendix C: Proof Locations
+% DEFINES: app:proofs
+% The book proves elementary load-bearing results inline and points to the
+% standalone papers for the deeper ones. This appendix maps where each lives,
+% so no proof is silently missing: it is either here, or in a named companion.
+
+\chapter{Proof Locations}
+\label{app:proofs}
+
+This table is a source map, not a certification that every cited proof is
+valid. The November correction withdraws several June consequences. Entries
+marked conditional require the assumptions stated in the revised chapter;
+unreviewed companion dependencies remain release blockers.
+
+\begin{center}
+\begin{tabular}{@{}p{.40\textwidth}p{.18\textwidth}p{.34\textwidth}@{}}
+\toprule
+Result & Stated & Proof \\
+\midrule
+Composition theorem (\Cref{thm:composition}) & \Cref{ch:four-properties} & inline (full short proof) \\
+Space-accuracy duality (\Cref{prop:space-duality}) & \Cref{ch:constructions-abstract} & inline derivation; tight lower bound cited \\
+Complement asymmetry (\Cref{thm:not-approximate}) & \Cref{ch:boolean-algebra} & inline (pigeonhole) \\
+Conditional transcript-support lemma (\Cref{thm:orbit-bound}) & \Cref{ch:orbit-closure} & inline; not an orbit-size guarantee \\
+Orbit monotonicity (\Cref{thm:monotonicity}) & \Cref{ch:orbit-closure} & inline sketch; full in \cite{towell2026algebraic} \\
+Product trade-off (\Cref{prop:product-tradeoff}) & \Cref{ch:algebraic-types} & \cite{towell2026algebraic} \\
+Sum-type impossibility (\Cref{thm:sum-impossibility}) & \Cref{ch:algebraic-types} & obstruction inline; full in \cite{towell2026algebraic} \\
+Fannes bridge (\Cref{prop:fannes}) & \Cref{ch:marginal-scale} & \cite{towell2026maxconf} (Thm 3.1) \\
+Known-cell estimation; latent recovery open (\Cref{thm:joint-recovery}) & \Cref{ch:compositional-scale} & semantic reduction not proved \\
+Coincidence oracle ($1 - \tfrac12\sum_y \alpha(y)^t$) & \Cref{ch:compositional-scale} & \cite{towell2026cipher} (Thm 8.2) \\
+Fixed-build nonmember law (\Cref{thm:span-output}) & \Cref{ch:gf2-retrieval} & conditional statement inline \\
+Rank threshold (\Cref{rem:rank-threshold}) & \Cref{ch:gf2-retrieval} & conditional statement inline \\
+Bernoulli composition / Kronecker factorization & \Cref{app:bernoulli} & \cite{towell2026bernoulli} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The original assertion that no proof was missing is withdrawn. A citation
+cannot supply an unproved reduction or repair an invalid observation model.
+The dated frontmatter note and shared correction dossier govern the status
+of these entries. The composition, type, coincidence and other dependencies
+have not received a complete proof audit in this correction pass.

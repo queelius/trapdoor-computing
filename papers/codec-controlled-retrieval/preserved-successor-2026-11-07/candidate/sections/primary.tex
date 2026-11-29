@@ -1,0 +1,19 @@
+The frozen rule correctly classifies 335 of 384 zero-filled instances at 100,000 queries,
+or 87.24\% (Table~\ref{tab:primary}). It identifies 98.96\% of balanced and 75.52\% of
+rare-minority instances. Random filling gives 192/384 correct, 50.00\%, with 380/384
+predictions balanced: the class recalls are 190/192 for balanced and 2/192 for
+rare-minority. The paired
+random-minus-zero difference is $-37.24$ percentage points, with 95\% interval
+$[-40.36,-33.85]$. Figure~\ref{fig:primary} separates the primary query-budget result
+from an exploratory condition in which the same rule fails to transfer.
+
+\input{sections/accuracy_table.tex}
+\input{sections/result_figure.tex}
+
+All 2,944 records across primary, sensitivity and same-profile control studies pass
+all-member retrieval checks. Every final primary constraint matrix has row rank 5,000.
+One paired primary repetition required a retry, affecting four fill/profile records;
+both profiles ultimately used the same seed. These observations do not establish
+value-independent matrix selection in general. Correct member answers and full global
+rank coexist with the measured profile inference.
+

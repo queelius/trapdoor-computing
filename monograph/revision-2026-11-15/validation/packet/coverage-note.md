@@ -1,0 +1,3 @@
+# Reproduction runner coverage
+
+Coverage.py 7.17.0 measured the seven runner tests, the full nine-job reproduction and manifest-only verification in the extracted packet. The saved JSON reports 86/87 statements (98.85%) and 33/34 branches (97.06%). The sole unexecuted path is rejection of duplicate experiment names at reproduce.py:104. No claim of complete coverage is made. Subprocess scientific-code coverage is recorded separately in the composition and closure dossiers; runner coverage does not measure those processes. The package-builder race regression also passed separately; no numerical builder-coverage claim is made.

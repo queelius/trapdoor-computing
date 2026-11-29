@@ -22,20 +22,24 @@ Single-paper directory inside the `trapdoor-computing` monorepo. Paradigm-level 
 ```bash
 cd paper && make           # pdflatex + bibtex + pdflatex x2
 ```
-Sanity-check: `grep -iE "warning|undefined|multiply" paper/main.log | grep -v "^Package:"` (clean build emits nothing). Builds at 8 pages.
+Sanity-check (this paper's closest thing to a test): `grep -iE "warning|undefined|multiply" paper/main.log | grep -v "^Package:"` (clean build emits nothing). Builds at 8 pages. There are no unit tests here; the §4 Python/rewriter claims are exercised in `../../src/cipher-maps/`, not in this directory.
+
+Build artifacts (`main.pdf`, `main.bbl`, `main.aux`, ...) are committed next to the source, per the monorepo convention; rebuild and re-commit them when `main.tex` changes, or `make clean` to drop them.
 
 ## Status (important)
 
-This is a **scaffold**, not a finished draft. `stage: scaffold` in `.papermill/state.md`. §1/§2/§4/§5 are freshly written but thin; §3 is migrated and in places still reads as "a section in another paper" (it was). It has no git remote, no `mf` paper_db entry, and is in no series. Before investing in a full draft, decide whether it is a real submission target (see `.papermill/state.md` Next Actions).
+This is a **scaffold**, not a finished draft. `stage: scaffold` in `.papermill/state.md`. §1/§2/§4/§5 are freshly written but thin; §3 is migrated and in places still reads as "a section in another paper" (it was). It has no dedicated subtree remote (it is committed only inside the monorepo, unlike its sibling papers), no `mf` paper_db entry, and is in no series. Before investing in a full draft, decide whether it is a real submission target (see `.papermill/state.md` Next Actions).
 
 ## Conventions
 
 - Shared macros match the rest of the family: `\fhat`, `\enc`, `\dec`, `\cipher{X}`, `\cipherS{X}{s}`, `\orbitF`, `\B`.
-- Labels in the migrated §3 are stable contracts referenced from prose: `def:cipher-node`, `def:cut-point`, `fig:cipher-tree`, `prop:no-short-circuit`, `rem:mux-cost`, `rem:cipher-propagation`, `sec:branching`, `sec:tm-vs-tree`, `sec:cipher-programs`, `sec:realizing`.
+- Bib keys (`paper/references.bib`): `towell2026cipher` (foundation), `towell2026algebraic` (parent), `fredman1984storing` (the PHF backing). Cite with plain `\cite{}`; the `[cite:...]` shorthand elsewhere in this file just names a key. The two `towell2026*` entries are placeholder `@misc` "manuscript in preparation": swap in a real venue or eprint id once the companions are published.
+- Parent results are not local labels. Reference them as descriptive prose plus `\cite{towell2026algebraic}`, never `\Cref` (`thm:sum-impossibility`, `prop:product-tradeoff`, `prop:typed-orbit` and friends live in the parent, not here). The mechanical `\Cref`-to-prose conversion that produced §3 left a few "X of the X" doublings (e.g. `main.tex:200` "trade-offs of the product and sum trade-offs", `main.tex:229` "the product-type trade-off of the product trade-off"); the drafting pass that reconciles §3's voice should smooth these. Note `main.tex` is hard-wrapped, so a line-based grep misses the wrapped ones: read §3 rather than trust one.
+- Stable labels (keep the names; `\Cref` and prose depend on them), by section: §3 core `sec:realizing`; 3.1 `sec:cipher-programs`, `def:cipher-node`, `rem:cipher-propagation`, `rem:shared-vars`, `fig:cipher-tree`; 3.2 `sec:branching`, `prop:no-short-circuit`, `rem:mux-cost`; 3.3 `sec:tm-vs-tree`, `def:cut-point`, `ex:regex-cut-points`; §4 `sec:auto`; §5 `sec:open`.
 - Unicode em-dash is blocked by a global session hook on file writes; use colons/commas/parentheses, or LaTeX `---` inside `main.tex`.
 
 ## Companion repositories
 
-- **`../algebraic-cipher-types/`**: parent. Owns the type algebra, sum impossibility (`thm:sum-impossibility`), orbit bound, typed chains. §3 here cross-references it as `[cite:towell2026algebraic]`.
-- **`../cipher-maps/paper/`**: foundation. Cipher map four properties + batch/PHF construction. `[cite:towell2026cipher]`.
+- **`../algebraic-cipher-types/`**: parent. Owns the type algebra, sum impossibility (`thm:sum-impossibility`), orbit bound, typed chains. §3 here cites it as `\cite{towell2026algebraic}`.
+- **`../cipher-maps/paper/`**: foundation. Cipher map four properties + batch/PHF construction. `\cite{towell2026cipher}`.
 - **`../../src/cipher-maps/`**: Python reference implementation; the `@cipher_node` tracing rewriter described in §4 should be reconciled against it (and a commit/tag cited) before the rewriter claims are finalized.
