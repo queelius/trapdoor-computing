@@ -32,7 +32,7 @@ All nine rendered opening pages were visually inspected: dated notices, complete
 | adaptive-trapdoor | 2 | Overfull \hbox (6.378pt too wide) in paragraph at lines 45--46; Package natbib Warning: Empty `thebibliography' environment on input line 8. |
 | trapdoor-paradigm | 5 | Underfull \hbox (badness 3758) in paragraph at lines 156--156; Underfull \hbox (badness 10000) in paragraph at lines 157--157 |
 
-No implementation code changed, so no new unit/integration tests or numerical coverage claims are made here. The shared dossier's finite-witness tests are owned and rerun by the root correction task; their evidence is separate from these manuscript compilation checks. LaTeX success does not verify a theorem.
+No implementation code changed, so no new unit/integration tests or numerical coverage claims are made here. The shared dossier's finite-witness tests are owned and rerun by the root correction task; their evidence is separate from these manuscript compilation checks. LaTeX success does not verify a theorem. The final owned-file `git diff --check` passes.
 
 ## Remaining work
 
